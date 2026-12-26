@@ -2,6 +2,8 @@ import type { App, Plugin } from 'vue'
 import MyAlert from './components/MyAlert.vue'
 import MyAmbientBackground from './components/MyAmbientBackground.vue'
 import MyAppShell from './components/MyAppShell.vue'
+import MyAvatar from './components/MyAvatar.vue'
+import MyAvatarGroup from './components/MyAvatarGroup.vue'
 import MyBadge from './components/MyBadge.vue'
 import MyBreadcrumb from './components/MyBreadcrumb.vue'
 import MyButton from './components/MyButton.vue'
@@ -11,14 +13,17 @@ import MyChip from './components/MyChip.vue'
 import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
 import MyConfirmDialog from './components/MyConfirmDialog.vue'
+import MyDataTable from './components/MyDataTable.vue'
 import MyDock from './components/MyDock.vue'
 import MyDrawer from './components/MyDrawer.vue'
+import MyEmptyState from './components/MyEmptyState.vue'
 import MyFormField from './components/MyFormField.vue'
 import MyGlass from './components/MyGlass.vue'
 import MyHeaderPortal from './components/MyHeaderPortal.vue'
 import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
+import MyPagination from './components/MyPagination.vue'
 import MyPanel from './components/MyPanel.vue'
 import MyPathInput from './components/MyPathInput.vue'
 import MyPopover from './components/MyPopover.vue'
@@ -53,6 +58,8 @@ export {
   MyAlert,
   MyAmbientBackground,
   MyAppShell,
+  MyAvatar,
+  MyAvatarGroup,
   MyBadge,
   MyBreadcrumb,
   MyButton,
@@ -62,14 +69,17 @@ export {
   MyCodeBlock,
   MyCommandPalette,
   MyConfirmDialog,
+  MyDataTable,
   MyDock,
   MyDrawer,
+  MyEmptyState,
   MyFormField,
   MyGlass,
   MyHeaderPortal,
   MyInput,
   MyMenu,
   MyModal,
+  MyPagination,
   MyPanel,
   MyPathInput,
   MyPopover,
@@ -100,11 +110,14 @@ export {
 }
 
 export type { MyAlertTone } from './components/MyAlert.vue'
+export type { MyAvatarSize, MyAvatarStatus, MyAvatarTone } from './components/MyAvatar.vue'
+export type { MyAvatarGroupItem } from './components/MyAvatarGroup.vue'
 export type { MyBadgeTone } from './components/MyBadge.vue'
 export type { MyBreadcrumbItem } from './components/MyBreadcrumb.vue'
 export type { MyButtonSize, MyButtonVariant } from './components/MyButton.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
 export type { MyConfirmOptions, MyConfirmTone } from './composables/useConfirm'
+export type { MyTableColumn } from './components/MyDataTable.vue'
 export type { MyDockItem } from './components/MyDock.vue'
 export type { MyDrawerSide } from './components/MyDrawer.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
@@ -127,6 +140,8 @@ export const MingYueUIPlugin: Plugin = {
       MyAlert,
       MyAmbientBackground,
       MyAppShell,
+      MyAvatar,
+      MyAvatarGroup,
       MyBadge,
       MyBreadcrumb,
       MyButton,
@@ -136,14 +151,17 @@ export const MingYueUIPlugin: Plugin = {
       MyCodeBlock,
       MyCommandPalette,
       MyConfirmDialog,
+      MyDataTable,
       MyDock,
       MyDrawer,
+      MyEmptyState,
       MyFormField,
       MyGlass,
       MyHeaderPortal,
       MyInput,
       MyMenu,
       MyModal,
+      MyPagination,
       MyPanel,
       MyPathInput,
       MyPopover,
