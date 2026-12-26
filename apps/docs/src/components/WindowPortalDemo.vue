@@ -26,7 +26,11 @@
         <tbody>
           <tr v-for="entry in filtered" :key="entry.name">
             <td><code>{{ entry.name }}</code></td>
-            <td><MyBadge :tone="entry.isDir ? 'warning' : 'info'">{{ entry.isDir ? '目录' : '文件' }}</MyBadge></td>
+            <td>
+              <MyBadge :tone="entry.isDir ? 'warning' : 'info'">
+                {{ entry.isDir ? '目录' : '文件' }}
+              </MyBadge>
+            </td>
             <td style="color: var(--my-fg-muted);">{{ entry.size }}</td>
           </tr>
         </tbody>
@@ -46,8 +50,9 @@ const refreshCount = ref(0)
 const entries = [
   { name: 'packages/core/', isDir: true, size: '—' },
   { name: 'packages/vue/', isDir: true, size: '—' },
-  { name: 'apps/playground/', isDir: true, size: '—' },
-  { name: 'README.md', isDir: false, size: '2.6 KB' },
+  { name: 'packages/ai/', isDir: true, size: '—' },
+  { name: 'apps/docs/', isDir: true, size: '—' },
+  { name: 'README.md', isDir: false, size: '3.2 KB' },
 ]
 
 const filtered = computed(() => {
@@ -60,7 +65,7 @@ useAppHeader({
   refresh: {
     title: '刷新窗口内容',
     handler: async () => {
-      await new Promise((r) => setTimeout(r, 450))
+      await new Promise((r) => setTimeout(r, 420))
       refreshCount.value++
       toast.success(`窗口内容已刷新（第 ${refreshCount.value} 次）`)
     },

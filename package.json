@@ -9,12 +9,13 @@
   ],
   "scripts": {
     "build": "npm --workspace=@mingyue-ui/core run build && npm --workspace=@mingyue-ui/vue run build && npm --workspace=@mingyue-ui/ai run build",
-    "build:demo": "npm run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
+    "build:demo": "npm run build:docs",
+    "build:docs": "npm run build && npm --workspace=@mingyue-ui/docs run build && node scripts/build-demo.mjs",
     "typecheck": "npm --workspace=@mingyue-ui/core run typecheck && npm --workspace=@mingyue-ui/vue run typecheck && npm --workspace=@mingyue-ui/ai run typecheck",
     "test": "vitest run",
-    "ai:check": "node packages/ai/bin/mingyue-ui.mjs check packages/core/src packages/vue/src apps/playground/src",
+    "ai:check": "node packages/ai/bin/mingyue-ui.mjs check packages/core/src packages/vue/src apps/docs/src",
     "dev:demo": "vite apps/demo-html --port 5178",
-    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev"
+    "dev:docs": "npm --workspace=@mingyue-ui/docs run dev"
   },
   "devDependencies": {
     "@types/node": "^22.13.5",
