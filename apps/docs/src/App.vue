@@ -3,173 +3,153 @@
     <!-- Built-in Ambient Background + Soft Refraction Orbs -->
     <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="true" :orbs="true" />
 
-    <!-- Signature Sticky Floating Liquid Glass Pill Navbar -->
-    <header class="my-container my-navbar">
-      <MyGlass pill class="my-navbar-pill">
-        <div class="my-row" style="flex-wrap: nowrap; min-width: 0;">
+    <!-- Signature Sticky Floating Liquid Glass Pill Navbar (dogfooding MyNavbar) -->
+    <MyNavbar variant="unified">
+      <template #brand>
+        <MyButton
+          variant="ghost"
+          size="icon-sm"
+          class="my-show-mobile"
+          aria-label="打开导航"
+          @click="mobileNavOpen = true"
+        >
+          <Menu :size="17" />
+        </MyButton>
+        <MyButton
+          v-if="leftCollapsed"
+          variant="ghost"
+          size="icon-sm"
+          class="my-hide-mobile"
+          title="展开导航栏"
+          aria-label="展开导航栏"
+          @click="leftCollapsed = false"
+        >
+          <PanelLeftOpen :size="16" />
+        </MyButton>
+        <button
+          type="button"
+          class="my-row"
+          style="flex-wrap: nowrap; border: 0; background: transparent; padding: 0; color: var(--my-fg); font-family: inherit; cursor: pointer; flex-shrink: 0;"
+          @click="navigate('quickstart')"
+        >
+          <MySquircleIcon surface="blue" size="xs">
+            <Sparkles :size="14" />
+          </MySquircleIcon>
+          <span style="font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">
+            MingYue UI
+          </span>
+          <MyBadge tone="accent" class="my-hide-mobile">v0.2.0</MyBadge>
+        </button>
+      </template>
+
+      <div class="my-row my-hide-mobile" style="gap: 0.1875rem;">
+        <button
+          type="button"
+          class="my-navbar-link"
+          :data-active="activePageId !== 'css-reference' ? 'true' : 'false'"
+          @click="navigate('quickstart')"
+        >
+          <BookOpen :size="14" />
+          <span>文档</span>
+        </button>
+        <button
+          type="button"
+          class="my-navbar-link"
+          :data-active="activePageId === 'css-reference' ? 'true' : 'false'"
+          @click="navigate('css-reference')"
+        >
+          <Code2 :size="14" />
+          <span>Class 速查</span>
+        </button>
+        <a class="my-navbar-link" href="./playground/" target="_blank" rel="noopener">
+          <Play :size="14" />
+          <span>Playground</span>
+        </a>
+        <a class="my-navbar-link" href="./html/" target="_blank" rel="noopener">
+          <FileCode2 :size="14" />
+          <span>HTML Demo</span>
+        </a>
+      </div>
+
+      <template #actions>
+        <div class="my-segmented my-hide-mobile" data-size="sm" role="group" aria-label="代码示例模式">
+          <button
+            type="button"
+            class="my-tab"
+            :data-active="codeMode === 'vue' ? 'true' : 'false'"
+            @click="setCodeMode('vue')"
+          >
+            Vue
+          </button>
+          <button
+            type="button"
+            class="my-tab"
+            :data-active="codeMode === 'html' ? 'true' : 'false'"
+            @click="setCodeMode('html')"
+          >
+            HTML
+          </button>
+        </div>
+        <button type="button" class="my-search-btn my-hide-mobile" style="min-width: 132px;" @click="cmdOpen = true">
+          <span class="my-row" style="gap: 0.4rem; flex-wrap: nowrap;">
+            <Search :size="13" />
+            <span>搜索…</span>
+          </span>
+          <kbd class="my-kbd">⌘K</kbd>
+        </button>
+        <MyButton variant="ghost" size="icon-sm" class="my-show-mobile" aria-label="搜索" @click="cmdOpen = true">
+          <Search :size="16" />
+        </MyButton>
+        <span class="my-divider my-hide-mobile" />
+        <MyTooltip :content="resolvedTheme === 'dark' ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
           <MyButton
             variant="ghost"
             size="icon-sm"
-            class="my-show-mobile"
-            aria-label="打开导航"
-            @click="mobileNavOpen = true"
+            :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
+            @click="toggleTheme"
           >
-            <Menu :size="17" />
+            <Sun v-if="resolvedTheme === 'dark'" :size="16" />
+            <Moon v-else :size="16" />
           </MyButton>
+        </MyTooltip>
+        <MyTooltip :content="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'" placement="bottom">
           <MyButton
-            v-if="leftCollapsed"
-            variant="ghost"
+            variant="soft"
             size="icon-sm"
-            class="my-hide-mobile"
-            title="展开导航栏"
-            aria-label="展开导航栏"
-            @click="leftCollapsed = false"
+            :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
+            @click="toggleInspector"
           >
-            <PanelLeftOpen :size="16" />
+            <SlidersHorizontal :size="15" />
           </MyButton>
-          <button
-            type="button"
-            class="my-row"
-            style="flex-wrap: nowrap; border: 0; background: transparent; padding: 0; color: var(--my-fg); font-family: inherit; cursor: pointer; flex-shrink: 0;"
-            @click="navigate('quickstart')"
-          >
-            <MySquircleIcon surface="blue" size="xs">
-              <Sparkles :size="14" />
-            </MySquircleIcon>
-            <span style="font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">
-              MingYue UI
-            </span>
-            <MyBadge tone="accent" class="my-hide-mobile">v0.2.0</MyBadge>
-          </button>
-        </div>
-
-        <nav class="my-row my-hide-mobile" style="gap: 0.1875rem;" aria-label="主导航">
-          <button
-            type="button"
-            class="my-navbar-link"
-            :data-active="activePageId !== 'css-reference' ? 'true' : 'false'"
-            @click="navigate('quickstart')"
-          >
-            <BookOpen :size="14" />
-            <span>文档</span>
-          </button>
-          <button
-            type="button"
-            class="my-navbar-link"
-            :data-active="activePageId === 'css-reference' ? 'true' : 'false'"
-            @click="navigate('css-reference')"
-          >
-            <Code2 :size="14" />
-            <span>Class 速查</span>
-          </button>
-          <a class="my-navbar-link" href="./playground/" target="_blank" rel="noopener">
-            <Play :size="14" />
-            <span>Playground</span>
-          </a>
-          <a class="my-navbar-link" href="./html/" target="_blank" rel="noopener">
-            <FileCode2 :size="14" />
-            <span>HTML Demo</span>
-          </a>
-        </nav>
-
-        <div class="my-row" style="flex-wrap: nowrap; gap: 0.375rem; flex-shrink: 0;">
-          <div class="my-segmented my-hide-mobile" data-size="sm" role="group" aria-label="代码示例模式">
-            <button
-              type="button"
-              class="my-tab"
-              :data-active="codeMode === 'vue' ? 'true' : 'false'"
-              @click="setCodeMode('vue')"
-            >
-              Vue
-            </button>
-            <button
-              type="button"
-              class="my-tab"
-              :data-active="codeMode === 'html' ? 'true' : 'false'"
-              @click="setCodeMode('html')"
-            >
-              HTML
-            </button>
-          </div>
-          <button type="button" class="my-search-btn my-hide-mobile" style="min-width: 132px;" @click="cmdOpen = true">
-            <span class="my-row" style="gap: 0.4rem; flex-wrap: nowrap;">
-              <Search :size="13" />
-              <span>搜索…</span>
-            </span>
-            <kbd class="my-kbd">⌘K</kbd>
-          </button>
-          <MyButton variant="ghost" size="icon-sm" class="my-show-mobile" aria-label="搜索" @click="cmdOpen = true">
-            <Search :size="16" />
-          </MyButton>
-          <span class="my-divider my-hide-mobile" />
-          <MyTooltip :content="resolvedTheme === 'dark' ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
-            <MyButton
-              variant="ghost"
-              size="icon-sm"
-              :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
-              @click="toggleTheme"
-            >
-              <Sun v-if="resolvedTheme === 'dark'" :size="16" />
-              <Moon v-else :size="16" />
-            </MyButton>
-          </MyTooltip>
-          <MyTooltip :content="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'" placement="bottom">
-            <MyButton
-              variant="soft"
-              size="icon-sm"
-              :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
-              @click="toggleInspector"
-            >
-              <SlidersHorizontal :size="15" />
-            </MyButton>
-          </MyTooltip>
-        </div>
-      </MyGlass>
-    </header>
+        </MyTooltip>
+      </template>
+    </MyNavbar>
 
     <!-- Pure MingYue UI Unified Workspace Shell -->
     <div class="my-container" style="position: relative; z-index: 10; margin-top: 1.125rem; margin-bottom: 5.5rem;">
       <div class="my-window-shell my-workspace">
         <div class="my-window-glass-bg" aria-hidden="true" />
-        <!-- Desktop Integrated Left Sidebar Rail -->
+        <!-- Desktop Integrated Left Sidebar Rail (dogfooding MyNavList) -->
         <aside class="my-workspace-rail" :data-collapsed="leftCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 236px;">
           <div class="my-workspace-sticky">
-            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 0.375rem 0.625rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
-              <span style="font-size: 0.72rem; font-weight: 600; color: var(--my-fg-subtle);">组件目录</span>
-              <MyButton variant="ghost" size="icon-xs" title="收起导航栏" aria-label="收起导航栏" @click="leftCollapsed = true">
-                <PanelLeftClose :size="14" />
-              </MyButton>
-            </div>
-
-            <div v-for="group in DOC_GROUPS" :key="group.id" style="margin-bottom: 1rem;">
-              <div class="my-nav-group-label">{{ group.label }}</div>
-              <button
-                v-for="page in pagesByGroup(group.id)"
-                :key="page.id"
-                type="button"
-                class="my-nav-item"
-                :data-active="activePageId === page.id ? 'true' : 'false'"
-                style="justify-content: space-between; padding: 0.4375rem 0.625rem;"
-                @click="navigate(page.id)"
-              >
-                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                  {{ page.title }}
-                </span>
-                <MyBadge
-                  v-if="page.badge"
-                  :tone="page.badge === '特色' ? 'accent' : page.badge === 'AI' ? 'info' : 'neutral'"
-                  style="font-size: 0.625rem; padding: 0.1rem 0.35rem; flex-shrink: 0;"
-                >
-                  {{ page.badge }}
+            <MyNavList
+              :model-value="activePageId"
+              :groups="sidebarNavGroups"
+              :accent="false"
+              @select="(item) => navigate(item.id)"
+            >
+              <template #header>
+                <span style="font-size: 0.72rem; font-weight: 600; color: var(--my-fg-subtle);">组件目录</span>
+                <MyButton variant="ghost" size="icon-xs" title="收起导航栏" aria-label="收起导航栏" @click="leftCollapsed = true">
+                  <PanelLeftClose :size="14" />
+                </MyButton>
+              </template>
+              <template #footer>
+                <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
+                  {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
                 </MyBadge>
-              </button>
-            </div>
-
-            <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--my-canvas-border);">
-              <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
-                {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
-              </MyBadge>
-            </div>
+              </template>
+            </MyNavList>
           </div>
         </aside>
 
@@ -278,7 +258,7 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (built with MyDrawer — zero custom CSS) -->
+    <!-- Mobile Navigation Drawer (built with MyDrawer + MyNavList) -->
     <MyDrawer v-model:open="mobileNavOpen" title="组件目录" side="left" width="280px">
       <div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
         <div class="my-nav-group-label">代码示例模式</div>
@@ -303,23 +283,12 @@
           </button>
         </div>
       </div>
-      <div v-for="group in DOC_GROUPS" :key="group.id" style="margin-bottom: 1rem;">
-        <div class="my-nav-group-label">{{ group.label }}</div>
-        <button
-          v-for="page in pagesByGroup(group.id)"
-          :key="page.id"
-          type="button"
-          class="my-nav-item"
-          :data-active="activePageId === page.id ? 'true' : 'false'"
-          style="justify-content: space-between;"
-          @click="navigate(page.id)"
-        >
-          <span>{{ page.title }}</span>
-          <MyBadge v-if="page.badge" tone="neutral" style="font-size: 0.625rem; padding: 0.1rem 0.35rem;">
-            {{ page.badge }}
-          </MyBadge>
-        </button>
-      </div>
+      <MyNavList
+        :model-value="activePageId"
+        :groups="sidebarNavGroups"
+        :accent="false"
+        @select="(item) => navigate(item.id)"
+      />
     </MyDrawer>
 
     <!-- Mobile Inspector Drawer (built with MyDrawer — zero custom CSS) -->
@@ -398,7 +367,8 @@ import {
   MyConfirmDialog,
   MyDock,
   MyDrawer,
-  MyGlass,
+  MyNavList,
+  MyNavbar,
   MySquircleIcon,
   MyToastContainer,
   MyTooltip,
@@ -411,6 +381,7 @@ import {
   type AccentColor,
   type MyCommandItem,
   type MyDockItem,
+  type MyNavListGroup,
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
 import InspectorPanel from './components/InspectorPanel.vue'
@@ -459,6 +430,19 @@ const showDock = computed(() => dockPinned.value || activePageId.value === 'dock
 function pagesByGroup(group: DocGroupId) {
   return DOC_PAGES.filter((p) => p.group === group)
 }
+
+const sidebarNavGroups = computed<MyNavListGroup[]>(() =>
+  DOC_GROUPS.map((group) => ({
+    id: group.id,
+    label: group.label,
+    items: pagesByGroup(group.id).map((page) => ({
+      id: page.id,
+      label: page.title,
+      badge: page.badge,
+      badgeTone: page.badge === '特色' ? 'accent' : page.badge === 'AI' ? 'info' : 'neutral',
+    })),
+  })),
+)
 
 function navigate(id: string) {
   activePageId.value = id

@@ -286,6 +286,24 @@
     0 0 0 0.75px rgba(15, 23, 42, 0.12),
     0 6px 16px rgba(15, 23, 42, 0.1);
 }
+.my-segmented.my-glass {
+  background: rgba(var(--my-lg-tint-rgb), var(--my-lg-tint-alpha));
+  box-shadow: var(--my-lg-shadow);
+}
+:is(html.light, [data-my-theme="light"]) .my-segmented.my-glass {
+  background: rgba(var(--my-lg-tint-rgb), var(--my-lg-tint-alpha));
+  box-shadow: var(--my-lg-shadow);
+}
+.my-segmented.my-glass .my-tab:is([data-active="true"], .is-active) {
+  background-color: rgba(255, 255, 255, 0.19);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.42), 0 2px 10px rgba(0, 0, 0, 0.24);
+}
+:is(html.light, [data-my-theme="light"]) .my-segmented.my-glass .my-tab:is([data-active="true"], .is-active) {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12), inset 0 1px 0.6px #ffffff;
+}
 
 .my-tab,
 .my-pill-tab {
@@ -409,6 +427,45 @@
   background: var(--my-canvas-nav-active-bg);
   color: var(--my-canvas-nav-active-text);
   font-weight: 600;
+}
+.my-nav-item[data-accent="true"]:is([data-active="true"], .is-active) {
+  background: var(--my-accent-soft-bg);
+  color: var(--my-accent-soft-text);
+  box-shadow: inset 0 0 0 1px var(--my-accent-soft-border);
+}
+.my-nav-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.my-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1;
+}
+.my-nav-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.375rem 0.625rem;
+  border-bottom: 1px solid var(--my-canvas-border);
+}
+.my-nav-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+}
+.my-nav-list-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--my-canvas-border);
 }
 
 /* ── Form Inputs, Search & Select ── */

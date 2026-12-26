@@ -72,7 +72,10 @@
   ],
   "components": [
     { "name": "MyGlass", "category": "surface", "teleported": false, "surfaceLayer": "floating-glass", "props": ["as", "pill", "popover", "hover"], "emits": [], "slots": ["default"] },
-    { "name": "MyCapsule", "category": "surface", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["as"], "emits": [], "slots": ["default"] },
+    { "name": "MyCapsule", "category": "surface", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["as", "glass", "size", "hover"], "emits": [], "slots": ["default"] },
+    { "name": "MyCard", "category": "surface", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "subtitle", "glass", "hover", "padding", "as"], "emits": [], "slots": ["header", "icon", "extra", "default", "footer"] },
+    { "name": "MyNavbar", "category": "navigation", "teleported": false, "surfaceLayer": "floating-glass", "props": ["variant", "sticky", "container", "title", "showBack", "backLabel"], "emits": ["back"], "slots": ["brand", "left", "icon", "center", "default", "actions"] },
+    { "name": "MyNavList", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "groups", "items", "accent", "ariaLabel"], "emits": ["update:modelValue", "select"], "slots": ["header", "item-icon", "item-extra", "footer"] },
     { "name": "MyPanel", "category": "surface", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "sub"], "emits": [], "slots": ["default"] },
     { "name": "MySplitLayout", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": [], "emits": [], "slots": ["left", "default", "right"] },
     { "name": "MySidebar", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["side", "collapsed", "width", "drawer", "mobileOpen"], "emits": ["update:collapsed", "update:mobileOpen"], "slots": ["default"] },
@@ -88,7 +91,7 @@
     { "name": "MySwitch", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "label", "disabled"], "emits": ["update:modelValue"], "slots": ["default"] },
     { "name": "MySearchInput", "category": "form", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "placeholder", "variant", "size", "shortcut", "clearable", "clearLabel", "autofocus"], "emits": ["update:modelValue", "clear", "input", "focus", "blur", "keydown"], "slots": ["suffix"] },
     { "name": "MyPathInput", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "placeholder", "disabled", "invalid", "debounceMs", "fetchSuggestions"], "emits": ["update:modelValue", "select"], "slots": [] },
-    { "name": "MySegmented", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "options"], "emits": ["update:modelValue"], "slots": [] },
+    { "name": "MySegmented", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "options", "variant", "size"], "emits": ["update:modelValue"], "slots": ["item-icon"] },
     { "name": "MyChip", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["active", "disabled"], "emits": ["click"], "slots": ["default"] },
     { "name": "MyBadge", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["tone"], "emits": [], "slots": ["default"] },
     { "name": "MyAlert", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["tone", "title"], "emits": [], "slots": ["icon", "default"] },
@@ -118,10 +121,11 @@
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
-    ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-panel", ".my-subpanel",
+    ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-capsule-glass", ".my-panel", ".my-subpanel",
+    ".my-card", ".my-card-head", ".my-card-body", ".my-card-foot",
     ".my-window-shell", ".my-window-glass-bg", ".my-window-top-scrim", ".my-header-scrim", ".my-sticky-bar",
     ".my-split-shell", ".my-split-main", ".my-sidebar", ".my-sidebar-backdrop", ".my-modal-backdrop",
-    ".my-btn", ".my-segmented", ".my-tab", ".my-chip", ".my-nav-item",
+    ".my-btn", ".my-segmented", ".my-tab", ".my-chip", ".my-nav-list", ".my-nav-item",
     ".my-input", ".my-textarea", ".my-select", ".my-search", ".my-range", ".my-checkbox", ".my-switch",
     ".my-menu", ".my-menu-item", ".my-table-wrap", ".my-table", ".my-prose",
     ".my-badge", ".my-alert", ".my-progress", ".my-spinner", ".my-skeleton", ".my-empty",
@@ -132,7 +136,7 @@
     ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio",
     ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group",
     ".my-notify-badge", ".my-notify-list", ".my-notify-item", ".my-icon-grid", ".my-icon-option",
-    ".my-container", ".my-navbar", ".my-navbar-pill", ".my-navbar-link", ".my-search-btn",
+    ".my-container", ".my-navbar", ".my-navbar-pill", ".my-navbar-split", ".my-navbar-segment", ".my-navbar-center", ".my-navbar-link", ".my-search-btn",
     ".my-workspace", ".my-workspace-rail", ".my-workspace-sticky", ".my-workspace-main",
     ".my-nav-group-label", ".my-stage", ".my-stage-head", ".my-stage-canvas",
     ".my-card-link", ".my-swatch-grid", ".my-swatch", ".my-hide-mobile", ".my-show-mobile"

@@ -226,16 +226,39 @@ export const DOC_PAGES: DocPageMeta[] = [
     { value: 'tasks', label: '任务', badge: 4 },
     { value: 'logs', label: '日志' },
   ]"
-/>`,
+/>
+
+<!-- 液态玻璃带图标与计数 -->
+<MySegmented
+  v-model="shareTab"
+  variant="glass"
+  :options="[
+    { value: 'smb', label: 'Samba 共享', count: 0 },
+    { value: 'nfs', label: 'NFS 导出', count: 2 },
+  ]"
+>
+  <template #item-icon="{ option }">
+    <Share2 v-if="option.value === 'smb'" :size="14" style="color: #38bdf8;" />
+    <Network v-else :size="14" style="color: #a78bfa;" />
+  </template>
+</MySegmented>`,
     htmlCode: `<div class="my-segmented" role="tablist">
   <button class="my-tab" data-active="true">概览</button>
   <button class="my-tab" data-active="false">任务</button>
+</div>
+
+<div class="my-segmented my-glass" data-my-glass role="tablist">
+  <button class="my-tab" data-active="true">Samba 共享 (0)</button>
+  <button class="my-tab" data-active="false">NFS 导出 (2)</button>
 </div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前选中项 value' },
-      { name: 'options', type: 'MySegmentedOption[]', default: '—', desc: '包含 value、label 与可选 badge' },
+      { name: 'options', type: 'MySegmentedOption[]', default: '—', desc: '包含 value、label、可选 badge 与 count' },
+      { name: 'variant', type: "'capsule' | 'glass'", default: "'capsule'", desc: '水晶态（滚动区安全）或悬浮液态玻璃态' },
+      { name: 'size', type: "'sm' | 'md'", default: "'md'", desc: '对应高度 32 / 36px' },
     ],
     events: [{ name: 'update:modelValue', payload: '(value: string)', desc: '切换选项卡时触发' }],
+    slots: [{ name: 'item-icon', desc: '选项前置图标插槽 { option, active }' }],
   },
   {
     id: 'glass-capsule',
@@ -257,6 +280,12 @@ export const DOC_PAGES: DocPageMeta[] = [
   <MyButton variant="primary">新建</MyButton>
 </MyCapsule>
 
+<!-- L1: 悬浮玻璃动作组胶囊 -->
+<MyCapsule glass>
+  <MyButton variant="ghost" size="icon-sm" aria-label="刷新"><RefreshCw :size="15" /></MyButton>
+  <MyButton variant="ghost" size="icon-sm" aria-label="关闭"><X :size="15" /></MyButton>
+</MyCapsule>
+
 <!-- L3: 低干扰内容工作区面板 -->
 <MyPanel style="padding: 1rem;">
   <MyPanel sub style="padding: 0.75rem;">次级面板</MyPanel>
@@ -266,16 +295,138 @@ export const DOC_PAGES: DocPageMeta[] = [
   <button class="my-btn" data-variant="ghost">列表</button>
   <button class="my-btn" data-variant="primary">新建</button>
 </div>
+<div class="my-glass my-pill my-capsule-glass" data-my-glass>
+  <button class="my-btn" data-variant="ghost" data-size="icon-sm">↻</button>
+  <button class="my-btn" data-variant="ghost" data-size="icon-sm">×</button>
+</div>
 <div class="my-panel"><div class="my-subpanel">次级面板</div></div>`,
     props: [
       { name: 'pill (Glass)', type: 'boolean', default: 'false', desc: '应用全圆角胶囊形态' },
       { name: 'popover (Glass)', type: 'boolean', default: 'false', desc: '应用浮层高透 tint' },
       { name: 'hover (Glass)', type: 'boolean', default: 'false', desc: '悬浮高亮反馈' },
+      { name: 'glass / size / hover (Capsule)', type: "boolean / 'sm'|'md'|'lg' / boolean", default: "false / 'md' / false", desc: '开启 L1 悬浮玻璃动作组胶囊及尺寸控制' },
       { name: 'sub (Panel)', type: 'boolean', default: 'false', desc: '切换为更轻量的 .my-subpanel' },
     ],
   },
 
   // ─── 布局与导航 ───
+  {
+    id: 'navbar',
+    title: '顶栏导航（Header）',
+    subtitle: '同时覆盖一体式通栏（unified）与三段式胶囊顶栏（split，含返回+标题+中央插槽+动作胶囊）。',
+    group: 'navigation',
+    badge: '特色',
+    vueNames: ['MyNavbar'],
+    cssClasses: ['.my-navbar', '.my-navbar-pill', '.my-navbar-split', '.my-navbar-segment', '.my-navbar-center'],
+    keywords: ['MyNavbar', 'header', 'navbar', 'split', 'unified', '顶栏', '导航栏', '三段式'],
+    vueCode: `<!-- 一体式通栏 -->
+<MyNavbar variant="unified">
+  <template #brand><strong>MingYue UI</strong></template>
+  <a class="my-navbar-link" data-active="true">文档</a>
+  <template #actions>
+    <MyButton variant="ghost" size="icon-sm"><Sun :size="16" /></MyButton>
+  </template>
+</MyNavbar>
+
+<!-- 三段式悬浮玻璃顶栏 -->
+<MyNavbar variant="split" title="共享管理" show-back @back="onBack">
+  <template #icon><Share2 :size="16" style="color: #818cf8;" /></template>
+  <template #center>
+    <MySegmented v-model="tab" variant="glass" :options="tabs" />
+  </template>
+  <template #actions>
+    <MyButton variant="ghost" size="icon-sm"><RefreshCw :size="15" /></MyButton>
+    <MyButton variant="ghost" size="icon-sm"><X :size="15" /></MyButton>
+  </template>
+</MyNavbar>`,
+    htmlCode: `<!-- 一体式通栏 -->
+<header class="my-container my-navbar">
+  <div class="my-glass my-pill my-navbar-pill" data-my-glass>
+    <strong>MingYue UI</strong>
+    <nav class="my-row"><a class="my-navbar-link" data-active="true">文档</a></nav>
+    <button class="my-btn" data-variant="soft" data-size="icon-sm">⚙</button>
+  </div>
+</header>
+
+<!-- 三段式悬浮玻璃顶栏 -->
+<header class="my-container my-navbar">
+  <div class="my-navbar-split">
+    <div class="my-glass my-pill my-navbar-segment" data-my-glass data-has-back="true">
+      <button class="my-btn" data-variant="ghost" data-size="icon-sm" aria-label="返回">←</button>
+      <span class="my-divider"></span>
+      <strong>共享管理</strong>
+    </div>
+    <div class="my-navbar-center">
+      <label class="my-search my-glass" data-my-glass data-size="sm"><input placeholder="筛选当前目录…" /></label>
+    </div>
+    <div class="my-glass my-pill my-navbar-segment" data-my-glass data-compact="true">
+      <button class="my-btn" data-variant="ghost" data-size="icon-sm">↻</button>
+      <button class="my-btn" data-variant="ghost" data-size="icon-sm">×</button>
+    </div>
+  </div>
+</header>`,
+    props: [
+      { name: 'variant', type: "'unified' | 'split'", default: "'unified'", desc: '一体式药丸通栏或左中右三段式顶栏' },
+      { name: 'sticky / container', type: 'boolean', default: 'true', desc: '是否启用吸顶定位与 .my-container 居中限宽' },
+      { name: 'title / showBack / backLabel', type: 'string / boolean / string', default: "'' / false / '返回'", desc: 'split 模式左胶囊返回按钮与标题' },
+    ],
+    events: [{ name: 'back', payload: '()', desc: '点击 split 模式返回按钮触发' }],
+    slots: [
+      { name: 'brand / default / actions', desc: 'unified 模式品牌、导航链接与右侧操作区' },
+      { name: 'left / icon / center / actions', desc: 'split 模式左胶囊、图标、中央槽与右侧动作胶囊' },
+    ],
+  },
+  {
+    id: 'nav-list',
+    title: '侧边导航列表',
+    subtitle: '开箱即用的分组导航列表，内置顶部返回/标题槽、强调色激活项、徽章、禁用态与底部状态卡槽。',
+    group: 'navigation',
+    badge: '新增',
+    vueNames: ['MyNavList'],
+    cssClasses: ['.my-nav-list', '.my-nav-list-header', '.my-nav-list-group', '.my-nav-list-footer', '.my-nav-item'],
+    keywords: ['MyNavList', 'navlist', 'menu', 'sidebar', '侧边导航', '导航列表', '菜单'],
+    vueCode: `<MyNavList v-model="activeId" :groups="navGroups">
+  <template #header>
+    <button class="my-btn" data-variant="ghost" data-size="sm">← 返回门户桌面</button>
+    <MyBadge>系统</MyBadge>
+  </template>
+  <template #item-icon="{ item }">
+    <component :is="iconMap[item.id]" :size="15" />
+  </template>
+  <template #footer>
+    <MyPanel sub style="padding: 0.75rem;">juxing · 在线</MyPanel>
+  </template>
+</MyNavList>`,
+    htmlCode: `<nav class="my-nav-list" aria-label="侧边导航">
+  <div class="my-nav-list-header">
+    <strong>返回门户桌面</strong>
+    <span class="my-badge">系统</span>
+  </div>
+  <div class="my-nav-list-group">
+    <div class="my-nav-group-label">系统设置</div>
+    <button class="my-nav-item" data-active="true" data-accent="true">系统中心</button>
+    <button class="my-nav-item" data-active="false">门户设置</button>
+    <button class="my-nav-item" data-active="false">账户设置</button>
+  </div>
+  <div class="my-nav-list-footer">
+    <span style="font-size: 0.75rem; color: var(--my-fg-subtle);">MingYue v3.0.0-dev</span>
+  </div>
+</nav>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", desc: '当前激活项 id' },
+      { name: 'groups', type: 'MyNavListGroup[]', default: '[]', desc: '分组列表（每组含 label 与 items）' },
+      { name: 'items', type: 'MyNavListItem[]', default: '[]', desc: '扁平列表（无分组快捷模式）' },
+      { name: 'accent', type: 'boolean', default: 'true', desc: '激活项使用强调色柔底高亮描边' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: '(id: string)', desc: '切换激活项时触发' },
+      { name: 'select', payload: '(item: MyNavListItem)', desc: '点击非禁用项时触发' },
+    ],
+    slots: [
+      { name: 'header / footer', desc: '顶部返回区与底部状态卡/版本脚注' },
+      { name: 'item-icon / item-extra', desc: '图标槽与右侧扩展槽（默认渲染 item.badge）' },
+    ],
+  },
   {
     id: 'window-header',
     title: '窗口与标题栏（Header）',
@@ -1000,6 +1151,68 @@ toast.error('网络请求失败')`,
   },
 
   // ─── 数据与视觉 ───
+  {
+    id: 'card',
+    title: '卡片与 Widget',
+    subtitle: '内容完全自定义的通用卡片容器，支持 L3 低干扰面板与 L1 液态玻璃桌面 Widget 两种表面。',
+    group: 'data',
+    badge: '新增',
+    vueNames: ['MyCard'],
+    cssClasses: ['.my-card', '.my-card-head', '.my-card-title', '.my-card-body', '.my-card-foot'],
+    keywords: ['MyCard', 'card', 'widget', 'dashboard', '卡片', '小组件', '监控'],
+    vueCode: `<!-- 桌面玻璃 Widget 卡片（内容完全自定义） -->
+<MyCard title="处理器与系统负载" glass hover>
+  <template #icon><Cpu :size="16" style="color: #38bdf8;" /></template>
+  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+    <span style="font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;">4.2<small style="font-size: 0.9rem; color: #38bdf8;">%</small></span>
+    <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">24 核心</span>
+  </div>
+  <MyProgress :value="14" />
+  <template #footer>
+    <span>系统架构: linux/amd64</span>
+    <span>Load: 1.38 / 0.95 / 0.91</span>
+  </template>
+</MyCard>
+
+<!-- 普通内容区 L3 面板卡片 -->
+<MyCard title="服务摘要" subtitle="测试服运行状态">
+  <div>任意自定义内容…</div>
+</MyCard>`,
+    htmlCode: `<!-- 桌面玻璃 Widget 卡片 -->
+<section class="my-card my-glass my-glass-hover" data-my-glass>
+  <div class="my-card-head">
+    <h3 class="my-card-title">处理器与系统负载</h3>
+  </div>
+  <div class="my-card-body">
+    <strong style="font-size: 1.75rem; font-variant-numeric: tabular-nums;">4.2%</strong>
+    <div class="my-progress"><div class="my-progress-bar" style="width: 14%;"></div></div>
+  </div>
+  <div class="my-card-foot">
+    <span>linux/amd64</span>
+    <span>Load: 1.38 / 0.95</span>
+  </div>
+</section>
+
+<!-- 内容区面板卡片 -->
+<section class="my-card my-panel">
+  <div class="my-card-head">
+    <h3 class="my-card-title">服务摘要</h3>
+  </div>
+  <div class="my-card-body">任意自定义内容…</div>
+</section>`,
+    props: [
+      { name: 'title / subtitle', type: 'string', default: "''", desc: '可选标题与副标题' },
+      { name: 'glass', type: 'boolean', default: 'false', desc: '切换为 L1 液态玻璃 Widget 表面（否则为 L3 .my-panel）' },
+      { name: 'hover', type: 'boolean', default: 'false', desc: '启用悬浮上浮反馈' },
+      { name: 'padding', type: "'none' | 'sm' | 'md' | 'lg'", default: "'md'", desc: '内边距与内部间距档位' },
+      { name: 'as', type: 'string', default: "'section'", desc: '语义化根标签' },
+    ],
+    slots: [
+      { name: 'header / icon / extra', desc: '自定义整行头部，或右侧图标/操作槽' },
+      { name: 'default', desc: '完全自定义的卡片/Widget 内容体' },
+      { name: 'footer', desc: '底栏元信息或操作区' },
+    ],
+  },
   {
     id: 'table-empty',
     title: '数据表格与空状态',

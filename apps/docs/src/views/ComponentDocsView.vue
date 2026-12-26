@@ -94,11 +94,18 @@
 
       <!-- 分段切换 -->
       <template v-else-if="meta.id === 'segmented'">
-        <div class="my-row">
-          <MySegmented v-model="segVal" :options="segOptions" />
-          <div class="my-segmented" data-size="sm">
-            <button type="button" class="my-tab" data-active="true">紧凑</button>
-            <button type="button" class="my-tab" data-active="false">模式</button>
+        <div class="my-stack" data-gap="md">
+          <div class="my-row">
+            <MySegmented v-model="segVal" :options="segOptions" />
+            <MySegmented v-model="segVal" size="sm" :options="[{ value: 'overview', label: '紧凑' }, { value: 'tasks', label: '模式' }]" />
+          </div>
+          <div class="my-row">
+            <MySegmented v-model="shareTab" variant="glass" :options="shareSegOptions">
+              <template #item-icon="{ option }">
+                <Share2 v-if="option.value === 'smb'" :size="14" style="color: #38bdf8;" />
+                <Network v-else :size="14" style="color: #a78bfa;" />
+              </template>
+            </MySegmented>
           </div>
         </div>
       </template>
@@ -115,6 +122,12 @@
             <MyButton variant="ghost"><LayoutGrid :size="14" /><span>网格</span></MyButton>
             <MyButton variant="primary"><Plus :size="14" /><span>新建</span></MyButton>
           </MyCapsule>
+          <MyCapsule glass>
+            <MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
+            <MyButton variant="ghost" size="icon-sm" aria-label="新窗口"><ExternalLink :size="14" /></MyButton>
+            <MyButton variant="ghost" size="icon-sm" aria-label="全屏"><Maximize2 :size="14" /></MyButton>
+            <MyButton variant="ghost" size="icon-sm" aria-label="关闭"><X :size="15" /></MyButton>
+          </MyCapsule>
         </div>
         <MyPanel style="padding: 1rem;">
           <div style="font-size: 0.84rem; font-weight: 600;">L3 主工作区面板 (.my-panel)</div>
@@ -122,6 +135,142 @@
             次级内嵌面板 (.my-subpanel)
           </MyPanel>
         </MyPanel>
+      </template>
+
+      <!-- 顶栏导航（Header） -->
+      <template v-else-if="meta.id === 'navbar'">
+        <div class="my-stack" data-gap="md">
+          <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle);">一体式通栏（variant="unified"）</div>
+          <MyNavbar variant="unified" :sticky="false" :container="false">
+            <template #brand>
+              <div class="my-row" style="flex-wrap: nowrap;">
+                <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
+                <strong style="font-size: 0.875rem;">MingYue UI</strong>
+                <MyBadge tone="accent">v0.2.0</MyBadge>
+              </div>
+            </template>
+            <button type="button" class="my-navbar-link" data-active="true">文档</button>
+            <button type="button" class="my-navbar-link">Class 速查</button>
+            <button type="button" class="my-navbar-link">Playground</button>
+            <template #actions>
+              <MyButton variant="ghost" size="icon-sm" aria-label="切换主题"><Sun :size="15" /></MyButton>
+              <MyButton variant="soft" size="icon-sm" aria-label="设置"><Settings :size="15" /></MyButton>
+            </template>
+          </MyNavbar>
+
+          <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle); margin-top: 0.375rem;">三段式悬浮顶栏（variant="split"）</div>
+          <MyNavbar
+            variant="split"
+            :sticky="false"
+            :container="false"
+            title="共享管理"
+            show-back
+            @back="toast.info('触发 @back 返回门户桌面')"
+          >
+            <template #icon>
+              <Share2 :size="16" style="color: #818cf8;" />
+            </template>
+            <template #center>
+              <MySegmented v-model="shareTab" variant="glass" :options="shareSegOptions">
+                <template #item-icon="{ option }">
+                  <Share2 v-if="option.value === 'smb'" :size="14" style="color: #38bdf8;" />
+                  <Network v-else :size="14" style="color: #a78bfa;" />
+                </template>
+              </MySegmented>
+            </template>
+            <template #actions>
+              <MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
+              <MyButton variant="ghost" size="icon-sm" aria-label="新窗口"><ExternalLink :size="14" /></MyButton>
+              <MyButton variant="ghost" size="icon-sm" aria-label="最大化"><Maximize2 :size="14" /></MyButton>
+              <MyButton variant="ghost" size="icon-sm" aria-label="关闭"><X :size="15" /></MyButton>
+            </template>
+          </MyNavbar>
+        </div>
+      </template>
+
+      <!-- 侧边导航列表 -->
+      <template v-else-if="meta.id === 'nav-list'">
+        <MyPanel style="max-width: 268px; padding: 1rem;">
+          <MyNavList v-model="demoNavActive" :groups="demoNavGroups" style="min-height: 360px;">
+            <template #header>
+              <button
+                type="button"
+                class="my-btn"
+                data-variant="ghost"
+                data-size="xs"
+                style="padding: 0 0.25rem; color: var(--my-fg);"
+                @click="toast.info('返回门户桌面')"
+              >
+                <span>← 返回门户桌面</span>
+              </button>
+              <MyBadge>系统</MyBadge>
+            </template>
+            <template #item-icon="{ item }">
+              <component :is="demoNavIcons[item.id]" :size="15" />
+            </template>
+            <template #footer>
+              <MyPanel sub style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.375rem;">
+                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem;">
+                  <strong style="color: var(--my-fg);">juxing</strong>
+                  <span style="color: #34d399;">● 在线</span>
+                </div>
+                <div class="my-row" style="justify-content: space-between; font-size: 0.72rem; color: var(--my-fg-subtle);">
+                  <span>CPU 5%</span>
+                  <span>内存 (16%)</span>
+                </div>
+              </MyPanel>
+              <div class="my-row" style="justify-content: space-between; font-size: 0.72rem; color: var(--my-fg-subtle); padding: 0 0.25rem;">
+                <span>MingYue</span>
+                <span>v3.0.0-dev</span>
+              </div>
+            </template>
+          </MyNavList>
+        </MyPanel>
+      </template>
+
+      <!-- 卡片与 Widget -->
+      <template v-else-if="meta.id === 'card'">
+        <div class="my-stack" data-gap="md">
+          <div class="my-grid-2">
+            <MyCard title="处理器与系统负载" glass hover>
+              <template #icon><Cpu :size="16" style="color: #38bdf8;" /></template>
+              <div class="my-row" style="justify-content: space-between; align-items: baseline;">
+                <span style="font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;">
+                  4.2<small style="font-size: 0.9rem; font-weight: 500; color: #38bdf8; margin-left: 2px;">%</small>
+                </span>
+                <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">24 核心</span>
+              </div>
+              <MyProgress :value="14" />
+              <template #footer>
+                <span>系统架构: linux/amd64</span>
+                <span>Load: 1.38 / 0.95 / 0.91</span>
+              </template>
+            </MyCard>
+
+            <MyCard title="物理内存与主存储" glass hover>
+              <template #icon><HardDrive :size="16" style="color: #a78bfa;" /></template>
+              <div class="my-stack" data-gap="sm">
+                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem;">
+                  <span>内存 (16%)</span>
+                  <span style="color: var(--my-fg-muted); font-variant-numeric: tabular-nums;">4.8 GB / 30.6 GB</span>
+                </div>
+                <MyProgress :value="16" />
+                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem; margin-top: 0.25rem;">
+                  <span>磁盘 / (47%)</span>
+                  <span style="color: var(--my-fg-muted); font-variant-numeric: tabular-nums;">175.7 GB / 392.7 GB</span>
+                </div>
+                <MyProgress :value="47" tone="success" />
+              </div>
+            </MyCard>
+          </div>
+
+          <MyCard title="普通内容区面板卡片（默认 L3）" subtitle="不开启 glass 时自动使用低干扰 .my-panel">
+            <template #extra><MyBadge tone="success">运行中</MyBadge></template>
+            <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">
+              所有内部区域均为自定义插槽，可放入表格、趋势图、快捷操作或表单内容。
+            </span>
+          </MyCard>
+        </div>
       </template>
 
       <!-- 窗口与标题栏（Header） -->
@@ -559,21 +708,31 @@ import {
   Bell,
   Bot,
   Box,
+  Cpu,
+  ExternalLink,
   Folder,
   Globe,
   HardDrive,
+  Image,
   Inbox,
   LayoutGrid,
   LayoutList,
+  Maximize2,
+  Network,
   Plus,
   RefreshCw,
   Search,
   Send,
   Settings,
+  Share2,
   ShieldCheck,
   Sparkles,
   Star,
+  Store,
+  Sun,
   Terminal,
+  UserCog,
+  X,
 } from 'lucide-vue-next'
 import { computed, ref, type Component } from 'vue'
 import {
@@ -584,6 +743,7 @@ import {
   MyBreadcrumb,
   MyButton,
   MyCapsule,
+  MyCard,
   MyCheckbox,
   MyChip,
   MyCodeBlock,
@@ -596,6 +756,8 @@ import {
   MyInput,
   MyMenu,
   MyModal,
+  MyNavbar,
+  MyNavList,
   MyNotificationBell,
   MyPagination,
   MyPanel,
@@ -625,6 +787,7 @@ import {
   type MyIconSurface,
   type MyIconTone,
   type MyMenuItem,
+  type MyNavListGroup,
   type MyNotificationItem,
   type MyPathSuggestion,
   type MyRadioOption,
@@ -673,6 +836,36 @@ const segOptions = [
   { value: 'tasks', label: '任务', badge: 4 },
   { value: 'logs', label: '日志' },
 ]
+const shareTab = ref('smb')
+const shareSegOptions = [
+  { value: 'smb', label: 'Samba 共享', count: 0 },
+  { value: 'nfs', label: 'NFS 导出', count: 0 },
+]
+
+const demoNavActive = ref('system')
+const demoNavGroups: MyNavListGroup[] = [
+  {
+    label: '系统设置',
+    items: [
+      { id: 'system', label: '系统中心' },
+      { id: 'portal', label: '门户设置' },
+      { id: 'account', label: '账户设置' },
+      { id: 'apps', label: '应用设置' },
+      { id: 'agent', label: 'Agent Hub 设置' },
+      { id: 'icons', label: '图标设置' },
+      { id: 'store', label: '商店设置' },
+    ],
+  },
+]
+const demoNavIcons: Record<string, Component> = {
+  system: ShieldCheck,
+  portal: LayoutGrid,
+  account: UserCog,
+  apps: Settings,
+  agent: Bot,
+  icons: Image,
+  store: Store,
+}
 
 const chipItems = ['全部', '基础组件', '布局与导航', '表单录入']
 const activeChip = ref('全部')

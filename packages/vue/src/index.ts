@@ -8,6 +8,7 @@ import MyBadge from './components/MyBadge.vue'
 import MyBreadcrumb from './components/MyBreadcrumb.vue'
 import MyButton from './components/MyButton.vue'
 import MyCapsule from './components/MyCapsule.vue'
+import MyCard from './components/MyCard.vue'
 import MyCheckbox from './components/MyCheckbox.vue'
 import MyChip from './components/MyChip.vue'
 import MyCodeBlock from './components/MyCodeBlock.vue'
@@ -24,6 +25,8 @@ import MyIconPicker from './components/MyIconPicker.vue'
 import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
+import MyNavbar from './components/MyNavbar.vue'
+import MyNavList from './components/MyNavList.vue'
 import MyNotificationBell from './components/MyNotificationBell.vue'
 import MyPagination from './components/MyPagination.vue'
 import MyPanel from './components/MyPanel.vue'
@@ -66,6 +69,7 @@ export {
   MyBreadcrumb,
   MyButton,
   MyCapsule,
+  MyCard,
   MyCheckbox,
   MyChip,
   MyCodeBlock,
@@ -82,6 +86,8 @@ export {
   MyInput,
   MyMenu,
   MyModal,
+  MyNavbar,
+  MyNavList,
   MyNotificationBell,
   MyPagination,
   MyPanel,
@@ -119,6 +125,8 @@ export type { MyAvatarGroupItem } from './components/MyAvatarGroup.vue'
 export type { MyBadgeTone } from './components/MyBadge.vue'
 export type { MyBreadcrumbItem } from './components/MyBreadcrumb.vue'
 export type { MyButtonSize, MyButtonVariant } from './components/MyButton.vue'
+export type { MyCapsuleSize } from './components/MyCapsule.vue'
+export type { MyCardPadding } from './components/MyCard.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
 export type { MyConfirmOptions, MyConfirmTone } from './composables/useConfirm'
 export type { MyTableColumn } from './components/MyDataTable.vue'
@@ -126,11 +134,13 @@ export type { MyDockItem } from './components/MyDock.vue'
 export type { MyDrawerSide } from './components/MyDrawer.vue'
 export type { MyIconPickerItem } from './components/MyIconPicker.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
+export type { MyNavbarVariant } from './components/MyNavbar.vue'
+export type { MyNavListGroup, MyNavListItem } from './components/MyNavList.vue'
 export type { MyNotificationItem, MyNotificationLevel } from './components/MyNotificationBell.vue'
 export type { MyPathSuggestion } from './components/MyPathInput.vue'
 export type { MyPopoverPlacement } from './components/MyPopover.vue'
 export type { MyRadioOption } from './components/MyRadioGroup.vue'
-export type { MySegmentedOption } from './components/MySegmented.vue'
+export type { MySegmentedOption, MySegmentedSize, MySegmentedVariant } from './components/MySegmented.vue'
 export type { MySelectOption } from './components/MySelect.vue'
 export type { MyIconSize, MyIconSurface, MyIconTone } from './components/MySquircleIcon.vue'
 export type { MyTooltipPlacement } from './components/MyTooltip.vue'
@@ -152,6 +162,7 @@ export const MingYueUIPlugin: Plugin = {
       MyBreadcrumb,
       MyButton,
       MyCapsule,
+      MyCard,
       MyCheckbox,
       MyChip,
       MyCodeBlock,
@@ -168,6 +179,8 @@ export const MingYueUIPlugin: Plugin = {
       MyInput,
       MyMenu,
       MyModal,
+      MyNavbar,
+      MyNavList,
       MyNotificationBell,
       MyPagination,
       MyPanel,

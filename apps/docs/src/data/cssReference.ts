@@ -38,10 +38,18 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-capsule',
     category: 'surfaces',
-    attrs: '—',
-    summary: 'L2 水晶高光胶囊（零 backdrop-filter），可安全放进滚动区与内容卡片内部。',
+    attrs: 'data-size="sm|lg" · .my-capsule-glass',
+    summary: 'L2 水晶高光胶囊（零 blur，滚动区安全）；搭配 .my-glass.my-pill.my-capsule-glass 可切换为 L1 悬浮玻璃动作组。',
     snippet: '<div class="my-capsule">\n  <button class="my-btn" data-variant="ghost">列表</button>\n  <button class="my-btn" data-variant="primary">新建</button>\n</div>',
     docPageId: 'glass-capsule',
+  },
+  {
+    selector: '.my-card',
+    category: 'surfaces',
+    attrs: '.my-panel / .my-glass / .my-card-head / .my-card-body / .my-card-foot / data-padding="none|sm|lg"',
+    summary: '通用自定义内容卡片与桌面 Widget 外壳，自由组合 panel 或 glass 材质。',
+    snippet: '<section class="my-card my-glass my-glass-hover" data-my-glass>\n  <div class="my-card-head"><h3 class="my-card-title">系统负载</h3></div>\n  <div class="my-card-body">任意自定义内容</div>\n  <div class="my-card-foot"><span>linux/amd64</span></div>\n</section>',
+    docPageId: 'card',
   },
   {
     selector: '.my-panel',
@@ -112,10 +120,10 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-navbar',
     category: 'layout',
-    attrs: '.my-navbar-pill / .my-navbar-link[data-active]',
-    summary: '吸顶悬浮药丸导航栏与等高导航链接样式。',
+    attrs: '.my-navbar-pill / .my-navbar-split / .my-navbar-segment[data-has-back][data-compact] / .my-navbar-center / .my-navbar-link[data-active]',
+    summary: '支持一体式药丸通栏与左中右三段式悬浮玻璃顶栏（Header）。',
     snippet: '<header class="my-container my-navbar">\n  <div class="my-glass my-pill my-navbar-pill">\n    <strong>Brand</strong>\n    <nav class="my-row">\n      <a class="my-navbar-link" data-active="true" href="#">文档</a>\n    </nav>\n  </div>\n</header>',
-    docPageId: 'window-header',
+    docPageId: 'navbar',
   },
   {
     selector: '.my-workspace',
@@ -207,8 +215,8 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-segmented',
     category: 'controls',
-    attrs: 'data-size="sm" · .my-tab[data-active="true|false"]',
-    summary: '水晶光泽分段切换器（零 blur，安全放入滚动区域）。',
+    attrs: 'data-size="sm" · .my-glass · .my-tab[data-active="true|false"]',
+    summary: '分段切换器（默认 L2 水晶态，叠加 .my-glass 可切换为 L1 液态玻璃态）。',
     snippet: '<div class="my-segmented" role="tablist">\n  <button class="my-tab" data-active="true">概览</button>\n  <button class="my-tab" data-active="false">日志</button>\n</div>',
     docPageId: 'segmented',
   },
@@ -279,12 +287,12 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
 
   // ─── 导航与图标 ───
   {
-    selector: '.my-nav-item',
+    selector: '.my-nav-list / .my-nav-item',
     category: 'navigation',
-    attrs: 'data-active="true|false" · .my-nav-group-label',
-    summary: '侧边栏导航项与分组标题。',
-    snippet: '<div class="my-nav-group-label">基础</div>\n<button class="my-nav-item" data-active="true">概览</button>\n<button class="my-nav-item" data-active="false">设置</button>',
-    docPageId: 'sidebar',
+    attrs: 'data-active="true|false" · data-accent="true" · .my-nav-list-header / .my-nav-list-group / .my-nav-list-footer',
+    summary: '完整侧边导航列表（含返回头部、分组标题、强调激活态与底部状态卡槽）。',
+    snippet: '<nav class="my-nav-list">\n  <div class="my-nav-group-label">基础</div>\n  <button class="my-nav-item" data-active="true" data-accent="true">概览</button>\n  <button class="my-nav-item" data-active="false">设置</button>\n</nav>',
+    docPageId: 'nav-list',
   },
   {
     selector: '.my-dock',
