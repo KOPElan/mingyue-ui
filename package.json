@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "npm --workspace=@mingyue-ui/core run build",
+    "build:demo": "npm run build && node scripts/build-demo.mjs",
     "typecheck": "npm --workspace=@mingyue-ui/core run typecheck",
     "test": "vitest run",
     "dev:demo": "vite apps/demo-html --port 5178"
