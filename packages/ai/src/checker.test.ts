@@ -66,12 +66,15 @@ describe('@mingyue-ui/ai guardrail checker', () => {
     expect(suppressed).toHaveLength(0)
   })
 
-  it('ships a valid manifest.json covering all 31 Vue components', () => {
+  it('ships a valid manifest.json covering all 34 Vue components', () => {
     const raw = readFileSync(resolve('packages/ai/manifest.json'), 'utf8')
     const manifest = JSON.parse(raw) as { components: Array<{ name: string }> }
-    expect(manifest.components.length).toBe(31)
+    expect(manifest.components.length).toBe(34)
     expect(manifest.components.some((c) => c.name === 'MyDock')).toBe(true)
     expect(manifest.components.some((c) => c.name === 'MyWindowModal')).toBe(true)
+    expect(manifest.components.some((c) => c.name === 'MyTooltip')).toBe(true)
+    expect(manifest.components.some((c) => c.name === 'MyBreadcrumb')).toBe(true)
+    expect(manifest.components.some((c) => c.name === 'MyCodeBlock')).toBe(true)
     expect(manifest.components.some((c) => c.name === 'MyCommandPalette')).toBe(true)
   })
 

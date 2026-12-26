@@ -101,7 +101,10 @@
     { "name": "MyMenu", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "items", "placement"], "emits": ["update:open", "select"], "slots": ["trigger"] },
     { "name": "MyCommandPalette", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "items", "placeholder", "emptyText", "hotkey"], "emits": ["update:open", "select"], "slots": ["item-icon"] },
     { "name": "MyDock", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["items", "autoHide", "maxVisible"], "emits": ["select"], "slots": ["item-icon", "trailing"] },
-    { "name": "MyToastContainer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": [], "emits": [], "slots": [] }
+    { "name": "MyToastContainer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": [], "emits": [], "slots": [] },
+    { "name": "MyTooltip", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["content", "subtitle", "badge", "placement", "delay", "offset", "disabled"], "emits": [], "slots": ["default", "content"] },
+    { "name": "MyBreadcrumb", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "capsule", "separator", "ariaLabel"], "emits": ["select"], "slots": ["prefix", "item", "suffix"] },
+    { "name": "MyCodeBlock", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["code", "language", "title", "copyable", "showHeader", "copyLabel", "copiedLabel", "maxHeight"], "emits": ["copy"], "slots": ["actions"] }
   ],
   "cssPrimitives": [
     ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-panel", ".my-subpanel",
@@ -111,6 +114,10 @@
     ".my-input", ".my-textarea", ".my-select", ".my-search", ".my-range", ".my-checkbox", ".my-switch",
     ".my-menu", ".my-menu-item", ".my-table-wrap", ".my-table", ".my-prose",
     ".my-badge", ".my-alert", ".my-progress", ".my-spinner", ".my-skeleton", ".my-empty",
-    ".my-dock", ".my-dock-item", ".my-dock-tile", ".my-icon-tile", ".my-bare-icon", ".keep-light-text"
+    ".my-dock", ".my-dock-item", ".my-dock-tile", ".my-icon-tile", ".my-bare-icon", ".keep-light-text",
+    ".my-stack", ".my-row", ".my-grid-2", ".my-grid-3", ".my-eyebrow", ".my-section-head", ".my-section-title", ".my-hr",
+    ".my-field", ".my-field-label", ".my-field-hint", ".my-field-error", ".my-kv-list", ".my-kv-row",
+    ".my-stat-card", ".my-stat-value", ".my-list-row", ".my-breadcrumb", ".my-code-block", ".my-tooltip",
+    ".my-heading", ".my-lead", ".my-code"
   ]
 }

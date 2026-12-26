@@ -334,6 +334,38 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
     events: [{ name: 'select', payload: '(item: MyCommandItem)', desc: '执行选中项' }],
   },
+  {
+    id: 'breadcrumb',
+    title: '面包屑路径',
+    subtitle: '源自 MingYue 文件管理器的可点击路径条，支持 capsule 水晶胶囊形态与前后缀插槽。',
+    group: 'navigation',
+    badge: '新增',
+    vueNames: ['MyBreadcrumb'],
+    cssClasses: ['.my-breadcrumb', '.my-breadcrumb-item'],
+    keywords: ['MyBreadcrumb', 'breadcrumb', 'path', '面包屑', '路径'],
+    vueCode: `<MyBreadcrumb capsule :items="crumbs" @select="onSelect">
+  <template #prefix>
+    <MyButton variant="ghost" size="icon-xs"><ArrowUp :size="14" /></MyButton>
+  </template>
+</MyBreadcrumb>`,
+    htmlCode: `<nav class="my-capsule">
+  <div class="my-breadcrumb">
+    <button class="my-breadcrumb-item">home</button>
+    <span class="my-breadcrumb-sep">/</span>
+    <button class="my-breadcrumb-item" data-current="true">projects</button>
+  </div>
+</nav>`,
+    props: [
+      { name: 'items', type: 'MyBreadcrumbItem[]', default: '—', desc: '路径项数组（label、value、disabled）' },
+      { name: 'capsule', type: 'boolean', default: 'false', desc: '包裹在 L2 水晶胶囊 .my-capsule 中' },
+      { name: 'separator', type: 'string', default: "'/'", desc: '分隔符文本' },
+    ],
+    events: [{ name: 'select', payload: '(item: MyBreadcrumbItem, index: number)', desc: '点击路径项时触发' }],
+    slots: [
+      { name: 'prefix / suffix', desc: '前后缀操作按钮（如返回上级、收藏）' },
+      { name: 'item', desc: '自定义单段渲染 { item, index, isLast }' },
+    ],
+  },
 
   // ─── 表单录入 ───
   {
@@ -516,6 +548,29 @@ toast.error('网络请求失败')`,
       { name: 'tone (Progress)', type: "'accent' | 'success' | 'warning' | 'danger'", default: "'accent'", desc: '填充颜色' },
     ],
   },
+  {
+    id: 'tooltip',
+    title: '文字提示',
+    subtitle: '沉淀自 MingYue SidebarHoverPill 的毛玻璃浮层提示，自动 Teleport 至 body，支持富文本副标题与角标。',
+    group: 'feedback',
+    badge: '新增',
+    vueNames: ['MyTooltip'],
+    cssClasses: ['.my-tooltip', '.my-popover'],
+    keywords: ['MyTooltip', 'tooltip', 'hover', 'pill', '文字提示', '悬浮'],
+    vueCode: `<MyTooltip content="刷新列表" placement="top">
+  <MyButton variant="secondary" size="icon"><RefreshCw :size="15" /></MyButton>
+</MyTooltip>
+
+<MyTooltip content="AI Agents" subtitle="3 个待审批事项" :badge="3" placement="right">
+  <MyButton variant="soft">富文本提示</MyButton>
+</MyTooltip>`,
+    props: [
+      { name: 'content', type: 'string', default: "''", desc: '主提示文案' },
+      { name: 'subtitle / badge', type: 'string / string | number', default: "''", desc: '富文本副标题与角标（自动启用圆角卡片形态）' },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", desc: '弹出方位' },
+      { name: 'delay / offset', type: 'number', default: '120 / 8', desc: '延迟显示（ms）与间距（px）' },
+    ],
+  },
 
   // ─── 数据与视觉 ───
   {
@@ -570,6 +625,29 @@ toast.error('网络请求失败')`,
       { name: 'wallpaper', type: 'string', default: "''", desc: '预设 ID 或自定义图片 URL' },
       { name: 'blur / dim / dots', type: 'number / boolean', default: '0 / 35 / true', desc: '图片模糊、暗化遮罩与点阵纹理' },
     ],
+  },
+  {
+    id: 'code-block',
+    title: '代码块',
+    subtitle: '固定深底（.keep-light-text）的代码展示块，自带标题栏、语言标签与一键复制。',
+    group: 'data',
+    badge: '新增',
+    vueNames: ['MyCodeBlock'],
+    cssClasses: ['.my-code-block', '.my-code-block-head', '.my-code-block-pre'],
+    keywords: ['MyCodeBlock', 'code', 'copy', '代码块', '复制'],
+    vueCode: `<MyCodeBlock
+  title="install.sh"
+  language="bash"
+  code="npm install @mingyue-ui/core @mingyue-ui/vue"
+/>`,
+    props: [
+      { name: 'code', type: 'string', default: '—', desc: '待展示的代码文本' },
+      { name: 'title / language', type: 'string', default: "''", desc: '顶部标题与语言角标' },
+      { name: 'copyable / showHeader', type: 'boolean', default: 'true', desc: '是否显示复制按钮及头部栏' },
+      { name: 'maxHeight', type: 'string', default: "''", desc: '可选最大高度（超出纵向滚动）' },
+    ],
+    events: [{ name: 'copy', payload: '(code: string)', desc: '点击复制后触发' }],
+    slots: [{ name: 'actions', desc: '头部右侧附加按钮插槽' }],
   },
 ]
 

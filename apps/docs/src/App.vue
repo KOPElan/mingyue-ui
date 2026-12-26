@@ -85,25 +85,27 @@
             <Search :size="16" />
           </MyButton>
           <span class="my-divider docs-desktop-only" />
-          <MyButton
-            variant="ghost"
-            size="icon-sm"
-            :title="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
-            :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
-            @click="toggleTheme"
-          >
-            <Sun v-if="resolvedTheme === 'dark'" :size="16" />
-            <Moon v-else :size="16" />
-          </MyButton>
-          <MyButton
-            variant="soft"
-            size="icon-sm"
-            :title="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
-            :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
-            @click="toggleInspector"
-          >
-            <SlidersHorizontal :size="15" />
-          </MyButton>
+          <MyTooltip :content="resolvedTheme === 'dark' ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
+            <MyButton
+              variant="ghost"
+              size="icon-sm"
+              :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
+              @click="toggleTheme"
+            >
+              <Sun v-if="resolvedTheme === 'dark'" :size="16" />
+              <Moon v-else :size="16" />
+            </MyButton>
+          </MyTooltip>
+          <MyTooltip :content="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'" placement="bottom">
+            <MyButton
+              variant="soft"
+              size="icon-sm"
+              :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
+              @click="toggleInspector"
+            >
+              <SlidersHorizontal :size="15" />
+            </MyButton>
+          </MyTooltip>
         </div>
       </MyGlass>
     </header>
@@ -394,6 +396,7 @@ import {
   MySquircleIcon,
   MySwitch,
   MyToastContainer,
+  MyTooltip,
   WALLPAPER_PRESETS,
   applyAccent,
   applyGlassVars,

@@ -173,6 +173,27 @@
         </div>
       </template>
 
+      <!-- 面包屑路径 -->
+      <template v-else-if="meta.id === 'breadcrumb'">
+        <div class="my-stack">
+          <MyBreadcrumb :items="crumbs" @select="onCrumbSelect" />
+          <MyBreadcrumb capsule :items="crumbs" @select="onCrumbSelect">
+            <template #prefix>
+              <MyButton variant="ghost" size="icon-xs" aria-label="返回上级" @click="onCrumbUp">
+                <ArrowUp :size="14" />
+              </MyButton>
+              <span class="my-divider" />
+            </template>
+            <template #suffix>
+              <span class="my-divider" />
+              <MyButton variant="ghost" size="icon-xs" aria-label="收藏目录" @click="toast.success('已收藏当前路径')">
+                <Star :size="14" />
+              </MyButton>
+            </template>
+          </MyBreadcrumb>
+        </div>
+      </template>
+
       <!-- 输入框与选择器 -->
       <template v-else-if="meta.id === 'input-select'">
         <div class="docs-grid-2">
@@ -295,6 +316,27 @@
         </div>
       </template>
 
+      <!-- 文字提示 -->
+      <template v-else-if="meta.id === 'tooltip'">
+        <div class="my-row" data-gap="md">
+          <MyTooltip content="上方提示" placement="top">
+            <MyButton variant="secondary" size="sm">Top</MyButton>
+          </MyTooltip>
+          <MyTooltip content="下方提示" placement="bottom">
+            <MyButton variant="secondary" size="sm">Bottom</MyButton>
+          </MyTooltip>
+          <MyTooltip content="左侧提示" placement="left">
+            <MyButton variant="secondary" size="sm">Left</MyButton>
+          </MyTooltip>
+          <MyTooltip content="右侧提示" placement="right">
+            <MyButton variant="secondary" size="sm">Right</MyButton>
+          </MyTooltip>
+          <MyTooltip content="AI Agents" subtitle="3 个待审批事项" :badge="3" placement="top">
+            <MyButton variant="soft" size="sm">富文本悬浮卡</MyButton>
+          </MyTooltip>
+        </div>
+      </template>
+
       <!-- 表格与空状态 -->
       <template v-else-if="meta.id === 'table-empty'">
         <div class="my-table-wrap">
@@ -363,6 +405,16 @@
           </MyChip>
         </div>
       </template>
+
+      <!-- 代码块 -->
+      <template v-else-if="meta.id === 'code-block'">
+        <MyCodeBlock
+          title="install.sh"
+          language="bash"
+          :code="sampleCodeBlock"
+          @copy="() => toast.success('已复制安装命令')"
+        />
+      </template>
     </DocDemoCard>
 
     <DocApiTable :props="meta.props" :events="meta.events" :slots="meta.slots" />
@@ -373,6 +425,7 @@
 import {
   Activity,
   AppWindow,
+  ArrowUp,
   Bot,
   Box,
   Folder,
@@ -385,16 +438,19 @@ import {
   Send,
   Settings,
   Sparkles,
+  Star,
   Terminal,
 } from 'lucide-vue-next'
 import { computed, ref, type Component } from 'vue'
 import {
   MyAlert,
   MyBadge,
+  MyBreadcrumb,
   MyButton,
   MyCapsule,
   MyCheckbox,
   MyChip,
+  MyCodeBlock,
   MyGlass,
   MyInput,
   MyMenu,
@@ -413,9 +469,11 @@ import {
   MySquircleIcon,
   MySwitch,
   MyTextarea,
+  MyTooltip,
   MyWindowModal,
   WALLPAPER_PRESETS,
   useToast,
+  type MyBreadcrumbItem,
   type MyIconSurface,
   type MyIconTone,
   type MyMenuItem,
@@ -511,4 +569,23 @@ function fetchDemoPaths(query: string): MyPathSuggestion[] {
   if (!q) return DEMO_FS
   return DEMO_FS.filter((item) => item.path.toLowerCase().includes(q) || item.label.toLowerCase().includes(q))
 }
+
+const crumbs: MyBreadcrumbItem[] = [
+  { label: 'home', value: '/home' },
+  { label: 'elan', value: '/home/elan' },
+  { label: 'projects', value: '/home/elan/projects' },
+  { label: 'mingyue-ui', value: '/home/elan/projects/mingyue-ui' },
+]
+
+function onCrumbSelect(item: MyBreadcrumbItem) {
+  toast.info(`跳转目录：${item.value}`)
+}
+
+function onCrumbUp() {
+  toast.info('返回上级目录：/home/elan/projects')
+}
+
+const sampleCodeBlock = `npm install @mingyue-ui/core @mingyue-ui/vue lucide-vue-next
+npx @mingyue-ui/ai init --target agents
+npx @mingyue-ui/ai check src/`
 </script>

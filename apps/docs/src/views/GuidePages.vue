@@ -43,7 +43,7 @@
       </p>
       <ul>
         <li><strong>@mingyue-ui/core</strong>（v0.2.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：31 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：34 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
@@ -240,6 +240,58 @@
           </ul>
         </article>
       </MyPanel>
+    </DocDemoCard>
+
+    <DocDemoCard
+      title="新增基础样式：统计卡、键值对列表与表单域"
+      description="Core CSS 新增 .my-stat-card、.my-kv-list、.my-field 与 .my-stack / .my-row / .my-grid-2|3，减少业务与文档页中的重复内联样式。"
+      :html-code="basePrimitivesHtml"
+    >
+      <div class="my-stack">
+        <div class="my-grid-3">
+          <div class="my-stat-card">
+            <span class="my-stat-label">Vue 组件总数</span>
+            <span class="my-stat-value">34</span>
+            <span class="my-stat-sub">含 MyTooltip / MyBreadcrumb / MyCodeBlock</span>
+          </div>
+          <div class="my-stat-card">
+            <span class="my-stat-label">光学规范检查</span>
+            <span class="my-stat-value">0</span>
+            <span class="my-stat-sub">0 errors · 0 warnings</span>
+          </div>
+          <div class="my-stat-card">
+            <span class="my-stat-label">默认控件高度</span>
+            <span class="my-stat-value">36px</span>
+            <span class="my-stat-sub">--my-h-md 统一基准线</span>
+          </div>
+        </div>
+
+        <div class="my-grid-2">
+          <div class="my-kv-list">
+            <div class="my-kv-row">
+              <span class="my-kv-key">样式前缀</span>
+              <span class="my-kv-val"><code>my-</code></span>
+            </div>
+            <div class="my-kv-row">
+              <span class="my-kv-key">图标体系</span>
+              <span class="my-kv-val"><code>lucide-vue-next</code></span>
+            </div>
+            <div class="my-kv-row">
+              <span class="my-kv-key">开源协议</span>
+              <span class="my-kv-val">MIT</span>
+            </div>
+          </div>
+
+          <div class="my-field">
+            <label class="my-field-label">
+              <span>服务名称</span>
+              <span class="my-field-required">*</span>
+            </label>
+            <MyInput model-value="mingyue-ui-docs" placeholder="输入服务名称…" />
+            <span class="my-field-hint">用于区分测试服中的多套预览实例。</span>
+          </div>
+        </div>
+      </div>
     </DocDemoCard>
   </div>
 
@@ -466,6 +518,24 @@ const proseHtml = `<article class="my-prose">
   <p>搭配 <code class="my-code">.my-panel</code> 承载正文段落。</p>
   <blockquote>所有交互控件默认保持 36px 等高。</blockquote>
 </article>`
+
+const basePrimitivesHtml = `<div class="my-grid-3">
+  <div class="my-stat-card">
+    <span class="my-stat-label">Vue 组件总数</span>
+    <span class="my-stat-value">34</span>
+  </div>
+</div>
+<div class="my-kv-list">
+  <div class="my-kv-row">
+    <span class="my-kv-key">样式前缀</span>
+    <span class="my-kv-val">my-</span>
+  </div>
+</div>
+<div class="my-field">
+  <label class="my-field-label">服务名称 <span class="my-field-required">*</span></label>
+  <input class="my-input" placeholder="输入服务名称…" />
+  <span class="my-field-hint">用于区分不同实例。</span>
+</div>`
 
 const iconPairCode = `import { Folder, Upload, Download, Trash2 } from 'lucide-vue-next'
 
