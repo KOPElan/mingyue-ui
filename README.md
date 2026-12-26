@@ -1,22 +1,30 @@
 # MingYue UI
 
-> Zero-framework **Liquid Glass** core CSS & optical refraction engine, with planned thin **Vue 3** / **React** wrappers and an **AI-native** spec & checker toolkit.
+> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **48 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 
-Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
+Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/mingyue`)](https://github.com/KOPElan/mingyue).
+
+## Relationship with MingYue (明月)
+
+- **Origin**: MingYue UI was precipitated directly from the real-world desktop, multi-window, dock, and workspace interfaces of **[MingYue (明月)](https://github.com/KOPElan/mingyue)** — a single-binary Linux server manager and personal cloud portal.
+- **Two-Way Flow**: Core visual tokens, 4-layer optical glass surfaces, and reusable Vue 3 primitives live here under the MIT license, while MingYue v3 progressively adopts `@mingyue-ui/*` packages to unify UI polish and prevent Chromium `backdrop-filter` regressions.
+- **Scope**: Core CSS (`@mingyue-ui/core`), Vue 3 (`@mingyue-ui/vue`), and AI guardrails (`@mingyue-ui/ai`) are actively maintained; React (`@mingyue-ui/react`) is planned on the future roadmap.
 
 ## Architecture
 
-| Package | Status | Purpose |
+| Package / App | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.2.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.2.0 (Phase 2B)** | 31 Vue 3 thin wrapper components (`MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyCommandPalette`, `MyPathInput`, `MyAmbientBackground`, `MySparkline`, `MySquircleIcon`, `MySidebar`, forms & Teleport overlays), `v-my-glass`, `useToast()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.1.0 (Phase 3)** | `llms.txt`, `manifest.json` (31 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.2.0** | Official documentation & component showcase site using `lucide-vue-next` icons, concept-based navigation, typography/height token guides, and AI checker |
+| [`@mingyue-ui/core`](packages/core) | **v0.2.0** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.2.0** | **48 Vue 3 thin wrapper components** (`MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.1.0** | `llms.txt`, `manifest.json` (48 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.2.0** | Official documentation site built with 100% pure MingYue UI (`0` custom CSS files), featuring global `Vue 3 / HTML` mode toggle, complete HTML examples on all 34 component pages, searchable CSS Class & Token reference (`CSS Class 速查`), `lucide-vue-next` icon gallery, and live browser-side AI checker |
 | [`@mingyue-ui/playground`](apps/playground) | **v0.2.0** | Interactive Vue 3 Playground preview (`/playground/`) |
 | [`apps/demo-html`](apps/demo-html) | **v0.2.0** | Zero-framework Pure HTML Demo preview (`/html/`) |
-| `@mingyue-ui/react` | Roadmap (Future) | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) — deferred while polishing Core & Vue assets from MingYue |
+| `@mingyue-ui/react` | Roadmap | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) |
 
-## Phase 1 Quick Start (Pure HTML — Zero Frameworks, Zero Tailwind)
+## Quick Start
+
+### Pure HTML (Zero Frameworks, Zero Tailwind)
 
 ```html
 <link rel="stylesheet" href="@mingyue-ui/core/css" />
@@ -31,14 +39,27 @@ Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
 </div>
 ```
 
+### Vue 3
+
+```ts
+import '@mingyue-ui/core/css'
+import '@mingyue-ui/vue/css'
+import { createApp } from 'vue'
+import { MingYueUIPlugin, ensureLiquidDefsRoot } from '@mingyue-ui/vue'
+import App from './App.vue'
+
+ensureLiquidDefsRoot()
+createApp(App).use(MingYueUIPlugin).mount('#app')
+```
+
 ## 4-Layer Optical Surface Rules
 
 To prevent Chromium compositor bugs where nested `backdrop-filter` silently disables glass blur:
 
-1. **Layer 1 (`.my-glass`)**: Floating pills, Dock, popovers, and modal dialogs — real `backdrop-filter` + SVG refraction via `[data-my-glass]`.
+1. **Layer 1 (`.my-glass`)**: Floating pills, Dock, popovers, and modal dialogs — real `backdrop-filter` + SVG refraction via `[data-my-glass]` / `v-my-glass`.
 2. **Layer 2 (`.my-capsule`)**: In-canvas button groups & segmented capsules — pure CSS crystal sheen with **zero `backdrop-filter`**, safe inside scroll containers.
-3. **Layer 3 (`.my-panel` / `.my-subpanel`)**: Calm translucent workspace surfaces. Keep `.my-window-glass-bg` as a sibling behind window contents.
-4. **Layer 4 (`.my-modal-backdrop`)**: Pure semi-transparent scrim — **never** add `backdrop-filter` on the backdrop itself so child `.my-glass` dialogs retain full blur.
+3. **Layer 3 (`.my-panel` / `.my-subpanel` / `.my-card`)**: Calm translucent workspace surfaces. Keep `.my-window-glass-bg` as a sibling behind window contents.
+4. **Layer 4 (`.my-modal-backdrop` / `.my-sidebar-backdrop`)**: Pure semi-transparent scrim — **never** add `backdrop-filter` on the backdrop itself so child `.my-glass` dialogs retain full blur.
 
 Always declare `-webkit-backdrop-filter` **before** `backdrop-filter` in custom CSS.
 
@@ -62,6 +83,7 @@ npx @mingyue-ui/ai llms --manifest
 npm install
 npm run typecheck
 npm test
+npm run ai:check
 npm run build
 npm run dev:docs       # Preview apps/docs at http://localhost:5179
 npm run dev:playground # Preview apps/playground at http://localhost:5180
