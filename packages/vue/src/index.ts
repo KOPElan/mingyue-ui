@@ -20,9 +20,11 @@ import MyEmptyState from './components/MyEmptyState.vue'
 import MyFormField from './components/MyFormField.vue'
 import MyGlass from './components/MyGlass.vue'
 import MyHeaderPortal from './components/MyHeaderPortal.vue'
+import MyIconPicker from './components/MyIconPicker.vue'
 import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
+import MyNotificationBell from './components/MyNotificationBell.vue'
 import MyPagination from './components/MyPagination.vue'
 import MyPanel from './components/MyPanel.vue'
 import MyPathInput from './components/MyPathInput.vue'
@@ -76,9 +78,11 @@ export {
   MyFormField,
   MyGlass,
   MyHeaderPortal,
+  MyIconPicker,
   MyInput,
   MyMenu,
   MyModal,
+  MyNotificationBell,
   MyPagination,
   MyPanel,
   MyPathInput,
@@ -120,7 +124,9 @@ export type { MyConfirmOptions, MyConfirmTone } from './composables/useConfirm'
 export type { MyTableColumn } from './components/MyDataTable.vue'
 export type { MyDockItem } from './components/MyDock.vue'
 export type { MyDrawerSide } from './components/MyDrawer.vue'
+export type { MyIconPickerItem } from './components/MyIconPicker.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
+export type { MyNotificationItem, MyNotificationLevel } from './components/MyNotificationBell.vue'
 export type { MyPathSuggestion } from './components/MyPathInput.vue'
 export type { MyPopoverPlacement } from './components/MyPopover.vue'
 export type { MyRadioOption } from './components/MyRadioGroup.vue'
@@ -158,9 +164,11 @@ export const MingYueUIPlugin: Plugin = {
       MyFormField,
       MyGlass,
       MyHeaderPortal,
+      MyIconPicker,
       MyInput,
       MyMenu,
       MyModal,
+      MyNotificationBell,
       MyPagination,
       MyPanel,
       MyPathInput,
