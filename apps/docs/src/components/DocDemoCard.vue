@@ -1,5 +1,5 @@
 <template>
-  <section class="docs-demo-card">
+  <section class="my-panel docs-demo-card">
     <div class="docs-demo-head">
       <div style="min-width: 0; flex: 1;">
         <h3 class="docs-demo-title">{{ title }}</h3>

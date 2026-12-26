@@ -1,12 +1,15 @@
 <template>
   <div class="docs-root">
-    <!-- Subtle Ambient Background -->
+    <!-- Ambient Background + Soft Refraction Orbs (matching Demo) -->
     <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="true" />
+    <div class="docs-orb docs-orb-1" aria-hidden="true" />
+    <div class="docs-orb docs-orb-2" aria-hidden="true" />
+    <div class="docs-orb docs-orb-3" aria-hidden="true" />
 
-    <!-- Clean Full-Width Sticky Header -->
+    <!-- Signature Sticky Floating Liquid Glass Pill Header -->
     <header class="docs-header">
-      <div class="docs-header-inner">
-        <div style="display: inline-flex; align-items: center; gap: 0.625rem;">
+      <MyGlass pill class="docs-header-pill">
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0;">
           <MyButton
             variant="ghost"
             size="icon-sm"
@@ -55,8 +58,8 @@
             class="docs-search-trigger docs-desktop-only"
             @click="cmdOpen = true"
           >
-            <span style="display: inline-flex; align-items: center; gap: 0.45rem;">
-              <Search :size="14" />
+            <span style="display: inline-flex; align-items: center; gap: 0.4rem;">
+              <Search :size="13" />
               <span>搜索组件…</span>
             </span>
             <kbd class="my-kbd">⌘K</kbd>
@@ -70,6 +73,7 @@
           >
             <Search :size="16" />
           </MyButton>
+          <span class="my-divider docs-desktop-only" />
           <MyButton
             variant="ghost"
             size="icon-sm"
@@ -83,14 +87,14 @@
           <MyButton
             variant="soft"
             size="icon-sm"
-            title="主题与光学检查器"
-            aria-label="主题与光学检查器"
+            :title="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
+            :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
             @click="toggleInspector"
           >
             <SlidersHorizontal :size="15" />
           </MyButton>
         </div>
-      </div>
+      </MyGlass>
     </header>
 
     <!-- Mobile drawer scrim (strictly ZERO blur) -->
@@ -100,12 +104,11 @@
       @click="closeDrawers"
     />
 
-    <!-- Balanced 3-Column Documentation Body -->
+    <!-- Floating Translucent Card Layout -->
     <div class="docs-body">
-      <!-- Left Semantic Navigation Sidebar -->
+      <!-- Left Navigation Card -->
       <aside
-        class="docs-rail"
-        data-side="left"
+        class="my-panel docs-rail-card"
         :data-drawer="isMobile ? 'true' : 'false'"
         :data-open="mobileNavOpen ? 'true' : 'false'"
       >
@@ -132,13 +135,19 @@
               </MyBadge>
             </button>
           </div>
+
+          <div class="docs-rail-footer">
+            <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
+              {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
+            </MyBadge>
+          </div>
         </div>
       </aside>
 
-      <!-- Center Readable Content Column -->
+      <!-- Center Content Column -->
       <main class="docs-main">
         <div class="docs-article">
-          <header class="docs-page-header">
+          <header class="my-panel docs-page-header-card">
             <div class="docs-page-eyebrow">{{ currentGroupLabel }}</div>
             <div class="docs-page-title-row">
               <h1 class="docs-page-title">{{ currentPage.title }}</h1>
@@ -211,15 +220,14 @@
         </div>
       </main>
 
-      <!-- Right Collapsible Live Optical & Theme Inspector -->
+      <!-- Right Collapsible Floating Inspector Card -->
       <aside
-        class="docs-rail docs-rail-right"
-        data-side="right"
-        :data-collapsed="inspectorCollapsed ? 'true' : 'false'"
+        v-if="isMobile || !inspectorCollapsed"
+        class="my-panel docs-inspector-card"
         :data-drawer="isMobile ? 'true' : 'false'"
         :data-open="mobileInspectorOpen ? 'true' : 'false'"
       >
-        <div class="docs-rail-scroll" style="display: flex; flex-direction: column; gap: 1.125rem; padding: 1.125rem;">
+        <div class="docs-rail-scroll" style="gap: 1.125rem; padding: 1.125rem;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <strong style="font-size: 0.875rem;">主题与光学检查器</strong>
             <MyButton variant="ghost" size="xs" @click="resetOptical">重置</MyButton>
@@ -296,7 +304,7 @@
       </aside>
     </div>
 
-    <!-- Live Dock with crisp Lucide icons (matching MingYue aesthetic) -->
+    <!-- Live Dock with crisp Lucide icons -->
     <MyDock
       v-if="showDock"
       :items="dockItems"
@@ -351,6 +359,7 @@ import {
   MyChip,
   MyCommandPalette,
   MyDock,
+  MyGlass,
   MyRange,
   MySegmented,
   MySquircleIcon,
@@ -361,6 +370,7 @@ import {
   applyGlassVars,
   applyTheme,
   initTheme,
+  isChromiumRefractionSupported,
   useToast,
   type AccentColor,
   type MyCommandItem,
@@ -382,11 +392,13 @@ const resolvedTheme = ref<ResolvedTheme>(initial.resolved)
 const accent = ref<AccentColor>(initial.accent)
 const wallpaper = ref('')
 const glass = ref({ ...initial.glass })
+const refractionSupported = isChromiumRefractionSupported()
 
-const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth <= 860 : false)
+const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth <= 900 : false)
 const mobileNavOpen = ref(false)
 const mobileInspectorOpen = ref(false)
-const inspectorCollapsed = ref(typeof window !== 'undefined' ? window.innerWidth < 1280 : false)
+const inspectorCollapsed = ref(typeof window !== 'undefined' ? window.innerWidth < 1340 : false)
+const inspectorOpenState = computed(() => (isMobile.value ? mobileInspectorOpen.value : !inspectorCollapsed.value))
 
 const dockPinned = ref(false)
 const dockAutoHide = ref(false)
@@ -427,7 +439,7 @@ function onHashChange() {
 }
 
 function onResize() {
-  isMobile.value = window.innerWidth <= 860
+  isMobile.value = window.innerWidth <= 900
   if (!isMobile.value) closeDrawers()
 }
 

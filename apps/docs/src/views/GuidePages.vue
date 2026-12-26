@@ -36,17 +36,19 @@
       </button>
     </div>
 
-    <div class="my-prose">
-      <h2>体系组成与当前阶段</h2>
-      <p>
-        <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
-      </p>
-      <ul>
-        <li><strong>@mingyue-ui/core</strong>（v0.2.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：31 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
-        <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
-      </ul>
-    </div>
+    <MyPanel class="docs-api-card">
+      <div class="my-prose">
+        <h2>体系组成与当前阶段</h2>
+        <p>
+          <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
+        </p>
+        <ul>
+          <li><strong>@mingyue-ui/core</strong>（v0.2.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
+          <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：31 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+          <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
+        </ul>
+      </div>
+    </MyPanel>
 
     <DocDemoCard
       title="快速接入代码"
@@ -137,14 +139,16 @@
       </MyPanel>
     </div>
 
-    <div class="my-prose">
-      <h3>自定义 CSS 声明顺序要求</h3>
-      <pre><code>/* ✅ 正确：-webkit-backdrop-filter 必须在标准属性之前 */
+    <MyPanel class="docs-api-card">
+      <div class="my-prose">
+        <h3>自定义 CSS 声明顺序要求</h3>
+        <pre><code>/* ✅ 正确：-webkit-backdrop-filter 必须在标准属性之前 */
 .custom-glass {
   -webkit-backdrop-filter: blur(var(--my-lg-blur)) saturate(160%);
   backdrop-filter: blur(var(--my-lg-blur)) saturate(160%);
 }</code></pre>
-    </div>
+      </div>
+    </MyPanel>
   </div>
 
   <!-- ─── 排版与主题系统 ─── -->
@@ -183,39 +187,41 @@
       </div>
     </DocDemoCard>
 
-    <div class="my-table-wrap">
-      <table class="my-table">
-        <thead>
-          <tr>
-            <th style="width: 24%;">CSS Token</th>
-            <th style="width: 18%;">值（px）</th>
-            <th>适用控件</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code class="my-code">--my-h-xs</code></td>
-            <td><code>1.625rem</code> (26px)</td>
-            <td style="color: var(--my-fg-muted);">超紧凑操作按钮、行内图标按钮（icon-xs）</td>
-          </tr>
-          <tr>
-            <td><code class="my-code">--my-h-sm</code></td>
-            <td><code>2rem</code> (32px)</td>
-            <td style="color: var(--my-fg-muted);">标题栏/工具栏按钮、筛选标签（MyChip）、sm 分段切换、sm 输入/搜索</td>
-          </tr>
-          <tr>
-            <td><code class="my-code">--my-h-md</code></td>
-            <td><code>2.25rem</code> (36px)</td>
-            <td style="color: var(--my-fg-muted);">全系统默认基准：所有按钮变体、输入框、下拉框、搜索框、分段切换、胶囊</td>
-          </tr>
-          <tr>
-            <td><code class="my-code">--my-h-lg</code></td>
-            <td><code>2.625rem</code> (42px)</td>
-            <td style="color: var(--my-fg-muted);">登录/主操作大按钮、强调搜索栏、大尺寸表单输入</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <MyPanel class="docs-api-card">
+      <div class="my-table-wrap">
+        <table class="my-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">CSS Token</th>
+              <th style="width: 18%;">值（px）</th>
+              <th>适用控件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="my-code">--my-h-xs</code></td>
+              <td><code>1.625rem</code> (26px)</td>
+              <td style="color: var(--my-fg-muted);">超紧凑操作按钮、行内图标按钮（icon-xs）</td>
+            </tr>
+            <tr>
+              <td><code class="my-code">--my-h-sm</code></td>
+              <td><code>2rem</code> (32px)</td>
+              <td style="color: var(--my-fg-muted);">标题栏/工具栏按钮、筛选标签（MyChip）、sm 分段切换、sm 输入/搜索</td>
+            </tr>
+            <tr>
+              <td><code class="my-code">--my-h-md</code></td>
+              <td><code>2.25rem</code> (36px)</td>
+              <td style="color: var(--my-fg-muted);">全系统默认基准：所有按钮变体、输入框、下拉框、搜索框、分段切换、胶囊</td>
+            </tr>
+            <tr>
+              <td><code class="my-code">--my-h-lg</code></td>
+              <td><code>2.625rem</code> (42px)</td>
+              <td style="color: var(--my-fg-muted);">登录/主操作大按钮、强调搜索栏、大尺寸表单输入</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </MyPanel>
 
     <DocDemoCard
       title="段落与文章排版（.my-prose / .my-lead / .my-code）"
@@ -249,27 +255,29 @@
       MingYue 主项目（<code>web/package.json</code>）与本文档站统一采用 <strong>Lucide</strong>（<code class="my-code">lucide-vue-next</code>）线性图标集。推荐常规尺寸 <code class="my-code">:size="16"</code>（工具栏/菜单）与 <code class="my-code">:size="18–20"</code>（Dock/方砖）。
     </MyAlert>
 
-    <div class="my-prose">
-      <pre><code>npm install lucide-vue-next</code></pre>
-    </div>
+    <MyPanel class="docs-api-card" style="display: flex; flex-direction: column; gap: 1rem;">
+      <div class="my-prose">
+        <pre style="margin-top: 0;"><code>npm install lucide-vue-next</code></pre>
+      </div>
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-      <MySearchInput v-model="iconQuery" placeholder="筛选常用图标（如 folder、terminal、bell）…" style="max-width: 340px;" />
-      <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">共 {{ filteredIcons.length }} 个常用示例 · 点击复制标签</span>
-    </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+        <MySearchInput v-model="iconQuery" placeholder="筛选常用图标（如 folder、terminal、bell）…" style="max-width: 340px;" />
+        <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">共 {{ filteredIcons.length }} 个常用示例 · 点击复制标签</span>
+      </div>
 
-    <div class="docs-icon-grid">
-      <button
-        v-for="item in filteredIcons"
-        :key="item.name"
-        type="button"
-        class="docs-icon-card"
-        @click="copyIconTag(item.name)"
-      >
-        <component :is="item.comp" :size="20" />
-        <span style="font-size: 0.72rem; font-family: var(--my-font-mono); color: var(--my-fg-muted);">{{ item.name }}</span>
-      </button>
-    </div>
+      <div class="docs-icon-grid">
+        <button
+          v-for="item in filteredIcons"
+          :key="item.name"
+          type="button"
+          class="docs-icon-card"
+          @click="copyIconTag(item.name)"
+        >
+          <component :is="item.comp" :size="20" />
+          <span style="font-size: 0.72rem; font-family: var(--my-font-mono); color: var(--my-fg-muted);">{{ item.name }}</span>
+        </button>
+      </div>
+    </MyPanel>
 
     <DocDemoCard
       title="与按钮和图标砖搭配使用"
@@ -300,7 +308,7 @@
 
   <!-- ─── AI 工具链 ─── -->
   <div v-else-if="pageId === 'ai-toolkit'" style="display: flex; flex-direction: column; gap: 1.5rem;">
-    <section class="docs-demo-card">
+    <section class="my-panel docs-demo-card">
       <div class="docs-demo-head">
         <div>
           <h3 class="docs-demo-title">实时光学护栏检查器（Browser-side）</h3>
@@ -345,9 +353,10 @@
       </div>
     </section>
 
-    <div class="my-prose">
-      <h3>CLI 接入与机器可读规范</h3>
-      <pre><code># 将 SKILL.md 护栏规则写入你的项目（支持 agents | claude | cursor）
+    <MyPanel class="docs-api-card" style="display: flex; flex-direction: column; gap: 1rem;">
+      <div class="my-prose">
+        <h3 style="margin-top: 0;">CLI 接入与机器可读规范</h3>
+        <pre><code># 将 SKILL.md 护栏规则写入你的项目（支持 agents | claude | cursor）
 npx @mingyue-ui/ai init --target agents
 
 # 扫描 CSS / Vue / HTML / JSX 文件
@@ -355,18 +364,19 @@ npx @mingyue-ui/ai check src/
 
 # 输出 LLM 速查摘要或结构化清单
 npx @mingyue-ui/ai llms --manifest</code></pre>
-    </div>
+      </div>
 
-    <div class="docs-row">
-      <a class="my-btn" data-variant="soft" href="./llms.txt" target="_blank" rel="noopener">
-        <FileText :size="15" />
-        <span>打开 /llms.txt</span>
-      </a>
-      <a class="my-btn" data-variant="soft" href="./manifest.json" target="_blank" rel="noopener">
-        <Braces :size="15" />
-        <span>打开 /manifest.json</span>
-      </a>
-    </div>
+      <div class="docs-row">
+        <a class="my-btn" data-variant="soft" href="./llms.txt" target="_blank" rel="noopener">
+          <FileText :size="15" />
+          <span>打开 /llms.txt</span>
+        </a>
+        <a class="my-btn" data-variant="soft" href="./manifest.json" target="_blank" rel="noopener">
+          <Braces :size="15" />
+          <span>打开 /manifest.json</span>
+        </a>
+      </div>
+    </MyPanel>
   </div>
 </template>
 
