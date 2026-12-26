@@ -101,7 +101,8 @@
 
     <!-- Pure MingYue UI Unified Workspace Shell -->
     <div class="my-container" style="position: relative; z-index: 10; margin-top: 1.125rem; margin-bottom: 5.5rem;">
-      <div class="my-panel my-workspace">
+      <div class="my-window-shell my-workspace">
+        <div class="my-window-glass-bg" aria-hidden="true" />
         <!-- Desktop Integrated Left Sidebar Rail -->
         <aside class="my-workspace-rail" :data-collapsed="leftCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 236px;">
           <div class="my-workspace-sticky">
