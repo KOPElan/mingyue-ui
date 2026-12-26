@@ -19,6 +19,17 @@
           >
             <Menu :size="17" />
           </MyButton>
+          <MyButton
+            v-if="leftCollapsed"
+            variant="ghost"
+            size="icon-sm"
+            class="docs-desktop-only"
+            title="展开导航栏"
+            aria-label="展开导航栏"
+            @click="leftCollapsed = false"
+          >
+            <PanelLeftOpen :size="16" />
+          </MyButton>
           <button type="button" class="docs-brand" @click="navigate('quickstart')">
             <MySquircleIcon surface="blue" size="xs">
               <Sparkles :size="14" />
@@ -104,204 +115,220 @@
       @click="closeDrawers"
     />
 
-    <!-- Floating Translucent Card Layout -->
-    <div class="docs-body">
-      <!-- Left Navigation Card -->
-      <aside
-        class="my-panel docs-rail-card"
-        :data-drawer="isMobile ? 'true' : 'false'"
-        :data-open="mobileNavOpen ? 'true' : 'false'"
-      >
-        <div class="docs-rail-scroll">
-          <div v-for="group in DOC_GROUPS" :key="group.id" class="docs-nav-group">
-            <div class="docs-nav-group-label">{{ group.label }}</div>
-            <button
-              v-for="page in pagesByGroup(group.id)"
-              :key="page.id"
-              type="button"
-              class="docs-nav-btn"
-              :data-active="activePageId === page.id ? 'true' : 'false'"
-              @click="navigate(page.id)"
-            >
-              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                {{ page.title }}
-              </span>
-              <MyBadge
-                v-if="page.badge"
-                :tone="page.badge === '特色' ? 'accent' : page.badge === 'AI' ? 'info' : 'neutral'"
-                style="font-size: 0.625rem; padding: 0.1rem 0.35rem; flex-shrink: 0;"
+    <!-- MingYue Unified Workspace Shell -->
+    <div class="docs-shell-wrap">
+      <div class="my-panel docs-workspace">
+        <!-- Integrated Left Sidebar Rail -->
+        <aside
+          class="docs-rail"
+          :data-collapsed="leftCollapsed ? 'true' : 'false'"
+          :data-drawer="isMobile ? 'true' : 'false'"
+          :data-open="mobileNavOpen ? 'true' : 'false'"
+        >
+          <div class="docs-rail-sticky">
+            <div class="docs-rail-head docs-desktop-only">
+              <span style="font-size: 0.72rem; font-weight: 600; color: var(--my-fg-subtle);">组件目录</span>
+              <MyButton
+                variant="ghost"
+                size="icon-xs"
+                title="收起导航栏"
+                aria-label="收起导航栏"
+                @click="leftCollapsed = true"
               >
-                {{ page.badge }}
+                <PanelLeftClose :size="14" />
+              </MyButton>
+            </div>
+
+            <div v-for="group in DOC_GROUPS" :key="group.id" class="docs-nav-group">
+              <div class="docs-nav-group-label">{{ group.label }}</div>
+              <button
+                v-for="page in pagesByGroup(group.id)"
+                :key="page.id"
+                type="button"
+                class="docs-nav-btn"
+                :data-active="activePageId === page.id ? 'true' : 'false'"
+                @click="navigate(page.id)"
+              >
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ page.title }}
+                </span>
+                <MyBadge
+                  v-if="page.badge"
+                  :tone="page.badge === '特色' ? 'accent' : page.badge === 'AI' ? 'info' : 'neutral'"
+                  style="font-size: 0.625rem; padding: 0.1rem 0.35rem; flex-shrink: 0;"
+                >
+                  {{ page.badge }}
+                </MyBadge>
+              </button>
+            </div>
+
+            <div class="docs-rail-footer">
+              <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
+                {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
               </MyBadge>
-            </button>
-          </div>
-
-          <div class="docs-rail-footer">
-            <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
-              {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
-            </MyBadge>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Center Content Column -->
-      <main class="docs-main">
-        <div class="docs-article">
-          <header class="my-panel docs-page-header-card">
-            <div class="docs-page-eyebrow">{{ currentGroupLabel }}</div>
-            <div class="docs-page-title-row">
-              <h1 class="docs-page-title">{{ currentPage.title }}</h1>
-              <MyBadge v-if="currentPage.badge" tone="accent">{{ currentPage.badge }}</MyBadge>
             </div>
-            <p class="my-lead">{{ currentPage.subtitle }}</p>
-            <div v-if="currentPage.vueNames?.length || currentPage.cssClasses?.length" class="docs-meta-strip">
-              <button
-                v-for="name in currentPage.vueNames"
-                :key="name"
-                type="button"
-                class="docs-meta-pill"
-                title="点击复制组件名"
-                @click="copyIdentifier(name)"
-              >
-                <span>&lt;{{ name }} /&gt;</span>
-              </button>
-              <button
-                v-for="cls in currentPage.cssClasses"
-                :key="cls"
-                type="button"
-                class="docs-meta-pill"
-                title="点击复制类名"
-                @click="copyIdentifier(cls)"
-              >
-                <span>{{ cls }}</span>
-              </button>
-            </div>
-          </header>
-
-          <GuidePages
-            v-if="currentPage.group === 'guide'"
-            :page-id="activePageId"
-            @navigate="navigate"
-          />
-
-          <ComponentDocsView
-            v-else
-            :meta="currentPage"
-            :current-wallpaper="wallpaper"
-            :dock-auto-hide="dockAutoHide"
-            @update-wallpaper="(id) => (wallpaper = id)"
-            @update-dock-auto-hide="(val) => (dockAutoHide = val)"
-            @open-command="cmdOpen = true"
-          />
-
-          <nav class="docs-pager" aria-label="翻页">
-            <button
-              v-if="prevPage"
-              type="button"
-              class="docs-pager-btn"
-              style="text-align: left;"
-              @click="navigate(prevPage.id)"
-            >
-              <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">← 上一篇</span>
-              <span style="font-size: 0.875rem; font-weight: 600;">{{ prevPage.title }}</span>
-            </button>
-            <div v-else />
-            <button
-              v-if="nextPage"
-              type="button"
-              class="docs-pager-btn"
-              style="text-align: right; align-items: flex-end;"
-              @click="navigate(nextPage.id)"
-            >
-              <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">下一篇 →</span>
-              <span style="font-size: 0.875rem; font-weight: 600;">{{ nextPage.title }}</span>
-            </button>
-          </nav>
-        </div>
-      </main>
-
-      <!-- Right Collapsible Floating Inspector Card -->
-      <aside
-        v-if="isMobile || !inspectorCollapsed"
-        class="my-panel docs-inspector-card"
-        :data-drawer="isMobile ? 'true' : 'false'"
-        :data-open="mobileInspectorOpen ? 'true' : 'false'"
-      >
-        <div class="docs-rail-scroll" style="gap: 1.125rem; padding: 1.125rem;">
-          <div style="display: flex; align-items: center; justify-content: space-between;">
-            <strong style="font-size: 0.875rem;">主题与光学检查器</strong>
-            <MyButton variant="ghost" size="xs" @click="resetOptical">重置</MyButton>
           </div>
+        </aside>
 
-          <div>
-            <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">外观模式</div>
-            <MySegmented
-              :model-value="resolvedTheme"
-              :options="[
-                { value: 'dark', label: '深色' },
-                { value: 'light', label: '浅色' },
-              ]"
-              @update:model-value="setThemeMode"
+        <!-- Continuous Flat Content Stream -->
+        <main class="docs-main">
+          <div class="docs-article">
+            <header class="docs-page-header">
+              <div class="docs-page-eyebrow">{{ currentGroupLabel }}</div>
+              <div class="docs-page-title-row">
+                <h1 class="docs-page-title">{{ currentPage.title }}</h1>
+                <MyBadge v-if="currentPage.badge" tone="accent">{{ currentPage.badge }}</MyBadge>
+              </div>
+              <p class="my-lead">{{ currentPage.subtitle }}</p>
+              <div v-if="currentPage.vueNames?.length || currentPage.cssClasses?.length" class="docs-meta-strip">
+                <button
+                  v-for="name in currentPage.vueNames"
+                  :key="name"
+                  type="button"
+                  class="docs-meta-pill"
+                  title="点击复制组件名"
+                  @click="copyIdentifier(name)"
+                >
+                  <span>&lt;{{ name }} /&gt;</span>
+                </button>
+                <button
+                  v-for="cls in currentPage.cssClasses"
+                  :key="cls"
+                  type="button"
+                  class="docs-meta-pill"
+                  title="点击复制类名"
+                  @click="copyIdentifier(cls)"
+                >
+                  <span>{{ cls }}</span>
+                </button>
+              </div>
+            </header>
+
+            <GuidePages
+              v-if="currentPage.group === 'guide'"
+              :page-id="activePageId"
+              @navigate="navigate"
             />
-          </div>
 
-          <div>
-            <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">强调色（8 套）</div>
-            <div class="docs-swatch-grid">
+            <ComponentDocsView
+              v-else
+              :meta="currentPage"
+              :current-wallpaper="wallpaper"
+              :dock-auto-hide="dockAutoHide"
+              @update-wallpaper="(id) => (wallpaper = id)"
+              @update-dock-auto-hide="(val) => (dockAutoHide = val)"
+              @open-command="cmdOpen = true"
+            />
+
+            <nav class="docs-pager" aria-label="翻页">
               <button
-                v-for="p in ACCENT_PALETTES"
-                :key="p.id"
+                v-if="prevPage"
                 type="button"
-                class="docs-swatch"
-                :data-active="accent === p.id ? 'true' : 'false'"
-                :style="{ background: p.swatch }"
-                :title="p.label"
-                :aria-label="p.label"
-                @click="setAccent(p.id)"
+                class="docs-pager-btn"
+                style="text-align: left;"
+                @click="navigate(prevPage.id)"
+              >
+                <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">← 上一篇</span>
+                <span style="font-size: 0.875rem; font-weight: 600;">{{ prevPage.title }}</span>
+              </button>
+              <div v-else />
+              <button
+                v-if="nextPage"
+                type="button"
+                class="docs-pager-btn"
+                style="text-align: right; align-items: flex-end;"
+                @click="navigate(nextPage.id)"
+              >
+                <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">下一篇 →</span>
+                <span style="font-size: 0.875rem; font-weight: 600;">{{ nextPage.title }}</span>
+              </button>
+            </nav>
+          </div>
+        </main>
+
+        <!-- Integrated Right Collapsible Inspector Rail -->
+        <aside
+          v-if="isMobile || !inspectorCollapsed"
+          class="docs-inspector"
+          :data-drawer="isMobile ? 'true' : 'false'"
+          :data-open="mobileInspectorOpen ? 'true' : 'false'"
+        >
+          <div class="docs-rail-sticky" style="gap: 1.125rem; padding: 1.125rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <strong style="font-size: 0.875rem;">主题与光学检查器</strong>
+              <MyButton variant="ghost" size="xs" @click="resetOptical">重置</MyButton>
+            </div>
+
+            <div>
+              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">外观模式</div>
+              <MySegmented
+                :model-value="resolvedTheme"
+                :options="[
+                  { value: 'dark', label: '深色' },
+                  { value: 'light', label: '浅色' },
+                ]"
+                @update:model-value="setThemeMode"
               />
             </div>
-          </div>
 
-          <div>
-            <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">背景预设（5 套）</div>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
-              <MyChip
-                v-for="w in WALLPAPER_PRESETS"
-                :key="w.id || 'nebula'"
-                :active="wallpaper === w.id"
-                @click="wallpaper = w.id"
-              >
-                {{ w.label }}
-              </MyChip>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">强调色（8 套）</div>
+              <div class="docs-swatch-grid">
+                <button
+                  v-for="p in ACCENT_PALETTES"
+                  :key="p.id"
+                  type="button"
+                  class="docs-swatch"
+                  :data-active="accent === p.id ? 'true' : 'false'"
+                  :style="{ background: p.swatch }"
+                  :title="p.label"
+                  :aria-label="p.label"
+                  @click="setAccent(p.id)"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">背景预设（5 套）</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
+                <MyChip
+                  v-for="w in WALLPAPER_PRESETS"
+                  :key="w.id || 'nebula'"
+                  :active="wallpaper === w.id"
+                  @click="wallpaper = w.id"
+                >
+                  {{ w.label }}
+                </MyChip>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+              <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-muted);">液态玻璃参数</div>
+              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
+                <span style="display: flex; justify-content: space-between;"><span>模糊半径</span><code>{{ glass.blur }}px</code></span>
+                <MyRange :model-value="glass.blur" :min="0" :max="24" @update:model-value="updateGlass('blur', $event)" />
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
+                <span style="display: flex; justify-content: space-between;"><span>不透明度</span><code>{{ glass.opacity }}%</code></span>
+                <MyRange :model-value="glass.opacity" :min="0" :max="60" @update:model-value="updateGlass('opacity', $event)" />
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
+                <span style="display: flex; justify-content: space-between;"><span>折射强度</span><code>{{ glass.refraction }}</code></span>
+                <MyRange :model-value="glass.refraction" :min="0" :max="44" @update:model-value="updateGlass('refraction', $event)" />
+              </label>
+              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
+                <span style="display: flex; justify-content: space-between;"><span>色散程度</span><code>{{ glass.chroma }}</code></span>
+                <MyRange :model-value="glass.chroma" :min="0" :max="100" @update:model-value="updateGlass('chroma', $event)" />
+              </label>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--my-canvas-border);">
+              <MySwitch v-model="dockPinned" label="常驻底部 Dock" />
+              <MySwitch v-model="dockAutoHide" label="Dock 自动隐藏" />
             </div>
           </div>
-
-          <div style="display: flex; flex-direction: column; gap: 0.625rem;">
-            <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-muted);">液态玻璃参数</div>
-            <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-              <span style="display: flex; justify-content: space-between;"><span>模糊半径</span><code>{{ glass.blur }}px</code></span>
-              <MyRange :model-value="glass.blur" :min="0" :max="24" @update:model-value="updateGlass('blur', $event)" />
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-              <span style="display: flex; justify-content: space-between;"><span>不透明度</span><code>{{ glass.opacity }}%</code></span>
-              <MyRange :model-value="glass.opacity" :min="0" :max="60" @update:model-value="updateGlass('opacity', $event)" />
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-              <span style="display: flex; justify-content: space-between;"><span>折射强度</span><code>{{ glass.refraction }}</code></span>
-              <MyRange :model-value="glass.refraction" :min="0" :max="44" @update:model-value="updateGlass('refraction', $event)" />
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-              <span style="display: flex; justify-content: space-between;"><span>色散程度</span><code>{{ glass.chroma }}</code></span>
-              <MyRange :model-value="glass.chroma" :min="0" :max="100" @update:model-value="updateGlass('chroma', $event)" />
-            </label>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--my-canvas-border);">
-            <MySwitch v-model="dockPinned" label="常驻底部 Dock" />
-            <MySwitch v-model="dockAutoHide" label="Dock 自动隐藏" />
-          </div>
-        </div>
-      </aside>
+        </aside>
+      </div>
     </div>
 
     <!-- Live Dock with crisp Lucide icons -->
@@ -343,6 +370,8 @@ import {
   Layers,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Play,
   Search,
   SlidersHorizontal,
@@ -395,6 +424,7 @@ const glass = ref({ ...initial.glass })
 const refractionSupported = isChromiumRefractionSupported()
 
 const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth <= 900 : false)
+const leftCollapsed = ref(false)
 const mobileNavOpen = ref(false)
 const mobileInspectorOpen = ref(false)
 const inspectorCollapsed = ref(typeof window !== 'undefined' ? window.innerWidth < 1340 : false)

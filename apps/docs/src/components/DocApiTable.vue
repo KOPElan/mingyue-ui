@@ -1,5 +1,5 @@
 <template>
-  <div v-if="hasAny" class="my-panel docs-api-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+  <div v-if="hasAny" style="display: flex; flex-direction: column; gap: 1.5rem;">
     <section v-if="props.props && props.props.length > 0">
       <h3 class="docs-section-title">属性（Props）</h3>
       <div class="my-table-wrap">
