@@ -95,7 +95,7 @@
     { "name": "MyProgress", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["value", "max", "tone"], "emits": [], "slots": [] },
     { "name": "MySparkline", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["values", "secondary", "max", "color", "secondaryColor", "height", "showGrid"], "emits": [], "slots": [] },
     { "name": "MySquircleIcon", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["surface", "tone", "size", "bare", "src", "alt", "background"], "emits": [], "slots": ["default"] },
-    { "name": "MyAmbientBackground", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["theme", "wallpaper", "blur", "dim", "dots"], "emits": [], "slots": [] },
+    { "name": "MyAmbientBackground", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["theme", "wallpaper", "blur", "dim", "dots", "orbs"], "emits": [], "slots": [] },
     { "name": "MyModal", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "width", "closeOnBackdrop", "closeOnEsc"], "emits": ["update:open"], "slots": ["header", "default", "footer"] },
     { "name": "MyPopover", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "placement", "offset"], "emits": ["update:open"], "slots": ["trigger", "default"] },
     { "name": "MyMenu", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "items", "placement"], "emits": ["update:open", "select"], "slots": ["trigger"] },
@@ -131,6 +131,10 @@
     ".my-stat-card", ".my-stat-value", ".my-list-row", ".my-breadcrumb", ".my-code-block", ".my-tooltip",
     ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio",
     ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group",
-    ".my-notify-badge", ".my-notify-list", ".my-notify-item", ".my-icon-grid", ".my-icon-option"
+    ".my-notify-badge", ".my-notify-list", ".my-notify-item", ".my-icon-grid", ".my-icon-option",
+    ".my-container", ".my-navbar", ".my-navbar-pill", ".my-navbar-link", ".my-search-btn",
+    ".my-workspace", ".my-workspace-rail", ".my-workspace-sticky", ".my-workspace-main",
+    ".my-nav-group-label", ".my-stage", ".my-stage-head", ".my-stage-canvas",
+    ".my-card-link", ".my-swatch-grid", ".my-swatch", ".my-hide-mobile", ".my-show-mobile"
   ]
 }

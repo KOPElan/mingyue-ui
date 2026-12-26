@@ -1,30 +1,30 @@
 <template>
   <!-- ─── 快速开始 ─── -->
-  <div v-if="pageId === 'quickstart'" style="display: flex; flex-direction: column; gap: 1.5rem;">
-    <div class="docs-grid-3">
-      <a class="docs-launcher-card" href="./playground/" target="_blank" rel="noopener">
+  <div v-if="pageId === 'quickstart'" class="my-stack" data-gap="lg">
+    <div class="my-grid-3">
+      <a class="my-card-link" href="./playground/" target="_blank" rel="noopener">
         <div style="display: flex; align-items: center; justify-content: space-between;">
           <MySquircleIcon surface="blue" size="sm"><Play :size="16" /></MySquircleIcon>
           <ExternalLink :size="14" style="color: var(--my-fg-subtle);" />
         </div>
         <strong style="font-size: 0.9375rem;">Vue 3 Playground</strong>
         <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.55;">
-          保留原始交互演练场，集中预览全部 31 个组件与多窗口联动效果（<code>/playground/</code>）。
+          保留原始交互演练场，集中预览全部 45 个组件与多窗口联动效果（<code class="my-code">/playground/</code>）。
         </span>
       </a>
 
-      <a class="docs-launcher-card" href="./html/" target="_blank" rel="noopener">
+      <a class="my-card-link" href="./html/" target="_blank" rel="noopener">
         <div style="display: flex; align-items: center; justify-content: space-between;">
           <MySquircleIcon surface="amber" size="sm"><FileCode2 :size="16" /></MySquircleIcon>
           <ExternalLink :size="14" style="color: var(--my-fg-subtle);" />
         </div>
         <strong style="font-size: 0.9375rem;">纯 HTML Demo</strong>
         <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.55;">
-          零构建、零框架依赖的原生 CSS + global JS 演示页（<code>/html/</code>）。
+          零构建、零框架依赖的原生 CSS + global JS 演示页（<code class="my-code">/html/</code>）。
         </span>
       </a>
 
-      <button type="button" class="docs-launcher-card" style="text-align: left; font-family: inherit; cursor: pointer;" @click="$emit('navigate', 'ai-toolkit')">
+      <button type="button" class="my-card-link" style="text-align: left;" @click="$emit('navigate', 'ai-toolkit')">
         <div style="display: flex; align-items: center; justify-content: space-between;">
           <MySquircleIcon surface="violet" size="sm"><Sparkles :size="16" /></MySquircleIcon>
           <ArrowRight :size="14" style="color: var(--my-fg-subtle);" />
@@ -35,6 +35,10 @@
         </span>
       </button>
     </div>
+
+    <MyAlert tone="success" title="本文档站由 100% 纯 MingYue UI 构建">
+      已彻底移除 <code>docs.css</code>（0 行站点自定义样式表），全部布局、导航栏、抽屉、代码块、表格、检查器与提示框均直接消费 <code>@mingyue-ui/core</code> 与 <code>@mingyue-ui/vue</code>。
+    </MyAlert>
 
     <div class="my-prose">
       <h2>体系组成与当前阶段</h2>
@@ -54,7 +58,7 @@
       :vue-code="vueInstallCode"
       :html-code="htmlInstallCode"
     >
-      <div class="docs-row">
+      <div class="my-row">
         <MyButton variant="primary" @click="$emit('navigate', 'button')">
           <Compass :size="15" />
           <span>从「按钮」开始浏览</span>
@@ -76,9 +80,9 @@
       任何祖先元素一旦拥有 <code class="my-code">backdrop-filter</code> 或位于 <code class="my-code">overflow-y: auto</code> 滚动容器内，子元素的 <code class="my-code">backdrop-filter</code> 都会被静默丢弃。请严格按以下四层分工使用。
     </MyAlert>
 
-    <div class="docs-grid-2">
+    <div class="my-grid-2">
       <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
-        <div class="docs-row" style="justify-content: space-between;">
+        <div class="my-row" style="justify-content: space-between;">
           <strong>Floating Glass</strong>
           <MyBadge tone="accent">Layer 1</MyBadge>
         </div>
@@ -94,7 +98,7 @@
       </MyPanel>
 
       <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
-        <div class="docs-row" style="justify-content: space-between;">
+        <div class="my-row" style="justify-content: space-between;">
           <strong>Crystal Capsule</strong>
           <MyBadge tone="success">Layer 2</MyBadge>
         </div>
@@ -111,7 +115,7 @@
       </MyPanel>
 
       <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
-        <div class="docs-row" style="justify-content: space-between;">
+        <div class="my-row" style="justify-content: space-between;">
           <strong>Calm Canvas</strong>
           <MyBadge tone="info">Layer 3</MyBadge>
         </div>
@@ -124,7 +128,7 @@
       </MyPanel>
 
       <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
-        <div class="docs-row" style="justify-content: space-between;">
+        <div class="my-row" style="justify-content: space-between;">
           <strong>Overlay Scrim</strong>
           <MyBadge tone="danger">Layer 4</MyBadge>
         </div>
@@ -156,7 +160,7 @@
     >
       <div style="display: flex; flex-direction: column; gap: 0.875rem;">
         <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle);">MD 默认档（36px — 同一行严格等高）</div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary">主要按钮</MyButton>
           <MyButton variant="secondary">次要按钮</MyButton>
           <MyButton variant="soft">柔和按钮</MyButton>
@@ -170,7 +174,7 @@
           <MySearchInput model-value="" placeholder="搜索 36px…" style="width: 150px;" />
         </div>
         <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle); margin-top: 0.25rem;">SM 紧凑档（32px）</div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary" size="sm">主要</MyButton>
           <MyButton variant="secondary" size="sm">次要</MyButton>
           <MyChip :active="true">筛选标签</MyChip>
@@ -310,12 +314,13 @@
       <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">共 {{ filteredIcons.length }} 个常用示例 · 点击复制标签</span>
     </div>
 
-    <div class="docs-icon-grid">
+    <div class="my-icon-grid" style="grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));">
       <button
         v-for="item in filteredIcons"
         :key="item.name"
         type="button"
-        class="docs-icon-card"
+        class="my-icon-option"
+        style="padding: 0.875rem 0.5rem; gap: 0.5rem;"
         @click="copyIconTag(item.name)"
       >
         <component :is="item.comp" :size="20" />
@@ -328,7 +333,7 @@
       description="Lucide 图标继承 currentColor，可直接放入 MyButton 与 MySquircleIcon 中。"
       :vue-code="iconPairCode"
     >
-      <div class="docs-row">
+      <div class="my-row">
         <MyButton variant="primary">
           <Upload :size="15" />
           <span>上传文件</span>
@@ -352,15 +357,15 @@
 
   <!-- ─── AI 工具链 ─── -->
   <div v-else-if="pageId === 'ai-toolkit'" style="display: flex; flex-direction: column; gap: 1.5rem;">
-    <section class="docs-demo-card">
-      <div class="docs-demo-head">
+    <section class="my-stage">
+      <div class="my-stage-head">
         <div>
-          <h3 class="docs-demo-title">实时光学护栏检查器（Browser-side）</h3>
-          <p class="docs-demo-desc">
+          <h3 class="my-section-title" style="font-size: 0.9375rem;">实时光学护栏检查器（Browser-side）</h3>
+          <p style="margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
             调用 <code class="my-code">@mingyue-ui/ai/checker</code> 中的同构函数 <code class="my-code">checkSource()</code>，零后端依赖实时扫描。
           </p>
         </div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyChip :active="activePreset === 'clean'" @click="applySnippet('clean')">合规示例</MyChip>
           <MyChip :active="activePreset === 'nested'" @click="applySnippet('nested')">嵌套玻璃</MyChip>
           <MyChip :active="activePreset === 'backdrop'" @click="applySnippet('backdrop')">遮罩模糊</MyChip>
@@ -409,7 +414,7 @@ npx @mingyue-ui/ai check src/
 npx @mingyue-ui/ai llms --manifest</code></pre>
     </div>
 
-    <div class="docs-row">
+    <div class="my-row">
       <a class="my-btn" data-variant="soft" href="./llms.txt" target="_blank" rel="noopener">
         <FileText :size="15" />
         <span>打开 /llms.txt</span>

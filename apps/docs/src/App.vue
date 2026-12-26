@@ -1,21 +1,18 @@
 <template>
-  <div class="docs-root">
-    <!-- Ambient Background + Soft Refraction Orbs (matching Demo) -->
-    <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="true" />
-    <div class="docs-orb docs-orb-1" aria-hidden="true" />
-    <div class="docs-orb docs-orb-2" aria-hidden="true" />
-    <div class="docs-orb docs-orb-3" aria-hidden="true" />
+  <div style="min-height: 100dvh; position: relative; color: var(--my-fg);">
+    <!-- Built-in Ambient Background + Soft Refraction Orbs -->
+    <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="true" :orbs="true" />
 
-    <!-- Signature Sticky Floating Liquid Glass Pill Header -->
-    <header class="docs-header">
-      <MyGlass pill class="docs-header-pill">
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0;">
+    <!-- Signature Sticky Floating Liquid Glass Pill Navbar -->
+    <header class="my-container my-navbar">
+      <MyGlass pill class="my-navbar-pill">
+        <div class="my-row" style="flex-wrap: nowrap; min-width: 0;">
           <MyButton
             variant="ghost"
             size="icon-sm"
-            class="docs-mobile-only"
+            class="my-show-mobile"
             aria-label="打开导航"
-            @click="mobileNavOpen = !mobileNavOpen"
+            @click="mobileNavOpen = true"
           >
             <Menu :size="17" />
           </MyButton>
@@ -23,68 +20,60 @@
             v-if="leftCollapsed"
             variant="ghost"
             size="icon-sm"
-            class="docs-desktop-only"
+            class="my-hide-mobile"
             title="展开导航栏"
             aria-label="展开导航栏"
             @click="leftCollapsed = false"
           >
             <PanelLeftOpen :size="16" />
           </MyButton>
-          <button type="button" class="docs-brand" @click="navigate('quickstart')">
+          <button
+            type="button"
+            class="my-row"
+            style="flex-wrap: nowrap; border: 0; background: transparent; padding: 0; color: var(--my-fg); font-family: inherit; cursor: pointer; flex-shrink: 0;"
+            @click="navigate('quickstart')"
+          >
             <MySquircleIcon surface="blue" size="xs">
               <Sparkles :size="14" />
             </MySquircleIcon>
-            <span class="docs-brand-name">MingYue UI</span>
-            <MyBadge tone="accent" class="docs-desktop-only">v0.2.0</MyBadge>
+            <span style="font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">
+              MingYue UI
+            </span>
+            <MyBadge tone="accent" class="my-hide-mobile">v0.2.0</MyBadge>
           </button>
         </div>
 
-        <nav class="docs-header-nav docs-desktop-only" aria-label="主导航">
-          <button
-            type="button"
-            class="docs-header-link"
-            data-active="true"
-            @click="navigate('quickstart')"
-          >
+        <nav class="my-row my-hide-mobile" style="gap: 0.1875rem;" aria-label="主导航">
+          <button type="button" class="my-navbar-link" data-active="true" @click="navigate('quickstart')">
             <BookOpen :size="14" />
             <span>组件文档</span>
           </button>
-          <a class="docs-header-link" href="./playground/" target="_blank" rel="noopener">
+          <a class="my-navbar-link" href="./playground/" target="_blank" rel="noopener">
             <Play :size="14" />
             <span>Vue Playground</span>
           </a>
-          <a class="docs-header-link" href="./html/" target="_blank" rel="noopener">
+          <a class="my-navbar-link" href="./html/" target="_blank" rel="noopener">
             <FileCode2 :size="14" />
             <span>纯 HTML Demo</span>
           </a>
-          <a class="docs-header-link" href="./llms.txt" target="_blank" rel="noopener">
+          <a class="my-navbar-link" href="./llms.txt" target="_blank" rel="noopener">
             <FileText :size="14" />
             <span>llms.txt</span>
           </a>
         </nav>
 
-        <div class="docs-header-actions">
-          <button
-            type="button"
-            class="docs-search-trigger docs-desktop-only"
-            @click="cmdOpen = true"
-          >
-            <span style="display: inline-flex; align-items: center; gap: 0.4rem;">
+        <div class="my-row" style="flex-wrap: nowrap; gap: 0.375rem; flex-shrink: 0;">
+          <button type="button" class="my-search-btn my-hide-mobile" @click="cmdOpen = true">
+            <span class="my-row" style="gap: 0.4rem; flex-wrap: nowrap;">
               <Search :size="13" />
               <span>搜索组件…</span>
             </span>
             <kbd class="my-kbd">⌘K</kbd>
           </button>
-          <MyButton
-            variant="ghost"
-            size="icon-sm"
-            class="docs-mobile-only"
-            aria-label="搜索"
-            @click="cmdOpen = true"
-          >
+          <MyButton variant="ghost" size="icon-sm" class="my-show-mobile" aria-label="搜索" @click="cmdOpen = true">
             <Search :size="16" />
           </MyButton>
-          <span class="my-divider docs-desktop-only" />
+          <span class="my-divider my-hide-mobile" />
           <MyTooltip :content="resolvedTheme === 'dark' ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
             <MyButton
               variant="ghost"
@@ -110,45 +99,28 @@
       </MyGlass>
     </header>
 
-    <!-- Mobile drawer scrim (strictly ZERO blur) -->
-    <div
-      v-if="isMobile && (mobileNavOpen || mobileInspectorOpen)"
-      class="docs-drawer-scrim"
-      @click="closeDrawers"
-    />
-
-    <!-- MingYue Unified Workspace Shell -->
-    <div class="docs-shell-wrap">
-      <div class="my-panel docs-workspace">
-        <!-- Integrated Left Sidebar Rail -->
-        <aside
-          class="docs-rail"
-          :data-collapsed="leftCollapsed ? 'true' : 'false'"
-          :data-drawer="isMobile ? 'true' : 'false'"
-          :data-open="mobileNavOpen ? 'true' : 'false'"
-        >
-          <div class="docs-rail-sticky">
-            <div class="docs-rail-head docs-desktop-only">
+    <!-- Pure MingYue UI Unified Workspace Shell -->
+    <div class="my-container" style="position: relative; z-index: 10; margin-top: 1.125rem; margin-bottom: 5.5rem;">
+      <div class="my-panel my-workspace">
+        <!-- Desktop Integrated Left Sidebar Rail -->
+        <aside class="my-workspace-rail" :data-collapsed="leftCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 236px;">
+          <div class="my-workspace-sticky">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 0.375rem 0.625rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
               <span style="font-size: 0.72rem; font-weight: 600; color: var(--my-fg-subtle);">组件目录</span>
-              <MyButton
-                variant="ghost"
-                size="icon-xs"
-                title="收起导航栏"
-                aria-label="收起导航栏"
-                @click="leftCollapsed = true"
-              >
+              <MyButton variant="ghost" size="icon-xs" title="收起导航栏" aria-label="收起导航栏" @click="leftCollapsed = true">
                 <PanelLeftClose :size="14" />
               </MyButton>
             </div>
 
-            <div v-for="group in DOC_GROUPS" :key="group.id" class="docs-nav-group">
-              <div class="docs-nav-group-label">{{ group.label }}</div>
+            <div v-for="group in DOC_GROUPS" :key="group.id" style="margin-bottom: 1rem;">
+              <div class="my-nav-group-label">{{ group.label }}</div>
               <button
                 v-for="page in pagesByGroup(group.id)"
                 :key="page.id"
                 type="button"
-                class="docs-nav-btn"
+                class="my-nav-item"
                 :data-active="activePageId === page.id ? 'true' : 'false'"
+                style="justify-content: space-between; padding: 0.4375rem 0.625rem;"
                 @click="navigate(page.id)"
               >
                 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
@@ -164,7 +136,7 @@
               </button>
             </div>
 
-            <div class="docs-rail-footer">
+            <div style="margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--my-canvas-border);">
               <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
                 {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
               </MyBadge>
@@ -173,35 +145,41 @@
         </aside>
 
         <!-- Continuous Flat Content Stream -->
-        <main class="docs-main">
-          <div class="docs-article">
-            <header class="docs-page-header">
-              <div class="docs-page-eyebrow">{{ currentGroupLabel }}</div>
-              <div class="docs-page-title-row">
-                <h1 class="docs-page-title">{{ currentPage.title }}</h1>
+        <main class="my-workspace-main">
+          <div class="my-stack" data-gap="lg" style="max-width: 820px; margin: 0 auto; gap: 1.75rem;">
+            <header class="my-stack" data-gap="sm" style="padding-bottom: 1.125rem; border-bottom: 1px solid var(--my-canvas-border);">
+              <div class="my-eyebrow">{{ currentGroupLabel }}</div>
+              <div class="my-row">
+                <h1 class="my-heading" style="font-size: 1.75rem;">{{ currentPage.title }}</h1>
                 <MyBadge v-if="currentPage.badge" tone="accent">{{ currentPage.badge }}</MyBadge>
               </div>
               <p class="my-lead">{{ currentPage.subtitle }}</p>
-              <div v-if="currentPage.vueNames?.length || currentPage.cssClasses?.length" class="docs-meta-strip">
+              <div v-if="currentPage.vueNames?.length || currentPage.cssClasses?.length" class="my-row" style="margin-top: 0.25rem;">
                 <button
                   v-for="name in currentPage.vueNames"
                   :key="name"
                   type="button"
-                  class="docs-meta-pill"
+                  class="my-btn"
+                  data-variant="ghost"
+                  data-size="xs"
+                  style="font-family: var(--my-font-mono); border: 1px solid var(--my-canvas-border); background: var(--my-canvas-sub);"
                   title="点击复制组件名"
                   @click="copyIdentifier(name)"
                 >
-                  <span>&lt;{{ name }} /&gt;</span>
+                  &lt;{{ name }} /&gt;
                 </button>
                 <button
                   v-for="cls in currentPage.cssClasses"
                   :key="cls"
                   type="button"
-                  class="docs-meta-pill"
+                  class="my-btn"
+                  data-variant="ghost"
+                  data-size="xs"
+                  style="font-family: var(--my-font-mono); border: 1px solid var(--my-canvas-border); background: var(--my-canvas-sub);"
                   title="点击复制类名"
                   @click="copyIdentifier(cls)"
                 >
-                  <span>{{ cls }}</span>
+                  {{ cls }}
                 </button>
               </div>
             </header>
@@ -222,11 +200,11 @@
               @open-command="cmdOpen = true"
             />
 
-            <nav class="docs-pager" aria-label="翻页">
+            <nav class="my-grid-2" style="padding-top: 1.25rem; border-top: 1px solid var(--my-canvas-border);" aria-label="翻页">
               <button
                 v-if="prevPage"
                 type="button"
-                class="docs-pager-btn"
+                class="my-card-link"
                 style="text-align: left;"
                 @click="navigate(prevPage.id)"
               >
@@ -237,7 +215,7 @@
               <button
                 v-if="nextPage"
                 type="button"
-                class="docs-pager-btn"
+                class="my-card-link"
                 style="text-align: right; align-items: flex-end;"
                 @click="navigate(nextPage.id)"
               >
@@ -248,90 +226,69 @@
           </div>
         </main>
 
-        <!-- Integrated Right Collapsible Inspector Rail -->
-        <aside
-          v-if="isMobile || !inspectorCollapsed"
-          class="docs-inspector"
-          :data-drawer="isMobile ? 'true' : 'false'"
-          :data-open="mobileInspectorOpen ? 'true' : 'false'"
-        >
-          <div class="docs-rail-sticky" style="gap: 1.125rem; padding: 1.125rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between;">
-              <strong style="font-size: 0.875rem;">主题与光学检查器</strong>
-              <MyButton variant="ghost" size="xs" @click="resetOptical">重置</MyButton>
-            </div>
-
-            <div>
-              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">外观模式</div>
-              <MySegmented
-                :model-value="resolvedTheme"
-                :options="[
-                  { value: 'dark', label: '深色' },
-                  { value: 'light', label: '浅色' },
-                ]"
-                @update:model-value="setThemeMode"
-              />
-            </div>
-
-            <div>
-              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">强调色（8 套）</div>
-              <div class="docs-swatch-grid">
-                <button
-                  v-for="p in ACCENT_PALETTES"
-                  :key="p.id"
-                  type="button"
-                  class="docs-swatch"
-                  :data-active="accent === p.id ? 'true' : 'false'"
-                  :style="{ background: p.swatch }"
-                  :title="p.label"
-                  :aria-label="p.label"
-                  @click="setAccent(p.id)"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div style="font-size: 0.75rem; color: var(--my-fg-muted); margin-bottom: 0.375rem;">背景预设（5 套）</div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
-                <MyChip
-                  v-for="w in WALLPAPER_PRESETS"
-                  :key="w.id || 'nebula'"
-                  :active="wallpaper === w.id"
-                  @click="wallpaper = w.id"
-                >
-                  {{ w.label }}
-                </MyChip>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 0.625rem;">
-              <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-muted);">液态玻璃参数</div>
-              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-                <span style="display: flex; justify-content: space-between;"><span>模糊半径</span><code>{{ glass.blur }}px</code></span>
-                <MyRange :model-value="glass.blur" :min="0" :max="24" @update:model-value="updateGlass('blur', $event)" />
-              </label>
-              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-                <span style="display: flex; justify-content: space-between;"><span>不透明度</span><code>{{ glass.opacity }}%</code></span>
-                <MyRange :model-value="glass.opacity" :min="0" :max="60" @update:model-value="updateGlass('opacity', $event)" />
-              </label>
-              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-                <span style="display: flex; justify-content: space-between;"><span>折射强度</span><code>{{ glass.refraction }}</code></span>
-                <MyRange :model-value="glass.refraction" :min="0" :max="44" @update:model-value="updateGlass('refraction', $event)" />
-              </label>
-              <label style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem;">
-                <span style="display: flex; justify-content: space-between;"><span>色散程度</span><code>{{ glass.chroma }}</code></span>
-                <MyRange :model-value="glass.chroma" :min="0" :max="100" @update:model-value="updateGlass('chroma', $event)" />
-              </label>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--my-canvas-border);">
-              <MySwitch v-model="dockPinned" label="常驻底部 Dock" />
-              <MySwitch v-model="dockAutoHide" label="Dock 自动隐藏" />
-            </div>
+        <!-- Desktop Integrated Right Inspector Rail -->
+        <aside class="my-workspace-rail" data-side="right" :data-collapsed="inspectorCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 268px;">
+          <div class="my-workspace-sticky" style="padding: 1.125rem;">
+            <InspectorPanel
+              :resolved-theme="resolvedTheme"
+              :accent="accent"
+              :wallpaper="wallpaper"
+              :glass="glass"
+              :dock-pinned="dockPinned"
+              :dock-auto-hide="dockAutoHide"
+              @reset="resetOptical"
+              @update:theme="setThemeMode"
+              @update:accent="setAccent"
+              @update:wallpaper="(id) => (wallpaper = id)"
+              @update:glass="updateGlass"
+              @update:dock-pinned="(val) => (dockPinned = val)"
+              @update:dock-auto-hide="(val) => (dockAutoHide = val)"
+            />
           </div>
         </aside>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer (built with MyDrawer — zero custom CSS) -->
+    <MyDrawer v-model:open="mobileNavOpen" title="组件目录" side="left" width="280px">
+      <div v-for="group in DOC_GROUPS" :key="group.id" style="margin-bottom: 1rem;">
+        <div class="my-nav-group-label">{{ group.label }}</div>
+        <button
+          v-for="page in pagesByGroup(group.id)"
+          :key="page.id"
+          type="button"
+          class="my-nav-item"
+          :data-active="activePageId === page.id ? 'true' : 'false'"
+          style="justify-content: space-between;"
+          @click="navigate(page.id)"
+        >
+          <span>{{ page.title }}</span>
+          <MyBadge v-if="page.badge" tone="neutral" style="font-size: 0.625rem; padding: 0.1rem 0.35rem;">
+            {{ page.badge }}
+          </MyBadge>
+        </button>
+      </div>
+    </MyDrawer>
+
+    <!-- Mobile Inspector Drawer (built with MyDrawer — zero custom CSS) -->
+    <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" side="right" width="300px">
+      <InspectorPanel
+        :show-header="false"
+        :resolved-theme="resolvedTheme"
+        :accent="accent"
+        :wallpaper="wallpaper"
+        :glass="glass"
+        :dock-pinned="dockPinned"
+        :dock-auto-hide="dockAutoHide"
+        @reset="resetOptical"
+        @update:theme="setThemeMode"
+        @update:accent="setAccent"
+        @update:wallpaper="(id) => (wallpaper = id)"
+        @update:glass="updateGlass"
+        @update:dock-pinned="(val) => (dockPinned = val)"
+        @update:dock-auto-hide="(val) => (dockAutoHide = val)"
+      />
+    </MyDrawer>
 
     <!-- Live Dock with crisp Lucide icons -->
     <MyDock
@@ -346,15 +303,13 @@
       </template>
     </MyDock>
 
-    <!-- Global Command Palette -->
+    <!-- Global Command Palette, Confirm Dialog & Toast Host -->
     <MyCommandPalette
       v-model:open="cmdOpen"
       :items="commandItems"
       placeholder="搜索组件名称、类名或快捷键…"
       @select="onCommandSelect"
     />
-
-    <!-- Global Confirm Dialog & Toast Host -->
     <MyConfirmDialog />
     <MyToastContainer />
   </div>
@@ -383,23 +338,18 @@ import {
 } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
 import {
-  ACCENT_PALETTES,
   DEFAULT_LIQUID_GLASS,
   MyAmbientBackground,
   MyBadge,
   MyButton,
-  MyChip,
   MyCommandPalette,
   MyConfirmDialog,
   MyDock,
+  MyDrawer,
   MyGlass,
-  MyRange,
-  MySegmented,
   MySquircleIcon,
-  MySwitch,
   MyToastContainer,
   MyTooltip,
-  WALLPAPER_PRESETS,
   applyAccent,
   applyGlassVars,
   applyTheme,
@@ -411,6 +361,7 @@ import {
   type MyDockItem,
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
+import InspectorPanel from './components/InspectorPanel.vue'
 import { DOC_GROUPS, DOC_PAGES, getDocPage, resolvePageId, type DocGroupId } from './data/docPages'
 import ComponentDocsView from './views/ComponentDocsView.vue'
 import GuidePages from './views/GuidePages.vue'
@@ -455,14 +406,9 @@ function pagesByGroup(group: DocGroupId) {
   return DOC_PAGES.filter((p) => p.group === group)
 }
 
-function closeDrawers() {
-  mobileNavOpen.value = false
-  mobileInspectorOpen.value = false
-}
-
 function navigate(id: string) {
   activePageId.value = id
-  closeDrawers()
+  mobileNavOpen.value = false
   if (typeof window !== 'undefined') {
     window.location.hash = `#/${id}`
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -475,7 +421,10 @@ function onHashChange() {
 
 function onResize() {
   isMobile.value = window.innerWidth <= 900
-  if (!isMobile.value) closeDrawers()
+  if (!isMobile.value) {
+    mobileNavOpen.value = false
+    mobileInspectorOpen.value = false
+  }
 }
 
 function setThemeMode(mode: string) {

@@ -1,75 +1,55 @@
 <template>
-  <div v-if="hasAny" style="display: flex; flex-direction: column; gap: 1.5rem;">
-    <section v-if="props.props && props.props.length > 0">
-      <h3 class="docs-section-title">属性（Props）</h3>
-      <div class="my-table-wrap">
-        <table class="my-table">
-          <thead>
-            <tr>
-              <th style="width: 24%;">属性</th>
-              <th style="width: 28%;">类型</th>
-              <th style="width: 14%;">默认值</th>
-              <th>说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in props.props" :key="row.name">
-              <td><code class="my-code">{{ row.name }}</code></td>
-              <td><code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg);">{{ row.type }}</code></td>
-              <td style="color: var(--my-fg-muted);"><code style="font-family: var(--my-font-mono); font-size: 0.76rem;">{{ row.default ?? '—' }}</code></td>
-              <td style="color: var(--my-fg-muted);">{{ row.desc }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <div v-if="hasAny" class="my-stack" data-gap="lg">
+    <section v-if="props.props && props.props.length > 0" class="my-stack" data-gap="sm">
+      <h3 class="my-section-title">属性（Props）</h3>
+      <MyDataTable :columns="propColumns" :rows="props.props" row-key="name">
+        <template #cell-name="{ value }">
+          <code class="my-code">{{ value }}</code>
+        </template>
+        <template #cell-type="{ value }">
+          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg);">{{ value }}</code>
+        </template>
+        <template #cell-default="{ value }">
+          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg-muted);">{{ value ?? '—' }}</code>
+        </template>
+        <template #cell-desc="{ value }">
+          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+        </template>
+      </MyDataTable>
     </section>
 
-    <section v-if="events && events.length > 0">
-      <h3 class="docs-section-title">事件（Events）</h3>
-      <div class="my-table-wrap">
-        <table class="my-table">
-          <thead>
-            <tr>
-              <th style="width: 28%;">事件名</th>
-              <th style="width: 32%;">参数签名</th>
-              <th>说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="ev in events" :key="ev.name">
-              <td><code class="my-code">{{ ev.name }}</code></td>
-              <td><code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg);">{{ ev.payload }}</code></td>
-              <td style="color: var(--my-fg-muted);">{{ ev.desc }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section v-if="events && events.length > 0" class="my-stack" data-gap="sm">
+      <h3 class="my-section-title">事件（Events）</h3>
+      <MyDataTable :columns="eventColumns" :rows="events" row-key="name">
+        <template #cell-name="{ value }">
+          <code class="my-code">{{ value }}</code>
+        </template>
+        <template #cell-payload="{ value }">
+          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg);">{{ value }}</code>
+        </template>
+        <template #cell-desc="{ value }">
+          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+        </template>
+      </MyDataTable>
     </section>
 
-    <section v-if="slots && slots.length > 0">
-      <h3 class="docs-section-title">插槽（Slots）</h3>
-      <div class="my-table-wrap">
-        <table class="my-table">
-          <thead>
-            <tr>
-              <th style="width: 28%;">插槽名</th>
-              <th>说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="slot in slots" :key="slot.name">
-              <td><code class="my-code">{{ slot.name }}</code></td>
-              <td style="color: var(--my-fg-muted);">{{ slot.desc }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section v-if="slots && slots.length > 0" class="my-stack" data-gap="sm">
+      <h3 class="my-section-title">插槽（Slots）</h3>
+      <MyDataTable :columns="slotColumns" :rows="slots" row-key="name">
+        <template #cell-name="{ value }">
+          <code class="my-code">{{ value }}</code>
+        </template>
+        <template #cell-desc="{ value }">
+          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+        </template>
+      </MyDataTable>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { MyDataTable, type MyTableColumn } from '@mingyue-ui/vue'
 import type { ApiEventRow, ApiPropRow, ApiSlotRow } from '../data/docPages'
 
 const props = defineProps<{
@@ -84,4 +64,22 @@ const hasAny = computed(
     (props.events && props.events.length > 0) ||
     (props.slots && props.slots.length > 0),
 )
+
+const propColumns: MyTableColumn[] = [
+  { key: 'name', label: '属性', width: '24%' },
+  { key: 'type', label: '类型', width: '28%' },
+  { key: 'default', label: '默认值', width: '14%' },
+  { key: 'desc', label: '说明' },
+]
+
+const eventColumns: MyTableColumn[] = [
+  { key: 'name', label: '事件名', width: '28%' },
+  { key: 'payload', label: '参数签名', width: '32%' },
+  { key: 'desc', label: '说明' },
+]
+
+const slotColumns: MyTableColumn[] = [
+  { key: 'name', label: '插槽名', width: '28%' },
+  { key: 'desc', label: '说明' },
+]
 </script>

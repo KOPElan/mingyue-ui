@@ -8,7 +8,7 @@
     >
       <!-- 按钮 -->
       <template v-if="meta.id === 'button'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary" @click="toast.success('点击了 Primary')">主要操作</MyButton>
           <MyButton variant="secondary">次要操作</MyButton>
           <MyButton variant="soft">柔和强调</MyButton>
@@ -16,7 +16,7 @@
           <MyButton variant="danger">危险操作</MyButton>
           <MyButton variant="danger-solid">确认删除</MyButton>
         </div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary" size="xs">XS 26px</MyButton>
           <MyButton variant="primary" size="sm">SM 32px</MyButton>
           <MyButton variant="primary" size="md">MD 36px</MyButton>
@@ -31,7 +31,7 @@
 
       <!-- 图标砖与裸图标 -->
       <template v-else-if="meta.id === 'icon-tile'">
-        <div class="docs-row" style="gap: 1rem;">
+        <div class="my-row" style="gap: 1rem;">
           <div
             v-for="item in tileExamples"
             :key="item.surface"
@@ -43,7 +43,7 @@
             <code style="font-size: 0.6875rem; color: var(--my-fg-subtle);">{{ item.surface }}</code>
           </div>
         </div>
-        <div class="docs-row" style="gap: 0.75rem;">
+        <div class="my-row" style="gap: 0.75rem;">
           <MySquircleIcon v-for="tone in bareTones" :key="tone" bare :tone="tone" size="sm">
             <Sparkles :size="16" />
           </MySquircleIcon>
@@ -77,7 +77,7 @@
 
       <!-- 徽章与筛选标签 -->
       <template v-else-if="meta.id === 'badge-chip'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyBadge tone="neutral">默认</MyBadge>
           <MyBadge tone="info">信息</MyBadge>
           <MyBadge tone="accent">强调</MyBadge>
@@ -85,7 +85,7 @@
           <MyBadge tone="warning">待审批</MyBadge>
           <MyBadge tone="danger">异常</MyBadge>
         </div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyChip v-for="c in chipItems" :key="c" :active="activeChip === c" @click="activeChip = c">
             {{ c }}
           </MyChip>
@@ -94,7 +94,7 @@
 
       <!-- 分段切换 -->
       <template v-else-if="meta.id === 'segmented'">
-        <div class="docs-row">
+        <div class="my-row">
           <MySegmented v-model="segVal" :options="segOptions" />
           <div class="my-segmented" data-size="sm">
             <button type="button" class="my-tab" data-active="true">紧凑</button>
@@ -105,7 +105,7 @@
 
       <!-- 液态玻璃与胶囊 -->
       <template v-else-if="isGlassDemo">
-        <div class="docs-row" style="gap: 1rem;">
+        <div class="my-row" style="gap: 1rem;">
           <MyGlass pill hover style="height: 36px; padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.5rem;">
             <Sparkles :size="14" />
             <span style="font-size: 0.8125rem; font-weight: 500;">L1 折射玻璃</span>
@@ -126,7 +126,7 @@
 
       <!-- 窗口与标题栏（Header） -->
       <template v-else-if="meta.id === 'window-header'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary" @click="windowDemoOpen = true">
             <AppWindow :size="15" />
             <span>打开应用窗口（含 HeaderPortal）</span>
@@ -150,7 +150,7 @@
 
       <!-- 侧边栏与分栏 -->
       <template v-else-if="meta.id === 'sidebar'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="secondary" size="sm" @click="demoLeftCollapsed = !demoLeftCollapsed">
             {{ demoLeftCollapsed ? '展开左侧栏' : '折叠左侧栏' }}
           </MyButton>
@@ -178,7 +178,7 @@
 
       <!-- 底部程序坞 -->
       <template v-else-if="meta.id === 'dock'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyBadge tone="success">当前页面已挂载底部实时 Dock</MyBadge>
           <MySwitch
             :model-value="dockAutoHide"
@@ -190,7 +190,7 @@
 
       <!-- 命令面板 -->
       <template v-else-if="meta.id === 'command-palette'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="primary" @click="$emit('open-command')">
             <Search :size="15" />
             <span>呼出命令面板（⌘K / Ctrl+K）</span>
@@ -221,7 +221,7 @@
 
       <!-- 输入框与选择器 -->
       <template v-else-if="meta.id === 'input-select'">
-        <div class="docs-grid-2">
+        <div class="my-grid-2">
           <MyInput v-model="demoText" placeholder="默认 36px 输入框…" />
           <MySelect v-model="demoSelect" :options="selectOptions" />
           <MyInput v-model="demoBadText" :invalid="true" placeholder="校验错误状态" />
@@ -232,7 +232,7 @@
 
       <!-- 搜索框 -->
       <template v-else-if="meta.id === 'search'">
-        <div class="docs-grid-2">
+        <div class="my-grid-2">
           <MySearchInput v-model="demoSearch" size="sm" placeholder="紧凑 32px 搜索框…" />
           <MySearchInput v-model="demoSearch" size="md" shortcut="⌘K" placeholder="默认 36px 搜索框…" />
         </div>
@@ -273,7 +273,7 @@
 
       <!-- 开关与复选框 -->
       <template v-else-if="meta.id === 'toggle'">
-        <div class="docs-row" style="gap: 1.5rem;">
+        <div class="my-row" style="gap: 1.5rem;">
           <MySwitch v-model="demoSwitch" label="全屏时自动隐藏 Dock" />
           <MyCheckbox v-model="demoCheck" label="启用 Chromium SVG 透镜折射" />
         </div>
@@ -363,7 +363,7 @@
 
       <!-- 气泡与下拉菜单 -->
       <template v-else-if="meta.id === 'popover-menu'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyPopover v-model:open="popoverOpen" placement="bottom-start">
             <template #trigger>
               <MyButton variant="secondary">打开气泡浮层</MyButton>
@@ -387,7 +387,7 @@
 
       <!-- 全局通知 -->
       <template v-else-if="meta.id === 'toast'">
-        <div class="docs-row">
+        <div class="my-row">
           <MyButton variant="soft" @click="toast.info('正在同步索引…')">信息通知</MyButton>
           <MyButton variant="primary" @click="toast.success('保存成功！')">成功通知</MyButton>
           <MyButton variant="secondary" @click="toast.warning('请注意模糊嵌套规则')">警告通知</MyButton>
@@ -417,7 +417,7 @@
 
       <!-- 提示横幅与进度 -->
       <template v-else-if="meta.id === 'alert-progress'">
-        <div class="docs-grid-2">
+        <div class="my-grid-2">
           <MyAlert tone="info" title="提示">服务已就绪。</MyAlert>
           <MyAlert tone="success" title="成功">测试服部署完成。</MyAlert>
         </div>
@@ -425,7 +425,7 @@
           <MyProgress :value="38" tone="accent" />
           <MyProgress :value="74" tone="success" />
         </div>
-        <div class="docs-row" style="gap: 1rem;">
+        <div class="my-row" style="gap: 1rem;">
           <span class="my-spinner" data-size="sm" />
           <span class="my-spinner" />
           <div style="flex: 1; display: flex; flex-direction: column; gap: 0.375rem; max-width: 260px;">
@@ -524,7 +524,7 @@
       <!-- 环境壁纸背景 -->
       <template v-else-if="meta.id === 'ambient-bg'">
         <div style="font-size: 0.8125rem; color: var(--my-fg-muted);">点击预设即可实时切换背景氛围：</div>
-        <div class="docs-row">
+        <div class="my-row">
           <MyChip
             v-for="p in WALLPAPER_PRESETS"
             :key="p.id || 'nebula'"
