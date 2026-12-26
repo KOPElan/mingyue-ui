@@ -66,6 +66,9 @@
   --my-input-placeholder: #71717a;
 
   /* ── Semantic Status Tokens ── */
+  --my-info-bg: rgba(56, 189, 248, 0.14);
+  --my-info-border: rgba(56, 189, 248, 0.3);
+  --my-info-text: #7dd3fc;
   --my-success-bg: rgba(16, 185, 129, 0.15);
   --my-success-border: rgba(52, 211, 153, 0.3);
   --my-success-text: #6ee7b7;
@@ -145,6 +148,9 @@
   --my-input-placeholder: #94a3b8;
 
   /* ── Semantic Status Tokens (Light Theme) ── */
+  --my-info-bg: rgba(2, 132, 199, 0.09);
+  --my-info-border: rgba(2, 132, 199, 0.22);
+  --my-info-text: #0369a1;
   --my-success-bg: rgba(5, 150, 105, 0.11);
   --my-success-border: rgba(5, 150, 105, 0.24);
   --my-success-text: #047857;
@@ -189,4 +195,31 @@
 }
 :is(html.light, [data-my-theme="light"]) ::-webkit-scrollbar-thumb:hover {
   background: rgba(15, 23, 42, 0.32);
+}
+
+/* ── Accessibility Preferences ── */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --my-lg-tint-alpha: 0.86;
+    --my-lg-popover-alpha: 0.94;
+    --my-canvas-surface: #141822;
+    --my-canvas-sub: #10131b;
+  }
+  :is(html.light, [data-my-theme="light"]) {
+    --my-lg-tint-alpha: 0.92;
+    --my-lg-popover-alpha: 0.97;
+    --my-canvas-surface: #ffffff;
+    --my-canvas-sub: #f4f6fa;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -225,3 +225,165 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Fullscreen App Canvas & Header Scrims (ported from MingYue) ── */
+.my-canvas-page {
+  background: transparent;
+  --my-canvas-surface: rgba(16, 19, 28, 0.76);
+  --my-canvas-surface-hover: rgba(255, 255, 255, 0.06);
+  --my-canvas-sub: rgba(12, 15, 22, 0.62);
+  --my-canvas-row-hover: rgba(255, 255, 255, 0.05);
+  --my-canvas-border: rgba(255, 255, 255, 0.085);
+  --my-canvas-sticky-bg: rgba(16, 19, 28, 0.94);
+}
+:is(html.light, [data-my-theme="light"]) .my-canvas-page {
+  --my-canvas-surface: rgba(255, 255, 255, 0.8);
+  --my-canvas-surface-hover: rgba(255, 255, 255, 0.92);
+  --my-canvas-sub: rgba(248, 250, 253, 0.64);
+  --my-canvas-row-hover: rgba(15, 23, 42, 0.04);
+  --my-canvas-border: rgba(15, 23, 42, 0.08);
+  --my-canvas-sticky-bg: rgba(248, 250, 254, 0.95);
+}
+.my-canvas-page .my-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+:is(html.light, [data-my-theme="light"]) .my-canvas-page .my-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.my-window-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 15, 24, 0.34) 0%,
+    rgba(12, 15, 24, 0.12) 55%,
+    transparent 100%
+  );
+}
+:is(html.light, [data-my-theme="light"]) .my-window-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 250, 252, 0.42) 0%,
+    rgba(248, 250, 252, 0.14) 55%,
+    transparent 100%
+  );
+}
+
+.my-header-scrim {
+  background: linear-gradient(
+    to bottom,
+    var(--my-canvas-bg) 0%,
+    color-mix(in srgb, var(--my-canvas-bg) 78%, transparent) 52%,
+    transparent 100%
+  );
+}
+
+/* Floating sticky bar (mount outside scroll container for real Chromium backdrop blur) */
+.my-sticky-bar {
+  background: rgba(16, 18, 28, 0.82);
+  -webkit-backdrop-filter: blur(max(var(--my-lg-blur), 24px)) saturate(165%);
+  backdrop-filter: blur(max(var(--my-lg-blur), 24px)) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+:is(html.light, [data-my-theme="light"]) .my-sticky-bar {
+  background: rgba(248, 250, 252, 0.84);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* ── Dynamic Accent Helpers ── */
+.my-accent-active {
+  background-color: var(--my-accent-soft-bg);
+  border-color: var(--my-accent-soft-border);
+  color: var(--my-accent-soft-text);
+  box-shadow: 0 0 0 1px var(--my-accent-soft-border);
+}
+.my-accent-text {
+  color: var(--my-accent-soft-text);
+}
+.my-accent-dot {
+  background-color: var(--my-accent-dot);
+  box-shadow: 0 0 8px var(--my-accent-shadow);
+}
+
+/* ── Squircle Brand Icon Tile Surfaces (ported from MingYue .app-icon-lib-*) ── */
+.my-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22.5%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+:is(html.light, [data-my-theme="light"]) .my-icon-tile:not([data-surface]) {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(15, 23, 42, 0.07);
+  color: #0f172a;
+}
+.my-icon-tile[data-surface="white"] {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+}
+.my-icon-tile[data-surface="silver"] {
+  background: linear-gradient(180deg, #e8eaef 0%, #cfd4dc 100%);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #1e293b;
+}
+.my-icon-tile[data-surface="blue"] {
+  background: linear-gradient(180deg, #5da8f6 0%, #3b7ddd 100%);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.my-icon-tile[data-surface="navy"] {
+  background: linear-gradient(180deg, #243b6b 0%, #132142 100%);
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.my-icon-tile[data-surface="cyan"] {
+  background: linear-gradient(180deg, #52b7c9 0%, #2b7b8f 100%);
+  box-shadow: 0 8px 20px -6px rgba(14, 116, 144, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.my-icon-tile[data-surface="violet"] {
+  background: linear-gradient(180deg, #8b7ad6 0%, #5c4b9e 100%);
+  box-shadow: 0 8px 20px -6px rgba(91, 33, 182, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.my-icon-tile[data-surface="emerald"] {
+  background: linear-gradient(180deg, #62b886 0%, #3a8a5e 100%);
+  box-shadow: 0 8px 20px -6px rgba(21, 128, 61, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.my-icon-tile[data-surface="amber"] {
+  background: linear-gradient(180deg, #e59c4d 0%, #c8742b 100%);
+  box-shadow: 0 8px 20px -6px rgba(180, 83, 9, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.my-icon-tile[data-surface="rose"] {
+  background: linear-gradient(180deg, #d97a8b 0%, #ad4d61 100%);
+  box-shadow: 0 8px 20px -6px rgba(159, 18, 57, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.my-icon-tile[data-surface="slate"] {
+  background: linear-gradient(180deg, #4b5260 0%, #2b303a 100%);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.my-icon-tile[data-surface="obsidian"] {
+  background: linear-gradient(180deg, #1d2026 0%, #090b0f 100%);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ── Backgroundless Titlebar Icon Accents (dark & light readable) ── */
+.my-bare-icon[data-tone="sky"] { color: #38bdf8; }
+.my-bare-icon[data-tone="indigo"] { color: #818cf8; }
+.my-bare-icon[data-tone="cyan"] { color: #22d3ee; }
+.my-bare-icon[data-tone="teal"] { color: #2dd4bf; }
+.my-bare-icon[data-tone="violet"] { color: #a78bfa; }
+.my-bare-icon[data-tone="emerald"] { color: #34d399; }
+.my-bare-icon[data-tone="amber"] { color: #fbbf24; }
+.my-bare-icon[data-tone="rose"] { color: #fb7185; }
+.my-bare-icon[data-tone="slate"] { color: #d4d4d8; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="sky"] { color: #0284c7; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="indigo"] { color: #4f46e5; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="cyan"] { color: #0891b2; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="teal"] { color: #0d9488; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="violet"] { color: #7c3aed; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="emerald"] { color: #059669; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="amber"] { color: #d97706; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="rose"] { color: #e11d48; }
+:is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="slate"] { color: #334155; }

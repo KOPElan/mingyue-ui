@@ -8,7 +8,7 @@ Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
 
 | Package | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.1.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/core`](packages/core) | **v0.2.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
 | [`@mingyue-ui/vue`](packages/vue) | Planned (Phase 2) | Vue 3 thin wrapper components, `v-liquid-glass` directive, and `<Teleport>` overlays |
 | [`@mingyue-ui/ai`](packages/ai) | Planned (Phase 3) | AI-friendly `llms.txt`, `manifest.json`, `SKILL.md` rules, and static checker CLI |
 | [`@mingyue-ui/react`](packages/react) | Planned (Phase 4) | React 18/19 thin wrapper components, `useLiquidGlass` hook, and `createPortal` overlays |

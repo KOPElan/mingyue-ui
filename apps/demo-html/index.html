@@ -162,6 +162,62 @@
     .demo-popover-panel[hidden] { display: none; }
     .my-modal-backdrop[hidden] { display: none; }
     .demo-slider { width: 100%; cursor: pointer; }
+    .demo-app-win {
+      position: relative;
+      width: min(860px, 100%);
+      height: min(520px, calc(100vh - 3rem));
+      border-radius: 1.25rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-app-win-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .demo-app-win-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+    }
+    .demo-app-win-split {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+      margin: 0 0.75rem 0.75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--my-canvas-border);
+      background: var(--my-canvas-surface);
+    }
+    .demo-app-win-rail {
+      width: 176px;
+      flex-shrink: 0;
+      padding: 0.625rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    @media (max-width: 640px) {
+      .demo-app-win-rail { display: none; }
+    }
+    .demo-tile-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+    }
+    .demo-tile-box {
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body class="my-root">
@@ -179,7 +235,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </span>
         <span>@mingyue-ui/core</span>
-        <span class="my-badge" data-tone="accent">Pure HTML · v0.1</span>
+        <span class="my-badge" data-tone="accent">Pure HTML · v0.2</span>
       </div>
 
       <div class="demo-row">
@@ -307,9 +363,10 @@
         <div class="demo-section-title" style="margin-bottom: 0;">表单控件、浮层与弹窗</div>
         <div class="demo-grid-2">
           <div class="my-subpanel" style="padding: 0.875rem;">
-            <div class="demo-label"><span>文本输入与下拉</span></div>
+            <div class="demo-label"><span>文本输入、下拉与校验态</span></div>
             <div class="demo-stack" style="gap: 0.5rem;">
               <input type="text" class="my-input" placeholder="输入项目名称或路径…" />
+              <input type="text" class="my-input" data-invalid="true" value="/invalid/path" aria-invalid="true" />
               <select class="my-select">
                 <option>Approval（审批模式）</option>
                 <option>Unattended（无人值守）</option>
@@ -318,8 +375,9 @@
           </div>
 
           <div class="my-subpanel" style="padding: 0.875rem;">
-            <div class="demo-label"><span>复选框与开关</span></div>
+            <div class="demo-label"><span>多行文本、复选框与开关</span></div>
             <div class="demo-stack" style="gap: 0.625rem;">
+              <textarea class="my-textarea" style="min-height: 3.75rem;" placeholder="输入任务描述或备注…"></textarea>
               <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8125rem;cursor:pointer;">
                 <input type="checkbox" class="my-checkbox" checked />
                 <span>启用 Chromium SVG 折射</span>
@@ -335,6 +393,7 @@
 
         <div class="demo-row">
           <button id="btn-open-modal" type="button" class="my-btn" data-variant="primary">打开无嵌套模糊弹窗</button>
+          <button id="btn-open-win" type="button" class="my-btn" data-variant="soft">打开悬浮应用窗</button>
           <div class="demo-popover-anchor">
             <button id="btn-popover" type="button" class="my-btn" data-variant="secondary">切换 Popover</button>
             <div id="demo-popover" class="my-popover demo-popover-panel" hidden>
@@ -344,6 +403,25 @@
               </div>
             </div>
           </div>
+          <div class="demo-popover-anchor">
+            <button id="btn-menu" type="button" class="my-btn" data-variant="secondary">操作菜单</button>
+            <div id="demo-menu" class="my-popover demo-popover-panel my-menu" hidden>
+              <div class="my-menu-label">任务操作</div>
+              <button type="button" class="my-menu-item" data-menu-action="查看改动">
+                <span class="my-menu-item-main">查看改动</span>
+                <span class="my-kbd">D</span>
+              </button>
+              <button type="button" class="my-menu-item" data-menu-action="打开目录">
+                <span class="my-menu-item-main">打开目录</span>
+                <span class="my-kbd">O</span>
+              </button>
+              <div class="my-menu-divider"></div>
+              <button type="button" class="my-menu-item" data-tone="danger" data-menu-action="删除任务">
+                <span class="my-menu-item-main">删除任务</span>
+                <span class="my-kbd">⌫</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <pre class="keep-light-text demo-code">&lt;link rel="stylesheet" href="@mingyue-ui/core/css" /&gt;
@@ -351,6 +429,76 @@
 &lt;script&gt;
   MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 &lt;/script&gt;</pre>
+      </section>
+
+      <!-- MingYue Real-World Primitives -->
+      <section class="my-panel demo-section demo-stack">
+        <div class="demo-section-title" style="margin-bottom: 0;">
+          <span>MingYue 实战原语：提示、进度、图标与排版</span>
+          <span class="my-spinner" data-size="sm" aria-label="加载中"></span>
+        </div>
+
+        <div class="demo-grid-2">
+          <div class="my-alert" data-tone="info"><span>信息：检测到 1 个可用更新。</span></div>
+          <div class="my-alert" data-tone="success"><span>成功：容器已启动并挂载数据目录。</span></div>
+          <div class="my-alert" data-tone="warning"><span>警告：任务 #12 正在等待人工审批。</span></div>
+          <div class="my-alert" data-tone="danger"><span>错误：连接 Docker Engine 超时。</span></div>
+        </div>
+
+        <div class="demo-grid-2">
+          <div class="my-subpanel demo-stack" style="padding: 0.875rem; gap: 0.625rem;">
+            <div class="demo-label"><span>CPU 负载</span><span style="font-family:var(--my-font-mono)">32%</span></div>
+            <div class="my-progress"><div class="my-progress-bar" style="width: 32%;"></div></div>
+            <div class="demo-label"><span>内存占用</span><span style="font-family:var(--my-font-mono)">64%</span></div>
+            <div class="my-progress"><div class="my-progress-bar" data-tone="success" style="width: 64%;"></div></div>
+            <div class="demo-label"><span>磁盘水位</span><span style="font-family:var(--my-font-mono)">86%</span></div>
+            <div class="my-progress"><div class="my-progress-bar" data-tone="warning" style="width: 86%;"></div></div>
+          </div>
+
+          <div class="my-subpanel demo-stack" style="padding: 0.875rem; gap: 0.625rem;">
+            <div class="demo-label"><span>骨架屏 &amp; 状态徽章</span></div>
+            <div class="my-skeleton" style="height: 0.875rem; width: 72%;"></div>
+            <div class="my-skeleton" style="height: 0.875rem; width: 100%;"></div>
+            <div class="my-skeleton" style="height: 0.875rem; width: 54%;"></div>
+            <div class="demo-row" style="padding-top: 0.25rem;">
+              <span class="my-badge" data-tone="info">Info</span>
+              <span class="my-badge" data-tone="accent">Accent</span>
+              <span class="my-badge" data-tone="success">Ready</span>
+              <span class="my-badge" data-tone="warning">Approval</span>
+              <span class="my-badge" data-tone="danger">Stopped</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="demo-label"><span>Squircle 品牌图标底色（.my-icon-tile）</span></div>
+          <div class="demo-tile-strip">
+            <span class="my-icon-tile demo-tile-box">Def</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="white">Wht</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="silver">Slv</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="blue">Blu</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="navy">Nvy</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="cyan">Cyn</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="violet">Vlt</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="emerald">Emr</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="amber">Amb</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="rose">Rse</span>
+            <span class="my-icon-tile demo-tile-box" data-surface="obsidian">Obs</span>
+          </div>
+        </div>
+
+        <div class="my-subpanel my-prose" style="padding: 1rem;">
+          <h3>Markdown 排版预览（.my-prose）</h3>
+          <p>支持内联代码 <code>@mingyue-ui/core</code>、引用块与简洁数据表，深浅双主题自动适配。</p>
+          <blockquote>核心材质保持零嵌套模糊：浮动层用 <code>.my-glass</code>，画布内胶囊用 <code>.my-capsule</code>。</blockquote>
+          <table>
+            <thead><tr><th>原语</th><th>模糊层</th><th>适用场景</th></tr></thead>
+            <tbody>
+              <tr><td><code>.my-glass</code></td><td>真实 SVG 折射</td><td>顶栏、Dock、弹窗</td></tr>
+              <tr><td><code>.my-capsule</code></td><td>零模糊晶体</td><td>滚动容器与画布内工具栏</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>
@@ -406,6 +554,80 @@
       <div class="demo-row" style="justify-content:flex-end;">
         <button type="button" class="my-btn" data-variant="secondary" data-size="sm" data-close-modal>取消</button>
         <button type="button" class="my-btn" data-variant="primary" data-size="sm" data-close-modal>确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 3: Frosted App Window Shell Modal (sibling .my-window-glass-bg avoids nested blur) -->
+  <div id="demo-win" class="my-modal-backdrop" hidden>
+    <div class="my-window-shell demo-app-win" role="dialog" aria-modal="true" aria-label="文件管理器示例窗口">
+      <div class="my-window-glass-bg" aria-hidden="true"></div>
+      <div class="demo-app-win-body">
+        <div class="demo-app-win-header">
+          <div class="my-glass my-pill" data-my-glass style="height:34px;padding:0 0.875rem;display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8125rem;font-weight:600;">
+            <span class="my-bare-icon" data-tone="amber" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            </span>
+            <span>文件管理器</span>
+          </div>
+          <label class="my-search my-glass" data-my-glass style="height:34px;min-width:160px;max-width:260px;flex:1;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="筛选当前目录…" />
+          </label>
+          <div class="my-glass my-pill" data-my-glass style="height:34px;padding:0 4px;display:inline-flex;align-items:center;gap:2px;">
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="刷新" aria-label="刷新">↻</button>
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" data-close-win title="关闭" aria-label="关闭">✕</button>
+          </div>
+        </div>
+        <div class="demo-app-win-split">
+          <nav class="my-sidebar-rail demo-app-win-rail" data-win-nav>
+            <button type="button" class="my-nav-item" data-active="true">主目录</button>
+            <button type="button" class="my-nav-item">Anydrop 文件库</button>
+            <button type="button" class="my-nav-item">应用数据</button>
+            <button type="button" class="my-nav-item">挂载点 (/mnt)</button>
+          </nav>
+          <div style="flex:1;min-width:0;overflow:auto;padding:0.75rem;">
+            <div class="my-table-wrap">
+              <table class="my-table">
+                <thead>
+                  <tr>
+                    <th style="width:2.25rem;"></th>
+                    <th>名称</th>
+                    <th>大小</th>
+                    <th>权限</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-win-row>
+                    <td><input type="checkbox" class="my-checkbox" /></td>
+                    <td><strong>mingyue-store/</strong></td>
+                    <td style="color:var(--my-fg-muted);">—</td>
+                    <td style="font-family:var(--my-font-mono);font-size:0.75rem;">0755</td>
+                    <td><span class="my-badge" data-tone="success">已同步</span></td>
+                  </tr>
+                  <tr data-win-row data-selected="true">
+                    <td><input type="checkbox" class="my-checkbox" checked /></td>
+                    <td><strong>compose.yml</strong></td>
+                    <td style="color:var(--my-fg-muted);">2.4 KB</td>
+                    <td style="font-family:var(--my-font-mono);font-size:0.75rem;">0644</td>
+                    <td><span class="my-badge" data-tone="accent">已选中</span></td>
+                  </tr>
+                  <tr data-win-row>
+                    <td><input type="checkbox" class="my-checkbox" /></td>
+                    <td><strong>mingyue-linux-amd64</strong></td>
+                    <td style="color:var(--my-fg-muted);">25.4 MB</td>
+                    <td style="font-family:var(--my-font-mono);font-size:0.75rem;">0755</td>
+                    <td><span class="my-badge" data-tone="info">可执行</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="my-empty" style="padding:1.25rem 1rem 0.5rem;">
+              <span>同级 <code>.my-window-glass-bg</code> 提供窗口毛玻璃底，标题栏三枚 <code>.my-glass</code> 胶囊保持完整独立折射。</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -553,30 +775,73 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         modal.hidden = true;
+        winModal.hidden = true;
         popover.hidden = true;
+        menu.hidden = true;
       }
     });
 
-    // Popover
+    // App Window Shell Modal
+    const winModal = document.getElementById('demo-win');
+    document.getElementById('btn-open-win').addEventListener('click', () => {
+      winModal.hidden = false;
+      ui.refreshAllLiquidGlass();
+    });
+    winModal.addEventListener('click', (e) => {
+      if (e.target === winModal || e.target.closest('[data-close-win]')) {
+        winModal.hidden = true;
+      }
+    });
+    winModal.querySelectorAll('[data-win-nav] .my-nav-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        item.parentElement.querySelectorAll('.my-nav-item').forEach((s) => (s.dataset.active = 'false'));
+        item.dataset.active = 'true';
+      });
+    });
+    winModal.querySelectorAll('[data-win-row] .my-checkbox').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        cb.closest('tr').dataset.selected = String(cb.checked);
+      });
+    });
+
+    // Popover & Dropdown Menu
     const popover = document.getElementById('demo-popover');
+    const menu = document.getElementById('demo-menu');
     document.getElementById('btn-popover').addEventListener('click', (e) => {
       e.stopPropagation();
+      menu.hidden = true;
       popover.hidden = !popover.hidden;
+    });
+    document.getElementById('btn-menu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      popover.hidden = true;
+      menu.hidden = !menu.hidden;
+    });
+    menu.querySelectorAll('[data-menu-action]').forEach((item) => {
+      item.addEventListener('click', () => {
+        const label = item.dataset.menuAction;
+        menu.hidden = true;
+        showToast(`已触发菜单操作：${label}`, item.dataset.tone === 'danger' ? 'danger' : 'info');
+      });
     });
     document.addEventListener('click', (e) => {
       if (!popover.hidden && !popover.contains(e.target)) popover.hidden = true;
+      if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true;
     });
 
     // Toast
     const toastStack = document.getElementById('toast-stack');
-    document.getElementById('btn-toast').addEventListener('click', () => {
+    function showToast(text, tone = 'success') {
       const t = document.createElement('div');
       t.className = 'my-glass my-glass-popover my-toast';
-      t.dataset.tone = 'success';
-      t.textContent = `已应用 ${currentMode === 'light' ? '浅色' : '深色'}主题 · ${currentAccent}`;
+      t.dataset.tone = tone;
+      t.textContent = text;
       toastStack.appendChild(t);
       ui.refreshAllLiquidGlass();
       setTimeout(() => t.remove(), 2600);
+    }
+    document.getElementById('btn-toast').addEventListener('click', () => {
+      showToast(`已应用 ${currentMode === 'light' ? '浅色' : '深色'}主题 · ${currentAccent}`, 'success');
     });
 
     // Initial render
