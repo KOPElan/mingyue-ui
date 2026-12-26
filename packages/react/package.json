@@ -1,0 +1,8 @@
+{
+  "name": "@mingyue-ui/react",
+  "version": "0.0.1-alpha.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "React 18/19 thin wrapper components & useLiquidGlass hook for @mingyue-ui/core (planned Phase 4)."
+}

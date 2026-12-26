@@ -1,0 +1,192 @@
+/*
+ * @mingyue-ui/core — Design Tokens (Dark default & Light theme)
+ * Zero Tailwind dependency. Use html.light or [data-my-theme="light"] to activate light mode.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Liquid Glass Optical Tokens (Dark Default) ── */
+  --my-lg-tint-rgb: 20, 24, 34;
+  --my-lg-tint-alpha: 0.16;
+  --my-lg-popover-alpha: 0.5;
+  --my-lg-blur: 4px;
+  --my-lg-bright: 1.04;
+  --my-lg-rim-hi: rgba(255, 255, 255, 0.44);
+  --my-lg-rim-mid: rgba(255, 255, 255, 0.14);
+  --my-lg-rim-lo: rgba(255, 255, 255, 0.06);
+  --my-lg-rim-dark: rgba(0, 0, 0, 0.24);
+  --my-lg-rim-outer: rgba(255, 255, 255, 0.13);
+  --my-lg-sheen: rgba(255, 255, 255, 0.16);
+  --my-lg-glare-top: rgba(255, 255, 255, 0.11);
+  --my-lg-glare-bot: rgba(255, 255, 255, 0.03);
+  --my-lg-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.14);
+  --my-window-blur: 36px;
+
+  /* ── Calm App Canvas & Ink Tokens (Dark Default) ── */
+  --my-bg: #08090e;
+  --my-fg: #f4f4f5;
+  --my-fg-muted: #a1a1aa;
+  --my-fg-subtle: #71717a;
+
+  --my-canvas-bg: #10131b;
+  --my-canvas-surface: rgba(16, 19, 28, 0.78);
+  --my-canvas-surface-hover: rgba(29, 34, 48, 0.84);
+  --my-canvas-sub: rgba(12, 15, 22, 0.62);
+  --my-canvas-row-hover: rgba(255, 255, 255, 0.045);
+  --my-canvas-nav-active-bg: rgba(255, 255, 255, 0.1);
+  --my-canvas-nav-active-text: #ffffff;
+  --my-canvas-border: rgba(255, 255, 255, 0.085);
+  --my-canvas-sticky-bg: rgba(14, 17, 26, 0.9);
+  --my-canvas-shadow: 0 32px 84px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* ── System Accent Tokens (Blue Default) ── */
+  --my-accent-top: #3b82f6;
+  --my-accent-bottom: #2563eb;
+  --my-accent-hover-top: #5091f8;
+  --my-accent-hover-bottom: #2f6ef0;
+  --my-accent-ring: rgba(59, 130, 246, 0.26);
+  --my-accent-shadow: rgba(37, 99, 235, 0.28);
+  --my-accent-soft-bg: rgba(59, 130, 246, 0.15);
+  --my-accent-soft-bg-hover: rgba(59, 130, 246, 0.24);
+  --my-accent-soft-border: rgba(96, 165, 250, 0.3);
+  --my-accent-soft-text: #93c5fd;
+  --my-accent-dot: #60a5fa;
+
+  /* ── Control & Form Tokens (Dark Default) ── */
+  --my-ctrl-bg: rgba(255, 255, 255, 0.075);
+  --my-ctrl-bg-hover: rgba(255, 255, 255, 0.13);
+  --my-ctrl-border: rgba(255, 255, 255, 0.09);
+  --my-ctrl-border-hover: rgba(255, 255, 255, 0.16);
+  --my-ctrl-text: #e4e4e7;
+  --my-ctrl-text-hover: #ffffff;
+
+  --my-input-bg: rgba(255, 255, 255, 0.055);
+  --my-input-border: rgba(255, 255, 255, 0.1);
+  --my-input-placeholder: #71717a;
+
+  /* ── Semantic Status Tokens ── */
+  --my-success-bg: rgba(16, 185, 129, 0.15);
+  --my-success-border: rgba(52, 211, 153, 0.3);
+  --my-success-text: #6ee7b7;
+  --my-warning-bg: rgba(245, 158, 11, 0.16);
+  --my-warning-border: rgba(251, 191, 36, 0.32);
+  --my-warning-text: #fcd34d;
+  --my-danger-bg: rgba(244, 63, 94, 0.14);
+  --my-danger-border: rgba(244, 63, 94, 0.28);
+  --my-danger-text: #fda4af;
+
+  /* ── Typography & Radii ── */
+  --my-font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --my-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --my-radius-sm: 0.5rem;
+  --my-radius-md: 0.75rem;
+  --my-radius-lg: 1rem;
+  --my-radius-xl: 1.25rem;
+  --my-radius-pill: 9999px;
+}
+
+:is(html.light, [data-my-theme="light"]) {
+  color-scheme: light;
+
+  /* ── Liquid Glass Optical Tokens (Light Theme) ── */
+  --my-lg-tint-rgb: 255, 255, 255;
+  --my-lg-bright: 1.02;
+  --my-lg-rim-hi: rgba(255, 255, 255, 0.88);
+  --my-lg-rim-mid: rgba(255, 255, 255, 0.44);
+  --my-lg-rim-lo: rgba(15, 23, 42, 0.07);
+  --my-lg-rim-dark: rgba(15, 23, 42, 0.05);
+  --my-lg-rim-outer: rgba(15, 23, 42, 0.1);
+  --my-lg-sheen: rgba(255, 255, 255, 0.44);
+  --my-lg-glare-top: rgba(255, 255, 255, 0.34);
+  --my-lg-glare-bot: rgba(255, 255, 255, 0.08);
+  --my-lg-shadow: 0 10px 24px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
+
+  /* ── Calm App Canvas & Ink Tokens (Light Theme) ── */
+  --my-bg: #eef3f9;
+  --my-fg: #0f172a;
+  --my-fg-muted: #475569;
+  --my-fg-subtle: #64748b;
+
+  --my-canvas-bg: #f8fafc;
+  --my-canvas-surface: rgba(255, 255, 255, 0.82);
+  --my-canvas-surface-hover: rgba(255, 255, 255, 0.94);
+  --my-canvas-sub: rgba(248, 250, 253, 0.68);
+  --my-canvas-row-hover: rgba(15, 23, 42, 0.04);
+  --my-canvas-nav-active-bg: rgba(15, 23, 42, 0.08);
+  --my-canvas-nav-active-text: #0f172a;
+  --my-canvas-border: rgba(15, 23, 42, 0.085);
+  --my-canvas-sticky-bg: rgba(248, 250, 254, 0.94);
+  --my-canvas-shadow: 0 26px 70px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08);
+
+  /* ── System Accent Tokens (Light Default Blue) ── */
+  --my-accent-top: #2563eb;
+  --my-accent-bottom: #1d4ed8;
+  --my-accent-hover-top: #3b82f6;
+  --my-accent-hover-bottom: #2563eb;
+  --my-accent-ring: rgba(37, 99, 235, 0.22);
+  --my-accent-shadow: rgba(37, 99, 235, 0.24);
+  --my-accent-soft-bg: rgba(37, 99, 235, 0.1);
+  --my-accent-soft-bg-hover: rgba(37, 99, 235, 0.17);
+  --my-accent-soft-border: rgba(37, 99, 235, 0.22);
+  --my-accent-soft-text: #1d4ed8;
+  --my-accent-dot: #2563eb;
+
+  /* ── Control & Form Tokens (Light Theme) ── */
+  --my-ctrl-bg: rgba(15, 23, 42, 0.055);
+  --my-ctrl-bg-hover: rgba(15, 23, 42, 0.1);
+  --my-ctrl-border: rgba(15, 23, 42, 0.09);
+  --my-ctrl-border-hover: rgba(15, 23, 42, 0.16);
+  --my-ctrl-text: #334155;
+  --my-ctrl-text-hover: #0f172a;
+
+  --my-input-bg: rgba(255, 255, 255, 0.7);
+  --my-input-border: rgba(15, 23, 42, 0.12);
+  --my-input-placeholder: #94a3b8;
+
+  /* ── Semantic Status Tokens (Light Theme) ── */
+  --my-success-bg: rgba(5, 150, 105, 0.11);
+  --my-success-border: rgba(5, 150, 105, 0.24);
+  --my-success-text: #047857;
+  --my-warning-bg: rgba(217, 119, 6, 0.11);
+  --my-warning-border: rgba(217, 119, 6, 0.24);
+  --my-warning-text: #b45309;
+  --my-danger-bg: rgba(225, 29, 72, 0.09);
+  --my-danger-border: rgba(225, 29, 72, 0.22);
+  --my-danger-text: #e11d48;
+}
+
+.my-root {
+  font-family: var(--my-font-sans);
+  background-color: var(--my-bg);
+  color: var(--my-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+.my-root input[type="range"] {
+  accent-color: var(--my-accent-top);
+}
+
+/* Sleek thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+:is(html.light, [data-my-theme="light"]) ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+}
+:is(html.light, [data-my-theme="light"]) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}

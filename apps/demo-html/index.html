@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark" data-my-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MingYue UI — Zero-Framework Liquid Glass Demo</title>
+  <link rel="stylesheet" href="../../packages/core/dist/mingyue-ui.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient wallpaper + subtle refraction test shapes so edge bending is clearly visible */
+    .demo-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      transition: background 0.35s ease;
+    }
+    .demo-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(18px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .demo-orb-1 {
+      width: 340px; height: 340px; top: 6%; left: 10%;
+      background: radial-gradient(circle, #38bdf8 0%, #6366f1 65%, transparent 100%);
+    }
+    .demo-orb-2 {
+      width: 380px; height: 380px; bottom: 8%; right: 8%;
+      background: radial-gradient(circle, #ec4899 0%, #8b5cf6 65%, transparent 100%);
+    }
+    .demo-orb-3 {
+      width: 260px; height: 260px; top: 42%; right: 24%;
+      background: radial-gradient(circle, #10b981 0%, #06b6d4 65%, transparent 100%);
+    }
+    html.light .demo-orb { opacity: 0.42; }
+
+    /* Page layout (pure CSS, zero Tailwind) */
+    .demo-header {
+      position: sticky;
+      top: 1rem;
+      z-index: 40;
+      max-width: 1120px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+    }
+    .demo-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0.625rem 0.5rem 1rem;
+    }
+    .demo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+    }
+    .demo-brand-icon {
+      width: 1.875rem;
+      height: 1.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(145deg, var(--my-accent-top), var(--my-accent-bottom));
+      box-shadow: 0 4px 12px var(--my-accent-shadow);
+    }
+
+    .demo-main {
+      max-width: 1120px;
+      margin: 1.5rem auto 7.5rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    @media (min-width: 900px) {
+      .demo-main {
+        grid-template-columns: 330px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .demo-section { padding: 1.25rem; }
+    .demo-section-title {
+      margin: 0 0 0.875rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .demo-label {
+      font-size: 0.75rem;
+      color: var(--my-fg-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    .demo-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .demo-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .demo-swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .demo-swatch {
+      width: 1.625rem;
+      height: 1.625rem;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .demo-swatch:hover { transform: scale(1.1); }
+    .demo-swatch[data-active="true"] {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--my-accent-top);
+    }
+    .demo-code {
+      padding: 0.875rem 1rem;
+      border-radius: var(--my-radius-md);
+      font-family: var(--my-font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .demo-dock-wrap {
+      position: fixed;
+      bottom: 1.125rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: calc(100vw - 1.5rem);
+    }
+    .demo-modal {
+      width: min(460px, 100%);
+      padding: 1.5rem;
+      border-radius: var(--my-radius-xl);
+    }
+    .demo-popover-anchor { position: relative; display: inline-flex; }
+    .demo-popover-panel {
+      position: absolute;
+      bottom: calc(100% + 0.625rem);
+      left: 0;
+      min-width: 240px;
+      padding: 0.875rem;
+      z-index: 60;
+    }
+    .demo-popover-panel[hidden] { display: none; }
+    .my-modal-backdrop[hidden] { display: none; }
+    .demo-slider { width: 100%; cursor: pointer; }
+  </style>
+</head>
+<body class="my-root">
+  <!-- Ambient Background + Refraction Shapes -->
+  <div id="demo-bg" class="demo-bg"></div>
+  <div class="demo-orb demo-orb-1"></div>
+  <div class="demo-orb demo-orb-2"></div>
+  <div class="demo-orb demo-orb-3"></div>
+
+  <!-- Layer 1: Floating Liquid Glass Header Bar -->
+  <header class="demo-header">
+    <div class="my-glass my-pill demo-header-inner" data-my-glass>
+      <div class="demo-brand">
+        <span class="demo-brand-icon my-squircle" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span>@mingyue-ui/core</span>
+        <span class="my-badge" data-tone="accent">Pure HTML · v0.1</span>
+      </div>
+
+      <div class="demo-row">
+        <label class="my-search" style="min-width: 190px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="搜索组件或原语…" />
+          <span class="my-kbd">⌘K</span>
+        </label>
+        <button id="theme-toggle" type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="切换明暗主题" aria-label="切换明暗主题">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button id="btn-toast" type="button" class="my-btn" data-variant="primary" data-size="sm">
+          发送通知
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <!-- Left Column: Live Theme & Optical Controls -->
+    <aside class="my-panel demo-section demo-stack">
+      <div class="demo-section-title" style="margin-bottom: 0;">
+        <span>实时光学与主题调参</span>
+        <span id="support-badge" class="my-badge">检测中</span>
+      </div>
+
+      <div>
+        <div class="demo-label"><span>明暗模式</span></div>
+        <div class="my-segmented" role="tablist">
+          <button type="button" class="my-tab" data-theme-btn="dark" data-active="true">深色</button>
+          <button type="button" class="my-tab" data-theme-btn="light">浅色</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="demo-label"><span>主题色（8 套）</span><span id="accent-label" style="font-family:var(--my-font-mono)">blue</span></div>
+        <div id="accent-swatches" class="demo-swatches"></div>
+      </div>
+
+      <div>
+        <div class="demo-label"><span>壁纸预设（5 套）</span></div>
+        <div id="wallpaper-chips" class="demo-row"></div>
+      </div>
+
+      <div class="demo-stack" style="gap: 0.75rem;">
+        <div>
+          <div class="demo-label"><span>模糊度 (Blur)</span><span id="val-blur" style="font-family:var(--my-font-mono)">4px</span></div>
+          <input id="sl-blur" class="demo-slider" type="range" min="0" max="24" value="4" />
+        </div>
+        <div>
+          <div class="demo-label"><span>不透明度 (Opacity)</span><span id="val-opacity" style="font-family:var(--my-font-mono)">16%</span></div>
+          <input id="sl-opacity" class="demo-slider" type="range" min="0" max="60" value="16" />
+        </div>
+        <div>
+          <div class="demo-label"><span>透镜折射 (Refraction)</span><span id="val-refraction" style="font-family:var(--my-font-mono)">22px</span></div>
+          <input id="sl-refraction" class="demo-slider" type="range" min="0" max="44" value="22" />
+        </div>
+        <div>
+          <div class="demo-label"><span>色散强度 (Chroma)</span><span id="val-chroma" style="font-family:var(--my-font-mono)">30%</span></div>
+          <input id="sl-chroma" class="demo-slider" type="range" min="0" max="100" value="30" />
+        </div>
+      </div>
+
+      <button id="btn-reset" type="button" class="my-btn" data-variant="secondary" data-size="sm">恢复默认光学参数</button>
+    </aside>
+
+    <!-- Right Column: 4-Layer Surface & Control Showcase -->
+    <div class="demo-stack">
+      <section class="my-panel demo-section demo-stack">
+        <div class="demo-section-title" style="margin-bottom: 0;">
+          <span>按钮变体与胶囊工具栏</span>
+          <!-- Layer 2: In-Canvas Liquid Crystal Capsule (zero backdrop-filter) -->
+          <div class="my-capsule" style="height: 34px; padding: 0 4px;">
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="摘要">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7M14 9h7M14 15h7M14 20h7"/></svg>
+            </button>
+            <span class="my-divider"></span>
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="改动">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 10h6M12 13V7M9 17h6"/></svg>
+            </button>
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="目录">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+            <button type="button" class="my-btn" data-variant="ghost" data-size="icon-sm" title="完成">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-row">
+          <button type="button" class="my-btn" data-variant="primary">Primary</button>
+          <button type="button" class="my-btn" data-variant="secondary">Secondary</button>
+          <button type="button" class="my-btn" data-variant="soft">Soft Accent</button>
+          <button type="button" class="my-btn" data-variant="ghost">Ghost</button>
+          <button type="button" class="my-btn" data-variant="danger">Danger</button>
+          <button type="button" class="my-btn" data-variant="danger-solid">Danger Solid</button>
+        </div>
+
+        <div class="demo-row">
+          <button type="button" class="my-btn" data-variant="primary" data-size="xs">XS</button>
+          <button type="button" class="my-btn" data-variant="primary" data-size="sm">SM</button>
+          <button type="button" class="my-btn" data-variant="primary">MD</button>
+          <button type="button" class="my-btn" data-variant="primary" data-size="lg">LG</button>
+          <button type="button" class="my-btn" data-variant="secondary" data-size="icon" title="图标按钮">+</button>
+          <span class="my-badge" data-tone="success">运行中</span>
+          <span class="my-badge" data-tone="warning">待审批</span>
+          <span class="my-badge" data-tone="danger">已停止</span>
+        </div>
+
+        <div class="demo-row" style="justify-content: space-between;">
+          <div class="my-segmented" data-demo-tabs>
+            <button type="button" class="my-tab" data-active="true">概览</button>
+            <button type="button" class="my-tab">全部任务</button>
+            <button type="button" class="my-tab">设置</button>
+          </div>
+          <div class="demo-row" data-demo-chips>
+            <button type="button" class="my-chip" data-active="true">全部</button>
+            <button type="button" class="my-chip">核心应用</button>
+            <button type="button" class="my-chip">AI 工具</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="my-panel demo-section demo-stack">
+        <div class="demo-section-title" style="margin-bottom: 0;">表单控件、浮层与弹窗</div>
+        <div class="demo-grid-2">
+          <div class="my-subpanel" style="padding: 0.875rem;">
+            <div class="demo-label"><span>文本输入与下拉</span></div>
+            <div class="demo-stack" style="gap: 0.5rem;">
+              <input type="text" class="my-input" placeholder="输入项目名称或路径…" />
+              <select class="my-select">
+                <option>Approval（审批模式）</option>
+                <option>Unattended（无人值守）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="my-subpanel" style="padding: 0.875rem;">
+            <div class="demo-label"><span>复选框与开关</span></div>
+            <div class="demo-stack" style="gap: 0.625rem;">
+              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8125rem;cursor:pointer;">
+                <input type="checkbox" class="my-checkbox" checked />
+                <span>启用 Chromium SVG 折射</span>
+              </label>
+              <label class="my-switch">
+                <input type="checkbox" checked />
+                <span class="my-switch-track"></span>
+                <span style="font-size:0.8125rem;">全屏自动隐藏 Dock</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-row">
+          <button id="btn-open-modal" type="button" class="my-btn" data-variant="primary">打开无嵌套模糊弹窗</button>
+          <div class="demo-popover-anchor">
+            <button id="btn-popover" type="button" class="my-btn" data-variant="secondary">切换 Popover</button>
+            <div id="demo-popover" class="my-popover demo-popover-panel" hidden>
+              <div style="font-weight:600;font-size:0.8125rem;margin-bottom:0.25rem;">独立浮层</div>
+              <div style="font-size:0.75rem;color:var(--my-fg-muted);line-height:1.5;">
+                直接挂载在外层容器，避免被祖先 <code>overflow</code> 或 <code>backdrop-filter</code> 截断模糊效果。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <pre class="keep-light-text demo-code">&lt;link rel="stylesheet" href="@mingyue-ui/core/css" /&gt;
+&lt;script src="@mingyue-ui/core/global"&gt;&lt;/script&gt;
+&lt;script&gt;
+  MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
+&lt;/script&gt;</pre>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Liquid Glass Spring Dock -->
+  <div class="demo-dock-wrap">
+    <nav class="my-glass my-pill my-dock" data-my-glass aria-label="Dock">
+      <button type="button" class="my-dock-item" title="桌面">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#475569,#1e293b);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </span>
+        <span class="my-dock-dot"></span>
+      </button>
+      <span class="my-dock-divider"></span>
+      <button type="button" class="my-dock-item" title="文件管理">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#fb923c,#f97316);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        </span>
+      </button>
+      <button type="button" class="my-dock-item" title="Anydrop">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#a78bfa,#7c3aed);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+      </button>
+      <button type="button" class="my-dock-item" title="应用商店">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#38bdf8,#2563eb);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </span>
+      </button>
+      <button type="button" class="my-dock-item" title="Docker">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#2dd4bf,#0891b2);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        </span>
+      </button>
+      <button type="button" class="my-dock-item" title="AI Agents">
+        <span class="my-dock-tile" style="background:linear-gradient(145deg,#c084fc,#9333ea);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+        </span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Layer 4: Zero-Nested-Backdrop Modal -->
+  <div id="demo-modal" class="my-modal-backdrop" hidden>
+    <div class="my-glass my-glass-popover demo-modal" data-my-glass role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="demo-section-title" id="modal-title">
+        <span>Liquid Glass 弹窗示例</span>
+        <button type="button" class="my-btn" data-variant="ghost" data-size="icon-xs" data-close-modal aria-label="关闭">✕</button>
+      </div>
+      <p style="margin:0 0 1rem;font-size:0.8125rem;line-height:1.6;color:var(--my-fg-muted);">
+        外层 <code>.my-modal-backdrop</code> 严格不加 <code>backdrop-filter</code>，因此内部的 <code>.my-glass.my-glass-popover</code> 在 Chromium 下能够保留完整的实时背景折射与模糊。
+      </p>
+      <div class="demo-row" style="justify-content:flex-end;">
+        <button type="button" class="my-btn" data-variant="secondary" data-size="sm" data-close-modal>取消</button>
+        <button type="button" class="my-btn" data-variant="primary" data-size="sm" data-close-modal>确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="my-toast-stack"></div>
+
+  <script src="../../packages/core/dist/index.global.js"></script>
+  <script>
+    const ui = window.MingYueUI;
+    const state = ui.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' });
+
+    let currentMode = state.theme.resolved;
+    let currentAccent = state.theme.accent;
+    let currentWallpaper = 'preset:aurora';
+
+    const bgEl = document.getElementById('demo-bg');
+    const supportBadge = document.getElementById('support-badge');
+    const accentLabel = document.getElementById('accent-label');
+
+    if (ui.isChromiumRefractionSupported()) {
+      supportBadge.textContent = 'SVG 折射已启用';
+      supportBadge.dataset.tone = 'success';
+    } else {
+      supportBadge.textContent = 'CSS Blur 回退';
+      supportBadge.dataset.tone = 'warning';
+    }
+
+    function applyWallpaper() {
+      const preset = ui.getWallpaperPreset(currentWallpaper) || ui.WALLPAPER_PRESETS[0];
+      bgEl.style.background = currentMode === 'light' ? preset.lightBg : preset.darkBg;
+    }
+
+    function syncThemeButtons() {
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        btn.dataset.active = String(btn.dataset.themeBtn === currentMode);
+      });
+    }
+
+    function setMode(mode) {
+      currentMode = ui.applyTheme(mode);
+      ui.applyAccent(currentAccent, currentMode);
+      applyWallpaper();
+      syncThemeButtons();
+    }
+
+    // Accent swatches
+    const swatchesEl = document.getElementById('accent-swatches');
+    function renderSwatches() {
+      swatchesEl.innerHTML = '';
+      ui.ACCENT_PALETTES.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'demo-swatch';
+        b.title = p.label;
+        b.style.background = p.swatch;
+        b.dataset.active = String(p.id === currentAccent);
+        b.addEventListener('click', () => {
+          currentAccent = p.id;
+          accentLabel.textContent = p.id;
+          ui.applyAccent(currentAccent, currentMode);
+          renderSwatches();
+        });
+        swatchesEl.appendChild(b);
+      });
+    }
+
+    // Wallpaper chips
+    const wpEl = document.getElementById('wallpaper-chips');
+    function renderWallpapers() {
+      wpEl.innerHTML = '';
+      ui.WALLPAPER_PRESETS.forEach((w) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'my-chip';
+        b.textContent = w.label;
+        b.dataset.active = String(w.id === currentWallpaper);
+        b.addEventListener('click', () => {
+          currentWallpaper = w.id;
+          applyWallpaper();
+          renderWallpapers();
+        });
+        wpEl.appendChild(b);
+      });
+    }
+
+    // Optical sliders
+    const slBlur = document.getElementById('sl-blur');
+    const slOpacity = document.getElementById('sl-opacity');
+    const slRefr = document.getElementById('sl-refraction');
+    const slChroma = document.getElementById('sl-chroma');
+
+    function syncSliders(g) {
+      slBlur.value = g.blur;
+      slOpacity.value = g.opacity;
+      slRefr.value = g.refraction;
+      slChroma.value = g.chroma;
+      document.getElementById('val-blur').textContent = `${g.blur}px`;
+      document.getElementById('val-opacity').textContent = `${g.opacity}%`;
+      document.getElementById('val-refraction').textContent = `${g.refraction}px`;
+      document.getElementById('val-chroma').textContent = `${g.chroma}%`;
+    }
+
+    function onSliderInput() {
+      const next = ui.applyGlassVars({
+        blur: Number(slBlur.value),
+        opacity: Number(slOpacity.value),
+        refraction: Number(slRefr.value),
+        chroma: Number(slChroma.value),
+      });
+      syncSliders(next);
+    }
+    [slBlur, slOpacity, slRefr, slChroma].forEach((el) => el.addEventListener('input', onSliderInput));
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      syncSliders(ui.applyGlassVars(ui.DEFAULT_LIQUID_GLASS));
+    });
+
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.themeBtn));
+    });
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      setMode(currentMode === 'light' ? 'dark' : 'light');
+    });
+
+    // Interactive segmented tabs & chips
+    document.querySelectorAll('[data-demo-tabs] .my-tab, [data-demo-chips] .my-chip').forEach((el) => {
+      el.addEventListener('click', () => {
+        el.parentElement.querySelectorAll('[data-active]').forEach((sib) => (sib.dataset.active = 'false'));
+        el.dataset.active = 'true';
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('demo-modal');
+    document.getElementById('btn-open-modal').addEventListener('click', () => {
+      modal.hidden = false;
+      ui.refreshAllLiquidGlass();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('[data-close-modal]')) {
+        modal.hidden = true;
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        modal.hidden = true;
+        popover.hidden = true;
+      }
+    });
+
+    // Popover
+    const popover = document.getElementById('demo-popover');
+    document.getElementById('btn-popover').addEventListener('click', (e) => {
+      e.stopPropagation();
+      popover.hidden = !popover.hidden;
+    });
+    document.addEventListener('click', (e) => {
+      if (!popover.hidden && !popover.contains(e.target)) popover.hidden = true;
+    });
+
+    // Toast
+    const toastStack = document.getElementById('toast-stack');
+    document.getElementById('btn-toast').addEventListener('click', () => {
+      const t = document.createElement('div');
+      t.className = 'my-glass my-glass-popover my-toast';
+      t.dataset.tone = 'success';
+      t.textContent = `已应用 ${currentMode === 'light' ? '浅色' : '深色'}主题 · ${currentAccent}`;
+      toastStack.appendChild(t);
+      ui.refreshAllLiquidGlass();
+      setTimeout(() => t.remove(), 2600);
+    });
+
+    // Initial render
+    accentLabel.textContent = currentAccent;
+    syncSliders(state.theme.glass);
+    syncThemeButtons();
+    applyWallpaper();
+    renderSwatches();
+    renderWallpapers();
+  </script>
+</body>
+</html>

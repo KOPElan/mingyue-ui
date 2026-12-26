@@ -1,0 +1,29 @@
+{
+  "name": "@mingyue-ui/core",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-framework Liquid Glass CSS primitives, design tokens, theme engine, and Chromium SVG refraction runtime.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/mingyue-ui.css",
+    "./global": "./dist/index.global.js",
+    "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/surfaces.css": "./src/styles/surfaces.css",
+    "./styles/controls.css": "./src/styles/controls.css"
+  },
+  "files": [
+    "dist",
+    "src/styles"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly"
+  }
+}
