@@ -55,6 +55,43 @@
       />
       <div v-if="dots" class="my-ambient-layer" :style="dotLayerStyle" />
     </template>
+
+    <!-- 4. Optional vibrant refraction orbs for floating Liquid Glass headers -->
+    <template v-if="orbs">
+      <div
+        class="my-refraction-orb"
+        :style="{
+          width: '340px',
+          height: '340px',
+          top: '4%',
+          left: '8%',
+          opacity: isLight ? 0.34 : 0.46,
+          background: 'radial-gradient(circle, #38bdf8 0%, #6366f1 65%, transparent 100%)',
+        }"
+      />
+      <div
+        class="my-refraction-orb"
+        :style="{
+          width: '380px',
+          height: '380px',
+          bottom: '6%',
+          right: '8%',
+          opacity: isLight ? 0.34 : 0.46,
+          background: 'radial-gradient(circle, #ec4899 0%, #8b5cf6 65%, transparent 100%)',
+        }"
+      />
+      <div
+        class="my-refraction-orb"
+        :style="{
+          width: '280px',
+          height: '280px',
+          top: '40%',
+          right: '22%',
+          opacity: isLight ? 0.34 : 0.46,
+          background: 'radial-gradient(circle, #10b981 0%, #06b6d4 65%, transparent 100%)',
+        }"
+      />
+    </template>
   </div>
 </template>
 
@@ -69,6 +106,7 @@ const props = withDefaults(
     blur?: number
     dim?: number
     dots?: boolean
+    orbs?: boolean
   }>(),
   {
     theme: 'dark',
@@ -76,6 +114,7 @@ const props = withDefaults(
     blur: 0,
     dim: 35,
     dots: true,
+    orbs: false,
   },
 )
 
@@ -133,6 +172,12 @@ const dotLayerStyle = computed(() => ({
   position: absolute;
   border-radius: 9999px;
   filter: blur(80px);
+  pointer-events: none;
+}
+.my-refraction-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(22px);
   pointer-events: none;
 }
 </style>

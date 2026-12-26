@@ -47,9 +47,10 @@ describe('@mingyue-ui/vue Phase 2B components', () => {
     expect(img.find('.my-ambient-layer').attributes('style')).toContain('blur(8px)')
 
     const preset = mount(MyAmbientBackground, {
-      props: { theme: 'dark', wallpaper: 'preset:aurora' },
+      props: { theme: 'dark', wallpaper: 'preset:aurora', orbs: true },
     })
     expect(preset.html()).toContain('radial-gradient')
+    expect(preset.findAll('.my-refraction-orb').length).toBe(3)
   })
 
   it('MyPathInput fetches suggestions and completes directories with trailing slash', async () => {
