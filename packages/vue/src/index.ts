@@ -3,10 +3,12 @@ import MyAlert from './components/MyAlert.vue'
 import MyAmbientBackground from './components/MyAmbientBackground.vue'
 import MyAppShell from './components/MyAppShell.vue'
 import MyBadge from './components/MyBadge.vue'
+import MyBreadcrumb from './components/MyBreadcrumb.vue'
 import MyButton from './components/MyButton.vue'
 import MyCapsule from './components/MyCapsule.vue'
 import MyCheckbox from './components/MyCheckbox.vue'
 import MyChip from './components/MyChip.vue'
+import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
 import MyDock from './components/MyDock.vue'
 import MyGlass from './components/MyGlass.vue'
@@ -29,6 +31,7 @@ import MySquircleIcon from './components/MySquircleIcon.vue'
 import MySwitch from './components/MySwitch.vue'
 import MyTextarea from './components/MyTextarea.vue'
 import MyToastContainer from './components/MyToastContainer.vue'
+import MyTooltip from './components/MyTooltip.vue'
 import MyWindowModal from './components/MyWindowModal.vue'
 import { vMyGlass } from './directives/vMyGlass'
 import { useToast } from './composables/useToast'
@@ -46,10 +49,12 @@ export {
   MyAmbientBackground,
   MyAppShell,
   MyBadge,
+  MyBreadcrumb,
   MyButton,
   MyCapsule,
   MyCheckbox,
   MyChip,
+  MyCodeBlock,
   MyCommandPalette,
   MyDock,
   MyGlass,
@@ -72,6 +77,7 @@ export {
   MySwitch,
   MyTextarea,
   MyToastContainer,
+  MyTooltip,
   MyWindowModal,
   vMyGlass,
   useToast,
@@ -85,6 +91,7 @@ export {
 
 export type { MyAlertTone } from './components/MyAlert.vue'
 export type { MyBadgeTone } from './components/MyBadge.vue'
+export type { MyBreadcrumbItem } from './components/MyBreadcrumb.vue'
 export type { MyButtonSize, MyButtonVariant } from './components/MyButton.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
 export type { MyDockItem } from './components/MyDock.vue'
@@ -94,6 +101,7 @@ export type { MyPopoverPlacement } from './components/MyPopover.vue'
 export type { MySegmentedOption } from './components/MySegmented.vue'
 export type { MySelectOption } from './components/MySelect.vue'
 export type { MyIconSize, MyIconSurface, MyIconTone } from './components/MySquircleIcon.vue'
+export type { MyTooltipPlacement } from './components/MyTooltip.vue'
 export type { MyToastItem, MyToastTone } from './composables/useToast'
 export type { AppHeaderRefreshConfig, AppHeaderTarget, UseAppHeaderReturn } from './composables/useAppHeader'
 
@@ -107,10 +115,12 @@ export const MingYueUIPlugin: Plugin = {
       MyAmbientBackground,
       MyAppShell,
       MyBadge,
+      MyBreadcrumb,
       MyButton,
       MyCapsule,
       MyCheckbox,
       MyChip,
+      MyCodeBlock,
       MyCommandPalette,
       MyDock,
       MyGlass,
@@ -133,6 +143,7 @@ export const MingYueUIPlugin: Plugin = {
       MySwitch,
       MyTextarea,
       MyToastContainer,
+      MyTooltip,
       MyWindowModal,
     }
     for (const [name, comp] of Object.entries(components)) {
