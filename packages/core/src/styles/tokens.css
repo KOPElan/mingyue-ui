@@ -86,6 +86,13 @@
   --my-h-sm: 2rem;       /* 32px */
   --my-h-md: 2.25rem;    /* 36px */
   --my-h-lg: 2.625rem;   /* 42px */
+  --my-space-1: 0.25rem;
+  --my-space-2: 0.5rem;
+  --my-space-3: 0.75rem;
+  --my-space-4: 1rem;
+  --my-space-5: 1.25rem;
+  --my-space-6: 1.5rem;
+  --my-space-8: 2rem;
   --my-radius-sm: 0.5rem;
   --my-radius-md: 0.75rem;
   --my-radius-lg: 1rem;
