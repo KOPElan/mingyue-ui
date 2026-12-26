@@ -459,6 +459,25 @@
   flex-direction: column;
   gap: 0.1875rem;
 }
+.my-nav-list-group + .my-nav-list-group {
+  margin-top: 0.375rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--my-canvas-border);
+}
+.my-nav-list .my-nav-item {
+  justify-content: space-between;
+  padding: 0.4375rem 0.625rem 0.4375rem 0.875rem;
+  color: var(--my-fg-muted);
+}
+.my-nav-list .my-nav-item:hover {
+  color: var(--my-fg);
+}
+.my-nav-list .my-nav-item:is([data-active="true"], .is-active) {
+  color: var(--my-canvas-nav-active-text);
+}
+.my-nav-list .my-nav-item[data-accent="true"]:is([data-active="true"], .is-active) {
+  color: var(--my-accent-soft-text);
+}
 .my-nav-list-footer {
   margin-top: auto;
   display: flex;

@@ -21,7 +21,6 @@
         :data-accent="accent ? 'true' : undefined"
         :aria-current="item.id === modelValue ? 'page' : undefined"
         :disabled="item.disabled"
-        style="justify-content: space-between; padding: 0.4375rem 0.625rem;"
         @click="onSelect(item)"
       >
         <span style="display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1;">

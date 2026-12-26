@@ -139,7 +139,7 @@
               @select="(item) => navigate(item.id)"
             >
               <template #header>
-                <span style="font-size: 0.72rem; font-weight: 600; color: var(--my-fg-subtle);">组件目录</span>
+                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--my-fg-muted);">组件目录</span>
                 <MyButton variant="ghost" size="icon-xs" title="收起导航栏" aria-label="收起导航栏" @click="leftCollapsed = true">
                   <PanelLeftClose :size="14" />
                 </MyButton>
