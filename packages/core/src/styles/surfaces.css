@@ -396,3 +396,77 @@
 :is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="amber"] { color: #d97706; }
 :is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="rose"] { color: #e11d48; }
 :is(html.light, [data-my-theme="light"]) .my-bare-icon[data-tone="slate"] { color: #334155; }
+
+/* ── Split Layout & Collapsible Sidebar (CSS-driven; shared by Vue & React) ── */
+.my-split-shell {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.my-split-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.my-sidebar {
+  width: var(--my-sidebar-w, 240px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--my-canvas-sub);
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.my-sidebar[data-side="left"] {
+  border-right: 1px solid var(--my-canvas-border);
+}
+.my-sidebar[data-side="right"] {
+  border-left: 1px solid var(--my-canvas-border);
+}
+.my-sidebar[data-collapsed="true"]:not([data-drawer="true"]) {
+  width: 0;
+  border-width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.my-sidebar[data-drawer="true"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.my-sidebar[data-drawer="true"][data-side="left"] {
+  left: 0;
+}
+.my-sidebar[data-drawer="true"][data-side="right"] {
+  right: 0;
+}
+.my-sidebar[data-drawer="true"][data-side="left"][data-open="false"] {
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.my-sidebar[data-drawer="true"][data-side="right"][data-open="false"] {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+/* Strictly NO backdrop-filter on sidebar drawer backdrop */
+.my-sidebar-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background-color: rgba(0, 0, 0, 0.38);
+}
+:is(html.light, [data-my-theme="light"]) .my-sidebar-backdrop {
+  background-color: rgba(15, 23, 42, 0.2);
+}

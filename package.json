@@ -8,16 +8,21 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm --workspace=@mingyue-ui/core run build",
-    "build:demo": "npm run build && node scripts/build-demo.mjs",
-    "typecheck": "npm --workspace=@mingyue-ui/core run typecheck",
+    "build": "npm --workspace=@mingyue-ui/core run build && npm --workspace=@mingyue-ui/vue run build",
+    "build:demo": "npm run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
+    "typecheck": "npm --workspace=@mingyue-ui/core run typecheck && npm --workspace=@mingyue-ui/vue run typecheck",
     "test": "vitest run",
-    "dev:demo": "vite apps/demo-html --port 5178"
+    "dev:demo": "vite apps/demo-html --port 5178",
+    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
     "jsdom": "^26.0.0",
     "typescript": "~5.7.3",
     "vite": "^6.2.0",
-    "vitest": "^3.0.7"
+    "vitest": "^3.0.7",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.4"
   }
 }

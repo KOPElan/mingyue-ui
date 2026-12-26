@@ -439,6 +439,14 @@
   color: var(--my-fg-muted);
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
+.my-search[data-size="sm"] {
+  height: 2rem;
+  padding: 0 0.75rem;
+}
+.my-search[data-size="lg"] {
+  height: 2.5rem;
+  padding: 0 1rem;
+}
 .my-search:focus-within {
   border-color: var(--my-accent-top);
   box-shadow: 0 0 0 3px var(--my-accent-ring);

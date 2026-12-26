@@ -1,8 +1,30 @@
 {
   "name": "@mingyue-ui/vue",
-  "version": "0.0.1-alpha.0",
-  "private": true,
+  "version": "0.1.0",
+  "private": false,
   "type": "module",
   "license": "MIT",
-  "description": "Vue 3 thin wrapper components & v-liquid-glass directive for @mingyue-ui/core (planned Phase 2)."
+  "description": "Vue 3 thin wrapper components, v-my-glass directive, and Teleport overlays for @mingyue-ui/core.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@mingyue-ui/core": "*"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly"
+  }
 }
