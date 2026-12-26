@@ -6,8 +6,10 @@ const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const coreDist = resolve(rootDir, 'packages/core/dist')
 const aiRoot = resolve(rootDir, 'packages/ai')
 const docsDist = resolve(rootDir, 'apps/docs/dist')
+const playgroundDist = resolve(rootDir, 'apps/playground/dist')
 const demoSrc = resolve(rootDir, 'apps/demo-html/index.html')
 const outDir = resolve(rootDir, 'apps/demo-html/dist')
+const playgroundOutDir = resolve(outDir, 'playground')
 const htmlOutDir = resolve(outDir, 'html')
 
 rmSync(outDir, { recursive: true, force: true })
@@ -16,6 +18,12 @@ mkdirSync(htmlOutDir, { recursive: true })
 // Root `/` serves the official MingYue UI Docs & Component Showcase site when built
 if (existsSync(docsDist)) {
   cpSync(docsDist, outDir, { recursive: true })
+}
+
+// `/playground/` preserves the interactive Vue 3 Playground
+if (existsSync(playgroundDist)) {
+  mkdirSync(playgroundOutDir, { recursive: true })
+  cpSync(playgroundDist, playgroundOutDir, { recursive: true })
 }
 
 // Publish AI-friendly specs directly at `/llms.txt` and `/manifest.json`
@@ -28,4 +36,4 @@ copyFileSync(resolve(coreDist, 'index.global.js'), resolve(htmlOutDir, 'index.gl
 const html = readFileSync(demoSrc, 'utf8').replaceAll('../../packages/core/dist/', './')
 writeFileSync(resolve(htmlOutDir, 'index.html'), html, 'utf8')
 
-console.log('Built combined site: Docs (/), Pure HTML Demo (/html/), llms.txt & manifest.json')
+console.log('Built combined site: Docs (/), Vue Playground (/playground/), Pure HTML Demo (/html/), llms.txt & manifest.json')

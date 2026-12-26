@@ -1,91 +1,112 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
     <DocDemoCard
-      :title="`${meta.title} 实时预览`"
+      :title="`${meta.title} 交互预览`"
       :description="meta.subtitle"
       :vue-code="meta.vueCode"
       :html-code="meta.htmlCode"
     >
-      <!-- MyGlass -->
-      <template v-if="isGlassDemo">
-        <div class="docs-preview-row">
-          <MyGlass pill hover style="padding: 0.5rem 1rem; display: inline-flex; align-items: center; gap: 0.625rem;">
-            <span style="font-size: 0.85rem; font-weight: 500;">悬浮液态玻璃条</span>
-            <MyButton variant="primary" size="xs" @click="toast.success('触发了玻璃条按钮')">点击</MyButton>
-          </MyGlass>
-          <MyGlass popover style="padding: 0.625rem 1rem; border-radius: 1rem; font-size: 0.8125rem;">
-            popover 高透浮层材质
-          </MyGlass>
+      <!-- 按钮 -->
+      <template v-if="meta.id === 'button'">
+        <div class="docs-row">
+          <MyButton variant="primary" @click="toast.success('点击了 Primary')">主要操作</MyButton>
+          <MyButton variant="secondary">次要操作</MyButton>
+          <MyButton variant="soft">柔和强调</MyButton>
+          <MyButton variant="ghost">幽灵按钮</MyButton>
+          <MyButton variant="danger">危险操作</MyButton>
+          <MyButton variant="danger-solid">确认删除</MyButton>
+        </div>
+        <div class="docs-row">
+          <MyButton variant="primary" size="xs">XS 26px</MyButton>
+          <MyButton variant="primary" size="sm">SM 32px</MyButton>
+          <MyButton variant="primary" size="md">MD 36px</MyButton>
+          <MyButton variant="primary" size="lg">LG 42px</MyButton>
+          <MyButton variant="secondary" size="icon" aria-label="刷新" @click="toast.info('已刷新')">
+            <RefreshCw :size="15" />
+          </MyButton>
+          <MyButton variant="primary" loading>加载中</MyButton>
+          <MyButton variant="secondary" disabled>已禁用</MyButton>
         </div>
       </template>
 
-      <!-- MyCapsule -->
-      <template v-else-if="meta.id === 'my-capsule'">
-        <div class="docs-preview-row">
-          <MyCapsule>
-            <MyButton variant="ghost" size="sm">列表</MyButton>
-            <MyButton variant="ghost" size="sm">网格</MyButton>
-            <MyButton variant="primary" size="sm">新建</MyButton>
-          </MyCapsule>
-          <MyCapsule>
-            <MyButton variant="ghost" size="icon-sm" title="刷新" @click="toast.info('已刷新')">↻</MyButton>
-            <MyButton variant="ghost" size="icon-sm" title="更多">⋯</MyButton>
-          </MyCapsule>
+      <!-- 图标砖与裸图标 -->
+      <template v-else-if="meta.id === 'icon-tile'">
+        <div class="docs-row" style="gap: 1rem;">
+          <div
+            v-for="item in tileExamples"
+            :key="item.surface"
+            style="display: flex; flex-direction: column; align-items: center; gap: 0.375rem;"
+          >
+            <MySquircleIcon :surface="item.surface" size="md">
+              <component :is="item.icon" :size="18" />
+            </MySquircleIcon>
+            <code style="font-size: 0.6875rem; color: var(--my-fg-subtle);">{{ item.surface }}</code>
+          </div>
+        </div>
+        <div class="docs-row" style="gap: 0.75rem;">
+          <MySquircleIcon v-for="tone in bareTones" :key="tone" bare :tone="tone" size="sm">
+            <Sparkles :size="16" />
+          </MySquircleIcon>
         </div>
       </template>
 
-      <!-- MyPanel -->
-      <template v-else-if="meta.id === 'my-panel'">
+      <!-- 徽章与筛选标签 -->
+      <template v-else-if="meta.id === 'badge-chip'">
+        <div class="docs-row">
+          <MyBadge tone="neutral">默认</MyBadge>
+          <MyBadge tone="info">信息</MyBadge>
+          <MyBadge tone="accent">强调</MyBadge>
+          <MyBadge tone="success">运行中</MyBadge>
+          <MyBadge tone="warning">待审批</MyBadge>
+          <MyBadge tone="danger">异常</MyBadge>
+        </div>
+        <div class="docs-row">
+          <MyChip v-for="c in chipItems" :key="c" :active="activeChip === c" @click="activeChip = c">
+            {{ c }}
+          </MyChip>
+        </div>
+      </template>
+
+      <!-- 分段切换 -->
+      <template v-else-if="meta.id === 'segmented'">
+        <div class="docs-row">
+          <MySegmented v-model="segVal" :options="segOptions" />
+          <div class="my-segmented" data-size="sm">
+            <button type="button" class="my-tab" data-active="true">紧凑</button>
+            <button type="button" class="my-tab" data-active="false">模式</button>
+          </div>
+        </div>
+      </template>
+
+      <!-- 液态玻璃与胶囊 -->
+      <template v-else-if="isGlassDemo">
+        <div class="docs-row" style="gap: 1rem;">
+          <MyGlass pill hover style="height: 36px; padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+            <Sparkles :size="14" />
+            <span style="font-size: 0.8125rem; font-weight: 500;">L1 折射玻璃</span>
+          </MyGlass>
+          <MyCapsule>
+            <MyButton variant="ghost"><LayoutList :size="14" /><span>列表</span></MyButton>
+            <MyButton variant="ghost"><LayoutGrid :size="14" /><span>网格</span></MyButton>
+            <MyButton variant="primary"><Plus :size="14" /><span>新建</span></MyButton>
+          </MyCapsule>
+        </div>
         <MyPanel style="padding: 1rem;">
-          <div style="font-weight: 600; font-size: 0.875rem;">主工作区面板 (.my-panel)</div>
-          <p style="margin: 0.375rem 0 0.75rem; font-size: 0.8125rem; color: var(--my-fg-muted);">
-            适合承载表格、表单、长文档内容，低透明低干扰。
-          </p>
-          <MyPanel sub style="padding: 0.75rem 0.875rem; font-size: 0.8125rem;">
+          <div style="font-size: 0.84rem; font-weight: 600;">L3 主工作区面板 (.my-panel)</div>
+          <MyPanel sub style="padding: 0.75rem 0.875rem; margin-top: 0.625rem; font-size: 0.8125rem; color: var(--my-fg-muted);">
             次级内嵌面板 (.my-subpanel)
           </MyPanel>
         </MyPanel>
       </template>
 
-      <!-- MySplitLayout & MySidebar -->
-      <template v-else-if="meta.id === 'my-sidebar'">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <MyButton variant="secondary" size="xs" @click="demoLeftCollapsed = !demoLeftCollapsed">
-            {{ demoLeftCollapsed ? '展开左侧栏' : '折叠左侧栏' }}
+      <!-- 窗口与标题栏（Header） -->
+      <template v-else-if="meta.id === 'window-header'">
+        <div class="docs-row">
+          <MyButton variant="primary" @click="windowDemoOpen = true">
+            <AppWindow :size="15" />
+            <span>打开应用窗口（含 HeaderPortal）</span>
           </MyButton>
-          <MyButton variant="secondary" size="xs" @click="demoRightCollapsed = !demoRightCollapsed">
-            {{ demoRightCollapsed ? '展开右侧栏' : '折叠右侧栏' }}
-          </MyButton>
-        </div>
-        <MySplitLayout style="min-height: 160px; border-radius: 0.875rem; border: 1px solid var(--my-canvas-border); overflow: hidden; background: var(--my-canvas-bg);">
-          <template #left>
-            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px">
-              <div style="padding: 0.75rem; font-size: 0.78rem; color: var(--my-fg-muted);">左侧导航区</div>
-            </MySidebar>
-          </template>
-          <div style="padding: 1rem; font-size: 0.8125rem;">
-            <strong>主内容区 (.my-split-main)</strong>
-            <p style="margin: 0.375rem 0 0; color: var(--my-fg-muted);">
-              折叠状态由 <code>v-model:collapsed</code> 驱动，两侧平滑过渡。
-            </p>
-          </div>
-          <template #right>
-            <MySidebar v-model:collapsed="demoRightCollapsed" side="right" width="170px">
-              <div style="padding: 0.75rem; font-size: 0.78rem; color: var(--my-fg-muted);">右侧检查器</div>
-            </MySidebar>
-          </template>
-        </MySplitLayout>
-      </template>
-
-      <!-- MyWindowModal / MyAppShell / HeaderPortal -->
-      <template v-else-if="meta.id === 'my-window-modal'">
-        <div class="docs-preview-row">
-          <MyButton variant="primary" size="sm" @click="windowDemoOpen = true">
-            打开应用窗口（含 HeaderPortal）
-          </MyButton>
-          <MyButton variant="soft" size="sm" @click="windowDemoMax = !windowDemoMax">
-            默认最大化：{{ windowDemoMax ? '开' : '关' }}
-          </MyButton>
+          <MySwitch v-model="windowDemoMax" label="默认最大化" />
         </div>
         <MyWindowModal
           v-model:open="windowDemoOpen"
@@ -95,126 +116,225 @@
         >
           <template #icon>
             <MySquircleIcon bare tone="amber" size="xs">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
-              </svg>
+              <Folder :size="16" />
             </MySquircleIcon>
           </template>
           <WindowPortalDemo />
         </MyWindowModal>
       </template>
 
-      <!-- MyButton -->
-      <template v-else-if="meta.id === 'my-button'">
-        <div class="docs-preview-row">
-          <MyButton variant="primary" @click="toast.success('Primary 点击')">Primary</MyButton>
-          <MyButton variant="secondary">Secondary</MyButton>
-          <MyButton variant="soft">Soft</MyButton>
-          <MyButton variant="ghost">Ghost</MyButton>
-          <MyButton variant="danger">Danger</MyButton>
-          <MyButton variant="danger-solid">Danger Solid</MyButton>
+      <!-- 侧边栏与分栏 -->
+      <template v-else-if="meta.id === 'sidebar'">
+        <div class="docs-row">
+          <MyButton variant="secondary" size="sm" @click="demoLeftCollapsed = !demoLeftCollapsed">
+            {{ demoLeftCollapsed ? '展开左侧栏' : '折叠左侧栏' }}
+          </MyButton>
+          <MyButton variant="secondary" size="sm" @click="demoRightCollapsed = !demoRightCollapsed">
+            {{ demoRightCollapsed ? '展开右侧栏' : '折叠右侧栏' }}
+          </MyButton>
         </div>
-        <div class="docs-preview-row">
-          <MyButton variant="primary" size="xs">XS</MyButton>
-          <MyButton variant="primary" size="sm">SM</MyButton>
-          <MyButton variant="primary" size="md">MD</MyButton>
-          <MyButton variant="primary" size="lg">LG</MyButton>
-          <MyButton variant="primary" size="sm" :loading="true">Loading</MyButton>
-          <MyButton variant="secondary" size="sm" disabled>Disabled</MyButton>
+        <MySplitLayout style="min-height: 164px; border-radius: 0.75rem; border: 1px solid var(--my-canvas-border); overflow: hidden; background: var(--my-canvas-bg);">
+          <template #left>
+            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px">
+              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">左侧导航区</div>
+            </MySidebar>
+          </template>
+          <div style="padding: 1rem; font-size: 0.8125rem;">
+            <strong>主内容区 (.my-split-main)</strong>
+            <p style="margin: 0.375rem 0 0; color: var(--my-fg-muted);">由 v-model:collapsed 驱动平滑展开/收起。</p>
+          </div>
+          <template #right>
+            <MySidebar v-model:collapsed="demoRightCollapsed" side="right" width="170px">
+              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">右侧检查器</div>
+            </MySidebar>
+          </template>
+        </MySplitLayout>
+      </template>
+
+      <!-- 底部程序坞 -->
+      <template v-else-if="meta.id === 'dock'">
+        <div class="docs-row">
+          <MyBadge tone="success">当前页面已挂载底部实时 Dock</MyBadge>
+          <MySwitch
+            :model-value="dockAutoHide"
+            label="自动隐藏（悬停屏幕底部热区展开）"
+            @update:model-value="(v) => $emit('update-dock-auto-hide', v)"
+          />
         </div>
       </template>
 
-      <!-- MySegmented & MyChip -->
-      <template v-else-if="meta.id === 'my-segmented'">
-        <div class="docs-preview-row">
-          <MySegmented v-model="segVal" :options="segOptions" />
-        </div>
-        <div class="docs-preview-row">
-          <MyChip v-for="c in chipItems" :key="c" :active="activeChip === c" @click="activeChip = c">
-            {{ c }}
-          </MyChip>
+      <!-- 命令面板 -->
+      <template v-else-if="meta.id === 'command-palette'">
+        <div class="docs-row">
+          <MyButton variant="primary" @click="$emit('open-command')">
+            <Search :size="15" />
+            <span>呼出命令面板（⌘K / Ctrl+K）</span>
+          </MyButton>
         </div>
       </template>
 
-      <!-- MyInput / Textarea / Select -->
-      <template v-else-if="meta.id === 'my-input'">
+      <!-- 输入框与选择器 -->
+      <template v-else-if="meta.id === 'input-select'">
         <div class="docs-grid-2">
-          <MyInput v-model="demoText" placeholder="请输入服务名称…" />
-          <MyInput v-model="demoBadText" :invalid="true" placeholder="校验失败态" />
+          <MyInput v-model="demoText" placeholder="默认 36px 输入框…" />
           <MySelect v-model="demoSelect" :options="selectOptions" />
-          <MyInput model-value="只读/禁用值" disabled />
+          <MyInput v-model="demoBadText" :invalid="true" placeholder="校验错误状态" />
+          <MyInput model-value="禁用状态" disabled />
         </div>
         <MyTextarea v-model="demoTextarea" :rows="2" placeholder="输入多行描述…" />
       </template>
 
-      <!-- MyRange -->
-      <template v-else-if="meta.id === 'my-range'">
-        <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 380px;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
-            <span>模拟数值</span>
-            <code>{{ demoRange }}%</code>
-          </div>
-          <MyRange v-model="demoRange" :min="0" :max="100" />
-        </div>
-      </template>
-
-      <!-- MyCheckbox & MySwitch -->
-      <template v-else-if="meta.id === 'my-toggle'">
-        <div class="docs-preview-row" style="gap: 1.5rem;">
-          <MyCheckbox v-model="demoCheck" label="启用 Chromium SVG 折射" />
-          <MySwitch v-model="demoSwitch" label="全屏时自动隐藏 Dock" />
-        </div>
-      </template>
-
-      <!-- MySearchInput -->
-      <template v-else-if="meta.id === 'my-search-input'">
+      <!-- 搜索框 -->
+      <template v-else-if="meta.id === 'search'">
         <div class="docs-grid-2">
-          <MySearchInput v-model="demoSearch" size="sm" placeholder="内容区 sm 搜索框…" />
-          <MySearchInput v-model="demoSearch" size="md" shortcut="⌘K" placeholder="内容区 md 搜索框…" />
+          <MySearchInput v-model="demoSearch" size="sm" placeholder="紧凑 32px 搜索框…" />
+          <MySearchInput v-model="demoSearch" size="md" shortcut="⌘K" placeholder="默认 36px 搜索框…" />
         </div>
         <div style="max-width: 420px;">
-          <MySearchInput v-model="demoSearch" variant="glass" size="lg" placeholder="玻璃态 lg 搜索框…" />
+          <MySearchInput v-model="demoSearch" variant="glass" size="lg" placeholder="玻璃态 42px 搜索框…" />
         </div>
       </template>
 
-      <!-- MyPathInput -->
-      <template v-else-if="meta.id === 'my-path-input'">
-        <div style="max-width: 460px; display: flex; flex-direction: column; gap: 0.5rem;">
+      <!-- 路径自动补全 -->
+      <template v-else-if="meta.id === 'path-input'">
+        <div style="max-width: 440px; display: flex; flex-direction: column; gap: 0.5rem;">
           <MyPathInput
             v-model="demoPath"
             :fetch-suggestions="fetchDemoPaths"
             placeholder="/home/elan/"
             @select="(item) => toast.info(`已选中：${item.path}`)"
           />
-          <span style="font-size: 0.75rem; color: var(--my-fg-muted);">
-            聚焦后支持上下箭头、Tab / Enter 自动补全目录路径，点击输入 <code>/</code> 即可体验。
-          </span>
+          <span style="font-size: 0.75rem; color: var(--my-fg-muted);">支持键盘上下键与 Tab / Enter 自动补全目录。</span>
         </div>
       </template>
 
-      <!-- MyBadge / MyAlert / MyProgress -->
-      <template v-else-if="meta.id === 'my-feedback'">
-        <div class="docs-preview-row">
-          <MyBadge tone="neutral">Neutral</MyBadge>
-          <MyBadge tone="info">Info</MyBadge>
-          <MyBadge tone="accent">Accent</MyBadge>
-          <MyBadge tone="success">Success</MyBadge>
-          <MyBadge tone="warning">Warning</MyBadge>
-          <MyBadge tone="danger">Danger</MyBadge>
+      <!-- 开关与复选框 -->
+      <template v-else-if="meta.id === 'toggle'">
+        <div class="docs-row" style="gap: 1.5rem;">
+          <MySwitch v-model="demoSwitch" label="全屏时自动隐藏 Dock" />
+          <MyCheckbox v-model="demoCheck" label="启用 Chromium SVG 透镜折射" />
         </div>
+      </template>
+
+      <!-- 光学滑块 -->
+      <template v-else-if="meta.id === 'slider'">
+        <div style="max-width: 380px; display: flex; flex-direction: column; gap: 0.625rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
+            <span>模拟折射强度</span>
+            <code class="my-code">{{ demoRange }}%</code>
+          </div>
+          <MyRange v-model="demoRange" :min="0" :max="100" />
+        </div>
+      </template>
+
+      <!-- 弹窗对话框 -->
+      <template v-else-if="meta.id === 'modal'">
+        <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
+        <MyModal v-model:open="modalOpen" title="确认发布文档站">
+          <p class="my-lead" style="font-size: 0.875rem;">
+            遮罩层仅使用半透明暗底（零 blur），对话框主体保持清晰的折射模糊。
+          </p>
+          <template #footer>
+            <MyButton variant="ghost" @click="modalOpen = false">取消</MyButton>
+            <MyButton variant="primary" @click="confirmModal">确认发布</MyButton>
+          </template>
+        </MyModal>
+      </template>
+
+      <!-- 气泡与下拉菜单 -->
+      <template v-else-if="meta.id === 'popover-menu'">
+        <div class="docs-row">
+          <MyPopover v-model:open="popoverOpen" placement="bottom-start">
+            <template #trigger>
+              <MyButton variant="secondary">打开气泡浮层</MyButton>
+            </template>
+            <div style="padding: 0.875rem; min-width: 220px; display: flex; flex-direction: column; gap: 0.375rem;">
+              <strong style="font-size: 0.84rem;">毛玻璃浮层</strong>
+              <span style="font-size: 0.78rem; color: var(--my-fg-muted);">透明度跟随右侧检查器实时调节。</span>
+            </div>
+          </MyPopover>
+          <MyMenu
+            v-model:open="menuOpen"
+            :items="demoMenuItems"
+            @select="(item) => toast.info(`点击菜单：${item.label}`)"
+          >
+            <template #trigger>
+              <MyButton variant="soft">操作菜单</MyButton>
+            </template>
+          </MyMenu>
+        </div>
+      </template>
+
+      <!-- 全局通知 -->
+      <template v-else-if="meta.id === 'toast'">
+        <div class="docs-row">
+          <MyButton variant="soft" @click="toast.info('正在同步索引…')">信息通知</MyButton>
+          <MyButton variant="primary" @click="toast.success('保存成功！')">成功通知</MyButton>
+          <MyButton variant="secondary" @click="toast.warning('请注意模糊嵌套规则')">警告通知</MyButton>
+          <MyButton variant="danger" @click="toast.error('连接超时，请重试')">错误通知</MyButton>
+        </div>
+      </template>
+
+      <!-- 提示横幅与进度 -->
+      <template v-else-if="meta.id === 'alert-progress'">
         <div class="docs-grid-2">
-          <MyAlert tone="info" title="提示">系统运行正常。</MyAlert>
-          <MyAlert tone="success" title="成功">已部署到测试服。</MyAlert>
+          <MyAlert tone="info" title="提示">服务已就绪。</MyAlert>
+          <MyAlert tone="success" title="成功">测试服部署完成。</MyAlert>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem;">
           <MyProgress :value="38" tone="accent" />
-          <MyProgress :value="72" tone="success" />
-          <MyProgress :value="88" tone="warning" />
+          <MyProgress :value="74" tone="success" />
+        </div>
+        <div class="docs-row" style="gap: 1rem;">
+          <span class="my-spinner" data-size="sm" />
+          <span class="my-spinner" />
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 0.375rem; max-width: 260px;">
+            <div class="my-skeleton" style="height: 12px; width: 80%;" />
+            <div class="my-skeleton" style="height: 10px; width: 52%;" />
+          </div>
         </div>
       </template>
 
-      <!-- MySparkline -->
-      <template v-else-if="meta.id === 'my-sparkline'">
+      <!-- 表格与空状态 -->
+      <template v-else-if="meta.id === 'table-empty'">
+        <div class="my-table-wrap">
+          <table class="my-table">
+            <thead>
+              <tr>
+                <th>服务</th>
+                <th>状态</th>
+                <th>访问路径</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>文档站</strong></td>
+                <td><MyBadge tone="success">在线</MyBadge></td>
+                <td><code class="my-code">/</code></td>
+              </tr>
+              <tr>
+                <td><strong>Vue Playground</strong></td>
+                <td><MyBadge tone="accent">在线</MyBadge></td>
+                <td><code class="my-code">/playground/</code></td>
+              </tr>
+              <tr>
+                <td><strong>纯 HTML Demo</strong></td>
+                <td><MyBadge tone="info">在线</MyBadge></td>
+                <td><code class="my-code">/html/</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <MyPanel sub>
+          <div class="my-empty" style="padding: 1.25rem;">
+            <Inbox :size="20" style="opacity: 0.6;" />
+            <span>暂无匹配的记录（.my-empty）</span>
+          </div>
+        </MyPanel>
+      </template>
+
+      <!-- 迷你趋势图 -->
+      <template v-else-if="meta.id === 'sparkline'">
         <MyPanel style="padding: 1rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.5rem;">
             <span style="font-weight: 600;">实时网络吞吐量</span>
@@ -229,29 +349,10 @@
         </MyPanel>
       </template>
 
-      <!-- MySquircleIcon -->
-      <template v-else-if="meta.id === 'my-squircle-icon'">
-        <div class="docs-preview-row">
-          <MySquircleIcon surface="blue" size="lg">M</MySquircleIcon>
-          <MySquircleIcon surface="amber" size="dock">F</MySquircleIcon>
-          <MySquircleIcon surface="violet" size="md">A</MySquircleIcon>
-          <MySquircleIcon surface="emerald" size="sm">S</MySquircleIcon>
-          <MySquircleIcon surface="rose" size="xs">R</MySquircleIcon>
-          <MySquircleIcon bare tone="cyan" size="md">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v8M8 12h8" />
-            </svg>
-          </MySquircleIcon>
-        </div>
-      </template>
-
-      <!-- MyAmbientBackground -->
-      <template v-else-if="meta.id === 'my-ambient-background'">
-        <div style="font-size: 0.8125rem; color: var(--my-fg-muted);">
-          点击下方预设即可实时切换整个文档网站的全局背景：
-        </div>
-        <div class="docs-preview-row">
+      <!-- 环境壁纸背景 -->
+      <template v-else-if="meta.id === 'ambient-bg'">
+        <div style="font-size: 0.8125rem; color: var(--my-fg-muted);">点击预设即可实时切换背景氛围：</div>
+        <div class="docs-row">
           <MyChip
             v-for="p in WALLPAPER_PRESETS"
             :key="p.id || 'nebula'"
@@ -262,78 +363,6 @@
           </MyChip>
         </div>
       </template>
-
-      <!-- MyModal -->
-      <template v-else-if="meta.id === 'my-modal'">
-        <MyButton variant="primary" size="sm" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
-        <MyModal v-model:open="modalOpen" title="确认发布文档站">
-          <p style="margin: 0; font-size: 0.875rem; color: var(--my-fg-muted); line-height: 1.6;">
-            遮罩层为纯半透明暗底（零 blur），弹窗主体使用真实 <code>.my-glass-popover</code> 折射模糊。
-          </p>
-          <template #footer>
-            <MyButton variant="ghost" size="sm" @click="modalOpen = false">取消</MyButton>
-            <MyButton variant="primary" size="sm" @click="confirmModal">确认发布</MyButton>
-          </template>
-        </MyModal>
-      </template>
-
-      <!-- MyPopover & MyMenu -->
-      <template v-else-if="meta.id === 'my-popover'">
-        <div class="docs-preview-row">
-          <MyPopover v-model:open="popoverOpen" placement="bottom-start">
-            <template #trigger>
-              <MyButton variant="secondary" size="sm">打开 Popover</MyButton>
-            </template>
-            <div style="padding: 0.875rem; min-width: 220px; display: flex; flex-direction: column; gap: 0.5rem;">
-              <strong style="font-size: 0.84rem;">毛玻璃浮层</strong>
-              <span style="font-size: 0.78rem; color: var(--my-fg-muted);">
-                透明度跟随右侧检查器中的「不透明度」滑块实时变化。
-              </span>
-            </div>
-          </MyPopover>
-
-          <MyMenu
-            v-model:open="menuOpen"
-            :items="demoMenuItems"
-            @select="(item) => toast.info(`选择菜单项：${item.label}`)"
-          >
-            <template #trigger>
-              <MyButton variant="soft" size="sm">打开操作菜单</MyButton>
-            </template>
-          </MyMenu>
-        </div>
-      </template>
-
-      <!-- MyCommandPalette -->
-      <template v-else-if="meta.id === 'my-command-palette'">
-        <div class="docs-preview-row">
-          <MyButton variant="primary" size="sm" @click="$emit('open-command')">
-            呼出全局命令面板 (⌘K / Ctrl+K)
-          </MyButton>
-        </div>
-      </template>
-
-      <!-- MyDock -->
-      <template v-else-if="meta.id === 'my-dock'">
-        <div class="docs-preview-row">
-          <MyBadge tone="success">当前页面已自动挂载底部实时 Dock</MyBadge>
-          <MySwitch
-            :model-value="dockAutoHide"
-            label="自动隐藏（移至屏幕底部热区展开）"
-            @update:model-value="(v) => $emit('update-dock-auto-hide', v)"
-          />
-        </div>
-      </template>
-
-      <!-- MyToastContainer & useToast -->
-      <template v-else-if="meta.id === 'my-toast'">
-        <div class="docs-preview-row">
-          <MyButton variant="soft" size="sm" @click="toast.info('正在同步文档索引…')">Info</MyButton>
-          <MyButton variant="primary" size="sm" @click="toast.success('保存成功！')">Success</MyButton>
-          <MyButton variant="secondary" size="sm" @click="toast.warning('请注意模糊嵌套规则')">Warning</MyButton>
-          <MyButton variant="danger" size="sm" @click="toast.error('连接超时，请重试')">Error</MyButton>
-        </div>
-      </template>
     </DocDemoCard>
 
     <DocApiTable :props="meta.props" :events="meta.events" :slots="meta.slots" />
@@ -341,7 +370,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import {
+  Activity,
+  AppWindow,
+  Bot,
+  Box,
+  Folder,
+  Inbox,
+  LayoutGrid,
+  LayoutList,
+  Plus,
+  RefreshCw,
+  Search,
+  Send,
+  Settings,
+  Sparkles,
+  Terminal,
+} from 'lucide-vue-next'
+import { computed, ref, type Component } from 'vue'
 import {
   MyAlert,
   MyBadge,
@@ -370,6 +416,8 @@ import {
   MyWindowModal,
   WALLPAPER_PRESETS,
   useToast,
+  type MyIconSurface,
+  type MyIconTone,
   type MyMenuItem,
   type MyPathSuggestion,
 } from '@mingyue-ui/vue'
@@ -384,8 +432,6 @@ const props = defineProps<{
   dockAutoHide: boolean
 }>()
 
-const isGlassDemo = computed(() => props.meta.id === 'my-glass')
-
 defineEmits<{
   'update-wallpaper': [id: string]
   'update-dock-auto-hide': [val: boolean]
@@ -393,8 +439,19 @@ defineEmits<{
 }>()
 
 const toast = useToast()
+const isGlassDemo = computed(() => props.meta.id === 'glass-capsule')
 
-// Interactive demo states
+const tileExamples: { surface: MyIconSurface; icon: Component }[] = [
+  { surface: 'amber', icon: Folder },
+  { surface: 'violet', icon: Send },
+  { surface: 'cyan', icon: Box },
+  { surface: 'blue', icon: Settings },
+  { surface: 'emerald', icon: Bot },
+  { surface: 'rose', icon: Activity },
+  { surface: 'obsidian', icon: Terminal },
+]
+const bareTones: MyIconTone[] = ['sky', 'indigo', 'cyan', 'teal', 'violet', 'emerald', 'amber', 'rose', 'slate']
+
 const demoLeftCollapsed = ref(false)
 const demoRightCollapsed = ref(false)
 const windowDemoOpen = ref(false)
@@ -407,7 +464,7 @@ const segOptions = [
   { value: 'logs', label: '日志' },
 ]
 
-const chipItems = ['全部', '表面材质', '布局与窗口', '表单输入']
+const chipItems = ['全部', '基础组件', '布局与导航', '表单录入']
 const activeChip = ref('全部')
 
 const demoText = ref('')
@@ -415,7 +472,7 @@ const demoBadText = ref('invalid-value')
 const demoSelect = ref('dev')
 const selectOptions = [
   { value: 'dev', label: '开发环境' },
-  { value: 'staging', label: '测试服 (192.168.100.200)' },
+  { value: 'staging', label: '测试服' },
   { value: 'prod', label: '生产环境' },
 ]
 const demoTextarea = ref('')
@@ -446,8 +503,7 @@ const DEMO_FS: MyPathSuggestion[] = [
   { label: 'packages', path: '/home/elan/packages', isDir: true, hint: '目录' },
   { label: 'apps', path: '/home/elan/apps', isDir: true, hint: '目录' },
   { label: 'mingyue-ui', path: '/home/elan/mingyue-ui', isDir: true, hint: '目录' },
-  { label: 'README.md', path: '/home/elan/README.md', isDir: false, hint: '3.2 KB' },
-  { label: 'docker-compose.yml', path: '/home/elan/docker-compose.yml', isDir: false, hint: '1.1 KB' },
+  { label: 'README.md', path: '/home/elan/README.md', isDir: false, hint: '3.4 KB' },
 ]
 
 function fetchDemoPaths(query: string): MyPathSuggestion[] {

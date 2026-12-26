@@ -1,166 +1,314 @@
 <template>
-  <!-- ─── Quickstart ─── -->
-  <div v-if="pageId === 'quickstart'" style="display: flex; flex-direction: column; gap: 1.25rem;">
+  <!-- ─── 快速开始 ─── -->
+  <div v-if="pageId === 'quickstart'" style="display: flex; flex-direction: column; gap: 1.5rem;">
     <div class="docs-grid-3">
-      <MyPanel sub style="padding: 1rem; display: flex; flex-direction: column; gap: 0.375rem;">
+      <a class="docs-launcher-card" href="./playground/" target="_blank" rel="noopener">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <strong>@mingyue-ui/core</strong>
-          <MyBadge tone="success">v0.2.0</MyBadge>
+          <MySquircleIcon surface="blue" size="sm"><Play :size="16" /></MySquircleIcon>
+          <ExternalLink :size="14" style="color: var(--my-fg-subtle);" />
         </div>
-        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
-          零框架依赖的 <code>my-*</code> 原子 CSS、双主题 Token、8 套强调色、5 套壁纸预设与 Chromium SVG 透镜折射引擎。
+        <strong style="font-size: 0.9375rem;">Vue 3 Playground</strong>
+        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.55;">
+          保留原始交互演练场，集中预览全部 31 个组件与多窗口联动效果（<code>/playground/</code>）。
         </span>
-      </MyPanel>
+      </a>
 
-      <MyPanel sub style="padding: 1rem; display: flex; flex-direction: column; gap: 0.375rem;">
+      <a class="docs-launcher-card" href="./html/" target="_blank" rel="noopener">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <strong>@mingyue-ui/vue</strong>
-          <MyBadge tone="accent">31 组件</MyBadge>
+          <MySquircleIcon surface="amber" size="sm"><FileCode2 :size="16" /></MySquircleIcon>
+          <ExternalLink :size="14" style="color: var(--my-fg-subtle);" />
         </div>
-        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
-          薄封装 Vue 3 组件、<code>v-my-glass</code> 指令、<code>useToast()</code>、<code>useAppHeader()</code> 与全套 Teleport 浮层。
+        <strong style="font-size: 0.9375rem;">纯 HTML Demo</strong>
+        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.55;">
+          零构建、零框架依赖的原生 CSS + global JS 演示页（<code>/html/</code>）。
         </span>
-      </MyPanel>
+      </a>
 
-      <MyPanel sub style="padding: 1rem; display: flex; flex-direction: column; gap: 0.375rem;">
+      <button type="button" class="docs-launcher-card" style="text-align: left; font-family: inherit; cursor: pointer;" @click="$emit('navigate', 'ai-toolkit')">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <strong>@mingyue-ui/ai</strong>
-          <MyBadge tone="info">AI-Native</MyBadge>
+          <MySquircleIcon surface="violet" size="sm"><Sparkles :size="16" /></MySquircleIcon>
+          <ArrowRight :size="14" style="color: var(--my-fg-subtle);" />
         </div>
-        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
-          <code>llms.txt</code>、<code>manifest.json</code>、Agent <code>SKILL.md</code> 与同构静态护栏校验器（Browser & CLI）。
+        <strong style="font-size: 0.9375rem;">AI 原生工具链</strong>
+        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.55;">
+          在线体验静态护栏检查器，获取 <code class="my-code">llms.txt</code> 与 <code class="my-code">manifest.json</code>。
         </span>
-      </MyPanel>
+      </button>
     </div>
 
-    <MyAlert tone="info" title="当前演进重点与 Roadmap">
-      现阶段优先沉淀 MingYue 资产，持续完善 <strong>Core CSS</strong>、<strong>Vue 3 组件库</strong> 与本速查文档站。<code>@mingyue-ui/react</code> 薄封装已规划为未来 Roadmap，待 Vue 与 Core 体系完全稳定后推进。
-    </MyAlert>
+    <div class="my-prose">
+      <h2>体系组成与当前阶段</h2>
+      <p>
+        <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
+      </p>
+      <ul>
+        <li><strong>@mingyue-ui/core</strong>（v0.2.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：31 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
+      </ul>
+    </div>
 
     <DocDemoCard
-      title="Vue 3 项目接入"
-      description="消费 @mingyue-ui/vue 时请同时引入 Core CSS 与 Vue CSS（包含 MyDock 与 MyAmbientBackground 的定位样式），并在挂载前调用 ensureLiquidDefsRoot()。"
+      title="快速接入代码"
+      description="消费 @mingyue-ui/vue 时请同时引入 Core CSS 与 Vue CSS，并在应用挂载前初始化折射 SVG 根节点。"
       :vue-code="vueInstallCode"
       :html-code="htmlInstallCode"
     >
-      <div class="docs-preview-row">
-        <MyBadge tone="accent">按需导入或插件全量注册</MyBadge>
-        <MyBadge tone="neutral">无需 Tailwind</MyBadge>
-        <MyBadge tone="neutral">原生 CSS 变量主题</MyBadge>
-        <MyButton variant="primary" size="sm" @click="$emit('navigate', 'my-button')">
-          浏览组件速查 →
+      <div class="docs-row">
+        <MyButton variant="primary" @click="$emit('navigate', 'button')">
+          <Compass :size="15" />
+          <span>从「按钮」开始浏览</span>
+        </MyButton>
+        <MyButton variant="secondary" @click="$emit('navigate', 'icons')">
+          <Sparkles :size="15" />
+          <span>浏览 Lucide 图标</span>
+        </MyButton>
+        <MyButton variant="ghost" @click="$emit('navigate', 'typography-theme')">
+          <span>查看高度与排版规范</span>
         </MyButton>
       </div>
     </DocDemoCard>
-
-    <MyPanel style="padding: 1.125rem;">
-      <h3 class="docs-section-title">常用资源入口</h3>
-      <div class="docs-preview-row">
-        <a class="my-btn" data-variant="secondary" data-size="sm" href="./html/" target="_blank" rel="noopener">
-          打开纯 HTML Demo (/html/)
-        </a>
-        <a class="my-btn" data-variant="soft" data-size="sm" href="./llms.txt" target="_blank" rel="noopener">
-          查看 llms.txt
-        </a>
-        <a class="my-btn" data-variant="soft" data-size="sm" href="./manifest.json" target="_blank" rel="noopener">
-          查看 manifest.json
-        </a>
-        <MyButton variant="ghost" size="sm" @click="$emit('navigate', 'ai-toolkit')">
-          在线运行 AI 规范检查 →
-        </MyButton>
-      </div>
-    </MyPanel>
   </div>
 
-  <!-- ─── Optical System ─── -->
-  <div v-else-if="pageId === 'optical-system'" style="display: flex; flex-direction: column; gap: 1.25rem;">
+  <!-- ─── 光学材质规范 ─── -->
+  <div v-else-if="pageId === 'optical-system'" style="display: flex; flex-direction: column; gap: 1.5rem;">
     <MyAlert tone="warning" title="Chromium 合成器硬约束">
-      任何祖先元素一旦拥有 <code>backdrop-filter</code> 或位于 <code>overflow-y: auto</code> 滚动容器内，子元素的 <code>backdrop-filter</code> 都会被 Chromium 静默丢弃。请严格遵守下述四层分工。
+      任何祖先元素一旦拥有 <code class="my-code">backdrop-filter</code> 或位于 <code class="my-code">overflow-y: auto</code> 滚动容器内，子元素的 <code class="my-code">backdrop-filter</code> 都会被静默丢弃。请严格按以下四层分工使用。
     </MyAlert>
 
     <div class="docs-grid-2">
-      <MyPanel style="padding: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="docs-row" style="justify-content: space-between;">
+          <strong>Floating Glass</strong>
           <MyBadge tone="accent">Layer 1</MyBadge>
-          <strong>Floating Glass (.my-glass)</strong>
         </div>
         <p style="margin: 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.6;">
-          真实 <code>backdrop-filter</code> + SVG 透镜折射。仅用于顶部悬浮条、Dock、弹窗本体、下拉浮层。
+          真实 <code class="my-code">backdrop-filter</code> + SVG 透镜折射。仅用于悬浮顶栏、Dock、弹窗本体与下拉浮层。
         </p>
-        <div style="padding-top: 0.25rem;">
-          <MyGlass pill style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; font-size: 0.8125rem;">
+        <div>
+          <MyGlass pill style="display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 1rem; font-size: 0.8125rem;">
+            <Sparkles :size="14" />
             <span>实时折射玻璃条</span>
           </MyGlass>
         </div>
       </MyPanel>
 
-      <MyPanel style="padding: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="docs-row" style="justify-content: space-between;">
+          <strong>Crystal Capsule</strong>
           <MyBadge tone="success">Layer 2</MyBadge>
-          <strong>Crystal Capsule (.my-capsule)</strong>
         </div>
         <p style="margin: 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.6;">
-          纯 CSS 高光与半透明渐变，<strong>零 backdrop-filter</strong>。可安全放置于滚动容器和卡片内部。
+          纯 CSS 高光渐变，<strong>零 backdrop-filter</strong>。可安全放置于滚动容器和卡片内部。
         </p>
         <div>
           <MyCapsule>
-            <MyButton variant="ghost" size="xs">筛选</MyButton>
-            <MyButton variant="ghost" size="xs">排序</MyButton>
-            <MyButton variant="primary" size="xs">新建</MyButton>
+            <MyButton variant="ghost">筛选</MyButton>
+            <MyButton variant="ghost">排序</MyButton>
+            <MyButton variant="primary">新建</MyButton>
           </MyCapsule>
         </div>
       </MyPanel>
 
-      <MyPanel style="padding: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="docs-row" style="justify-content: space-between;">
+          <strong>Calm Canvas</strong>
           <MyBadge tone="info">Layer 3</MyBadge>
-          <strong>Calm Canvas (.my-panel / .my-sidebar)</strong>
         </div>
         <p style="margin: 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.6;">
-          低干扰的半透明内容工作区，保证长时间阅读表格、表单与文档不疲劳。窗口背景采用兄妹级 <code>.my-window-glass-bg</code>。
+          低干扰的半透明内容工作区，确保表格、表单与长文档长时间阅读不疲劳。
         </p>
         <MyPanel sub style="padding: 0.625rem 0.875rem; font-size: 0.8125rem; color: var(--my-fg-muted);">
-          子面板（.my-subpanel）提供柔和分层
+          次级面板（.my-subpanel）
         </MyPanel>
       </MyPanel>
 
-      <MyPanel style="padding: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem;">
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <MyPanel style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div class="docs-row" style="justify-content: space-between;">
+          <strong>Overlay Scrim</strong>
           <MyBadge tone="danger">Layer 4</MyBadge>
-          <strong>Overlay Scrim (.my-modal-backdrop)</strong>
         </div>
         <p style="margin: 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.6;">
-          纯半透明暗色遮罩，<strong>严禁</strong>在此层添加任何 <code>backdrop-blur-*</code>，确保内部玻璃弹窗模糊完整。
+          纯半透明暗色遮罩，<strong>严禁</strong>在此层添加 <code class="my-code">backdrop-blur-*</code>，以免子弹窗失去模糊。
         </p>
-        <div style="height: 36px; border-radius: 0.625rem; background: rgba(0,0,0,0.48); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #e2e8f0;">
+        <div style="height: 36px; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.48); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #e2e8f0;">
           仅暗化 · 零 blur
         </div>
       </MyPanel>
     </div>
 
-    <MyPanel style="padding: 1.125rem;">
-      <h3 class="docs-section-title">自定义 CSS 必须遵守的声明顺序</h3>
-      <div class="keep-light-text">
-        <pre class="docs-code-block"><code>/* ✅ 正确：-webkit-backdrop-filter 必须在标准属性之前（适配 LightningCSS 编译） */
+    <div class="my-prose">
+      <h3>自定义 CSS 声明顺序要求</h3>
+      <pre><code>/* ✅ 正确：-webkit-backdrop-filter 必须在标准属性之前 */
 .custom-glass {
   -webkit-backdrop-filter: blur(var(--my-lg-blur)) saturate(160%);
   backdrop-filter: blur(var(--my-lg-blur)) saturate(160%);
 }</code></pre>
-      </div>
-    </MyPanel>
+    </div>
   </div>
 
-  <!-- ─── AI Toolkit ─── -->
-  <div v-else-if="pageId === 'ai-toolkit'" style="display: flex; flex-direction: column; gap: 1.25rem;">
-    <MyPanel style="padding: 1.125rem; display: flex; flex-direction: column; gap: 0.875rem;">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+  <!-- ─── 排版与主题系统 ─── -->
+  <div v-else-if="pageId === 'typography-theme'" style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <DocDemoCard
+      title="统一控件高度标尺（Baseline Alignment）"
+      description="本次在 Core CSS 中新增了 --my-h-xs / sm / md / lg 四个高度 Token，所有按钮变体、输入框、下拉选择器、搜索框、分段切换与胶囊均严格对齐同一基线。"
+      :html-code="heightAlignHtml"
+    >
+      <div style="display: flex; flex-direction: column; gap: 0.875rem;">
+        <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle);">MD 默认档（36px — 同一行严格等高）</div>
+        <div class="docs-row">
+          <MyButton variant="primary">主要按钮</MyButton>
+          <MyButton variant="secondary">次要按钮</MyButton>
+          <MyButton variant="soft">柔和按钮</MyButton>
+          <MyCapsule>
+            <MyButton variant="ghost">列表</MyButton>
+            <MyButton variant="ghost">网格</MyButton>
+          </MyCapsule>
+          <MySegmented v-model="alignSeg" :options="[{ value: 'a', label: '概览' }, { value: 'b', label: '详情' }]" />
+          <MyInput model-value="输入框 36px" style="width: 140px;" />
+          <MySelect model-value="1" :options="[{ value: '1', label: '选择器 36px' }]" style="width: 136px;" />
+          <MySearchInput model-value="" placeholder="搜索 36px…" style="width: 150px;" />
+        </div>
+        <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle); margin-top: 0.25rem;">SM 紧凑档（32px）</div>
+        <div class="docs-row">
+          <MyButton variant="primary" size="sm">主要</MyButton>
+          <MyButton variant="secondary" size="sm">次要</MyButton>
+          <MyChip :active="true">筛选标签</MyChip>
+          <div class="my-segmented" data-size="sm">
+            <button type="button" class="my-tab" data-active="true">Vue</button>
+            <button type="button" class="my-tab" data-active="false">HTML</button>
+          </div>
+          <MySearchInput model-value="" size="sm" placeholder="搜索 32px…" style="width: 150px;" />
+        </div>
+      </div>
+    </DocDemoCard>
+
+    <div class="my-table-wrap">
+      <table class="my-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">CSS Token</th>
+            <th style="width: 18%;">值（px）</th>
+            <th>适用控件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="my-code">--my-h-xs</code></td>
+            <td><code>1.625rem</code> (26px)</td>
+            <td style="color: var(--my-fg-muted);">超紧凑操作按钮、行内图标按钮（icon-xs）</td>
+          </tr>
+          <tr>
+            <td><code class="my-code">--my-h-sm</code></td>
+            <td><code>2rem</code> (32px)</td>
+            <td style="color: var(--my-fg-muted);">标题栏/工具栏按钮、筛选标签（MyChip）、sm 分段切换、sm 输入/搜索</td>
+          </tr>
+          <tr>
+            <td><code class="my-code">--my-h-md</code></td>
+            <td><code>2.25rem</code> (36px)</td>
+            <td style="color: var(--my-fg-muted);">全系统默认基准：所有按钮变体、输入框、下拉框、搜索框、分段切换、胶囊</td>
+          </tr>
+          <tr>
+            <td><code class="my-code">--my-h-lg</code></td>
+            <td><code>2.625rem</code> (42px)</td>
+            <td style="color: var(--my-fg-muted);">登录/主操作大按钮、强调搜索栏、大尺寸表单输入</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <DocDemoCard
+      title="段落与文章排版（.my-prose / .my-lead / .my-code）"
+      description="组件库已吸收并增强了文档与长文本排版样式，未来 MingYue 内的说明文档、Agent 回复与更新日志也可直接复用。"
+      :html-code="proseHtml"
+    >
+      <MyPanel style="padding: 1.25rem;">
+        <article class="my-prose">
+          <h2>设计原则：秩序与通透并存</h2>
+          <p class="my-lead">
+            视觉特效应当退居容器边缘与交互焦点，把清晰、安静、对齐的阅读空间还给内容本身。
+          </p>
+          <p>
+            在日常使用中，推荐搭配 <code class="my-code">.my-panel</code> 与 <code class="my-code">.my-prose</code> 承载正文段落；当需要强调重要约束时，可使用引用块：
+          </p>
+          <blockquote>
+            所有可交互控件在默认尺寸下必须保持 <strong>36px</strong> 等高，避免同行按钮或输入框参差不齐。
+          </blockquote>
+          <ul>
+            <li><strong>明暗双主题</strong>：所有语义色与文字色自动跟随 <code class="my-code">html.light</code> 与深色默认态。</li>
+            <li><strong>渐进吸纳</strong>：文档站率先沉淀的新原子类，会按需持续反哺到 <code class="my-code">@mingyue-ui/core</code>。</li>
+          </ul>
+        </article>
+      </MyPanel>
+    </DocDemoCard>
+  </div>
+
+  <!-- ─── 图标（Lucide） ─── -->
+  <div v-else-if="pageId === 'icons'" style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <MyAlert tone="info" title="MingYue 使用的图标库：lucide-vue-next">
+      MingYue 主项目（<code>web/package.json</code>）与本文档站统一采用 <strong>Lucide</strong>（<code class="my-code">lucide-vue-next</code>）线性图标集。推荐常规尺寸 <code class="my-code">:size="16"</code>（工具栏/菜单）与 <code class="my-code">:size="18–20"</code>（Dock/方砖）。
+    </MyAlert>
+
+    <div class="my-prose">
+      <pre><code>npm install lucide-vue-next</code></pre>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+      <MySearchInput v-model="iconQuery" placeholder="筛选常用图标（如 folder、terminal、bell）…" style="max-width: 340px;" />
+      <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">共 {{ filteredIcons.length }} 个常用示例 · 点击复制标签</span>
+    </div>
+
+    <div class="docs-icon-grid">
+      <button
+        v-for="item in filteredIcons"
+        :key="item.name"
+        type="button"
+        class="docs-icon-card"
+        @click="copyIconTag(item.name)"
+      >
+        <component :is="item.comp" :size="20" />
+        <span style="font-size: 0.72rem; font-family: var(--my-font-mono); color: var(--my-fg-muted);">{{ item.name }}</span>
+      </button>
+    </div>
+
+    <DocDemoCard
+      title="与按钮和图标砖搭配使用"
+      description="Lucide 图标继承 currentColor，可直接放入 MyButton 与 MySquircleIcon 中。"
+      :vue-code="iconPairCode"
+    >
+      <div class="docs-row">
+        <MyButton variant="primary">
+          <Upload :size="15" />
+          <span>上传文件</span>
+        </MyButton>
+        <MyButton variant="secondary">
+          <Download :size="15" />
+          <span>导出备份</span>
+        </MyButton>
+        <MyButton variant="danger">
+          <Trash2 :size="15" />
+          <span>删除</span>
+        </MyButton>
+        <MySquircleIcon surface="amber" size="dock"><Folder :size="20" /></MySquircleIcon>
+        <MySquircleIcon surface="violet" size="dock"><Send :size="20" /></MySquircleIcon>
+        <MySquircleIcon surface="cyan" size="dock"><Box :size="20" /></MySquircleIcon>
+        <MySquircleIcon surface="obsidian" size="dock"><Terminal :size="20" /></MySquircleIcon>
+        <MySquircleIcon surface="rose" size="dock"><Activity :size="20" /></MySquircleIcon>
+      </div>
+    </DocDemoCard>
+  </div>
+
+  <!-- ─── AI 工具链 ─── -->
+  <div v-else-if="pageId === 'ai-toolkit'" style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <section class="docs-demo-card">
+      <div class="docs-demo-head">
         <div>
-          <h3 style="margin: 0; font-size: 0.9375rem; font-weight: 600;">实时光学护栏检查器（Browser-side）</h3>
-          <p style="margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--my-fg-muted);">
-            直接调用 <code>@mingyue-ui/ai/checker</code> 中的同构函数 <code>checkSource()</code>，零后端依赖实时扫描。
+          <h3 class="docs-demo-title">实时光学护栏检查器（Browser-side）</h3>
+          <p class="docs-demo-desc">
+            调用 <code class="my-code">@mingyue-ui/ai/checker</code> 中的同构函数 <code class="my-code">checkSource()</code>，零后端依赖实时扫描。
           </p>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">
+        <div class="docs-row">
           <MyChip :active="activePreset === 'clean'" @click="applySnippet('clean')">合规示例</MyChip>
           <MyChip :active="activePreset === 'nested'" @click="applySnippet('nested')">嵌套玻璃</MyChip>
           <MyChip :active="activePreset === 'backdrop'" @click="applySnippet('backdrop')">遮罩模糊</MyChip>
@@ -168,168 +316,95 @@
         </div>
       </div>
 
-      <MyTextarea
-        v-model="checkerCode"
-        :rows="7"
-        style="font-family: var(--my-font-mono); font-size: 0.8rem;"
-      />
+      <div style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.875rem;">
+        <MyTextarea
+          v-model="checkerCode"
+          :rows="7"
+          style="font-family: var(--my-font-mono); font-size: 0.8rem;"
+        />
 
-      <MyAlert
-        v-if="diagnostics.length === 0"
-        tone="success"
-        title="✓ MingYue UI 规范校验通过（0 errors, 0 warnings）"
-      >
-        当前代码片段符合四层光学材质与 Chromium 合成器约束。
-      </MyAlert>
-
-      <div v-else style="display: flex; flex-direction: column; gap: 0.5rem;">
         <MyAlert
-          v-for="(d, idx) in diagnostics"
-          :key="`${d.ruleId}-${d.line}-${idx}`"
-          :tone="d.severity === 'error' ? 'danger' : 'warning'"
-          :title="`[${d.severity.toUpperCase()}] 第 ${d.line} 行 · ${d.ruleId}`"
+          v-if="diagnostics.length === 0"
+          tone="success"
+          title="校验通过（0 errors, 0 warnings）"
         >
-          <div>{{ d.message }}</div>
-          <div style="margin-top: 0.25rem; opacity: 0.9;">建议修复：{{ d.fix }}</div>
+          当前代码符合四层光学材质与 Chromium 合成器约束。
         </MyAlert>
-      </div>
-    </MyPanel>
 
-    <MyPanel style="padding: 1.125rem;">
-      <h3 class="docs-section-title">CLI 接入与机器可读规范</h3>
-      <div class="keep-light-text" style="margin-bottom: 0.75rem;">
-        <pre class="docs-code-block"><code># 将 SKILL.md 护栏规则写入你的项目（支持 agents | claude | cursor）
+        <div v-else style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <MyAlert
+            v-for="(d, idx) in diagnostics"
+            :key="`${d.ruleId}-${d.line}-${idx}`"
+            :tone="d.severity === 'error' ? 'danger' : 'warning'"
+            :title="`[${d.severity.toUpperCase()}] 第 ${d.line} 行 · ${d.ruleId}`"
+          >
+            <div>{{ d.message }}</div>
+            <div style="margin-top: 0.25rem; opacity: 0.9;">建议修复：{{ d.fix }}</div>
+          </MyAlert>
+        </div>
+      </div>
+    </section>
+
+    <div class="my-prose">
+      <h3>CLI 接入与机器可读规范</h3>
+      <pre><code># 将 SKILL.md 护栏规则写入你的项目（支持 agents | claude | cursor）
 npx @mingyue-ui/ai init --target agents
 
-# 在 CI 或本地扫描 CSS / Vue / HTML / JSX 文件
+# 扫描 CSS / Vue / HTML / JSX 文件
 npx @mingyue-ui/ai check src/
 
-# 输出给 AI Agent 的速查摘要或结构化清单
-npx @mingyue-ui/ai llms
+# 输出 LLM 速查摘要或结构化清单
 npx @mingyue-ui/ai llms --manifest</code></pre>
-      </div>
-      <div class="docs-preview-row">
-        <a class="my-btn" data-variant="soft" data-size="sm" href="./llms.txt" target="_blank" rel="noopener">
-          打开 /llms.txt
-        </a>
-        <a class="my-btn" data-variant="soft" data-size="sm" href="./manifest.json" target="_blank" rel="noopener">
-          打开 /manifest.json
-        </a>
-      </div>
-    </MyPanel>
-  </div>
-
-  <!-- ─── Core CSS: Surfaces & Icons ─── -->
-  <div v-else-if="pageId === 'core-surfaces'" style="display: flex; flex-direction: column; gap: 1.25rem;">
-    <MyPanel style="padding: 1.125rem;">
-      <h3 class="docs-section-title">图标砖（.my-icon-tile）11 种光感表面</h3>
-      <div class="docs-preview-row">
-        <div
-          v-for="s in iconSurfaces"
-          :key="s"
-          style="display: flex; flex-direction: column; align-items: center; gap: 0.375rem; min-width: 60px;"
-        >
-          <MySquircleIcon :surface="s" size="md">{{ s.slice(0, 1).toUpperCase() }}</MySquircleIcon>
-          <code style="font-size: 0.6875rem; color: var(--my-fg-muted);">{{ s }}</code>
-        </div>
-      </div>
-    </MyPanel>
-
-    <MyPanel style="padding: 1.125rem;">
-      <h3 class="docs-section-title">无底色裸图标（.my-bare-icon）9 种色调</h3>
-      <div class="docs-preview-row">
-        <div
-          v-for="t in bareTones"
-          :key="t"
-          style="display: flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.625rem; border-radius: 0.625rem; background: var(--my-canvas-sub);"
-        >
-          <MySquircleIcon bare :tone="t" size="sm">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v8M8 12h8" />
-            </svg>
-          </MySquircleIcon>
-          <code style="font-size: 0.72rem;">{{ t }}</code>
-        </div>
-      </div>
-    </MyPanel>
-
-    <div class="my-table-wrap">
-      <table class="my-table">
-        <thead>
-          <tr>
-            <th>类名</th>
-            <th>层级</th>
-            <th>说明</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in surfaceClasses" :key="item.cls">
-            <td><code>{{ item.cls }}</code></td>
-            <td><MyBadge :tone="item.tone">{{ item.layer }}</MyBadge></td>
-            <td style="color: var(--my-fg-muted);">{{ item.desc }}</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
-  </div>
 
-  <!-- ─── Core CSS: Data & Typography ─── -->
-  <div v-else-if="pageId === 'core-data'" style="display: flex; flex-direction: column; gap: 1.25rem;">
-    <DocDemoCard
-      title="表格、空状态、加载与骨架屏"
-      description="内置零框架依赖的状态原子类，自动适配深浅双主题。"
-      :html-code="coreDataHtml"
-    >
-      <div class="docs-grid-2">
-        <MyPanel sub style="padding: 1rem; display: flex; flex-direction: column; gap: 0.625rem;">
-          <div style="font-size: 0.8125rem; font-weight: 600;">Spinner & Skeleton</div>
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <span class="my-spinner" data-size="sm" />
-            <span class="my-spinner" />
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 0.375rem;">
-              <div class="my-skeleton" style="height: 12px; width: 78%;" />
-              <div class="my-skeleton" style="height: 10px; width: 52%;" />
-            </div>
-          </div>
-        </MyPanel>
-
-        <MyPanel sub style="padding: 1rem;">
-          <div class="my-empty" style="padding: 0.75rem 0.5rem;">
-            暂无匹配的记录（.my-empty）
-          </div>
-        </MyPanel>
-      </div>
-
-      <div class="my-table-wrap">
-        <table class="my-table">
-          <thead>
-            <tr>
-              <th>服务</th>
-              <th>状态</th>
-              <th>端口</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>mingyue-ui-docs</code></td>
-              <td><MyBadge tone="success">运行中</MyBadge></td>
-              <td style="color: var(--my-fg-muted);">7071</td>
-            </tr>
-            <tr>
-              <td><code>mingyue-core</code></td>
-              <td><MyBadge tone="accent">v0.2.0</MyBadge></td>
-              <td style="color: var(--my-fg-muted);">—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </DocDemoCard>
+    <div class="docs-row">
+      <a class="my-btn" data-variant="soft" href="./llms.txt" target="_blank" rel="noopener">
+        <FileText :size="15" />
+        <span>打开 /llms.txt</span>
+      </a>
+      <a class="my-btn" data-variant="soft" href="./manifest.json" target="_blank" rel="noopener">
+        <Braces :size="15" />
+        <span>打开 /manifest.json</span>
+      </a>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import {
+  Activity,
+  ArrowRight,
+  Bell,
+  Bot,
+  Box,
+  Braces,
+  CheckCircle2,
+  Compass,
+  Download,
+  ExternalLink,
+  FileCode2,
+  FileText,
+  Folder,
+  Globe,
+  HardDrive,
+  Home,
+  LayoutGrid,
+  LayoutList,
+  Lock,
+  Play,
+  Plus,
+  RefreshCw,
+  Search,
+  Send,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Terminal,
+  Trash2,
+  Upload,
+} from 'lucide-vue-next'
+import { computed, ref, type Component } from 'vue'
 import { checkSource } from '@mingyue-ui/ai/checker'
 import {
   MyAlert,
@@ -338,12 +413,14 @@ import {
   MyCapsule,
   MyChip,
   MyGlass,
+  MyInput,
   MyPanel,
+  MySearchInput,
+  MySegmented,
+  MySelect,
   MySquircleIcon,
   MyTextarea,
-  type MyBadgeTone,
-  type MyIconSurface,
-  type MyIconTone,
+  useToast,
 } from '@mingyue-ui/vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
 import { AI_CHECKER_PRESETS, type AiPresetKey } from '../data/aiPresets'
@@ -355,6 +432,9 @@ defineProps<{
 defineEmits<{
   navigate: [id: string]
 }>()
+
+const toast = useToast()
+const alignSeg = ref('a')
 
 const vueInstallCode = `// main.ts
 import '@mingyue-ui/core/css'
@@ -372,56 +452,74 @@ const htmlInstallCode = `<link rel="stylesheet" href="@mingyue-ui/core/css" />
   MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 <\/script>
 
-<div class="my-glass my-pill" data-my-glass>
-  <button class="my-btn" data-variant="primary" data-size="sm">开始使用</button>
-</div>`
+<button class="my-btn" data-variant="primary">开始使用</button>`
 
-const coreDataHtml = `<div class="my-table-wrap">
-  <table class="my-table">
-    <thead><tr><th>服务</th><th>状态</th></tr></thead>
-    <tbody><tr><td>mingyue-ui</td><td>运行中</td></tr></tbody>
-  </table>
-</div>
-<span class="my-spinner"></span>
-<div class="my-skeleton" style="height: 14px; width: 60%;"></div>
-<div class="my-empty">暂无数据</div>`
+const heightAlignHtml = `<button class="my-btn" data-variant="primary">主要按钮</button>
+<button class="my-btn" data-variant="secondary">次要按钮</button>
+<input class="my-input" placeholder="36px 输入框" />
+<select class="my-select"><option>36px 选择器</option></select>
+<label class="my-search"><input placeholder="36px 搜索…" /></label>`
 
-const iconSurfaces: MyIconSurface[] = [
-  'white',
-  'silver',
-  'blue',
-  'navy',
-  'cyan',
-  'violet',
-  'emerald',
-  'amber',
-  'rose',
-  'slate',
-  'obsidian',
+const proseHtml = `<article class="my-prose">
+  <h2>设计原则</h2>
+  <p class="my-lead">清晰、安静、对齐的阅读空间。</p>
+  <p>搭配 <code class="my-code">.my-panel</code> 承载正文段落。</p>
+  <blockquote>所有交互控件默认保持 36px 等高。</blockquote>
+</article>`
+
+const iconPairCode = `import { Folder, Upload, Download, Trash2 } from 'lucide-vue-next'
+
+<MyButton variant="primary">
+  <Upload :size="15" />
+  <span>上传文件</span>
+</MyButton>
+<MySquircleIcon surface="amber" size="dock">
+  <Folder :size="20" />
+</MySquircleIcon>`
+
+const iconCatalog: { name: string; comp: Component }[] = [
+  { name: 'Folder', comp: Folder },
+  { name: 'FileText', comp: FileText },
+  { name: 'Send', comp: Send },
+  { name: 'Box', comp: Box },
+  { name: 'Terminal', comp: Terminal },
+  { name: 'Activity', comp: Activity },
+  { name: 'Bot', comp: Bot },
+  { name: 'Settings', comp: Settings },
+  { name: 'Search', comp: Search },
+  { name: 'Plus', comp: Plus },
+  { name: 'Upload', comp: Upload },
+  { name: 'Download', comp: Download },
+  { name: 'Trash2', comp: Trash2 },
+  { name: 'RefreshCw', comp: RefreshCw },
+  { name: 'Bell', comp: Bell },
+  { name: 'SlidersHorizontal', comp: SlidersHorizontal },
+  { name: 'LayoutGrid', comp: LayoutGrid },
+  { name: 'LayoutList', comp: LayoutList },
+  { name: 'Home', comp: Home },
+  { name: 'HardDrive', comp: HardDrive },
+  { name: 'Globe', comp: Globe },
+  { name: 'Lock', comp: Lock },
+  { name: 'ShieldCheck', comp: ShieldCheck },
+  { name: 'CheckCircle2', comp: CheckCircle2 },
 ]
 
-const bareTones: MyIconTone[] = [
-  'sky',
-  'indigo',
-  'cyan',
-  'teal',
-  'violet',
-  'emerald',
-  'amber',
-  'rose',
-  'slate',
-]
+const iconQuery = ref('')
+const filteredIcons = computed(() => {
+  const q = iconQuery.value.trim().toLowerCase()
+  if (!q) return iconCatalog
+  return iconCatalog.filter((i) => i.name.toLowerCase().includes(q))
+})
 
-const surfaceClasses: { cls: string; layer: string; tone: MyBadgeTone; desc: string }[] = [
-  { cls: '.my-glass / .my-pill', layer: 'L1', tone: 'accent', desc: '真实 backdrop-filter 悬浮液态玻璃条' },
-  { cls: '.my-glass-popover', layer: 'L1', tone: 'accent', desc: '高透浮层玻璃材质（跟随 --my-lg-popover-alpha）' },
-  { cls: '.my-capsule', layer: 'L2', tone: 'success', desc: '零 blur 水晶光泽胶囊，适合滚动区域按钮组' },
-  { cls: '.my-panel / .my-subpanel', layer: 'L3', tone: 'info', desc: '低干扰工作区面板与次级内嵌面板' },
-  { cls: '.my-window-shell / .my-window-glass-bg', layer: 'L3', tone: 'info', desc: '应用窗口壳与兄妹级模糊背景层' },
-  { cls: '.my-window-top-scrim / .my-header-scrim', layer: 'L3', tone: 'neutral', desc: '悬浮标题栏下方的平滑渐隐遮罩' },
-  { cls: '.my-sticky-bar', layer: 'L2', tone: 'success', desc: '内容区吸顶操作栏（无嵌套模糊冲突）' },
-  { cls: '.my-modal-backdrop / .my-sidebar-backdrop', layer: 'L4', tone: 'danger', desc: '纯半透明暗色遮罩，禁止叠加 backdrop-blur' },
-]
+async function copyIconTag(name: string) {
+  const snippet = `<${name} :size="16" />`
+  try {
+    await navigator.clipboard.writeText(snippet)
+    toast.success(`已复制 ${snippet}`)
+  } catch {
+    toast.info(`组件名：${name}`)
+  }
+}
 
 const activePreset = ref<AiPresetKey>('clean')
 const checkerCode = ref(AI_CHECKER_PRESETS.clean)

@@ -11,7 +11,9 @@ Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
 | [`@mingyue-ui/core`](packages/core) | **v0.2.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
 | [`@mingyue-ui/vue`](packages/vue) | **v0.2.0 (Phase 2B)** | 31 Vue 3 thin wrapper components (`MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyCommandPalette`, `MyPathInput`, `MyAmbientBackground`, `MySparkline`, `MySquircleIcon`, `MySidebar`, forms & Teleport overlays), `v-my-glass`, `useToast()`, `useAppHeader()` |
 | [`@mingyue-ui/ai`](packages/ai) | **v0.1.0 (Phase 3)** | `llms.txt`, `manifest.json` (31 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.2.0** | Official documentation & interactive component showcase site (quickstart, optical rules, AI guardrail tester, Core CSS, and all 31 Vue components with copyable code & API tables) |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.2.0** | Official documentation & component showcase site using `lucide-vue-next` icons, concept-based navigation, typography/height token guides, and AI checker |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.2.0** | Interactive Vue 3 Playground preview (`/playground/`) |
+| [`apps/demo-html`](apps/demo-html) | **v0.2.0** | Zero-framework Pure HTML Demo preview (`/html/`) |
 | `@mingyue-ui/react` | Roadmap (Future) | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) — deferred while polishing Core & Vue assets from MingYue |
 
 ## Phase 1 Quick Start (Pure HTML — Zero Frameworks, Zero Tailwind)
@@ -61,9 +63,10 @@ npm install
 npm run typecheck
 npm test
 npm run build
-npm run dev:docs   # Preview apps/docs at http://localhost:5179
-npm run build:docs # Build combined site: Docs (/), Pure HTML (/html/), llms.txt & manifest.json
-npm run dev:demo   # Preview apps/demo-html at http://localhost:5178
+npm run dev:docs       # Preview apps/docs at http://localhost:5179
+npm run dev:playground # Preview apps/playground at http://localhost:5180
+npm run build:docs     # Build combined site: Docs (/), Vue Playground (/playground/), Pure HTML (/html/), llms.txt & manifest.json
+npm run dev:demo       # Preview apps/demo-html at http://localhost:5178
 ```
 
 ## License
