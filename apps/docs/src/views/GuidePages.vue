@@ -299,6 +299,12 @@
     </DocDemoCard>
   </div>
 
+  <!-- ─── CSS Class 速查 ─── -->
+  <CssReferencePage
+    v-else-if="pageId === 'css-reference'"
+    @navigate="$emit('navigate', $event)"
+  />
+
   <!-- ─── 图标（Lucide） ─── -->
   <div v-else-if="pageId === 'icons'" style="display: flex; flex-direction: column; gap: 1.5rem;">
     <MyAlert tone="info" title="MingYue 使用的图标库：lucide-vue-next">
@@ -479,6 +485,7 @@ import {
   MyTextarea,
   useToast,
 } from '@mingyue-ui/vue'
+import CssReferencePage from '../components/CssReferencePage.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
 import { AI_CHECKER_PRESETS, type AiPresetKey } from '../data/aiPresets'
 

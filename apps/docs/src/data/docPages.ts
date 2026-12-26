@@ -77,6 +77,14 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['typography', 'prose', 'height', 'theme', 'token', '排版', '段落', '高度', '主题'],
   },
   {
+    id: 'css-reference',
+    title: 'CSS Class 速查',
+    subtitle: '@mingyue-ui/core 全量原子类名、属性变体与常用布局原语速查表，支持筛选与一键复制 HTML。',
+    group: 'guide',
+    badge: 'Core',
+    keywords: ['css', 'class', 'token', 'html', 'core', '速查', '类名', '原子', 'stat', 'kv', 'grid', 'stack'],
+  },
+  {
     id: 'icons',
     title: '图标（Lucide）',
     subtitle: 'MingYue 与本组件库统一采用 lucide-vue-next 线性图标体系，点击任意图标即可复制用法。',
@@ -159,6 +167,21 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueCode: `<MyAvatar name="Elan Wang" tone="blue" status="online" />
 <MyAvatar name="AI Agent" tone="violet" shape="squircle" status="busy" />
 <MyAvatarGroup :max="3" :items="members" />`,
+    htmlCode: `<span class="my-avatar" data-tone="blue" style="width: 36px; height: 36px; font-size: 0.8125rem;">
+  EW
+  <span class="my-avatar-dot" data-status="online"></span>
+</span>
+
+<span class="my-avatar" data-tone="violet" data-shape="squircle" style="width: 36px; height: 36px; font-size: 0.8125rem;">
+  AI
+  <span class="my-avatar-dot" data-status="busy"></span>
+</span>
+
+<div class="my-avatar-group">
+  <span class="my-avatar" data-tone="blue" style="width: 32px; height: 32px; font-size: 0.75rem;">EW</span>
+  <span class="my-avatar" data-tone="emerald" style="width: 32px; height: 32px; font-size: 0.75rem;">MY</span>
+  <span class="my-avatar" style="width: 32px; height: 32px; font-size: 0.72rem;">+2</span>
+</div>`,
     props: [
       { name: 'src / name', type: 'string', default: "''", desc: '图片 URL 与回退首字母姓名' },
       { name: 'size / shape', type: "'xs'|'sm'|'md'|'lg' / 'circle'|'squircle'", default: "'md' / 'circle'", desc: '尺寸与圆角形态' },
@@ -272,6 +295,25 @@ export const DOC_PAGES: DocPageMeta[] = [
 <MyHeaderPortal position="center">
   <MySearchInput v-model="q" variant="glass" size="sm" />
 </MyHeaderPortal>`,
+    htmlCode: `<div class="my-window-shell" style="position: relative; border-radius: 1.25rem; overflow: hidden;">
+  <!-- 兄妹级模糊底板，避免破坏标题栏子玻璃的折射 -->
+  <div class="my-window-glass-bg" aria-hidden="true"></div>
+
+  <div style="position: relative; z-index: 1;">
+    <header class="my-window-top-scrim" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.625rem 0.875rem;">
+      <div class="my-glass my-pill" data-my-glass style="display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 0.875rem;">
+        <strong>文件管理器</strong>
+      </div>
+      <label class="my-search my-glass" data-my-glass data-size="sm" style="max-width: 240px;">
+        <input type="text" placeholder="搜索当前目录…" />
+      </label>
+      <div class="my-glass my-pill" data-my-glass style="display: inline-flex; align-items: center; padding: 2px;">
+        <button class="my-btn" data-variant="ghost" data-size="icon-xs" aria-label="关闭">×</button>
+      </div>
+    </header>
+    <main style="padding: 1rem;">窗口内容区</main>
+  </div>
+</div>`,
     props: [
       { name: 'open / maximized', type: 'boolean', default: 'false', desc: '窗口显隐与最大化状态（双向绑定）' },
       { name: 'title', type: 'string', default: "''", desc: '标题栏名称' },
@@ -299,6 +341,16 @@ export const DOC_PAGES: DocPageMeta[] = [
   </template>
   <main style="padding: 1rem;">主内容区</main>
 </MySplitLayout>`,
+    htmlCode: `<div class="my-split-shell" style="min-height: 220px;">
+  <aside class="my-sidebar" data-side="left" data-collapsed="false" style="--my-sidebar-w: 220px; padding: 0.75rem;">
+    <div class="my-nav-group-label">工作区</div>
+    <button class="my-nav-item" data-active="true">概览</button>
+    <button class="my-nav-item" data-active="false">日志</button>
+  </aside>
+  <main class="my-split-main" style="padding: 1rem;">
+    主内容区（将 data-collapsed 改为 "true" 即可平滑折叠）
+  </main>
+</div>`,
     props: [
       { name: 'side', type: "'left' | 'right'", default: "'left'", desc: '停靠方向' },
       { name: 'collapsed', type: 'boolean', default: 'false', desc: '桌面端折叠状态' },
@@ -325,6 +377,18 @@ export const DOC_PAGES: DocPageMeta[] = [
     <component :is="iconMap[item.id]" :size="19" />
   </template>
 </MyDock>`,
+    htmlCode: `<div class="my-glass my-dock" data-my-glass>
+  <button class="my-dock-item" title="首页">
+    <span class="my-dock-tile" style="background: linear-gradient(135deg, #334155, #0f172a);">H</span>
+  </button>
+  <span class="my-dock-divider" aria-hidden="true"></span>
+  <button class="my-dock-item" title="文件管理器">
+    <span class="my-dock-tile" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">F</span>
+  </button>
+  <button class="my-dock-item" title="终端">
+    <span class="my-dock-tile" style="background: linear-gradient(135deg, #10b981, #047857);">T</span>
+  </button>
+</div>`,
     props: [
       { name: 'items', type: 'MyDockItem[]', default: '—', desc: 'id、title、active、badge、background、util、dividerAfter' },
       { name: 'autoHide', type: 'boolean', default: 'false', desc: '自动隐藏并保留底部展开热区' },
@@ -347,6 +411,27 @@ export const DOC_PAGES: DocPageMeta[] = [
   placeholder="搜索文档页面或快捷操作…"
   @select="onCommand"
 />`,
+    htmlCode: `<!-- 遮罩严禁添加 blur；快捷键与模糊筛选需通过 JS 或 Vue 的 MyCommandPalette 驱动 -->
+<div class="my-modal-backdrop" style="align-items: flex-start; padding-top: 12vh;">
+  <div class="my-glass my-glass-popover" data-my-glass style="width: 100%; max-width: 520px; border-radius: 1rem; overflow: hidden;">
+    <div style="padding: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
+      <label class="my-search" style="width: 100%;">
+        <input type="text" placeholder="搜索组件或快捷操作…" />
+        <kbd class="my-kbd">ESC</kbd>
+      </label>
+    </div>
+    <div style="padding: 0.5rem;">
+      <div class="my-list-row" data-selected="true">
+        <span>按钮（MyButton）</span>
+        <span class="my-badge">基础组件</span>
+      </div>
+      <div class="my-list-row">
+        <span>切换明暗主题</span>
+        <span class="my-badge" data-tone="accent">操作</span>
+      </div>
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '控制面板显隐' },
       { name: 'items', type: 'MyCommandItem[]', default: '—', desc: 'id、title、subtitle、badge、keywords' },
@@ -395,6 +480,15 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-pagination', '.my-page-btn'],
     keywords: ['MyPagination', 'pagination', 'page', '分页'],
     vueCode: `<MyPagination v-model:page="page" :total="186" :page-size="20" />`,
+    htmlCode: `<nav class="my-pagination" aria-label="分页导航">
+  <button class="my-page-btn" disabled aria-label="上一页">‹</button>
+  <button class="my-page-btn" data-active="true">1</button>
+  <button class="my-page-btn">2</button>
+  <button class="my-page-btn">3</button>
+  <span class="my-page-ellipsis">…</span>
+  <button class="my-page-btn">10</button>
+  <button class="my-page-btn" aria-label="下一页">›</button>
+</nav>`,
     props: [
       { name: 'page / total', type: 'number', default: '—', desc: '当前页码（1-indexed）与总条数' },
       { name: 'pageSize', type: 'number', default: '20', desc: '每页条数' },
@@ -460,6 +554,15 @@ export const DOC_PAGES: DocPageMeta[] = [
     legacyAlias: ['my-path-input'],
     keywords: ['MyPathInput', 'path', 'autocomplete', '路径', '目录', '补全'],
     vueCode: `<MyPathInput v-model="dirPath" :fetch-suggestions="fetchPaths" placeholder="/home/elan/" />`,
+    htmlCode: `<!-- 防抖联想与键盘上下键补全需 JS 或 Vue 的 MyPathInput 实现 -->
+<div style="position: relative; max-width: 320px;">
+  <input class="my-input" value="/home/elan/" placeholder="输入目录路径…" />
+  <div class="my-popover my-menu" style="margin-top: 0.375rem; width: 100%;">
+    <div class="my-menu-label">目录建议</div>
+    <button class="my-menu-item">/home/elan/projects/</button>
+    <button class="my-menu-item">/home/elan/docker/</button>
+  </div>
+</div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前路径字符串' },
       { name: 'fetchSuggestions', type: '(q: string) => MyPathSuggestion[]', default: '—', desc: '同步或异步补全函数' },
@@ -485,6 +588,20 @@ export const DOC_PAGES: DocPageMeta[] = [
     <component :is="iconMap[item.value]" :size="18" />
   </template>
 </MyIconPicker>`,
+    htmlCode: `<div class="my-stack" data-gap="sm" style="max-width: 360px;">
+  <div class="my-row" style="flex-wrap: nowrap;">
+    <span class="my-icon-tile" data-surface="blue" style="width: 40px; height: 40px; flex-shrink: 0;">F</span>
+    <label class="my-search" data-size="sm" style="flex: 1;">
+      <input type="text" placeholder="搜索图标名称…" />
+    </label>
+  </div>
+  <div class="my-icon-grid">
+    <button class="my-icon-option" data-selected="true"><span>F</span><small>folder</small></button>
+    <button class="my-icon-option"><span>T</span><small>terminal</small></button>
+    <button class="my-icon-option"><span>B</span><small>box</small></button>
+    <button class="my-icon-option"><span>G</span><small>globe</small></button>
+  </div>
+</div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前选中图标值' },
       { name: 'options', type: 'MyIconPickerItem[]', default: '[]', desc: '本地图标列表（支持 group / keywords / src）' },
@@ -507,6 +624,16 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['MySwitch', 'MyCheckbox', 'switch', 'checkbox', 'toggle', '开关', '复选框'],
     vueCode: `<MySwitch v-model="autoHide" label="全屏时自动隐藏 Dock" />
 <MyCheckbox v-model="enabled" label="启用 Chromium 透镜折射" />`,
+    htmlCode: `<label class="my-switch">
+  <input type="checkbox" checked />
+  <span class="my-switch-track"></span>
+  <span>全屏时自动隐藏 Dock</span>
+</label>
+
+<label class="my-row" style="cursor: pointer;">
+  <input type="checkbox" class="my-checkbox" checked />
+  <span>启用 Chromium 透镜折射</span>
+</label>`,
     props: [
       { name: 'modelValue', type: 'boolean', default: 'false', desc: '开关或勾选状态' },
       { name: 'label', type: 'string', default: "''", desc: '文字标签' },
@@ -523,6 +650,17 @@ export const DOC_PAGES: DocPageMeta[] = [
     legacyAlias: ['my-range'],
     keywords: ['MyRange', 'range', 'slider', '滑块'],
     vueCode: `<MyRange v-model="blur" :min="0" :max="24" :step="1" />`,
+    htmlCode: `<!-- 通过 --my-range-pct 同步轨道填充进度（可配合 input 事件更新） -->
+<input
+  type="range"
+  class="my-range"
+  min="0"
+  max="24"
+  step="1"
+  value="8"
+  style="--my-range-pct: 33%;"
+  oninput="this.style.setProperty('--my-range-pct', ((this.value - this.min) / (this.max - this.min) * 100) + '%')"
+/>`,
     props: [
       { name: 'modelValue', type: 'number', default: '—', desc: '当前数值' },
       { name: 'min / max / step', type: 'number', default: '0 / 100 / 1', desc: '最小值、最大值与步长' },
@@ -547,6 +685,20 @@ export const DOC_PAGES: DocPageMeta[] = [
     ]"
   />
 </MyFormField>`,
+    htmlCode: `<div class="my-field">
+  <label class="my-field-label">部署环境 <span class="my-field-required">*</span></label>
+  <div class="my-radio-group" data-direction="column">
+    <label class="my-radio-item">
+      <input type="radio" class="my-radio" name="env" value="dev" checked />
+      <span>开发环境</span>
+    </label>
+    <label class="my-radio-item">
+      <input type="radio" class="my-radio" name="env" value="staging" />
+      <span>测试服</span>
+    </label>
+  </div>
+  <span class="my-field-hint">默认部署至测试服。</span>
+</div>`,
     props: [
       { name: 'label / forId / required', type: 'string / boolean', default: "'' / false", desc: '表单标签、关联 id 与必填星号' },
       { name: 'hint / error', type: 'string', default: "''", desc: '说明与错误文案（error 优先显示）' },
@@ -573,6 +725,17 @@ export const DOC_PAGES: DocPageMeta[] = [
     <MyButton variant="primary" @click="open = false">确认</MyButton>
   </template>
 </MyModal>`,
+    htmlCode: `<!-- 遮罩层严禁添加 blur，以免破坏子弹窗毛玻璃 -->
+<div class="my-modal-backdrop" role="dialog" aria-modal="true">
+  <div class="my-glass my-glass-popover" data-my-glass style="width: 100%; max-width: 460px; padding: 1.25rem; border-radius: 1.25rem;">
+    <h3 class="my-section-title" style="margin-bottom: 0.5rem;">确认发布</h3>
+    <p class="my-lead">遮罩层仅做半透明暗化，确保玻璃对话框保持清晰模糊。</p>
+    <div class="my-row" style="justify-content: flex-end; margin-top: 1.25rem;">
+      <button class="my-btn" data-variant="ghost">取消</button>
+      <button class="my-btn" data-variant="primary">确认</button>
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'title', type: 'string', default: "''", desc: '标题文案' },
@@ -598,6 +761,24 @@ export const DOC_PAGES: DocPageMeta[] = [
     <MyButton variant="primary" @click="drawerOpen = false">保存</MyButton>
   </template>
 </MyDrawer>`,
+    htmlCode: `<div class="my-modal-backdrop" style="justify-content: flex-end; padding: 0.75rem;">
+  <aside class="my-glass my-glass-popover my-drawer" data-my-glass style="width: 400px;">
+    <div class="my-drawer-head">
+      <strong>实例配置</strong>
+      <button class="my-btn" data-variant="ghost" data-size="icon-xs" aria-label="关闭">×</button>
+    </div>
+    <div class="my-drawer-body">
+      <div class="my-field">
+        <label class="my-field-label">端口</label>
+        <input class="my-input" value="7071" />
+      </div>
+    </div>
+    <div class="my-drawer-foot">
+      <button class="my-btn" data-variant="ghost">取消</button>
+      <button class="my-btn" data-variant="primary">保存</button>
+    </div>
+  </aside>
+</div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '控制抽屉显隐' },
       { name: 'side', type: "'left' | 'right'", default: "'right'", desc: '滑出方向' },
@@ -622,6 +803,17 @@ const ok = await confirm.danger('删除容器', '删除后数据将无法恢复�
 if (ok) {
   toast.success('已确认删除')
 }`,
+    htmlCode: `<!-- Promise 命令式调用请使用 Vue 的 useConfirm()；纯 HTML 可复用 .my-modal-backdrop + 危险按钮 -->
+<div class="my-modal-backdrop" role="alertdialog" aria-modal="true">
+  <div class="my-glass my-glass-popover" data-my-glass style="width: 100%; max-width: 420px; padding: 1.25rem; border-radius: 1.25rem;">
+    <h3 class="my-section-title" style="margin-bottom: 0.5rem;">删除容器</h3>
+    <p class="my-lead">删除后数据将无法恢复。</p>
+    <div class="my-row" style="justify-content: flex-end; margin-top: 1.25rem;">
+      <button class="my-btn" data-variant="ghost">取消</button>
+      <button class="my-btn" data-variant="danger-solid">确认删除</button>
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'undefined', desc: '不传时作为 useConfirm() 全局宿主运行' },
       { name: 'title / message', type: 'string', default: "''", desc: '标题与正文说明' },
@@ -647,6 +839,17 @@ if (ok) {
 <MyMenu v-model:open="menuOpen" :items="items" @select="onSelect">
   <template #trigger><MyButton variant="soft">操作菜单</MyButton></template>
 </MyMenu>`,
+    htmlCode: `<div class="my-popover" style="width: 220px; padding: 0.875rem;">
+  气泡浮层内容
+</div>
+
+<div class="my-popover my-menu" style="width: 196px;">
+  <div class="my-menu-label">快捷操作</div>
+  <button class="my-menu-item">重命名</button>
+  <button class="my-menu-item">导出配置</button>
+  <div class="my-menu-divider"></div>
+  <button class="my-menu-item" data-tone="danger">删除</button>
+</div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'placement', type: "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'", default: "'bottom-start'", desc: '展开方向' },
@@ -668,6 +871,21 @@ toast.info('正在同步配置…')
 toast.success('已保存更改')
 toast.warning('请注意嵌套模糊规则')
 toast.error('网络请求失败')`,
+    htmlCode: `<div class="my-toast-stack" aria-live="polite">
+  <!-- info 使用原始中性液态玻璃 -->
+  <div class="my-glass my-glass-popover my-toast" data-my-glass role="status">
+    <span>正在同步配置…</span>
+  </div>
+  <!-- success / warning / danger 叠加语义微染色与发光圆点 -->
+  <div class="my-glass my-glass-popover my-toast" data-my-glass data-tone="success" role="status">
+    <span class="my-toast-dot" data-tone="success" aria-hidden="true"></span>
+    <span>已保存更改</span>
+  </div>
+  <div class="my-glass my-glass-popover my-toast" data-my-glass data-tone="danger" role="status">
+    <span class="my-toast-dot" data-tone="danger" aria-hidden="true"></span>
+    <span>网络请求失败</span>
+  </div>
+</div>`,
     props: [
       { name: 'toast.show(msg, tone, duration?)', type: 'function', default: '2800ms', desc: '通用通知函数' },
       { name: 'toast.info / success / warning / error', type: 'function', default: '—', desc: '快捷语义通知方法' },
@@ -688,6 +906,22 @@ toast.error('网络请求失败')`,
   @mark-all-read="markAllRead"
   @clear="clearAll"
 />`,
+    htmlCode: `<button class="my-btn" data-variant="ghost" data-size="icon-sm" style="position: relative;" aria-label="通知中心">
+  <span>●</span>
+  <span class="my-notify-badge">3</span>
+</button>
+
+<div class="my-popover" style="width: 340px; overflow: hidden;">
+  <div class="my-notify-list">
+    <div class="my-notify-item" data-unread="true" data-clickable="true">
+      <div class="my-row" style="justify-content: space-between;">
+        <span class="my-row"><span class="my-notify-dot"></span><strong>部署完成</strong></span>
+        <span style="font-size: 0.7rem; color: var(--my-fg-subtle);">刚刚</span>
+      </div>
+      <p class="my-notify-msg">文档站已发布到测试服 192.168.100.200:7071。</p>
+    </div>
+  </div>
+</div>`,
     props: [
       { name: 'items', type: 'MyNotificationItem[]', default: '—', desc: 'id、title、message、time、level、read、clickable' },
       { name: 'unreadCount', type: 'number', default: 'auto', desc: '未读数量（默认自动统计 items 中未读项）' },
@@ -714,6 +948,17 @@ toast.error('网络请求失败')`,
 <MyProgress :value="68" tone="accent" />
 <span class="my-spinner" />
 <div class="my-skeleton" style="height: 12px; width: 60%;" />`,
+    htmlCode: `<div class="my-alert" data-tone="info">系统运行正常。</div>
+<div class="my-alert" data-tone="warning">请注意 Chromium 嵌套模糊限制。</div>
+
+<div class="my-progress">
+  <div class="my-progress-bar" data-tone="accent" style="width: 68%;"></div>
+</div>
+
+<div class="my-row">
+  <span class="my-spinner" aria-label="加载中"></span>
+  <div class="my-skeleton" style="height: 12px; width: 180px;"></div>
+</div>`,
     props: [
       { name: 'tone (Alert)', type: "'info' | 'success' | 'warning' | 'danger'", default: "'info'", desc: '横幅语义色' },
       { name: 'value / max (Progress)', type: 'number', default: '— / 100', desc: '进度当前值与上限' },
@@ -736,6 +981,16 @@ toast.error('网络请求失败')`,
 <MyTooltip content="AI Agents" subtitle="3 个待审批事项" :badge="3" placement="right">
   <MyButton variant="soft">富文本提示</MyButton>
 </MyTooltip>`,
+    htmlCode: `<!-- 悬停定位建议挂载在 body；纯样式复用 .my-popover + .my-tooltip -->
+<div class="my-popover my-tooltip">刷新列表</div>
+
+<div class="my-popover my-tooltip" data-rich="true">
+  <div class="my-row" style="justify-content: space-between;">
+    <strong>AI Agents</strong>
+    <span class="my-badge" data-tone="accent">3</span>
+  </div>
+  <span style="font-size: 0.72rem; color: var(--my-fg-muted);">3 个待审批事项</span>
+</div>`,
     props: [
       { name: 'content', type: 'string', default: "''", desc: '主提示文案' },
       { name: 'subtitle / badge', type: 'string / string | number', default: "''", desc: '富文本副标题与角标（自动启用圆角卡片形态）' },
@@ -805,6 +1060,15 @@ toast.error('网络请求失败')`,
   :height="64"
   show-grid
 />`,
+    htmlCode: `<!-- 动态路径与渐变面积推荐使用 MySparkline；纯 HTML 可内嵌轻量 SVG -->
+<div class="my-stat-card" style="max-width: 320px;">
+  <span class="my-stat-label">网络吞吐趋势</span>
+  <svg viewBox="0 0 120 40" width="100%" height="44" fill="none" aria-label="趋势图">
+    <line x1="0" y1="20" x2="120" y2="20" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 3" />
+    <polyline points="0,34 18,26 36,30 54,14 72,18 90,6 108,12 120,8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="0,36 18,32 36,30 54,26 72,22 90,25 108,20 120,21" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</div>`,
     props: [
       { name: 'values / secondary', type: 'number[]', default: '—', desc: '主序列与可选副序列' },
       { name: 'color / secondaryColor', type: 'string', default: "'#38bdf8' / '#34d399'", desc: '折线与面积渐变颜色' },
@@ -821,6 +1085,11 @@ toast.error('网络请求失败')`,
     legacyAlias: ['my-ambient-background'],
     keywords: ['MyAmbientBackground', 'wallpaper', 'background', '壁纸', '背景'],
     vueCode: `<MyAmbientBackground theme="dark" wallpaper="preset:aurora" :dots="true" />`,
+    htmlCode: `<!-- 纯 HTML 通过 .my-root 与 html.light / [data-my-theme="light"] 切换背景氛围；
+     内置 5 套预设壁纸与光斑层可使用 Vue 的 MyAmbientBackground -->
+<body class="my-root" data-my-theme="dark" style="min-height: 100dvh;">
+  <main class="my-container">页面内容</main>
+</body>`,
     props: [
       { name: 'theme', type: "'dark' | 'light'", default: "'dark'", desc: '跟随当前主题' },
       { name: 'wallpaper', type: 'string', default: "''", desc: '预设 ID 或自定义图片 URL' },
@@ -841,6 +1110,16 @@ toast.error('网络请求失败')`,
   language="bash"
   code="npm install @mingyue-ui/core @mingyue-ui/vue"
 />`,
+    htmlCode: `<div class="my-code-block keep-light-text">
+  <div class="my-code-block-head">
+    <div class="my-row">
+      <strong style="color: #e4e4e7;">install.sh</strong>
+      <span class="my-badge" style="font-family: var(--my-font-mono);">bash</span>
+    </div>
+    <button class="my-btn" data-variant="ghost" data-size="xs">复制</button>
+  </div>
+  <pre class="my-code-block-pre"><code>npm install @mingyue-ui/core @mingyue-ui/vue</code></pre>
+</div>`,
     props: [
       { name: 'code', type: 'string', default: '—', desc: '待展示的代码文本' },
       { name: 'title / language', type: 'string', default: "''", desc: '顶部标题与语言角标' },

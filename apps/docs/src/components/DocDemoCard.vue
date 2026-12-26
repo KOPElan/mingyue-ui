@@ -51,6 +51,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { MyCodeBlock, useToast } from '@mingyue-ui/vue'
+import { useDocMode } from '../composables/useDocMode'
 
 const props = withDefaults(
   defineProps<{
@@ -67,16 +68,22 @@ const props = withDefaults(
 )
 
 const toast = useToast()
-const tab = ref<'vue' | 'html'>('vue')
+const { codeMode } = useDocMode()
+
+function pickPreferredTab(): 'vue' | 'html' {
+  if (codeMode.value === 'html' && props.htmlCode) return 'html'
+  if (codeMode.value === 'vue' && props.vueCode) return 'vue'
+  return props.vueCode ? 'vue' : 'html'
+}
+
+const tab = ref<'vue' | 'html'>(pickPreferredTab())
 const hasBoth = computed(() => Boolean(props.vueCode && props.htmlCode))
 
 watch(
-  () => [props.vueCode, props.htmlCode],
+  () => [props.vueCode, props.htmlCode, codeMode.value],
   () => {
-    if (tab.value === 'html' && !props.htmlCode) tab.value = 'vue'
-    if (tab.value === 'vue' && !props.vueCode && props.htmlCode) tab.value = 'html'
+    tab.value = pickPreferredTab()
   },
-  { immediate: true },
 )
 
 const activeCode = computed(() => (tab.value === 'html' ? props.htmlCode : props.vueCode))

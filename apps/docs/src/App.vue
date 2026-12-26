@@ -44,29 +44,57 @@
         </div>
 
         <nav class="my-row my-hide-mobile" style="gap: 0.1875rem;" aria-label="主导航">
-          <button type="button" class="my-navbar-link" data-active="true" @click="navigate('quickstart')">
+          <button
+            type="button"
+            class="my-navbar-link"
+            :data-active="activePageId !== 'css-reference' ? 'true' : 'false'"
+            @click="navigate('quickstart')"
+          >
             <BookOpen :size="14" />
-            <span>组件文档</span>
+            <span>文档</span>
+          </button>
+          <button
+            type="button"
+            class="my-navbar-link"
+            :data-active="activePageId === 'css-reference' ? 'true' : 'false'"
+            @click="navigate('css-reference')"
+          >
+            <Code2 :size="14" />
+            <span>Class 速查</span>
           </button>
           <a class="my-navbar-link" href="./playground/" target="_blank" rel="noopener">
             <Play :size="14" />
-            <span>Vue Playground</span>
+            <span>Playground</span>
           </a>
           <a class="my-navbar-link" href="./html/" target="_blank" rel="noopener">
             <FileCode2 :size="14" />
-            <span>纯 HTML Demo</span>
-          </a>
-          <a class="my-navbar-link" href="./llms.txt" target="_blank" rel="noopener">
-            <FileText :size="14" />
-            <span>llms.txt</span>
+            <span>HTML Demo</span>
           </a>
         </nav>
 
         <div class="my-row" style="flex-wrap: nowrap; gap: 0.375rem; flex-shrink: 0;">
-          <button type="button" class="my-search-btn my-hide-mobile" @click="cmdOpen = true">
+          <div class="my-segmented my-hide-mobile" data-size="sm" role="group" aria-label="代码示例模式">
+            <button
+              type="button"
+              class="my-tab"
+              :data-active="codeMode === 'vue' ? 'true' : 'false'"
+              @click="setCodeMode('vue')"
+            >
+              Vue
+            </button>
+            <button
+              type="button"
+              class="my-tab"
+              :data-active="codeMode === 'html' ? 'true' : 'false'"
+              @click="setCodeMode('html')"
+            >
+              HTML
+            </button>
+          </div>
+          <button type="button" class="my-search-btn my-hide-mobile" style="min-width: 132px;" @click="cmdOpen = true">
             <span class="my-row" style="gap: 0.4rem; flex-wrap: nowrap;">
               <Search :size="13" />
-              <span>搜索组件…</span>
+              <span>搜索…</span>
             </span>
             <kbd class="my-kbd">⌘K</kbd>
           </button>
@@ -252,6 +280,29 @@
 
     <!-- Mobile Navigation Drawer (built with MyDrawer — zero custom CSS) -->
     <MyDrawer v-model:open="mobileNavOpen" title="组件目录" side="left" width="280px">
+      <div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
+        <div class="my-nav-group-label">代码示例模式</div>
+        <div class="my-segmented" data-size="sm" style="width: 100%; display: flex;" role="group" aria-label="代码示例模式">
+          <button
+            type="button"
+            class="my-tab"
+            style="flex: 1;"
+            :data-active="codeMode === 'vue' ? 'true' : 'false'"
+            @click="setCodeMode('vue')"
+          >
+            Vue 3
+          </button>
+          <button
+            type="button"
+            class="my-tab"
+            style="flex: 1;"
+            :data-active="codeMode === 'html' ? 'true' : 'false'"
+            @click="setCodeMode('html')"
+          >
+            纯 HTML
+          </button>
+        </div>
+      </div>
       <div v-for="group in DOC_GROUPS" :key="group.id" style="margin-bottom: 1rem;">
         <div class="my-nav-group-label">{{ group.label }}</div>
         <button
@@ -322,8 +373,8 @@ import {
   AppWindow,
   BookOpen,
   Bot,
+  Code2,
   FileCode2,
-  FileText,
   Folder,
   Home,
   Layers,
@@ -363,11 +414,13 @@ import {
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
 import InspectorPanel from './components/InspectorPanel.vue'
+import { useDocMode } from './composables/useDocMode'
 import { DOC_GROUPS, DOC_PAGES, getDocPage, resolvePageId, type DocGroupId } from './data/docPages'
 import ComponentDocsView from './views/ComponentDocsView.vue'
 import GuidePages from './views/GuidePages.vue'
 
 const toast = useToast()
+const { codeMode, setCodeMode } = useDocMode()
 
 const initial = initTheme({
   defaultMode: 'dark',
@@ -503,6 +556,13 @@ const commandItems = computed<MyCommandItem[]>(() => [
     badge: '操作',
     keywords: ['theme', 'dark', 'light', '主题'],
   },
+  {
+    id: 'action:code-mode',
+    title: codeMode.value === 'vue' ? '切换为纯 HTML 代码模式' : '切换为 Vue 3 代码模式',
+    subtitle: '所有组件示例默认切换至对应语言代码标签',
+    badge: '模式',
+    keywords: ['html', 'vue', 'mode', '切换', '代码'],
+  },
 ])
 
 function onCommandSelect(item: MyCommandItem) {
@@ -514,6 +574,9 @@ function onCommandSelect(item: MyCommandItem) {
     window.open('./html/', '_blank', 'noopener')
   } else if (item.id === 'action:theme') {
     toggleTheme()
+  } else if (item.id === 'action:code-mode') {
+    setCodeMode(codeMode.value === 'vue' ? 'html' : 'vue')
+    toast.info(`已切换为 ${codeMode.value === 'html' ? '纯 HTML' : 'Vue 3'} 代码模式`)
   }
 }
 
