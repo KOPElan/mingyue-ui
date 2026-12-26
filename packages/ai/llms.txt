@@ -1,0 +1,69 @@
+# MingYue UI — LLM Quick Reference (`llms.txt`)
+
+> Zero-framework Liquid Glass CSS primitives (`@mingyue-ui/core`), thin Vue 3 wrappers (`@mingyue-ui/vue`), and static Chromium compositor guardrails (`@mingyue-ui/ai`).
+> Prefix: `my-` (deliberately avoids Tailwind `lg:`). Zero Tailwind runtime required.
+
+## 1. Setup
+
+### Pure HTML (Zero Framework)
+```html
+<link rel="stylesheet" href="@mingyue-ui/core/css" />
+<script src="@mingyue-ui/core/global"></script>
+<script>
+  const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
+</script>
+```
+
+### Vue 3
+```ts
+import '@mingyue-ui/core/css'
+import '@mingyue-ui/vue/css'
+import { createApp } from 'vue'
+import { MingYueUIPlugin, ensureLiquidDefsRoot } from '@mingyue-ui/vue'
+
+ensureLiquidDefsRoot()
+createApp(App).use(MingYueUIPlugin).mount('#app')
+```
+
+## 2. 4-Layer Optical Surface System (CRITICAL)
+
+| Layer | Class / Component | Real `backdrop-filter`? | Allowed inside scroll / glass? | Use For |
+| --- | --- | --- | --- | --- |
+| 1. Floating Glass | `.my-glass`, `<MyGlass>` | Yes (SVG refraction in Chromium) | **NO** | Top floating pills, Dock, popovers, modal dialog cards |
+| 2. In-Canvas Crystal | `.my-capsule`, `<MyCapsule>` | **NO** (pure CSS sheen) | **YES** | Button groups, toolbars, segmented controls inside canvases |
+| 3. Calm Canvas | `.my-panel`, `.my-subpanel`, `.my-window-shell` + sibling `.my-window-glass-bg` | Sibling only | **YES** | Cards, workspaces, tables, split sidebars |
+| 4. Safe Overlay Scrim | `.my-modal-backdrop`, `.my-sidebar-backdrop` | **NEVER** | N/A | Modal/drawer dimming backdrops (zero blur so child dialogs blur cleanly) |
+
+## 3. Core CSS Primitives & `data-*` Attributes
+
+- Surfaces: `.my-glass`, `.my-glass-popover`, `.my-pill`, `.my-glass-hover`, `.my-capsule`, `.my-panel`, `.my-subpanel`, `.my-window-shell`, `.my-window-glass-bg`, `.my-window-top-scrim`, `.my-header-scrim`, `.my-sticky-bar`, `.my-canvas-page`, `.my-sidebar-rail`, `.my-modal-backdrop`, `.my-popover`, `.keep-light-text`, `.my-squircle`
+- Layout: `.my-split-shell`, `.my-split-main`, `.my-sidebar[data-side="left|right"][data-collapsed="true|false"][data-drawer="true|false"][data-open="true|false"]`, `.my-sidebar-backdrop`
+- Buttons: `.my-btn[data-variant="primary|secondary|soft|ghost|danger|danger-solid"][data-size="xs|sm|md|lg|icon|icon-sm|icon-xs"]` (auto borderless inside `.my-pill` / `.my-capsule`)
+- Tabs & Chips: `.my-segmented` + `.my-tab[data-active="true|false"]`, `.my-chip[data-active="true|false"]`, `.my-nav-item[data-active="true|false"]`
+- Forms: `.my-input[data-size="sm|md"][data-invalid="true"]`, `.my-textarea[data-invalid="true"]`, `.my-select[data-invalid="true"]`, `.my-search[data-size="sm|lg"]`, `.my-checkbox`, `.my-switch` + `.my-switch-track`, `.my-range` (`--my-range-pct`)
+- Feedback & Data: `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`
+- Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
+
+## 4. All 31 `@mingyue-ui/vue` Components
+
+- Surfaces: `MyGlass`, `MyCapsule`, `MyPanel`
+- Layout: `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`
+- Controls: `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MySegmented`, `MyChip`
+- Feedback & Data: `MyBadge`, `MyAlert`, `MyProgress`, `MySparkline`, `MySquircleIcon`, `MyAmbientBackground`
+- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyDock`, `MyToastContainer`
+- Directive: `v-my-glass`
+- Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useAppHeader({ refresh })`
+
+## 5. Hard Anti-Patterns (Checked by `mingyue-ui check`)
+
+1. **NEVER** add `backdrop-filter` / `backdrop-blur-*` to `.my-modal-backdrop` or `.my-sidebar-backdrop`.
+2. **ALWAYS** declare `-webkit-backdrop-filter` **before** `backdrop-filter` in CSS.
+3. **NEVER** place `.my-glass` / `<MyGlass>` / `v-my-glass` inside an `overflow-y: auto` container or inside another `.my-glass` ancestor (use `.my-capsule` or `<Teleport to="body">`).
+4. **PREFER** semantic tokens/classes over raw `bg-white/10 backdrop-blur-md` so both dark and `html.light` / `[data-my-theme="light"]` themes remain legible.
+
+## 6. Verify Before Finishing
+
+```bash
+npx @mingyue-ui/ai check src/
+npx @mingyue-ui/ai init --target agents
+```

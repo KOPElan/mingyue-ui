@@ -10,7 +10,7 @@ Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
 | --- | --- | --- |
 | [`@mingyue-ui/core`](packages/core) | **v0.2.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
 | [`@mingyue-ui/vue`](packages/vue) | **v0.2.0 (Phase 2B)** | 31 Vue 3 thin wrapper components (`MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyCommandPalette`, `MyPathInput`, `MyAmbientBackground`, `MySparkline`, `MySquircleIcon`, `MySidebar`, forms & Teleport overlays), `v-my-glass`, `useToast()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | Planned (Phase 3) | AI-friendly `llms.txt`, `manifest.json`, `SKILL.md` rules, and static checker CLI |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.1.0 (Phase 3)** | `llms.txt`, `manifest.json` (31 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
 | [`@mingyue-ui/react`](packages/react) | Planned (Phase 4) | React 18/19 thin wrapper components, `useLiquidGlass` hook, and `createPortal` overlays |
 
 ## Phase 1 Quick Start (Pure HTML — Zero Frameworks, Zero Tailwind)
@@ -38,6 +38,20 @@ To prevent Chromium compositor bugs where nested `backdrop-filter` silently disa
 4. **Layer 4 (`.my-modal-backdrop`)**: Pure semi-transparent scrim — **never** add `backdrop-filter` on the backdrop itself so child `.my-glass` dialogs retain full blur.
 
 Always declare `-webkit-backdrop-filter` **before** `backdrop-filter` in custom CSS.
+
+## AI-Native Toolkit (`@mingyue-ui/ai`)
+
+```bash
+# Install Agent Skill rules into your repo (targets: agents | claude | cursor)
+npx @mingyue-ui/ai init --target agents
+
+# Verify CSS / Vue / HTML / JSX files against Chromium glass & blur rules
+npx @mingyue-ui/ai check src/
+
+# Print LLM quick reference or machine-readable manifest
+npx @mingyue-ui/ai llms
+npx @mingyue-ui/ai llms --manifest
+```
 
 ## Local Development
 

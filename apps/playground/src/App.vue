@@ -243,6 +243,46 @@
             </MyPanel>
           </section>
 
+          <!-- Phase 3: AI-Native Guardrail Suite -->
+          <section v-if="activeSection === 'overview' || activeSection === 'ai'" class="pg-stack">
+            <MyPanel class="pg-card pg-stack">
+              <div class="pg-main-header">
+                <div class="pg-card-title">Phase 3 · AI 友好套件（@mingyue-ui/ai）</div>
+                <div class="pg-row">
+                  <a href="./llms.txt" target="_blank" class="my-btn" data-variant="soft" data-size="sm">llms.txt</a>
+                  <a href="./manifest.json" target="_blank" class="my-btn" data-variant="secondary" data-size="sm">manifest.json</a>
+                </div>
+              </div>
+              <pre class="keep-light-text" style="margin: 0; padding: 0.75rem 1rem; border-radius: var(--my-radius-md); font-family: var(--my-font-mono); font-size: 0.75rem; overflow-x: auto;">npx @mingyue-ui/ai init --target agents
+npx @mingyue-ui/ai check src/</pre>
+              <div class="pg-row">
+                <MyChip
+                  v-for="preset in aiPresets"
+                  :key="preset.id"
+                  :active="aiPresetId === preset.id"
+                  @click="selectAiPreset(preset.id)"
+                >
+                  {{ preset.label }}
+                </MyChip>
+              </div>
+              <MyTextarea v-model="aiCode" :rows="5" style="font-family: var(--my-font-mono); font-size: 0.75rem;" />
+              <div class="pg-stack-sm">
+                <MyAlert v-if="aiDiagnostics.length === 0" tone="success" title="校验通过（0 错误，0 警告）">
+                  代码符合 MingYue UI 四层光学材质与 Chromium 合成器规范。
+                </MyAlert>
+                <MyAlert
+                  v-for="(diag, idx) in aiDiagnostics"
+                  :key="`${diag.ruleId}-${diag.line}-${idx}`"
+                  :tone="diag.severity === 'error' ? 'danger' : 'warning'"
+                  :title="`${diag.severity.toUpperCase()} [${diag.ruleId}] 第 ${diag.line} 行`"
+                >
+                  <div>{{ diag.message }}</div>
+                  <div style="opacity: 0.85; margin-top: 0.2rem;">建议：{{ diag.fix }}</div>
+                </MyAlert>
+              </div>
+            </MyPanel>
+          </section>
+
           <section v-if="activeSection === 'overview' || activeSection === 'sidebar'" class="pg-stack">
             <MyPanel class="pg-card pg-stack">
               <div class="pg-card-title">组件清单（全部源自 MingYue）</div>
@@ -397,6 +437,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { checkSource } from '@mingyue-ui/ai/checker'
 import {
   ACCENT_PALETTES,
   DEFAULT_LIQUID_GLASS,
@@ -406,6 +447,7 @@ import {
   applyTheme,
   initTheme,
   isChromiumRefractionSupported,
+  MyAlert,
   MyAmbientBackground,
   MyBadge,
   MyButton,
@@ -533,11 +575,51 @@ const menuItems: MyMenuItem[] = [
 const navItems = [
   { id: 'overview', label: '总览预览', tone: 'violet' },
   { id: 'signature', label: '桌面与高阶 (2B)', tone: 'amber' },
+  { id: 'ai', label: 'AI 友好套件 (3)', tone: 'teal' },
   { id: 'buttons', label: '按钮与状态', tone: 'sky' },
   { id: 'forms', label: '表单控件', tone: 'emerald' },
   { id: 'overlays', label: '弹窗与浮层', tone: 'rose' },
   { id: 'sidebar', label: '组件清单', tone: 'cyan' },
 ]
+
+const aiPresets = [
+  {
+    id: 'backdrop',
+    label: '反例：遮罩加模糊',
+    file: 'BadModal.vue',
+    code: `<template>\n  <div class="my-modal-backdrop backdrop-blur-md">\n    <MyGlass popover>Dialog</MyGlass>\n  </div>\n</template>`,
+  },
+  {
+    id: 'scroll',
+    label: '反例：滚动内嵌套玻璃',
+    file: 'BadList.vue',
+    code: `<template>\n  <div class="overflow-y-auto">\n    <MyGlass pill>Toolbar</MyGlass>\n  </div>\n</template>`,
+  },
+  {
+    id: 'webkit',
+    label: '反例：漏写 webkit 前缀',
+    file: 'bad.css',
+    code: `.custom-card {\n  backdrop-filter: blur(12px);\n}`,
+  },
+  {
+    id: 'clean',
+    label: '正例：合规代码',
+    file: 'CleanView.vue',
+    code: `<template>\n  <div class="overflow-y-auto">\n    <MyCapsule>Toolbar</MyCapsule>\n    <Teleport to="body">\n      <MyModal :open="true">OK</MyModal>\n    </Teleport>\n  </div>\n</template>`,
+  },
+]
+const aiPresetId = ref('backdrop')
+const aiFile = ref(aiPresets[0]!.file)
+const aiCode = ref(aiPresets[0]!.code)
+const aiDiagnostics = computed(() => checkSource(aiFile.value, aiCode.value))
+
+function selectAiPreset(id: string) {
+  const found = aiPresets.find((p) => p.id === id)
+  if (!found) return
+  aiPresetId.value = found.id
+  aiFile.value = found.file
+  aiCode.value = found.code
+}
 
 const componentRows = reactive([
   { name: 'MyDock', source: 'MingYue PortalDock.vue', status: '2B Ready', tone: 'success' as const, selected: true },
