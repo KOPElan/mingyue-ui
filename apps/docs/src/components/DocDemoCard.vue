@@ -30,7 +30,6 @@
           class="my-btn"
           :data-variant="tab === 'vue' ? 'soft' : 'ghost'"
           data-size="xs"
-          :style="tab === 'vue' ? undefined : { color: '#cbd5e1' }"
           @click="tab = 'vue'"
         >
           Vue
@@ -40,7 +39,6 @@
           class="my-btn"
           :data-variant="tab === 'html' ? 'soft' : 'ghost'"
           data-size="xs"
-          :style="tab === 'html' ? undefined : { color: '#cbd5e1' }"
           @click="tab = 'html'"
         >
           HTML

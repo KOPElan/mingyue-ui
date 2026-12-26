@@ -395,12 +395,14 @@ function updateElement(el: HTMLElement) {
   }
 
   const rect = el.getBoundingClientRect()
-  if (rect.width < 12 || rect.height < 12) return
+  const w = el.offsetWidth > 0 ? el.offsetWidth + 1 : rect.width
+  const h = el.offsetHeight > 0 ? el.offsetHeight + 1 : rect.height
+  if (w < 12 || h < 12) return
 
   const cs = getComputedStyle(el)
   const rawR = parseFloat(cs.borderTopLeftRadius) || 16
-  const radius = Math.min(rawR, rect.width * 0.5, rect.height * 0.5)
-  const filterId = getOrBuildFilter(rect.width, rect.height, radius)
+  const radius = Math.min(rawR, w * 0.5, h * 0.5)
+  const filterId = getOrBuildFilter(w, h, radius)
   if (!filterId) return
 
   const light = isLightMode()

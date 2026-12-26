@@ -679,6 +679,7 @@
   z-index: 200;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 0.5rem;
   pointer-events: none;
 }
@@ -713,15 +714,6 @@
   background-color: #fb7185;
   box-shadow: 0 0 8px rgba(251, 113, 133, 0.65);
 }
-.my-toast[data-tone="info"] {
-  --my-lg-rim-outer: rgba(56, 189, 248, 0.34);
-  background:
-    linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0.05) 100%),
-    rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.28),
-    0 2px 10px rgba(56, 189, 248, 0.14);
-}
 .my-toast[data-tone="success"] {
   --my-lg-rim-outer: rgba(52, 211, 153, 0.36);
   background:
@@ -748,15 +740,6 @@
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.28),
     0 2px 10px rgba(244, 63, 94, 0.18);
-}
-:is(html.light, [data-my-theme="light"]) .my-toast[data-tone="info"] {
-  --my-lg-rim-outer: rgba(2, 132, 199, 0.28);
-  background:
-    linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(2, 132, 199, 0.03) 100%),
-    rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
-  box-shadow:
-    0 12px 28px rgba(15, 23, 42, 0.12),
-    0 2px 10px rgba(2, 132, 199, 0.12);
 }
 :is(html.light, [data-my-theme="light"]) .my-toast[data-tone="success"] {
   --my-lg-rim-outer: rgba(5, 150, 105, 0.28);
