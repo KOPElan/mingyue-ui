@@ -459,6 +459,32 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'min / max / step', type: 'number', default: '0 / 100 / 1', desc: '最小值、最大值与步长' },
     ],
   },
+  {
+    id: 'form-radio',
+    title: '表单域与单选组',
+    subtitle: '标准标签/必填/提示/错误结构（MyFormField）以及支持横向与纵向描述的单选组（MyRadioGroup）。',
+    group: 'form',
+    badge: '新增',
+    vueNames: ['MyFormField', 'MyRadioGroup'],
+    cssClasses: ['.my-field', '.my-radio-group', '.my-radio'],
+    keywords: ['MyFormField', 'MyRadioGroup', 'radio', 'field', 'form', '表单域', '单选'],
+    vueCode: `<MyFormField label="部署环境" required :error="errorMsg" hint="默认部署至测试服。">
+  <MyRadioGroup
+    v-model="env"
+    direction="column"
+    :options="[
+      { value: 'dev', label: '开发环境', description: '本地热更新预览' },
+      { value: 'staging', label: '测试服', description: '192.168.100.200:7071' },
+    ]"
+  />
+</MyFormField>`,
+    props: [
+      { name: 'label / forId / required', type: 'string / boolean', default: "'' / false", desc: '表单标签、关联 id 与必填星号' },
+      { name: 'hint / error', type: 'string', default: "''", desc: '说明与错误文案（error 优先显示）' },
+      { name: 'options (RadioGroup)', type: 'MyRadioOption[]', default: '—', desc: 'value、label、可选 description / disabled' },
+      { name: 'direction (RadioGroup)', type: "'row' | 'column'", default: "'row'", desc: '选项排列方向' },
+    ],
+  },
 
   // ─── 反馈与浮层 ───
   {
@@ -483,6 +509,55 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'title', type: 'string', default: "''", desc: '标题文案' },
       { name: 'width', type: 'string', default: "'460px'", desc: '弹窗最大宽度' },
       { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
+    ],
+  },
+  {
+    id: 'drawer',
+    title: '抽屉面板',
+    subtitle: '从屏幕左侧或右侧滑出的毛玻璃抽屉，复用零 blur 遮罩层并自动管理 ESC 关闭。',
+    group: 'feedback',
+    badge: '新增',
+    vueNames: ['MyDrawer'],
+    cssClasses: ['.my-drawer', '.my-drawer-head', '.my-drawer-body', '.my-drawer-foot'],
+    keywords: ['MyDrawer', 'drawer', 'panel', '抽屉', '侧滑'],
+    vueCode: `<MyDrawer v-model:open="drawerOpen" title="实例配置" side="right" width="400px">
+  <MyFormField label="端口">
+    <MyInput v-model="port" />
+  </MyFormField>
+  <template #footer>
+    <MyButton variant="ghost" @click="drawerOpen = false">取消</MyButton>
+    <MyButton variant="primary" @click="drawerOpen = false">保存</MyButton>
+  </template>
+</MyDrawer>`,
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', desc: '控制抽屉显隐' },
+      { name: 'side', type: "'left' | 'right'", default: "'right'", desc: '滑出方向' },
+      { name: 'width', type: 'string', default: "'400px'", desc: '抽屉宽度（移动端自动适配 100%）' },
+      { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
+    ],
+  },
+  {
+    id: 'confirm-dialog',
+    title: '确认对话框',
+    subtitle: '同时支持声明式 v-model:open 与全局 Promise 命令式调用 useConfirm().ask() / .danger()。',
+    group: 'feedback',
+    badge: '新增',
+    vueNames: ['MyConfirmDialog', 'useConfirm'],
+    keywords: ['MyConfirmDialog', 'useConfirm', 'confirm', 'danger', '确认框', '删除确认'],
+    vueCode: `// App.vue 根节点挂载一次
+<MyConfirmDialog />
+
+// 任意组件内异步调用
+const confirm = useConfirm()
+const ok = await confirm.danger('删除容器', '删除后数据将无法恢复。', '确认删除')
+if (ok) {
+  toast.success('已确认删除')
+}`,
+    props: [
+      { name: 'open', type: 'boolean', default: 'undefined', desc: '不传时作为 useConfirm() 全局宿主运行' },
+      { name: 'title / message', type: 'string', default: "''", desc: '标题与正文说明' },
+      { name: 'tone', type: "'primary' | 'danger'", default: "'primary'", desc: 'danger 自动使用实心红色确认按钮' },
+      { name: 'loading', type: 'boolean', default: 'false', desc: '确认按钮加载态并锁定关闭' },
     ],
   },
   {

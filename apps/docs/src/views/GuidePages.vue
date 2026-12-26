@@ -43,7 +43,7 @@
       </p>
       <ul>
         <li><strong>@mingyue-ui/core</strong>（v0.2.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：34 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.2.0）：38 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
@@ -251,8 +251,8 @@
         <div class="my-grid-3">
           <div class="my-stat-card">
             <span class="my-stat-label">Vue 组件总数</span>
-            <span class="my-stat-value">34</span>
-            <span class="my-stat-sub">含 MyTooltip / MyBreadcrumb / MyCodeBlock</span>
+            <span class="my-stat-value">38</span>
+            <span class="my-stat-sub">含 P0 & P1 基础件</span>
           </div>
           <div class="my-stat-card">
             <span class="my-stat-label">光学规范检查</span>
@@ -522,7 +522,7 @@ const proseHtml = `<article class="my-prose">
 const basePrimitivesHtml = `<div class="my-grid-3">
   <div class="my-stat-card">
     <span class="my-stat-label">Vue 组件总数</span>
-    <span class="my-stat-value">34</span>
+    <span class="my-stat-value">38</span>
   </div>
 </div>
 <div class="my-kv-list">

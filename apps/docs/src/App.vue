@@ -354,7 +354,8 @@
       @select="onCommandSelect"
     />
 
-    <!-- Global Toast Host -->
+    <!-- Global Confirm Dialog & Toast Host -->
+    <MyConfirmDialog />
     <MyToastContainer />
   </div>
 </template>
@@ -389,6 +390,7 @@ import {
   MyButton,
   MyChip,
   MyCommandPalette,
+  MyConfirmDialog,
   MyDock,
   MyGlass,
   MyRange,

@@ -248,6 +248,33 @@
         </div>
       </template>
 
+      <!-- 表单域与单选组 -->
+      <template v-else-if="meta.id === 'form-radio'">
+        <div class="my-grid-2">
+          <MyFormField
+            label="服务名称"
+            for-id="demo-service-name"
+            required
+            hint="仅限小写字母与短横线。"
+            :error="demoFieldInvalid ? '服务名称不能为空' : ''"
+          >
+            <MyInput id="demo-service-name" v-model="demoServiceName" :invalid="demoFieldInvalid" placeholder="mingyue-ui" />
+          </MyFormField>
+
+          <MyFormField label="部署目标" hint="选择发布后的预览环境。">
+            <MyRadioGroup
+              v-model="demoRadioEnv"
+              direction="column"
+              :options="radioEnvOptions"
+            />
+          </MyFormField>
+        </div>
+        <div class="my-row">
+          <MySwitch v-model="demoFieldInvalid" label="切换校验错误态" />
+          <MyRadioGroup v-model="demoRadioMode" :options="[{ value: 'fast', label: '快速' }, { value: 'safe', label: '稳健' }]" />
+        </div>
+      </template>
+
       <!-- 弹窗对话框 -->
       <template v-else-if="meta.id === 'modal'">
         <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
@@ -260,6 +287,36 @@
             <MyButton variant="primary" @click="confirmModal">确认发布</MyButton>
           </template>
         </MyModal>
+      </template>
+
+      <!-- 抽屉面板 -->
+      <template v-else-if="meta.id === 'drawer'">
+        <div class="my-row">
+          <MyButton variant="primary" @click="openDrawer('right')">打开右侧抽屉</MyButton>
+          <MyButton variant="secondary" @click="openDrawer('left')">打开左侧抽屉</MyButton>
+        </div>
+        <MyDrawer v-model:open="drawerOpen" :title="drawerSide === 'left' ? '左侧导航抽屉' : '实例配置抽屉'" :side="drawerSide" width="380px">
+          <div class="my-stack">
+            <MyFormField label="服务端口" required hint="默认使用 7071。">
+              <MyInput v-model="drawerPort" />
+            </MyFormField>
+            <MyFormField label="运行模式">
+              <MyRadioGroup v-model="demoRadioEnv" direction="column" :options="radioEnvOptions" />
+            </MyFormField>
+          </div>
+          <template #footer>
+            <MyButton variant="ghost" @click="drawerOpen = false">取消</MyButton>
+            <MyButton variant="primary" @click="saveDrawer">保存配置</MyButton>
+          </template>
+        </MyDrawer>
+      </template>
+
+      <!-- 确认对话框 -->
+      <template v-else-if="meta.id === 'confirm-dialog'">
+        <div class="my-row">
+          <MyButton variant="primary" @click="triggerConfirmPrimary">命令式常规确认</MyButton>
+          <MyButton variant="danger" @click="triggerConfirmDanger">命令式危险删除确认</MyButton>
+        </div>
       </template>
 
       <!-- 气泡与下拉菜单 -->
@@ -451,6 +508,8 @@ import {
   MyCheckbox,
   MyChip,
   MyCodeBlock,
+  MyDrawer,
+  MyFormField,
   MyGlass,
   MyInput,
   MyMenu,
@@ -459,6 +518,7 @@ import {
   MyPathInput,
   MyPopover,
   MyProgress,
+  MyRadioGroup,
   MyRange,
   MySearchInput,
   MySegmented,
@@ -472,12 +532,15 @@ import {
   MyTooltip,
   MyWindowModal,
   WALLPAPER_PRESETS,
+  useConfirm,
   useToast,
   type MyBreadcrumbItem,
+  type MyDrawerSide,
   type MyIconSurface,
   type MyIconTone,
   type MyMenuItem,
   type MyPathSuggestion,
+  type MyRadioOption,
 } from '@mingyue-ui/vue'
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
@@ -497,6 +560,7 @@ defineEmits<{
 }>()
 
 const toast = useToast()
+const confirmApi = useConfirm()
 const isGlassDemo = computed(() => props.meta.id === 'glass-capsule')
 
 const tileExamples: { surface: MyIconSurface; icon: Component }[] = [
@@ -541,7 +605,45 @@ const demoSearch = ref('')
 const demoPath = ref('/home/elan/')
 
 const modalOpen = ref(false)
+const drawerOpen = ref(false)
+const drawerSide = ref<MyDrawerSide>('right')
+const drawerPort = ref('7071')
+const demoServiceName = ref('mingyue-ui-docs')
+const demoFieldInvalid = ref(false)
+const demoRadioEnv = ref('staging')
+const demoRadioMode = ref('fast')
+const radioEnvOptions: MyRadioOption[] = [
+  { value: 'dev', label: '开发环境', description: '本地热更新预览' },
+  { value: 'staging', label: '测试服', description: '192.168.100.200:7071' },
+  { value: 'prod', label: '生产环境', description: '只读示例', disabled: true },
+]
 const popoverOpen = ref(false)
+
+function openDrawer(side: MyDrawerSide) {
+  drawerSide.value = side
+  drawerOpen.value = true
+}
+
+function saveDrawer() {
+  drawerOpen.value = false
+  toast.success(`已保存抽屉配置（端口 ${drawerPort.value}）`)
+}
+
+async function triggerConfirmPrimary() {
+  const ok = await confirmApi.ask({
+    title: '重新构建文档站',
+    message: '将同步 Core、Vue、Playground 与 AI 规范文件。',
+    confirmText: '开始构建',
+  })
+  if (ok) toast.success('用户点击了「开始构建」')
+  else toast.info('已取消操作')
+}
+
+async function triggerConfirmDanger() {
+  const ok = await confirmApi.danger('删除测试容器', '该操作将移除本地预览实例且不可恢复。', '确认删除')
+  if (ok) toast.warning('用户确认了危险删除操作')
+  else toast.info('已取消删除')
+}
 const menuOpen = ref(false)
 
 const demoMenuItems: MyMenuItem[] = [
