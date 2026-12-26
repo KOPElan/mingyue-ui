@@ -77,7 +77,10 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
+  min-height: var(--my-h-md);
   gap: 0.125rem;
+  padding: 3px;
   border-radius: var(--my-radius-pill);
   isolation: isolate;
   background: linear-gradient(

@@ -79,9 +79,13 @@
   --my-danger-border: rgba(244, 63, 94, 0.28);
   --my-danger-text: #fda4af;
 
-  /* ── Typography & Radii ── */
+  /* ── Typography, Control Heights & Radii ── */
   --my-font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --my-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --my-h-xs: 1.625rem;   /* 26px */
+  --my-h-sm: 2rem;       /* 32px */
+  --my-h-md: 2.25rem;    /* 36px */
+  --my-h-lg: 2.625rem;   /* 42px */
   --my-radius-sm: 0.5rem;
   --my-radius-md: 0.75rem;
   --my-radius-lg: 1rem;
