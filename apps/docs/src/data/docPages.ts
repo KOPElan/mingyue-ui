@@ -467,6 +467,36 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
   },
   {
+    id: 'icon-picker',
+    title: '图标选择器',
+    subtitle: '通用可搜索图标选择器，支持实时预览、分组网格、本地筛选与异步远程图标库扩展。',
+    group: 'form',
+    badge: 'P3',
+    vueNames: ['MyIconPicker'],
+    cssClasses: ['.my-icon-grid', '.my-icon-option'],
+    keywords: ['MyIconPicker', 'icon', 'picker', 'lucide', '图标选择器'],
+    vueCode: `<MyIconPicker v-model="selectedIcon" :options="iconOptions">
+  <template #preview="{ value }">
+    <MySquircleIcon surface="blue" size="md">
+      <component :is="iconMap[value] || Folder" :size="18" />
+    </MySquircleIcon>
+  </template>
+  <template #option-icon="{ item }">
+    <component :is="iconMap[item.value]" :size="18" />
+  </template>
+</MyIconPicker>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: '—', desc: '当前选中图标值' },
+      { name: 'options', type: 'MyIconPickerItem[]', default: '[]', desc: '本地图标列表（支持 group / keywords / src）' },
+      { name: 'fetchOptions', type: '(q: string) => Promise<MyIconPickerItem[]>', default: '—', desc: '可选异步搜索源（如 dashboard-icons）' },
+      { name: 'compact', type: 'boolean', default: 'false', desc: '紧凑 sm 尺寸模式' },
+    ],
+    events: [{ name: 'update:modelValue / select', payload: '(value / item)', desc: '选择图标时触发' }],
+    slots: [
+      { name: 'preview / option-icon', desc: '自定义左侧预览块与网格图标渲染' },
+    ],
+  },
+  {
     id: 'toggle',
     title: '开关与复选框',
     subtitle: '跟随系统强调色高亮的滑动开关与复选框控件。',
@@ -641,6 +671,34 @@ toast.error('网络请求失败')`,
     props: [
       { name: 'toast.show(msg, tone, duration?)', type: 'function', default: '2800ms', desc: '通用通知函数' },
       { name: 'toast.info / success / warning / error', type: 'function', default: '—', desc: '快捷语义通知方法' },
+    ],
+  },
+  {
+    id: 'notification-bell',
+    title: '通知中心',
+    subtitle: '与业务 Store 解耦的通用铃铛下拉面板，内置未读角标（99+）、两行摘要截断、全部已读与可点击跳转。',
+    group: 'feedback',
+    badge: 'P3',
+    vueNames: ['MyNotificationBell'],
+    cssClasses: ['.my-notify-badge', '.my-notify-list', '.my-notify-item'],
+    keywords: ['MyNotificationBell', 'notification', 'bell', 'unread', '通知中心', '铃铛'],
+    vueCode: `<MyNotificationBell
+  :items="notifications"
+  @select="onOpenNotification"
+  @mark-all-read="markAllRead"
+  @clear="clearAll"
+/>`,
+    props: [
+      { name: 'items', type: 'MyNotificationItem[]', default: '—', desc: 'id、title、message、time、level、read、clickable' },
+      { name: 'unreadCount', type: 'number', default: 'auto', desc: '未读数量（默认自动统计 items 中未读项）' },
+      { name: 'variant / width', type: "'ghost'|'secondary' / string", default: "'ghost' / '360px'", desc: '触发按钮风格与下拉面板宽度' },
+    ],
+    events: [
+      { name: 'select', payload: '(item: MyNotificationItem)', desc: '点击 clickable 通知项时触发' },
+      { name: 'mark-all-read / clear', payload: '()', desc: '点击全部已读或清空按钮' },
+    ],
+    slots: [
+      { name: 'icon / footer', desc: '自定义铃铛图标与面板底部区域' },
     ],
   },
   {

@@ -41,17 +41,17 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 - Buttons: `.my-btn[data-variant="primary|secondary|soft|ghost|danger|danger-solid"][data-size="xs|sm|md|lg|icon|icon-sm|icon-xs"]` (auto borderless inside `.my-pill` / `.my-capsule`)
 - Tabs & Chips: `.my-segmented` + `.my-tab[data-active="true|false"]`, `.my-chip[data-active="true|false"]`, `.my-nav-item[data-active="true|false"]`
 - Forms: `.my-input[data-size="sm|md|lg"][data-invalid="true"]`, `.my-textarea[data-invalid="true"]`, `.my-select[data-size="sm|md|lg"][data-invalid="true"]`, `.my-search[data-size="sm|lg"]`, `.my-checkbox`, `.my-radio` + `.my-radio-group[data-direction="column"]`, `.my-switch` + `.my-switch-track`, `.my-range` (`--my-range-pct`)
-- Feedback & Data: `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`, `.my-heading`, `.my-lead`, `.my-code`, `.my-code-block`, `.my-stat-card`, `.my-kv-list`, `.my-list-row`, `.my-breadcrumb`, `.my-tooltip`, `.my-pagination`, `.my-page-btn`, `.my-avatar` (opaque), `.my-avatar-group`
+- Feedback & Data: `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`, `.my-heading`, `.my-lead`, `.my-code`, `.my-code-block`, `.my-stat-card`, `.my-kv-list`, `.my-list-row`, `.my-breadcrumb`, `.my-tooltip`, `.my-pagination`, `.my-page-btn`, `.my-avatar` (opaque), `.my-avatar-group`, `.my-notify-badge`, `.my-notify-list`, `.my-notify-item`, `.my-icon-grid`, `.my-icon-option`
 - Base Layout & Fields: `.my-stack[data-gap="sm|lg"]`, `.my-row[data-gap="md|lg"]`, `.my-grid-2`, `.my-grid-3`, `.my-eyebrow`, `.my-section-head`, `.my-section-title`, `.my-hr`, `.my-field`, `.my-field-label`, `.my-field-hint`, `.my-field-error`
 - Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
 
-## 4. All 43 `@mingyue-ui/vue` Components
+## 4. All 45 `@mingyue-ui/vue` Components
 
 - Surfaces: `MyGlass`, `MyCapsule`, `MyPanel`
 - Layout: `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyBreadcrumb`, `MyPagination`
-- Controls: `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MySegmented`, `MyChip`
+- Controls: `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MySegmented`, `MyChip`
 - Feedback & Data: `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
-- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyDock`, `MyToastContainer`, `MyTooltip`
+- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
 - Directive: `v-my-glass`
 - Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `resolve`, `state`), `useAppHeader({ refresh })`
 

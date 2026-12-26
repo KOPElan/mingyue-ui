@@ -113,7 +113,9 @@
     { "name": "MyAvatar", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["src", "name", "alt", "size", "shape", "tone", "status"], "emits": [], "slots": ["default"] },
     { "name": "MyAvatarGroup", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "max", "size", "shape"], "emits": [], "slots": ["default"] },
     { "name": "MyEmptyState", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "description", "compact"], "emits": [], "slots": ["icon", "default", "actions"] },
-    { "name": "MyDataTable", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["columns", "rows", "rowKey", "selectable", "selectedKeys", "loading", "emptyTitle", "emptyDescription", "maxHeight"], "emits": ["update:selectedKeys", "row-click"], "slots": ["empty"] }
+    { "name": "MyDataTable", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["columns", "rows", "rowKey", "selectable", "selectedKeys", "loading", "emptyTitle", "emptyDescription", "maxHeight"], "emits": ["update:selectedKeys", "row-click"], "slots": ["empty"] },
+    { "name": "MyNotificationBell", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["items", "unreadCount", "title", "emptyText", "markAllLabel", "clearLabel", "variant", "width"], "emits": ["select", "mark-all-read", "clear", "open-change"], "slots": ["icon", "footer"] },
+    { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
     ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-panel", ".my-subpanel",
@@ -128,6 +130,7 @@
     ".my-field", ".my-field-label", ".my-field-hint", ".my-field-error", ".my-kv-list", ".my-kv-row",
     ".my-stat-card", ".my-stat-value", ".my-list-row", ".my-breadcrumb", ".my-code-block", ".my-tooltip",
     ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio",
-    ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group"
+    ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group",
+    ".my-notify-badge", ".my-notify-list", ".my-notify-item", ".my-icon-grid", ".my-icon-option"
   ]
 }

@@ -254,6 +254,23 @@
         </div>
       </template>
 
+      <!-- 图标选择器 -->
+      <template v-else-if="meta.id === 'icon-picker'">
+        <div style="max-width: 420px;">
+          <MyIconPicker v-model="pickedIcon" :options="pickerOptions" placeholder="搜索或选择 Lucide 图标…">
+            <template #preview="{ value }">
+              <MySquircleIcon surface="blue" size="md">
+                <component :is="pickerIconMap[value] || Folder" :size="18" />
+              </MySquircleIcon>
+            </template>
+            <template #option-icon="{ item }">
+              <component :is="pickerIconMap[item.value] || Folder" :size="18" />
+            </template>
+          </MyIconPicker>
+        </div>
+        <span style="font-size: 0.78rem; color: var(--my-fg-muted);">当前选中：<code class="my-code">{{ pickedIcon }}</code></span>
+      </template>
+
       <!-- 开关与复选框 -->
       <template v-else-if="meta.id === 'toggle'">
         <div class="docs-row" style="gap: 1.5rem;">
@@ -375,6 +392,26 @@
           <MyButton variant="primary" @click="toast.success('保存成功！')">成功通知</MyButton>
           <MyButton variant="secondary" @click="toast.warning('请注意模糊嵌套规则')">警告通知</MyButton>
           <MyButton variant="danger" @click="toast.error('连接超时，请重试')">错误通知</MyButton>
+        </div>
+      </template>
+
+      <!-- 通知中心 -->
+      <template v-else-if="meta.id === 'notification-bell'">
+        <div class="my-row" data-gap="md">
+          <MyNotificationBell
+            variant="secondary"
+            :items="demoNotifications"
+            @select="onNotifySelect"
+            @mark-all-read="markAllDemoRead"
+            @clear="demoNotifications = []"
+          >
+            <template #icon><Bell :size="16" /></template>
+            <template #footer="{ close }">
+              <span style="color: var(--my-fg-subtle);">点击任意可跳转消息试试</span>
+              <MyButton variant="ghost" size="xs" @click="close">关闭</MyButton>
+            </template>
+          </MyNotificationBell>
+          <MyButton variant="ghost" size="sm" @click="resetDemoNotifications">恢复示例通知</MyButton>
         </div>
       </template>
 
@@ -519,9 +556,12 @@ import {
   Activity,
   AppWindow,
   ArrowUp,
+  Bell,
   Bot,
   Box,
   Folder,
+  Globe,
+  HardDrive,
   Inbox,
   LayoutGrid,
   LayoutList,
@@ -530,6 +570,7 @@ import {
   Search,
   Send,
   Settings,
+  ShieldCheck,
   Sparkles,
   Star,
   Terminal,
@@ -551,9 +592,11 @@ import {
   MyEmptyState,
   MyFormField,
   MyGlass,
+  MyIconPicker,
   MyInput,
   MyMenu,
   MyModal,
+  MyNotificationBell,
   MyPagination,
   MyPanel,
   MyPathInput,
@@ -578,9 +621,11 @@ import {
   type MyAvatarGroupItem,
   type MyBreadcrumbItem,
   type MyDrawerSide,
+  type MyIconPickerItem,
   type MyIconSurface,
   type MyIconTone,
   type MyMenuItem,
+  type MyNotificationItem,
   type MyPathSuggestion,
   type MyRadioOption,
   type MyTableColumn,
@@ -755,4 +800,79 @@ const avatarMembers: MyAvatarGroupItem[] = [
   { id: 4, name: 'Vue', tone: 'amber' },
   { id: 5, name: 'AI', tone: 'rose' },
 ]
+
+// P3 IconPicker demo
+const pickedIcon = ref('folder')
+const pickerIconMap: Record<string, Component> = {
+  folder: Folder,
+  send: Send,
+  box: Box,
+  terminal: Terminal,
+  activity: Activity,
+  bot: Bot,
+  settings: Settings,
+  harddrive: HardDrive,
+  globe: Globe,
+  bell: Bell,
+  shield: ShieldCheck,
+  sparkles: Sparkles,
+}
+const pickerOptions: MyIconPickerItem[] = [
+  { value: 'folder', label: '文件', group: '系统应用', keywords: ['files', 'dir'] },
+  { value: 'send', label: '快传', group: '系统应用', keywords: ['anydrop'] },
+  { value: 'box', label: '容器', group: '系统应用', keywords: ['docker'] },
+  { value: 'terminal', label: '终端', group: '系统应用', keywords: ['ssh'] },
+  { value: 'activity', label: '运维', group: '系统应用', keywords: ['ops'] },
+  { value: 'bot', label: 'Agent', group: '系统应用', keywords: ['ai'] },
+  { value: 'settings', label: '设置', group: '通用图标', keywords: ['config'] },
+  { value: 'harddrive', label: '磁盘', group: '通用图标', keywords: ['disk'] },
+  { value: 'globe', label: '网络', group: '通用图标', keywords: ['web'] },
+  { value: 'bell', label: '通知', group: '通用图标', keywords: ['notify'] },
+  { value: 'shield', label: '安全', group: '通用图标', keywords: ['auth'] },
+  { value: 'sparkles', label: '光学', group: '通用图标', keywords: ['glass'] },
+]
+
+// P3 NotificationBell demo
+function createSampleNotifications(): MyNotificationItem[] {
+  return [
+    {
+      id: 1,
+      title: 'AI Agents 待审批',
+      message: '任务「重构 Docker 镜像清理页」请求执行部署，点击查看摘要与改动差异。',
+      time: '2m 前',
+      level: 'info',
+      read: false,
+      clickable: true,
+    },
+    {
+      id: 2,
+      title: 'CPU 使用率偏高',
+      message: '节点 192.168.100.200 过去 5 分钟均值 88%，请排查后台任务。',
+      time: '12m 前',
+      level: 'warning',
+      read: false,
+      clickable: true,
+    },
+    {
+      id: 3,
+      title: '测试服部署成功',
+      message: 'MingYue UI 文档站与双演练场已更新至最新构建。',
+      time: '1h 前',
+      level: 'success',
+      read: true,
+    },
+  ]
+}
+const demoNotifications = ref<MyNotificationItem[]>(createSampleNotifications())
+function markAllDemoRead() {
+  demoNotifications.value = demoNotifications.value.map((n) => ({ ...n, read: true }))
+  toast.success('已全部标为已读')
+}
+function resetDemoNotifications() {
+  demoNotifications.value = createSampleNotifications()
+}
+function onNotifySelect(item: MyNotificationItem) {
+  demoNotifications.value = demoNotifications.value.map((n) => (n.id === item.id ? { ...n, read: true } : n))
+  toast.info(`跳转处理通知：${item.title}`)
+}
 </script>
