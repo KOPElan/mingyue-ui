@@ -108,7 +108,12 @@
     { "name": "MyDrawer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "side", "width", "closeOnBackdrop", "closeOnEsc"], "emits": ["update:open"], "slots": ["header", "default", "footer"] },
     { "name": "MyFormField", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "forId", "required", "hint", "error"], "emits": [], "slots": ["label", "extra", "default"] },
     { "name": "MyRadioGroup", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "direction", "name", "disabled"], "emits": ["update:modelValue"], "slots": [] },
-    { "name": "MyConfirmDialog", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "message", "confirmText", "cancelText", "tone", "width", "loading"], "emits": ["update:open", "confirm", "cancel"], "slots": ["default"] }
+    { "name": "MyConfirmDialog", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "message", "confirmText", "cancelText", "tone", "width", "loading"], "emits": ["update:open", "confirm", "cancel"], "slots": ["default"] },
+    { "name": "MyPagination", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["page", "total", "pageSize", "siblingCount", "showTotal", "disabled"], "emits": ["update:page", "change"], "slots": [] },
+    { "name": "MyAvatar", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["src", "name", "alt", "size", "shape", "tone", "status"], "emits": [], "slots": ["default"] },
+    { "name": "MyAvatarGroup", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "max", "size", "shape"], "emits": [], "slots": ["default"] },
+    { "name": "MyEmptyState", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "description", "compact"], "emits": [], "slots": ["icon", "default", "actions"] },
+    { "name": "MyDataTable", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["columns", "rows", "rowKey", "selectable", "selectedKeys", "loading", "emptyTitle", "emptyDescription", "maxHeight"], "emits": ["update:selectedKeys", "row-click"], "slots": ["empty"] }
   ],
   "cssPrimitives": [
     ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-panel", ".my-subpanel",
@@ -122,6 +127,7 @@
     ".my-stack", ".my-row", ".my-grid-2", ".my-grid-3", ".my-eyebrow", ".my-section-head", ".my-section-title", ".my-hr",
     ".my-field", ".my-field-label", ".my-field-hint", ".my-field-error", ".my-kv-list", ".my-kv-row",
     ".my-stat-card", ".my-stat-value", ".my-list-row", ".my-breadcrumb", ".my-code-block", ".my-tooltip",
-    ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio"
+    ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio",
+    ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group"
   ]
 }

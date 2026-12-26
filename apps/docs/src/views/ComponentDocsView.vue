@@ -50,6 +50,31 @@
         </div>
       </template>
 
+      <!-- 头像与头像组 -->
+      <template v-else-if="meta.id === 'avatar'">
+        <div class="my-stack">
+          <div class="my-row" data-gap="md">
+            <MyAvatar name="Elan" size="xs" tone="blue" />
+            <MyAvatar name="MingYue" size="sm" tone="violet" status="online" />
+            <MyAvatar name="Agent" size="md" tone="emerald" shape="squircle" status="busy" />
+            <MyAvatar name="Core UI" size="lg" tone="amber" />
+            <MyAvatarGroup :max="3" :items="avatarMembers" size="sm" />
+          </div>
+          <!-- Verify zero transparency bleed over vertical timeline lines -->
+          <div style="position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding-left: 0.25rem;">
+            <div style="position: absolute; top: 8px; bottom: 8px; left: 16px; width: 2px; background: var(--my-canvas-border);" aria-hidden="true" />
+            <div style="display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1;">
+              <MyAvatar name="A" size="sm" tone="blue" />
+              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">@agent · 不透明实心底色，竖线不会穿透头像</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1;">
+              <MyAvatar name="E" size="sm" tone="slate" />
+              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">@elan · 回复了该任务</span>
+            </div>
+          </div>
+        </div>
+      </template>
+
       <!-- 徽章与筛选标签 -->
       <template v-else-if="meta.id === 'badge-chip'">
         <div class="docs-row">
@@ -394,42 +419,53 @@
         </div>
       </template>
 
+      <!-- 分页器 -->
+      <template v-else-if="meta.id === 'pagination'">
+        <div class="my-stack">
+          <MyPagination v-model:page="demoPage" :total="186" :page-size="20" />
+          <span style="font-size: 0.78rem; color: var(--my-fg-muted);">当前页码：<code class="my-code">{{ demoPage }}</code></span>
+        </div>
+      </template>
+
       <!-- 表格与空状态 -->
       <template v-else-if="meta.id === 'table-empty'">
-        <div class="my-table-wrap">
-          <table class="my-table">
-            <thead>
-              <tr>
-                <th>服务</th>
-                <th>状态</th>
-                <th>访问路径</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>文档站</strong></td>
-                <td><MyBadge tone="success">在线</MyBadge></td>
-                <td><code class="my-code">/</code></td>
-              </tr>
-              <tr>
-                <td><strong>Vue Playground</strong></td>
-                <td><MyBadge tone="accent">在线</MyBadge></td>
-                <td><code class="my-code">/playground/</code></td>
-              </tr>
-              <tr>
-                <td><strong>纯 HTML Demo</strong></td>
-                <td><MyBadge tone="info">在线</MyBadge></td>
-                <td><code class="my-code">/html/</code></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <MyPanel sub>
-          <div class="my-empty" style="padding: 1.25rem;">
-            <Inbox :size="20" style="opacity: 0.6;" />
-            <span>暂无匹配的记录（.my-empty）</span>
+        <div class="my-stack">
+          <div class="my-row" style="justify-content: space-between; min-height: 36px;">
+            <template v-if="tableSelected.length > 0">
+              <MyCapsule>
+                <span style="padding: 0 0.625rem; font-size: 0.78rem;">已选 {{ tableSelected.length }} 项</span>
+                <MyButton variant="danger" size="xs" @click="tableSelected = []">清除选择</MyButton>
+              </MyCapsule>
+            </template>
+            <template v-else>
+              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">勾选左侧多选框体验原地批量操作栏替换（零列表抖动）</span>
+            </template>
+            <MySwitch v-model="tableEmptyMode" label="预览空状态" />
           </div>
-        </MyPanel>
+
+          <MyDataTable
+            v-model:selected-keys="tableSelected"
+            :columns="tableColumns"
+            :rows="tableEmptyMode ? [] : tableRows"
+            selectable
+            empty-title="没有匹配的服务"
+            empty-description="切换上方开关即可恢复示例数据。"
+          >
+            <template #cell-status="{ value }">
+              <MyBadge :tone="value === '在线' ? 'success' : 'accent'">{{ value }}</MyBadge>
+            </template>
+            <template #empty>
+              <MyEmptyState title="暂无匹配的服务" description="尝试重置筛选条件或新建一个实例。">
+                <template #icon><Inbox :size="20" /></template>
+                <template #actions>
+                  <MyButton variant="primary" size="sm" @click="tableEmptyMode = false">恢复数据</MyButton>
+                </template>
+              </MyEmptyState>
+            </template>
+          </MyDataTable>
+
+          <MyPagination v-model:page="demoPage" :total="tableEmptyMode ? 0 : 120" :page-size="20" />
+        </div>
       </template>
 
       <!-- 迷你趋势图 -->
@@ -501,6 +537,8 @@ import {
 import { computed, ref, type Component } from 'vue'
 import {
   MyAlert,
+  MyAvatar,
+  MyAvatarGroup,
   MyBadge,
   MyBreadcrumb,
   MyButton,
@@ -508,12 +546,15 @@ import {
   MyCheckbox,
   MyChip,
   MyCodeBlock,
+  MyDataTable,
   MyDrawer,
+  MyEmptyState,
   MyFormField,
   MyGlass,
   MyInput,
   MyMenu,
   MyModal,
+  MyPagination,
   MyPanel,
   MyPathInput,
   MyPopover,
@@ -534,6 +575,7 @@ import {
   WALLPAPER_PRESETS,
   useConfirm,
   useToast,
+  type MyAvatarGroupItem,
   type MyBreadcrumbItem,
   type MyDrawerSide,
   type MyIconSurface,
@@ -541,6 +583,7 @@ import {
   type MyMenuItem,
   type MyPathSuggestion,
   type MyRadioOption,
+  type MyTableColumn,
 } from '@mingyue-ui/vue'
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
@@ -690,4 +733,26 @@ function onCrumbUp() {
 const sampleCodeBlock = `npm install @mingyue-ui/core @mingyue-ui/vue lucide-vue-next
 npx @mingyue-ui/ai init --target agents
 npx @mingyue-ui/ai check src/`
+
+const demoPage = ref(1)
+const tableSelected = ref<Array<string | number>>([])
+const tableEmptyMode = ref(false)
+const tableColumns: MyTableColumn[] = [
+  { key: 'name', label: '服务名称' },
+  { key: 'status', label: '状态', width: '100px' },
+  { key: 'path', label: '访问路径' },
+]
+const tableRows = [
+  { id: 'docs', name: 'MingYue UI 文档站', status: '在线', path: '/' },
+  { id: 'pg', name: 'Vue 3 Playground', status: '在线', path: '/playground/' },
+  { id: 'html', name: '纯 HTML Demo', status: '演示', path: '/html/' },
+]
+
+const avatarMembers: MyAvatarGroupItem[] = [
+  { id: 1, name: 'Elan', tone: 'blue', status: 'online' },
+  { id: 2, name: 'Agent', tone: 'violet', status: 'busy' },
+  { id: 3, name: 'Core', tone: 'emerald' },
+  { id: 4, name: 'Vue', tone: 'amber' },
+  { id: 5, name: 'AI', tone: 'rose' },
+]
 </script>

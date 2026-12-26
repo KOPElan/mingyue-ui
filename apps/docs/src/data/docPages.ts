@@ -148,6 +148,26 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
   },
   {
+    id: 'avatar',
+    title: '头像与头像组',
+    subtitle: '实心不透明背景头像（防止时间线竖线穿透），支持姓名缩写、状态圆点与重叠 +N 溢出。',
+    group: 'basic',
+    badge: '新增',
+    vueNames: ['MyAvatar', 'MyAvatarGroup'],
+    cssClasses: ['.my-avatar', '.my-avatar-dot', '.my-avatar-group'],
+    keywords: ['MyAvatar', 'MyAvatarGroup', 'avatar', 'timeline', '头像'],
+    vueCode: `<MyAvatar name="Elan Wang" tone="blue" status="online" />
+<MyAvatar name="AI Agent" tone="violet" shape="squircle" status="busy" />
+<MyAvatarGroup :max="3" :items="members" />`,
+    props: [
+      { name: 'src / name', type: 'string', default: "''", desc: '图片 URL 与回退首字母姓名' },
+      { name: 'size / shape', type: "'xs'|'sm'|'md'|'lg' / 'circle'|'squircle'", default: "'md' / 'circle'", desc: '尺寸与圆角形态' },
+      { name: 'tone', type: "'accent'|'blue'|'violet'|'emerald'|'amber'|'rose'|'slate'", default: '—', desc: '实心不透明底色' },
+      { name: 'status', type: "'online' | 'busy' | 'offline' | ''", default: "''", desc: '右下角状态圆点' },
+      { name: 'max (AvatarGroup)', type: 'number', default: '0', desc: '超过显示上限自动折叠为 +N' },
+    ],
+  },
+  {
     id: 'badge-chip',
     title: '徽章与筛选标签',
     subtitle: '状态语义徽章（MyBadge）与等高 32px 可切换筛选标签（MyChip）。',
@@ -339,7 +359,6 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: '面包屑路径',
     subtitle: '源自 MingYue 文件管理器的可点击路径条，支持 capsule 水晶胶囊形态与前后缀插槽。',
     group: 'navigation',
-    badge: '新增',
     vueNames: ['MyBreadcrumb'],
     cssClasses: ['.my-breadcrumb', '.my-breadcrumb-item'],
     keywords: ['MyBreadcrumb', 'breadcrumb', 'path', '面包屑', '路径'],
@@ -364,6 +383,26 @@ export const DOC_PAGES: DocPageMeta[] = [
     slots: [
       { name: 'prefix / suffix', desc: '前后缀操作按钮（如返回上级、收藏）' },
       { name: 'item', desc: '自定义单段渲染 { item, index, isLast }' },
+    ],
+  },
+  {
+    id: 'pagination',
+    title: '分页器',
+    subtitle: '等宽数字对齐（tabular-nums）的轻量分页控件，自动折叠省略号并显示总条数。',
+    group: 'navigation',
+    badge: '新增',
+    vueNames: ['MyPagination'],
+    cssClasses: ['.my-pagination', '.my-page-btn'],
+    keywords: ['MyPagination', 'pagination', 'page', '分页'],
+    vueCode: `<MyPagination v-model:page="page" :total="186" :page-size="20" />`,
+    props: [
+      { name: 'page / total', type: 'number', default: '—', desc: '当前页码（1-indexed）与总条数' },
+      { name: 'pageSize', type: 'number', default: '20', desc: '每页条数' },
+      { name: 'siblingCount', type: 'number', default: '1', desc: '当前页两侧显示的页码数量' },
+      { name: 'showTotal / disabled', type: 'boolean', default: 'true / false', desc: '是否显示总数及禁用状态' },
+    ],
+    events: [
+      { name: 'update:page / change', payload: '(page: number)', desc: '页码变化时触发' },
     ],
   },
 
@@ -650,19 +689,48 @@ toast.error('网络请求失败')`,
   // ─── 数据与视觉 ───
   {
     id: 'table-empty',
-    title: '表格与空状态',
-    subtitle: '零依赖数据表格容器（.my-table-wrap / .my-table）与空状态居中占位（.my-empty）。',
+    title: '数据表格与空状态',
+    subtitle: '薄封装支持多选框、骨架加载、固定表头与自定义单元格插槽的 MyDataTable，以及标准空状态 MyEmptyState。',
     group: 'data',
+    badge: '升级',
+    vueNames: ['MyDataTable', 'MyEmptyState'],
     cssClasses: ['.my-table-wrap', '.my-table', '.my-empty'],
     legacyAlias: ['core-data'],
-    keywords: ['table', 'empty', '表格', '空状态', '列表'],
+    keywords: ['MyDataTable', 'MyEmptyState', 'table', 'empty', '表格', '空状态', '多选'],
+    vueCode: `<MyDataTable
+  v-model:selected-keys="selected"
+  :columns="columns"
+  :rows="rows"
+  selectable
+>
+  <template #cell-status="{ value }">
+    <MyBadge tone="success">{{ value }}</MyBadge>
+  </template>
+</MyDataTable>
+
+<MyEmptyState title="暂无匹配项" description="尝试清空筛选条件或新建记录。">
+  <template #icon><Inbox :size="20" /></template>
+  <template #actions>
+    <MyButton variant="primary" size="sm">新建记录</MyButton>
+  </template>
+</MyEmptyState>`,
     htmlCode: `<div class="my-table-wrap">
   <table class="my-table">
-    <thead><tr><th>服务</th><th>状态</th><th>端口</th></tr></thead>
-    <tbody><tr><td>mingyue-docs</td><td>运行中</td><td>7071</td></tr></tbody>
+    <thead><tr><th>服务</th><th>状态</th></tr></thead>
+    <tbody><tr><td>mingyue-docs</td><td>在线</td></tr></tbody>
   </table>
 </div>
 <div class="my-empty">暂无匹配的记录</div>`,
+    props: [
+      { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', default: '—', desc: '列定义与行数据' },
+      { name: 'selectable / selectedKeys', type: 'boolean / (string|number)[]', default: 'false / []', desc: '多选支持（支持全选/半选）' },
+      { name: 'loading / maxHeight', type: 'boolean / string', default: "false / ''", desc: '骨架加载与固定表头最大高度' },
+      { name: 'title / description (Empty)', type: 'string', default: "'暂无数据' / ''", desc: '空状态主标题与说明' },
+    ],
+    events: [
+      { name: 'update:selectedKeys', payload: '(keys: (string|number)[])', desc: '选中行变化时触发' },
+      { name: 'row-click', payload: '(row, index)', desc: '点击表格行触发' },
+    ],
   },
   {
     id: 'sparkline',
