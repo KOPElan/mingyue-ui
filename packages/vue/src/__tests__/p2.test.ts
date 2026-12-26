@@ -60,7 +60,7 @@ describe('@mingyue-ui/vue P2 components', () => {
 
   it('MyDataTable supports custom cell slots, select-all, row toggle, and empty state', async () => {
     const columns = [
-      { key: 'name', label: '名称' },
+      { key: 'name', label: '名称', minWidth: '140px' },
       { key: 'status', label: '状态' },
     ]
     const rows = [
@@ -69,12 +69,14 @@ describe('@mingyue-ui/vue P2 components', () => {
     ]
 
     const wrapper = mount(MyDataTable, {
-      props: { columns, rows, selectable: true, selectedKeys: [] },
+      props: { columns, rows, selectable: true, selectedKeys: [], minWidth: '680px' },
       slots: {
         'cell-name': '<template #cell-name="{ value }"><strong>{{ value }}</strong></template>',
       },
     })
 
+    expect(wrapper.find('table').attributes('style')).toContain('min-width: 680px')
+    expect(wrapper.findAll('thead th')[1].attributes('style')).toContain('min-width: 140px')
     expect(wrapper.find('strong').text()).toBe('docs')
     await wrapper.find('input[aria-label="全选"]').trigger('change')
     expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([['a', 'b']])

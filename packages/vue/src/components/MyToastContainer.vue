@@ -9,6 +9,7 @@
         :data-tone="item.tone"
         role="status"
       >
+        <span class="my-toast-dot" :data-tone="item.tone" aria-hidden="true" />
         <span style="flex: 1; min-width: 0;">{{ item.message }}</span>
         <button
           type="button"

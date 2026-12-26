@@ -3,7 +3,7 @@
     class="my-table-wrap"
     :style="maxHeight ? { maxHeight, overflowY: 'auto' } : undefined"
   >
-    <table class="my-table">
+    <table class="my-table" :style="minWidth ? { minWidth } : undefined">
       <thead>
         <tr>
           <th v-if="selectable" style="width: 40px;">
@@ -22,6 +22,7 @@
             :key="col.key"
             :style="{
               width: col.width || undefined,
+              minWidth: col.minWidth || undefined,
               textAlign: col.align || 'left',
             }"
           >
@@ -68,7 +69,10 @@
             <td
               v-for="col in columns"
               :key="col.key"
-              :style="{ textAlign: col.align || 'left' }"
+              :style="{
+                minWidth: col.minWidth || undefined,
+                textAlign: col.align || 'left',
+              }"
             >
               <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]" :index="rowIdx">
                 {{ row[col.key] ?? '—' }}
@@ -89,6 +93,7 @@ export interface MyTableColumn {
   key: string
   label: string
   width?: string
+  minWidth?: string
   align?: 'left' | 'center' | 'right'
 }
 
@@ -103,6 +108,7 @@ const props = withDefaults(
     emptyTitle?: string
     emptyDescription?: string
     maxHeight?: string
+    minWidth?: string
   }>(),
   {
     rowKey: 'id',
@@ -112,6 +118,7 @@ const props = withDefaults(
     emptyTitle: '暂无数据',
     emptyDescription: '',
     maxHeight: '',
+    minWidth: '',
   },
 )
 

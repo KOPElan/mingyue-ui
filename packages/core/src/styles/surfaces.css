@@ -225,6 +225,20 @@
   color: #e4e4e7;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
+:is(html.light, [data-my-theme="light"]) .keep-light-text {
+  --my-fg: #f4f4f5;
+  --my-fg-muted: #a1a1aa;
+  --my-accent-soft-bg: rgba(96, 165, 250, 0.22);
+  --my-accent-soft-bg-hover: rgba(96, 165, 250, 0.34);
+  --my-accent-soft-border: rgba(147, 197, 253, 0.44);
+  --my-accent-soft-text: #dbeafe;
+  --my-ctrl-bg: rgba(255, 255, 255, 0.1);
+  --my-ctrl-bg-hover: rgba(255, 255, 255, 0.16);
+  --my-ctrl-border: rgba(255, 255, 255, 0.14);
+  --my-ctrl-border-hover: rgba(255, 255, 255, 0.24);
+  --my-ctrl-text: #d4d4d8;
+  --my-ctrl-text-hover: #ffffff;
+}
 
 .my-squircle {
   border-radius: 22.5%;
