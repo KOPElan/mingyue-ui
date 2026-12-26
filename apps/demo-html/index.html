@@ -161,7 +161,6 @@
     }
     .demo-popover-panel[hidden] { display: none; }
     .my-modal-backdrop[hidden] { display: none; }
-    .demo-slider { width: 100%; cursor: pointer; }
     .demo-app-win {
       position: relative;
       width: min(860px, 100%);
@@ -283,19 +282,19 @@
       <div class="demo-stack" style="gap: 0.75rem;">
         <div>
           <div class="demo-label"><span>模糊度 (Blur)</span><span id="val-blur" style="font-family:var(--my-font-mono)">4px</span></div>
-          <input id="sl-blur" class="demo-slider" type="range" min="0" max="24" value="4" />
+          <input id="sl-blur" class="my-range" type="range" min="0" max="24" value="4" />
         </div>
         <div>
           <div class="demo-label"><span>不透明度 (Opacity)</span><span id="val-opacity" style="font-family:var(--my-font-mono)">16%</span></div>
-          <input id="sl-opacity" class="demo-slider" type="range" min="0" max="60" value="16" />
+          <input id="sl-opacity" class="my-range" type="range" min="0" max="60" value="16" />
         </div>
         <div>
           <div class="demo-label"><span>透镜折射 (Refraction)</span><span id="val-refraction" style="font-family:var(--my-font-mono)">22px</span></div>
-          <input id="sl-refraction" class="demo-slider" type="range" min="0" max="44" value="22" />
+          <input id="sl-refraction" class="my-range" type="range" min="0" max="44" value="22" />
         </div>
         <div>
           <div class="demo-label"><span>色散强度 (Chroma)</span><span id="val-chroma" style="font-family:var(--my-font-mono)">30%</span></div>
-          <input id="sl-chroma" class="demo-slider" type="range" min="0" max="100" value="30" />
+          <input id="sl-chroma" class="my-range" type="range" min="0" max="100" value="30" />
         </div>
       </div>
 
@@ -720,11 +719,19 @@
     const slRefr = document.getElementById('sl-refraction');
     const slChroma = document.getElementById('sl-chroma');
 
+    function syncRangeTrack(el) {
+      const min = Number(el.min || 0);
+      const max = Number(el.max || 100);
+      const pct = max > min ? ((Number(el.value) - min) / (max - min)) * 100 : 0;
+      el.style.setProperty('--my-range-pct', `${pct}%`);
+    }
+
     function syncSliders(g) {
       slBlur.value = g.blur;
       slOpacity.value = g.opacity;
       slRefr.value = g.refraction;
       slChroma.value = g.chroma;
+      [slBlur, slOpacity, slRefr, slChroma].forEach(syncRangeTrack);
       document.getElementById('val-blur').textContent = `${g.blur}px`;
       document.getElementById('val-opacity').textContent = `${g.opacity}%`;
       document.getElementById('val-refraction').textContent = `${g.refraction}px`;

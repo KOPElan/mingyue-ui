@@ -1083,3 +1083,101 @@
   background: rgba(15, 23, 42, 0.045);
 }
 .my-prose tr:last-child td { border-bottom: none; }
+
+/* ── Custom Borderless Range Slider (eliminates Chromium native gray border track) ── */
+.my-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.my-range:focus {
+  outline: none;
+}
+.my-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--my-accent-top) 0%,
+    var(--my-accent-bottom) var(--my-range-pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--my-range-pct, 0%)
+  );
+}
+:is(html.light, [data-my-theme="light"]) .my-range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    90deg,
+    var(--my-accent-top) 0%,
+    var(--my-accent-bottom) var(--my-range-pct, 0%),
+    rgba(15, 23, 42, 0.14) var(--my-range-pct, 0%)
+  );
+}
+.my-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 9999px;
+  border: 0;
+  background: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0.5px #ffffff;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+}
+.my-range:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.my-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--my-accent-ring),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0.5px #ffffff;
+}
+.my-range::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--my-accent-top) 0%,
+    var(--my-accent-bottom) var(--my-range-pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--my-range-pct, 0%)
+  );
+}
+:is(html.light, [data-my-theme="light"]) .my-range::-moz-range-track {
+  background: linear-gradient(
+    90deg,
+    var(--my-accent-top) 0%,
+    var(--my-accent-bottom) var(--my-range-pct, 0%),
+    rgba(15, 23, 42, 0.14) var(--my-range-pct, 0%)
+  );
+}
+.my-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0.5px #ffffff;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+}
+.my-range:hover::-moz-range-thumb {
+  transform: scale(1.12);
+}
+.my-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--my-accent-ring),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0.5px #ffffff;
+}

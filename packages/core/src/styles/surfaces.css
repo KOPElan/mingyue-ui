@@ -195,16 +195,25 @@
 .my-popover {
   position: relative;
   border-radius: var(--my-radius-lg);
-  background: rgba(18, 20, 30, 0.78);
-  -webkit-backdrop-filter: blur(max(var(--my-lg-blur), 18px)) saturate(165%);
-  backdrop-filter: blur(max(var(--my-lg-blur), 18px)) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  background: rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
+  -webkit-backdrop-filter: blur(max(var(--my-lg-blur), 12px)) saturate(185%) brightness(var(--my-lg-bright));
+  backdrop-filter: blur(max(var(--my-lg-blur), 12px)) saturate(185%) brightness(var(--my-lg-bright));
+  border: 0;
+  box-shadow:
+    inset 0 1.1px 0.6px var(--my-lg-rim-hi),
+    inset 1px 0 0.5px var(--my-lg-rim-mid),
+    inset 0 -1px 0.8px var(--my-lg-rim-lo),
+    0 0 0 0.75px var(--my-lg-rim-outer),
+    0 18px 46px rgba(0, 0, 0, 0.42);
 }
 :is(html.light, [data-my-theme="light"]) .my-popover {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.14);
+  background: rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
+  box-shadow:
+    inset 0 1.2px 0.6px rgba(255, 255, 255, 0.94),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0.8px rgba(15, 23, 42, 0.06),
+    0 0 0 0.75px rgba(15, 23, 42, 0.1),
+    0 16px 42px rgba(15, 23, 42, 0.14);
 }
 
 /* Preserve light text inside fixed dark islands (code blocks / terminals) when light theme is active */
