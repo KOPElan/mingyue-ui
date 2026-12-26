@@ -1,15 +1,21 @@
 import type { App, Plugin } from 'vue'
 import MyAlert from './components/MyAlert.vue'
+import MyAmbientBackground from './components/MyAmbientBackground.vue'
+import MyAppShell from './components/MyAppShell.vue'
 import MyBadge from './components/MyBadge.vue'
 import MyButton from './components/MyButton.vue'
 import MyCapsule from './components/MyCapsule.vue'
 import MyCheckbox from './components/MyCheckbox.vue'
 import MyChip from './components/MyChip.vue'
+import MyCommandPalette from './components/MyCommandPalette.vue'
+import MyDock from './components/MyDock.vue'
 import MyGlass from './components/MyGlass.vue'
+import MyHeaderPortal from './components/MyHeaderPortal.vue'
 import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
 import MyPanel from './components/MyPanel.vue'
+import MyPathInput from './components/MyPathInput.vue'
 import MyPopover from './components/MyPopover.vue'
 import MyProgress from './components/MyProgress.vue'
 import MyRange from './components/MyRange.vue'
@@ -17,25 +23,42 @@ import MySearchInput from './components/MySearchInput.vue'
 import MySegmented from './components/MySegmented.vue'
 import MySelect from './components/MySelect.vue'
 import MySidebar from './components/MySidebar.vue'
+import MySparkline from './components/MySparkline.vue'
 import MySplitLayout from './components/MySplitLayout.vue'
+import MySquircleIcon from './components/MySquircleIcon.vue'
 import MySwitch from './components/MySwitch.vue'
 import MyTextarea from './components/MyTextarea.vue'
 import MyToastContainer from './components/MyToastContainer.vue'
+import MyWindowModal from './components/MyWindowModal.vue'
 import { vMyGlass } from './directives/vMyGlass'
 import { useToast } from './composables/useToast'
+import {
+  getAppHeaderCenterTargetId,
+  getAppHeaderTargetId,
+  isAppHeaderTargetMounted,
+  registerAppHeaderTarget,
+  useAppHeader,
+  useAppHeaderSlot,
+} from './composables/useAppHeader'
 
 export {
   MyAlert,
+  MyAmbientBackground,
+  MyAppShell,
   MyBadge,
   MyButton,
   MyCapsule,
   MyCheckbox,
   MyChip,
+  MyCommandPalette,
+  MyDock,
   MyGlass,
+  MyHeaderPortal,
   MyInput,
   MyMenu,
   MyModal,
   MyPanel,
+  MyPathInput,
   MyPopover,
   MyProgress,
   MyRange,
@@ -43,22 +66,36 @@ export {
   MySegmented,
   MySelect,
   MySidebar,
+  MySparkline,
   MySplitLayout,
+  MySquircleIcon,
   MySwitch,
   MyTextarea,
   MyToastContainer,
+  MyWindowModal,
   vMyGlass,
   useToast,
+  useAppHeader,
+  useAppHeaderSlot,
+  registerAppHeaderTarget,
+  isAppHeaderTargetMounted,
+  getAppHeaderTargetId,
+  getAppHeaderCenterTargetId,
 }
 
 export type { MyAlertTone } from './components/MyAlert.vue'
 export type { MyBadgeTone } from './components/MyBadge.vue'
 export type { MyButtonSize, MyButtonVariant } from './components/MyButton.vue'
+export type { MyCommandItem } from './components/MyCommandPalette.vue'
+export type { MyDockItem } from './components/MyDock.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
+export type { MyPathSuggestion } from './components/MyPathInput.vue'
 export type { MyPopoverPlacement } from './components/MyPopover.vue'
 export type { MySegmentedOption } from './components/MySegmented.vue'
 export type { MySelectOption } from './components/MySelect.vue'
+export type { MyIconSize, MyIconSurface, MyIconTone } from './components/MySquircleIcon.vue'
 export type { MyToastItem, MyToastTone } from './composables/useToast'
+export type { AppHeaderRefreshConfig, AppHeaderTarget, UseAppHeaderReturn } from './composables/useAppHeader'
 
 export * from '@mingyue-ui/core'
 
@@ -67,16 +104,22 @@ export const MingYueUIPlugin: Plugin = {
     app.directive('my-glass', vMyGlass)
     const components = {
       MyAlert,
+      MyAmbientBackground,
+      MyAppShell,
       MyBadge,
       MyButton,
       MyCapsule,
       MyCheckbox,
       MyChip,
+      MyCommandPalette,
+      MyDock,
       MyGlass,
+      MyHeaderPortal,
       MyInput,
       MyMenu,
       MyModal,
       MyPanel,
+      MyPathInput,
       MyPopover,
       MyProgress,
       MyRange,
@@ -84,10 +127,13 @@ export const MingYueUIPlugin: Plugin = {
       MySegmented,
       MySelect,
       MySidebar,
+      MySparkline,
       MySplitLayout,
+      MySquircleIcon,
       MySwitch,
       MyTextarea,
       MyToastContainer,
+      MyWindowModal,
     }
     for (const [name, comp] of Object.entries(components)) {
       app.component(name, comp)

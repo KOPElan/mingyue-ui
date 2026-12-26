@@ -9,7 +9,7 @@ Extracted and generalized from [MingYue v3](https://github.com/KOPElan/mingyue).
 | Package | Status | Purpose |
 | --- | --- | --- |
 | [`@mingyue-ui/core`](packages/core) | **v0.2.0 (Phase 1)** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.1.0 (Phase 2A)** | Vue 3 thin wrapper components, `v-my-glass` directive, `useToast()`, collapsible `MySplitLayout` / `MySidebar`, and `<Teleport>` overlays |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.2.0 (Phase 2B)** | 31 Vue 3 thin wrapper components (`MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyCommandPalette`, `MyPathInput`, `MyAmbientBackground`, `MySparkline`, `MySquircleIcon`, `MySidebar`, forms & Teleport overlays), `v-my-glass`, `useToast()`, `useAppHeader()` |
 | [`@mingyue-ui/ai`](packages/ai) | Planned (Phase 3) | AI-friendly `llms.txt`, `manifest.json`, `SKILL.md` rules, and static checker CLI |
 | [`@mingyue-ui/react`](packages/react) | Planned (Phase 4) | React 18/19 thin wrapper components, `useLiquidGlass` hook, and `createPortal` overlays |
 

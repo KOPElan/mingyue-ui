@@ -1,10 +1,7 @@
 <template>
-  <div class="pg-bg" :style="{ background: wallpaperCss }" aria-hidden="true" />
-  <div class="pg-orb pg-orb-1" aria-hidden="true" />
-  <div class="pg-orb pg-orb-2" aria-hidden="true" />
-  <div class="pg-orb pg-orb-3" aria-hidden="true" />
+  <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaperId" />
 
-  <div class="pg-viewport">
+  <div class="pg-viewport" :style="{ paddingBottom: dockAutoHide ? '1rem' : '5.25rem' }">
     <!-- Top Floating Liquid Glass Header Bar -->
     <header class="pg-topbar">
       <MyGlass pill class="pg-topbar-left">
@@ -17,26 +14,28 @@
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
         </MyButton>
-        <span class="my-icon-tile pg-brand-tile" data-surface="blue" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-        </span>
+        <MySquircleIcon surface="blue" size="xs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+        </MySquircleIcon>
         <span class="pg-brand-name">MingYue UI</span>
-        <MyBadge tone="accent">Vue 3 · v0.1</MyBadge>
+        <MyBadge tone="accent">Vue 3 · v0.2</MyBadge>
       </MyGlass>
 
       <div class="pg-topbar-center">
         <MySearchInput
           v-model="query"
           variant="glass"
-          placeholder="搜索组件或试着输入关键字…"
+          placeholder="搜索组件或按 Ctrl+K 打开命令面板…"
           shortcut="⌘K"
           clear-label="清空"
+          @focus="onHeaderSearchFocus"
         />
       </div>
 
       <MyGlass pill class="pg-topbar-right">
+        <MyButton variant="ghost" size="sm" @click="paletteOpen = true">⌘K</MyButton>
         <a href="./html/" class="my-btn" data-variant="ghost" data-size="sm" title="对比纯 HTML 零框架 Demo">
-          HTML Demo
+          HTML
         </a>
         <span class="my-divider" />
         <MyButton
@@ -61,11 +60,11 @@
       </MyGlass>
     </header>
 
-    <!-- Main Frosted Workspace Shell with Collapsible Left & Right Sidebars -->
+    <!-- Main Frosted Workspace Shell -->
     <div class="my-window-shell pg-shell">
       <div class="my-window-glass-bg" aria-hidden="true" />
       <MySplitLayout class="pg-split">
-        <!-- Left Collapsible Navigation Sidebar (Desktop collapse + Mobile drawer) -->
+        <!-- Left Collapsible Navigation Sidebar -->
         <template #left>
           <MySidebar
             v-model:collapsed="leftCollapsed"
@@ -75,7 +74,7 @@
             :drawer="isMobile"
           >
             <div class="pg-rail-inner">
-              <div class="pg-rail-section-label">Phase 2A 组件</div>
+              <div class="pg-rail-section-label">MingYue UI · 31 组件</div>
               <button
                 v-for="item in navItems"
                 :key="item.id"
@@ -100,16 +99,17 @@
         <!-- Center Scrollable Content -->
         <main class="pg-main">
           <div class="pg-main-header">
-            <div>
-              <h1 class="pg-title">{{ currentNav.label }}</h1>
-            </div>
+            <h1 class="pg-title">{{ currentNav.label }}</h1>
             <MyCapsule class="pg-capsule-bar">
-              <MyButton variant="ghost" size="icon-sm" title="发成功提示" @click="toast.success('已触发 MyToast 成功通知')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+              <MyButton variant="ghost" size="icon-sm" title="打开应用悬浮窗" @click="windowModalOpen = true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /></svg>
+              </MyButton>
+              <MyButton variant="ghost" size="icon-sm" title="命令面板 (Ctrl+K)" @click="paletteOpen = true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
               </MyButton>
               <span class="my-divider" />
-              <MyButton variant="ghost" size="icon-sm" title="打开弹窗" @click="modalOpen = true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /></svg>
+              <MyButton variant="ghost" size="icon-sm" title="发成功提示" @click="toast.success('已触发 MyToast 成功通知')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
               </MyButton>
               <MyButton
                 variant="ghost"
@@ -122,9 +122,56 @@
             </MyCapsule>
           </div>
 
+          <!-- Phase 2B: Signature Desktop & Workbench Components -->
+          <section v-if="activeSection === 'overview' || activeSection === 'signature'" class="pg-stack">
+            <MyPanel class="pg-card pg-stack">
+              <div class="pg-card-title">Phase 2B · MingYue 标志性组件</div>
+              <div class="pg-row">
+                <MyButton variant="primary" @click="windowModalOpen = true">打开 MyWindowModal（含 HeaderPortal）</MyButton>
+                <MyButton variant="soft" @click="paletteOpen = true">打开命令面板 (Ctrl+K)</MyButton>
+                <MyButton variant="secondary" @click="refreshSparkline">刷新折线图数据</MyButton>
+              </div>
+
+              <div class="pg-grid-2">
+                <MyPanel sub class="pg-subcard pg-stack-sm">
+                  <div class="pg-label"><span>MySparkline 双序列实时曲线</span><span class="pg-mono">RX / TX</span></div>
+                  <MySparkline
+                    :values="sparkRx"
+                    :secondary="sparkTx"
+                    color="#38bdf8"
+                    secondary-color="#34d399"
+                    :height="54"
+                    show-grid
+                  />
+                </MyPanel>
+
+                <MyPanel sub class="pg-subcard pg-stack-sm">
+                  <div class="pg-label"><span>MyPathInput 路径自动补全（↑↓ / Tab / Enter）</span></div>
+                  <MyPathInput
+                    v-model="pathVal"
+                    placeholder="输入 / 试试自动补全…"
+                    :fetch-suggestions="mockFetchPaths"
+                  />
+                  <div style="font-size: 0.7rem; color: var(--my-fg-subtle);">
+                    模拟目录：<code>/home/elan/projects/</code>、<code>/srv/apps/</code>、<code>/etc/mingyue/</code>
+                  </div>
+                </MyPanel>
+              </div>
+
+              <div>
+                <div class="pg-label"><span>MySquircleIcon 表面色板（iOS 22.5% 圆角）</span></div>
+                <div class="pg-row">
+                  <MySquircleIcon v-for="s in iconSurfaces" :key="s" :surface="s" size="md">
+                    <span style="font-size: 0.65rem; font-weight: 700;">{{ s.slice(0, 3) }}</span>
+                  </MySquircleIcon>
+                </div>
+              </div>
+            </MyPanel>
+          </section>
+
           <section v-if="activeSection === 'overview' || activeSection === 'buttons'" class="pg-stack">
             <MyPanel class="pg-card pg-stack">
-              <div class="pg-card-title">MyButton &amp; MyCapsule</div>
+              <div class="pg-card-title">MyButton、MySegmented &amp; MyChip</div>
               <div class="pg-row">
                 <MyButton variant="primary" @click="toast.success('Primary 点击')">Primary</MyButton>
                 <MyButton variant="secondary">Secondary</MyButton>
@@ -148,37 +195,11 @@
                 </div>
               </div>
             </MyPanel>
-
-            <MyPanel class="pg-card pg-stack">
-              <div class="pg-card-title">MyAlert、MyProgress &amp; MyBadge</div>
-              <div class="pg-grid-2">
-                <MyAlert tone="info" title="组件源自 MingYue">全部 Vue 组件直接复用 @mingyue-ui/core，无 Tailwind 依赖。</MyAlert>
-                <MyAlert tone="success" title="零嵌套模糊">Modal / Popover / Menu 均自动 Teleport 至 body。</MyAlert>
-              </div>
-              <div class="pg-grid-2">
-                <MyPanel sub class="pg-subcard pg-stack-sm">
-                  <div class="pg-label"><span>CPU 负载</span><span>38%</span></div>
-                  <MyProgress :value="38" />
-                  <div class="pg-label"><span>磁盘水位</span><span>82%</span></div>
-                  <MyProgress :value="82" tone="warning" />
-                </MyPanel>
-                <MyPanel sub class="pg-subcard pg-stack-sm">
-                  <div class="pg-label"><span>状态徽章</span></div>
-                  <div class="pg-row">
-                    <MyBadge tone="info">Info</MyBadge>
-                    <MyBadge tone="accent">Accent</MyBadge>
-                    <MyBadge tone="success">Running</MyBadge>
-                    <MyBadge tone="warning">Approval</MyBadge>
-                    <MyBadge tone="danger">Stopped</MyBadge>
-                  </div>
-                </MyPanel>
-              </div>
-            </MyPanel>
           </section>
 
           <section v-if="activeSection === 'overview' || activeSection === 'forms'" class="pg-stack">
             <MyPanel class="pg-card pg-stack">
-              <div class="pg-card-title">表单控件（双向绑定 v-model）</div>
+              <div class="pg-card-title">表单控件（v-model）</div>
               <div class="pg-grid-2">
                 <MyPanel sub class="pg-subcard pg-stack-sm">
                   <div class="pg-label"><span>MyInput &amp; 校验态</span></div>
@@ -190,7 +211,7 @@
                   <div class="pg-label"><span>MyTextarea / MyCheckbox / MySwitch</span></div>
                   <MyTextarea v-model="noteVal" :rows="2" placeholder="输入备注…" />
                   <MyCheckbox v-model="optRefr" label="启用 Chromium 折射" />
-                  <MySwitch v-model="optAutoHide" label="全屏自动隐藏 Dock" />
+                  <MySwitch v-model="dockAutoHide" label="Dock 自动隐藏" />
                 </MyPanel>
               </div>
             </MyPanel>
@@ -201,7 +222,6 @@
               <div class="pg-card-title">Teleport 浮层：MyModal / MyPopover / MyMenu / MyToast</div>
               <div class="pg-row">
                 <MyButton variant="primary" @click="modalOpen = true">打开 MyModal</MyButton>
-
                 <MyPopover v-model:open="popoverOpen" placement="bottom-start">
                   <template #trigger>
                     <MyButton variant="secondary">打开 MyPopover</MyButton>
@@ -213,13 +233,11 @@
                     </div>
                   </div>
                 </MyPopover>
-
                 <MyMenu v-model:open="menuOpen" :items="menuItems" @select="onMenuSelect">
                   <template #trigger>
                     <MyButton variant="secondary">操作菜单 (MyMenu)</MyButton>
                   </template>
                 </MyMenu>
-
                 <MyButton variant="soft" @click="toast.warning('任务 #12 等待人工审批')">发送 Warning Toast</MyButton>
               </div>
             </MyPanel>
@@ -227,15 +245,7 @@
 
           <section v-if="activeSection === 'overview' || activeSection === 'sidebar'" class="pg-stack">
             <MyPanel class="pg-card pg-stack">
-              <div class="pg-card-title">可折叠分栏与数据表</div>
-              <div class="pg-row">
-                <MyButton variant="secondary" size="sm" @click="toggleLeftSidebar">
-                  {{ leftCollapsed ? '展开左侧导航' : '折叠左侧导航' }}
-                </MyButton>
-                <MyButton variant="secondary" size="sm" @click="rightCollapsed = !rightCollapsed">
-                  {{ rightCollapsed ? '展开右侧摘要/检查器' : '折叠右侧摘要/检查器' }}
-                </MyButton>
-              </div>
+              <div class="pg-card-title">组件清单（全部源自 MingYue）</div>
               <div class="my-table-wrap">
                 <table class="my-table">
                   <thead>
@@ -243,7 +253,7 @@
                       <th style="width: 2.25rem;"></th>
                       <th>组件</th>
                       <th>来源</th>
-                      <th>状态</th>
+                      <th>阶段</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -260,7 +270,7 @@
           </section>
         </main>
 
-        <!-- Right Collapsible Inspector Sidebar (Desktop) -->
+        <!-- Right Collapsible Inspector Sidebar -->
         <template #right>
           <MySidebar v-model:collapsed="rightCollapsed" side="right" width="268px">
             <div class="pg-rail-inner pg-stack">
@@ -322,6 +332,11 @@
                 <MyRange v-model="glass.chroma" :min="0" :max="100" @update:model-value="syncGlass" />
               </div>
 
+              <div class="pg-stack-sm">
+                <MySwitch v-model="dockAutoHide" label="Dock 自动隐藏" />
+                <MySwitch v-model="dockOverflowMode" label="Dock 溢出折叠预览" />
+              </div>
+
               <MyButton variant="secondary" size="sm" @click="resetGlass">恢复默认光学参数</MyButton>
             </div>
           </MySidebar>
@@ -330,7 +345,43 @@
     </div>
   </div>
 
-  <!-- Teleported Modal & Toast Container -->
+  <!-- Live Floating Liquid Glass Spring Dock -->
+  <MyDock
+    :items="dockItems"
+    :auto-hide="dockAutoHide"
+    :max-visible="dockOverflowMode ? 5 : 0"
+    @select="onDockSelect"
+  >
+    <template #item-icon="{ item }">
+      <span v-html="item.svg" style="display: inline-flex;" />
+    </template>
+  </MyDock>
+
+  <!-- Floating App Window Modal (with HeaderPortal + useAppHeader) -->
+  <MyWindowModal
+    v-model:open="windowModalOpen"
+    v-model:maximized="windowMaximized"
+    title="文件管理器示例窗"
+    @fullscreen="onWindowFullscreen"
+  >
+    <template #icon>
+      <MySquircleIcon bare tone="amber">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /></svg>
+      </MySquircleIcon>
+    </template>
+    <WindowContentDemo />
+  </MyWindowModal>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <MyCommandPalette
+    v-model:open="paletteOpen"
+    :items="commandItems"
+    placeholder="搜索页面、组件或主题指令…"
+    empty-text="没有匹配项"
+    @select="onCommandSelect"
+  />
+
+  <!-- Standard Modal -->
   <MyModal v-model:open="modalOpen" title="MyModal · 无嵌套模糊示例">
     <p style="margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--my-fg-muted);">
       此弹窗自动通过 <code>&lt;Teleport to="body"&gt;</code> 挂载在最外层，外层 <code>.my-modal-backdrop</code> 严禁模糊，内部液态玻璃面板保留完整实时折射。
@@ -353,36 +404,45 @@ import {
   applyAccent,
   applyGlassVars,
   applyTheme,
-  getWallpaperPreset,
   initTheme,
   isChromiumRefractionSupported,
-  MyAlert,
+  MyAmbientBackground,
   MyBadge,
   MyButton,
   MyCapsule,
   MyCheckbox,
   MyChip,
+  MyCommandPalette,
+  MyDock,
   MyGlass,
   MyInput,
   MyMenu,
   MyModal,
   MyPanel,
+  MyPathInput,
   MyPopover,
-  MyProgress,
   MyRange,
   MySearchInput,
   MySegmented,
   MySelect,
   MySidebar,
+  MySparkline,
   MySplitLayout,
+  MySquircleIcon,
   MySwitch,
   MyTextarea,
   MyToastContainer,
+  MyWindowModal,
   useToast,
   type AccentColor,
+  type MyCommandItem,
+  type MyDockItem,
+  type MyIconSurface,
   type MyMenuItem,
+  type MyPathSuggestion,
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
+import WindowContentDemo from './WindowContentDemo.vue'
 
 const toast = useToast()
 const initial = initTheme({ defaultMode: 'dark', defaultAccent: 'blue' })
@@ -398,6 +458,8 @@ const leftCollapsed = ref(false)
 const rightCollapsed = ref(false)
 const mobileNavOpen = ref(false)
 const isMobile = ref(false)
+const dockAutoHide = ref(false)
+const dockOverflowMode = ref(false)
 
 const segValue = ref('overview')
 const segOptions = [
@@ -411,17 +473,54 @@ const activeChip = ref('全部')
 const textVal = ref('')
 const badPath = ref('/invalid/path')
 const noteVal = ref('')
+const pathVal = ref('/home/elan/')
 const modeVal = ref('approval')
 const modeOptions = [
   { value: 'approval', label: 'Approval（审批模式）' },
   { value: 'unattended', label: 'Unattended（无人值守）' },
 ]
 const optRefr = ref(true)
-const optAutoHide = ref(true)
 
 const modalOpen = ref(false)
+const windowModalOpen = ref(false)
+const windowMaximized = ref(false)
+const paletteOpen = ref(false)
 const popoverOpen = ref(false)
 const menuOpen = ref(false)
+
+const sparkRx = ref([12, 24, 18, 36, 48, 30, 56, 42, 68, 52, 46, 62])
+const sparkTx = ref([8, 12, 16, 14, 22, 18, 28, 20, 34, 24, 22, 30])
+
+const iconSurfaces: MyIconSurface[] = [
+  'default',
+  'white',
+  'silver',
+  'blue',
+  'navy',
+  'cyan',
+  'violet',
+  'emerald',
+  'amber',
+  'rose',
+  'obsidian',
+]
+
+const mockFs = [
+  { path: '/home/elan/projects', isDir: true, hint: 'dir' },
+  { path: '/home/elan/projects/mingyue', isDir: true, hint: 'repo' },
+  { path: '/home/elan/projects/mingyue-ui', isDir: true, hint: 'repo' },
+  { path: '/srv/apps', isDir: true, hint: 'dir' },
+  { path: '/srv/apps/docker', isDir: true, hint: 'apps' },
+  { path: '/srv/apps/store', isDir: true, hint: 'store' },
+  { path: '/etc/mingyue', isDir: true, hint: 'config' },
+  { path: '/etc/mingyue/config.yaml', isDir: false, hint: 'file' },
+]
+
+function mockFetchPaths(raw: string): MyPathSuggestion[] {
+  const q = raw.trim().toLowerCase()
+  const matches = !q ? mockFs : mockFs.filter((i) => i.path.toLowerCase().includes(q))
+  return matches.map((i) => ({ label: i.path, path: i.path, isDir: i.isDir, hint: i.hint }))
+}
 
 const menuItems: MyMenuItem[] = [
   { id: 'sec', sectionLabel: '任务操作' },
@@ -433,18 +532,87 @@ const menuItems: MyMenuItem[] = [
 
 const navItems = [
   { id: 'overview', label: '总览预览', tone: 'violet' },
+  { id: 'signature', label: '桌面与高阶 (2B)', tone: 'amber' },
   { id: 'buttons', label: '按钮与状态', tone: 'sky' },
   { id: 'forms', label: '表单控件', tone: 'emerald' },
-  { id: 'overlays', label: '弹窗与浮层', tone: 'amber' },
-  { id: 'sidebar', label: '侧栏与表格', tone: 'cyan' },
+  { id: 'overlays', label: '弹窗与浮层', tone: 'rose' },
+  { id: 'sidebar', label: '组件清单', tone: 'cyan' },
 ]
 
 const componentRows = reactive([
-  { name: 'MySplitLayout / MySidebar', source: 'MingYue 工作台双栏', status: 'Ready', tone: 'success' as const, selected: true },
-  { name: 'MySearchInput', source: 'MingYue SearchInput.vue', status: 'Ready', tone: 'success' as const, selected: false },
-  { name: 'MyModal / MyPopover / MyMenu', source: 'Teleport 防嵌套模糊', status: 'Ready', tone: 'success' as const, selected: false },
-  { name: 'MyRange', source: '无边框滑块原语', status: 'Ready', tone: 'accent' as const, selected: false },
-  { name: 'MyDock / MyWindowModal', source: 'Phase 2B 待抽取', status: 'Planned', tone: 'info' as const, selected: false },
+  { name: 'MyDock', source: 'MingYue PortalDock.vue', status: '2B Ready', tone: 'success' as const, selected: true },
+  { name: 'MyWindowModal / MyAppShell', source: 'MingYue 弹窗与全屏壳层', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MyHeaderPortal / useAppHeader', source: 'MingYue 标题栏插槽', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MyCommandPalette', source: 'MingYue Ctrl+K 面板', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MyPathInput', source: 'MingYue 路径补全', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MyAmbientBackground', source: 'MingYue 动态壁纸', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MySparkline / MySquircleIcon', source: 'MingYue 折线图与圆角图标', status: '2B Ready', tone: 'success' as const, selected: false },
+  { name: 'MySplitLayout / MySidebar', source: 'MingYue 双栏与折叠侧栏', status: '2A Ready', tone: 'accent' as const, selected: false },
+  { name: 'MySearchInput / MyRange / Modal', source: 'MingYue 基础控件与浮层', status: '2A Ready', tone: 'accent' as const, selected: false },
+])
+
+interface DemoDockItem extends MyDockItem {
+  svg: string
+}
+
+const dockItems = computed<DemoDockItem[]>(() => [
+  {
+    id: 'home',
+    title: '总览预览',
+    util: true,
+    active: activeSection.value === 'overview',
+    dividerAfter: true,
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  },
+  {
+    id: 'window',
+    title: '文件窗 (WindowModal)',
+    background: 'linear-gradient(145deg,#fb923c,#f97316)',
+    active: windowModalOpen.value,
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>',
+  },
+  {
+    id: 'palette',
+    title: '命令面板 (⌘K)',
+    background: 'linear-gradient(145deg,#38bdf8,#2563eb)',
+    active: paletteOpen.value,
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  },
+  {
+    id: 'signature',
+    title: '高阶组件 (2B)',
+    background: 'linear-gradient(145deg,#a78bfa,#7c3aed)',
+    active: activeSection.value === 'signature',
+    badge: '2B',
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>',
+  },
+  {
+    id: 'forms',
+    title: '表单控件',
+    background: 'linear-gradient(145deg,#2dd4bf,#0891b2)',
+    active: activeSection.value === 'forms',
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8M8 8h5M8 16h6"/></svg>',
+  },
+  {
+    id: 'overlays',
+    title: '弹窗与浮层',
+    background: 'linear-gradient(145deg,#fb7185,#e11d48)',
+    active: activeSection.value === 'overlays',
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="10" x="5" y="7" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  },
+  {
+    id: 'theme',
+    title: '切换明暗主题',
+    background: 'linear-gradient(145deg,#475569,#1e293b)',
+    svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  },
+])
+
+const commandItems = computed<MyCommandItem[]>(() => [
+  { id: 'win', title: '打开 MyWindowModal', subtitle: '带 HeaderPortal 居中搜索与自动刷新按钮', badge: '2B' },
+  { id: 'theme', title: `切换为${resolvedTheme.value === 'light' ? '深色' : '浅色'}主题`, subtitle: '同步更新玻璃折射与壁纸', badge: 'Theme' },
+  { id: 'dock-hide', title: dockAutoHide.value ? '关闭 Dock 自动隐藏' : '开启 Dock 自动隐藏', subtitle: '测试底部边缘悬停唤醒', badge: 'Dock' },
+  ...navItems.map((n) => ({ id: `nav:${n.id}`, title: `跳转到：${n.label}`, badge: 'Section' })),
 ])
 
 const currentNav = computed(() => navItems.find((i) => i.id === activeSection.value) ?? navItems[0]!)
@@ -455,11 +623,6 @@ const filteredRows = computed(() => {
   return componentRows.filter(
     (r) => r.name.toLowerCase().includes(q) || r.source.toLowerCase().includes(q),
   )
-})
-
-const wallpaperCss = computed(() => {
-  const preset = getWallpaperPreset(wallpaperId.value) ?? WALLPAPER_PRESETS[0]!
-  return resolvedTheme.value === 'light' ? preset.lightBg : preset.darkBg
 })
 
 function setTheme(mode: 'dark' | 'light') {
@@ -473,12 +636,16 @@ function setAccent(next: AccentColor) {
 }
 
 function syncGlass() {
-  const applied = applyGlassVars({ ...glass })
-  Object.assign(glass, applied)
+  Object.assign(glass, applyGlassVars({ ...glass }))
 }
 
 function resetGlass() {
   Object.assign(glass, applyGlassVars({ ...DEFAULT_LIQUID_GLASS }))
+}
+
+function refreshSparkline() {
+  sparkRx.value = sparkRx.value.map(() => Math.round(12 + Math.random() * 68))
+  sparkTx.value = sparkTx.value.map(() => Math.round(6 + Math.random() * 40))
 }
 
 function toggleLeftSidebar() {
@@ -492,6 +659,41 @@ function toggleLeftSidebar() {
 function selectSection(id: string) {
   activeSection.value = id
   if (isMobile.value) mobileNavOpen.value = false
+}
+
+function onDockSelect(item: MyDockItem) {
+  if (item.id === 'window') {
+    windowModalOpen.value = true
+  } else if (item.id === 'palette') {
+    paletteOpen.value = true
+  } else if (item.id === 'theme') {
+    setTheme(resolvedTheme.value === 'light' ? 'dark' : 'light')
+  } else if (item.id === 'home') {
+    selectSection('overview')
+  } else {
+    selectSection(item.id)
+  }
+}
+
+function onCommandSelect(item: MyCommandItem) {
+  if (item.id === 'win') {
+    windowModalOpen.value = true
+  } else if (item.id === 'theme') {
+    setTheme(resolvedTheme.value === 'light' ? 'dark' : 'light')
+  } else if (item.id === 'dock-hide') {
+    dockAutoHide.value = !dockAutoHide.value
+  } else if (item.id.startsWith('nav:')) {
+    selectSection(item.id.slice(4))
+  }
+}
+
+function onHeaderSearchFocus() {
+  // Keep normal typing; users open CommandPalette via Ctrl+K or button
+}
+
+function onWindowFullscreen() {
+  windowModalOpen.value = false
+  toast.info('已触发 fullscreen 事件（业务侧可在此跳转至 MyAppShell 独立全屏页）')
 }
 
 function onMenuSelect(item: MyMenuItem) {
@@ -519,41 +721,16 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.pg-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  transition: background 0.35s ease;
-}
-.pg-orb {
-  position: fixed;
-  border-radius: 9999px;
-  filter: blur(22px);
-  opacity: 0.52;
-  pointer-events: none;
-  z-index: -1;
-}
-.pg-orb-1 {
-  width: 340px; height: 340px; top: 4%; left: 8%;
-  background: radial-gradient(circle, #38bdf8 0%, #6366f1 65%, transparent 100%);
-}
-.pg-orb-2 {
-  width: 380px; height: 380px; bottom: 4%; right: 6%;
-  background: radial-gradient(circle, #ec4899 0%, #8b5cf6 65%, transparent 100%);
-}
-.pg-orb-3 {
-  width: 260px; height: 260px; top: 42%; right: 26%;
-  background: radial-gradient(circle, #10b981 0%, #06b6d4 65%, transparent 100%);
-}
-:global(html.light) .pg-orb { opacity: 0.38; }
-
 .pg-viewport {
+  position: relative;
+  z-index: 1;
   height: 100vh;
-  padding: 0.875rem 1rem 1rem;
+  padding: 0.875rem 1rem 5.25rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  transition: padding-bottom 0.2s ease;
 }
 .pg-topbar {
   display: flex;
@@ -578,10 +755,6 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 720px) {
   .pg-topbar-center { display: none; }
-}
-.pg-brand-tile {
-  width: 1.625rem;
-  height: 1.625rem;
 }
 .pg-brand-name {
   font-size: 0.875rem;
