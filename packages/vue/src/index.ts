@@ -10,7 +10,10 @@ import MyCheckbox from './components/MyCheckbox.vue'
 import MyChip from './components/MyChip.vue'
 import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
+import MyConfirmDialog from './components/MyConfirmDialog.vue'
 import MyDock from './components/MyDock.vue'
+import MyDrawer from './components/MyDrawer.vue'
+import MyFormField from './components/MyFormField.vue'
 import MyGlass from './components/MyGlass.vue'
 import MyHeaderPortal from './components/MyHeaderPortal.vue'
 import MyInput from './components/MyInput.vue'
@@ -20,6 +23,7 @@ import MyPanel from './components/MyPanel.vue'
 import MyPathInput from './components/MyPathInput.vue'
 import MyPopover from './components/MyPopover.vue'
 import MyProgress from './components/MyProgress.vue'
+import MyRadioGroup from './components/MyRadioGroup.vue'
 import MyRange from './components/MyRange.vue'
 import MySearchInput from './components/MySearchInput.vue'
 import MySegmented from './components/MySegmented.vue'
@@ -34,6 +38,7 @@ import MyToastContainer from './components/MyToastContainer.vue'
 import MyTooltip from './components/MyTooltip.vue'
 import MyWindowModal from './components/MyWindowModal.vue'
 import { vMyGlass } from './directives/vMyGlass'
+import { useConfirm } from './composables/useConfirm'
 import { useToast } from './composables/useToast'
 import {
   getAppHeaderCenterTargetId,
@@ -56,7 +61,10 @@ export {
   MyChip,
   MyCodeBlock,
   MyCommandPalette,
+  MyConfirmDialog,
   MyDock,
+  MyDrawer,
+  MyFormField,
   MyGlass,
   MyHeaderPortal,
   MyInput,
@@ -66,6 +74,7 @@ export {
   MyPathInput,
   MyPopover,
   MyProgress,
+  MyRadioGroup,
   MyRange,
   MySearchInput,
   MySegmented,
@@ -80,6 +89,7 @@ export {
   MyTooltip,
   MyWindowModal,
   vMyGlass,
+  useConfirm,
   useToast,
   useAppHeader,
   useAppHeaderSlot,
@@ -94,10 +104,13 @@ export type { MyBadgeTone } from './components/MyBadge.vue'
 export type { MyBreadcrumbItem } from './components/MyBreadcrumb.vue'
 export type { MyButtonSize, MyButtonVariant } from './components/MyButton.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
+export type { MyConfirmOptions, MyConfirmTone } from './composables/useConfirm'
 export type { MyDockItem } from './components/MyDock.vue'
+export type { MyDrawerSide } from './components/MyDrawer.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
 export type { MyPathSuggestion } from './components/MyPathInput.vue'
 export type { MyPopoverPlacement } from './components/MyPopover.vue'
+export type { MyRadioOption } from './components/MyRadioGroup.vue'
 export type { MySegmentedOption } from './components/MySegmented.vue'
 export type { MySelectOption } from './components/MySelect.vue'
 export type { MyIconSize, MyIconSurface, MyIconTone } from './components/MySquircleIcon.vue'
@@ -122,7 +135,10 @@ export const MingYueUIPlugin: Plugin = {
       MyChip,
       MyCodeBlock,
       MyCommandPalette,
+      MyConfirmDialog,
       MyDock,
+      MyDrawer,
+      MyFormField,
       MyGlass,
       MyHeaderPortal,
       MyInput,
@@ -132,6 +148,7 @@ export const MingYueUIPlugin: Plugin = {
       MyPathInput,
       MyPopover,
       MyProgress,
+      MyRadioGroup,
       MyRange,
       MySearchInput,
       MySegmented,
