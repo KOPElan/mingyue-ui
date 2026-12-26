@@ -1,9 +1,30 @@
 {
   "name": "@mingyue-ui/core",
   "version": "0.2.0",
+  "private": false,
   "type": "module",
   "license": "MIT",
   "description": "Zero-framework Liquid Glass CSS primitives, design tokens, theme engine, and Chromium SVG refraction runtime.",
+  "keywords": [
+    "mingyue-ui",
+    "liquid-glass",
+    "glassmorphism",
+    "css",
+    "design-system",
+    "ui"
+  ],
+  "homepage": "https://github.com/KOPElan/mingyue-ui#readme",
+  "bugs": {
+    "url": "https://github.com/KOPElan/mingyue-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KOPElan/mingyue-ui.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

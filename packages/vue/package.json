@@ -5,6 +5,26 @@
   "type": "module",
   "license": "MIT",
   "description": "Vue 3 thin wrapper components, v-my-glass directive, and Teleport overlays for @mingyue-ui/core.",
+  "keywords": [
+    "mingyue-ui",
+    "vue",
+    "vue3",
+    "liquid-glass",
+    "components",
+    "ui"
+  ],
+  "homepage": "https://github.com/KOPElan/mingyue-ui#readme",
+  "bugs": {
+    "url": "https://github.com/KOPElan/mingyue-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KOPElan/mingyue-ui.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,7 +39,7 @@
     "dist"
   ],
   "dependencies": {
-    "@mingyue-ui/core": "*"
+    "@mingyue-ui/core": "^0.2.0"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

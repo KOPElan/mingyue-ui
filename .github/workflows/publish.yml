@@ -1,0 +1,46 @@
+name: Publish npm Packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Verify & Publish @mingyue-ui/*
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, test, and AI guardrails
+        run: |
+          npm run typecheck
+          npm test
+          npm run ai:check
+
+      - name: Build packages
+        run: npm run build
+
+      - name: Publish packages to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm publish --workspace=@mingyue-ui/core --access public
+          npm publish --workspace=@mingyue-ui/vue --access public
+          npm publish --workspace=@mingyue-ui/ai --access public

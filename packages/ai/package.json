@@ -1,10 +1,30 @@
 {
   "name": "@mingyue-ui/ai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "license": "MIT",
   "description": "AI-native specs, Agent SKILL.md, isomorphic guardrail checker, and CLI for MingYue UI.",
+  "keywords": [
+    "mingyue-ui",
+    "ai",
+    "llms-txt",
+    "agent-skills",
+    "linter",
+    "cli"
+  ],
+  "homepage": "https://github.com/KOPElan/mingyue-ui#readme",
+  "bugs": {
+    "url": "https://github.com/KOPElan/mingyue-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KOPElan/mingyue-ui.git",
+    "directory": "packages/ai"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "mingyue-ui": "./bin/mingyue-ui.mjs"
   },
