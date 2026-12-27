@@ -578,12 +578,36 @@
   pointer-events: auto;
 }
 
+/* A center portal can fill or empty after the shell has mounted. */
+@media (max-width: 639px) {
+  .my-navbar-split[data-wrap-center] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-segment:not([data-compact]) {
+    flex-shrink: 1;
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: max-content;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-center {
+    order: 1;
+    flex: 0 0 100%;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-center:not(:has(> *)) {
+    display: none;
+  }
+  .my-app-shell:has(> header .my-navbar-split[data-wrap-center] > .my-navbar-center > *) {
+    --my-header-extra: 52px;
+  }
+}
+
 .my-app-shell-main {
   position: relative;
   z-index: 10;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 80px 1rem 2rem;
+  padding: calc(80px + var(--my-header-extra, 0px)) 1rem 2rem;
   box-sizing: border-box;
 }
 .my-app-shell-main[data-flex="true"] {

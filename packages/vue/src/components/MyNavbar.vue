@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <div v-else class="my-navbar-split">
+    <div v-else class="my-navbar-split" :data-wrap-center="wrapCenter || undefined">
       <slot name="left">
         <div
           v-my-glass
@@ -46,7 +46,7 @@
         </div>
       </slot>
 
-      <div v-if="$slots.center" class="my-navbar-center">
+      <div v-if="$slots.center || centerId" :id="centerId" class="my-navbar-center">
         <slot name="center" />
       </div>
 
@@ -70,6 +70,8 @@ export type MyNavbarVariant = 'unified' | 'split'
 withDefaults(
   defineProps<{
     variant?: MyNavbarVariant
+    centerId?: string
+    wrapCenter?: boolean
     sticky?: boolean
     container?: boolean
     title?: string

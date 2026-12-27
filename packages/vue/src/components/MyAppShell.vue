@@ -1,9 +1,9 @@
 <template>
-  <div class="my-canvas-page" style="min-height: 100vh; position: relative;">
+  <div class="my-canvas-page my-app-shell" style="min-height: 100vh; position: relative;">
     <div class="my-window-glass-bg" style="position: fixed; z-index: 0;" aria-hidden="true" />
     <div
       class="my-window-top-scrim"
-      style="position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 20; pointer-events: none;"
+      style="position: fixed; top: 0; left: 0; right: 0; height: calc(72px + var(--my-header-extra, 0px)); z-index: 20; pointer-events: none;"
       aria-hidden="true"
     />
 
@@ -11,12 +11,14 @@
       style="position: fixed; top: 0.875rem; left: 0; right: 0; z-index: 30; pointer-events: none; user-select: none;"
     >
       <div
-        style="max-width: 80rem; margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;"
+        class="my-navbar-split"
+        :data-wrap-center="wrapCenter || undefined"
+        style="max-width: 80rem; margin: 0 auto; padding: 0 1rem;"
       >
         <div
           v-my-glass
-          class="my-glass my-pill"
-          style="pointer-events: auto; height: 44px; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0 0.875rem 0 0.375rem; flex-shrink: 0; min-width: 0;"
+          class="my-glass my-pill my-navbar-segment"
+          :data-has-back="showBack || undefined"
         >
           <button
             v-if="showBack"
@@ -41,15 +43,15 @@
 
         <div
           id="my-app-header-center-page"
-          style="flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; pointer-events: auto;"
+          class="my-navbar-center"
         >
           <slot name="center" />
         </div>
 
         <div
           v-my-glass
-          class="my-glass my-pill"
-          style="pointer-events: auto; height: 44px; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.375rem; flex-shrink: 0;"
+          class="my-glass my-pill my-navbar-segment"
+          data-compact="true"
         >
           <button
             v-if="headerSlot.active.value"
@@ -94,6 +96,7 @@ withDefaults(
     title?: string
     showBack?: boolean
     backLabel?: string
+    wrapCenter?: boolean
     flexContent?: boolean
   }>(),
   {
