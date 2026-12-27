@@ -2,10 +2,26 @@
   <span ref="triggerWrapRef" style="position: relative; display: inline-flex;">
     <button
       type="button"
-      class="my-btn"
-      :data-variant="variant"
-      data-size="icon-sm"
-      style="position: relative;"
+      v-my-glass="variant === 'glass'"
+      :class="variant === 'glass' ? 'my-glass my-pill' : 'my-btn'"
+      :data-variant="variant === 'glass' ? undefined : variant"
+      :data-size="variant === 'glass' ? undefined : compact ? 'icon-xs' : 'icon-sm'"
+      :style="
+        variant === 'glass'
+          ? {
+              position: 'relative',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: compact ? '28px' : '36px',
+              height: compact ? '28px' : '36px',
+              padding: 0,
+              border: 0,
+              color: 'var(--my-ctrl-text)',
+              cursor: 'pointer',
+            }
+          : { position: 'relative' }
+      "
       :title="title"
       :aria-label="title"
       :aria-expanded="open ? 'true' : 'false'"
@@ -137,7 +153,8 @@ const props = withDefaults(
     emptyText?: string
     markAllLabel?: string
     clearLabel?: string
-    variant?: 'ghost' | 'secondary'
+    variant?: 'ghost' | 'secondary' | 'glass'
+    compact?: boolean
     width?: string
   }>(),
   {
@@ -147,6 +164,7 @@ const props = withDefaults(
     markAllLabel: '全部已读',
     clearLabel: '清空',
     variant: 'ghost',
+    compact: false,
     width: '360px',
   },
 )

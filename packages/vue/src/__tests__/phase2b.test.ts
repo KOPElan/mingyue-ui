@@ -59,8 +59,10 @@ describe('@mingyue-ui/vue Phase 2B components', () => {
       { label: '/srv/readme.md', path: '/srv/readme.md', isDir: false },
     ])
     const wrapper = mount(MyPathInput, {
-      props: { modelValue: '/srv', fetchSuggestions },
+      props: { modelValue: '/srv', fetchSuggestions, required: true, inputClass: 'custom-path' },
     })
+    expect(wrapper.find('input').attributes('required')).toBeDefined()
+    expect(wrapper.find('input').classes()).toContain('custom-path')
     await wrapper.find('input').trigger('focus')
     await nextTick()
     await nextTick()

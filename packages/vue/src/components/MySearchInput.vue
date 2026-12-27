@@ -14,6 +14,7 @@
       ref="inputEl"
       :value="modelValue"
       type="text"
+      :class="inputClass"
       :placeholder="placeholder"
       :autofocus="autofocus"
       @input="onInput"
@@ -53,6 +54,7 @@
       ref="inputEl"
       :value="modelValue"
       type="text"
+      :class="inputClass"
       :placeholder="placeholder"
       :autofocus="autofocus"
       @input="onInput"
@@ -92,6 +94,7 @@ withDefaults(
     shortcut?: string
     clearable?: boolean
     clearLabel?: string
+    inputClass?: string
     autofocus?: boolean
   }>(),
   {
@@ -101,6 +104,7 @@ withDefaults(
     shortcut: '',
     clearable: true,
     clearLabel: 'Clear',
+    inputClass: '',
     autofocus: false,
   },
 )

@@ -7,8 +7,10 @@
       autocomplete="off"
       spellcheck="false"
       class="my-input"
+      :class="inputClass"
       :style="{ fontFamily: 'var(--my-font-mono)' }"
       :placeholder="placeholder"
+      :required="required"
       :disabled="disabled"
       :data-invalid="invalid ? 'true' : undefined"
       :aria-invalid="invalid ? 'true' : undefined"
@@ -97,14 +99,18 @@ const props = withDefaults(
   defineProps<{
     modelValue: string
     placeholder?: string
+    required?: boolean
     disabled?: boolean
+    inputClass?: string
     invalid?: boolean
     debounceMs?: number
     fetchSuggestions?: (query: string) => Promise<MyPathSuggestion[]> | MyPathSuggestion[]
   }>(),
   {
     placeholder: '/path/to/dir',
+    required: false,
     disabled: false,
+    inputClass: '',
     invalid: false,
     debounceMs: 150,
   },

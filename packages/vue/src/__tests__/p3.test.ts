@@ -15,7 +15,8 @@ describe('@mingyue-ui/vue P3 components', () => {
       { id: 1, title: 'CPU 告警', message: '负载超过 90%', time: '10:20', level: 'warning' as const, read: false, clickable: true },
       { id: 2, title: '部署完成', message: '测试服已更新', time: '10:24', level: 'success' as const, read: true },
     ]
-    const wrapper = mount(MyNotificationBell, { props: { items } })
+    const wrapper = mount(MyNotificationBell, { props: { items, variant: 'glass', compact: true } })
+    expect(wrapper.find('button').classes()).toContain('my-glass')
     expect(wrapper.find('.my-notify-badge').text()).toBe('1')
 
     await wrapper.setProps({ unreadCount: 120 })
