@@ -77,29 +77,8 @@
     </header>
 
     <main
-      :style="
-        flexContent
-          ? {
-              position: 'relative',
-              zIndex: 10,
-              maxWidth: '80rem',
-              margin: '0 auto',
-              padding: '80px 1rem 1.25rem',
-              height: '100dvh',
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              overflow: 'hidden',
-            }
-          : {
-              position: 'relative',
-              zIndex: 10,
-              maxWidth: '80rem',
-              margin: '0 auto',
-              padding: '80px 1rem 2rem',
-              boxSizing: 'border-box',
-            }
-      "
+      class="my-app-shell-main"
+      :data-flex="flexContent ? 'true' : undefined"
     >
       <slot />
     </main>

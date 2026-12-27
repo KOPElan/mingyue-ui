@@ -7,6 +7,7 @@ import {
   ref,
   shallowRef,
   unref,
+  type Component,
   type ComputedRef,
   type MaybeRef,
 } from 'vue'
@@ -15,7 +16,12 @@ export type AppHeaderTarget = 'modal' | 'page'
 
 export interface AppHeaderRefreshConfig {
   handler: () => unknown | Promise<unknown>
+  /** Optional button label for custom icon+label actions */
+  label?: MaybeRef<string | undefined>
+  /** Optional tooltip / accessible name (defaults to label when omitted) */
   title?: MaybeRef<string | undefined>
+  /** Optional custom icon component */
+  icon?: Component
   loading?: MaybeRef<boolean | undefined>
   disabled?: MaybeRef<boolean | undefined>
 }
@@ -63,7 +69,9 @@ export function getAppHeaderCenterTargetId(target: AppHeaderTarget): string {
 
 export function useAppHeaderSlot(target: AppHeaderTarget) {
   const active = computed(() => slotStates[target].value?.config ?? null)
-  const title = computed(() => unref(active.value?.title))
+  const label = computed(() => unref(active.value?.label))
+  const title = computed(() => unref(active.value?.title) ?? unref(active.value?.label))
+  const icon = computed(() => active.value?.icon)
   const loading = computed(() => Boolean(slotSpinning[target] || unref(active.value?.loading)))
   const disabled = computed(() => Boolean(loading.value || unref(active.value?.disabled)))
 
@@ -80,7 +88,9 @@ export function useAppHeaderSlot(target: AppHeaderTarget) {
 
   return {
     active,
+    label,
     title,
+    icon,
     loading,
     disabled,
     triggerRefresh,
