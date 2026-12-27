@@ -161,6 +161,7 @@
           <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle); margin-top: 0.375rem;">三段式悬浮顶栏（variant="split"）</div>
           <MyNavbar
             variant="split"
+            wrap-center
             :sticky="false"
             :container="false"
             title="共享管理"
@@ -506,6 +507,7 @@
       <template v-else-if="meta.id === 'confirm-dialog'">
         <div class="my-row">
           <MyButton variant="primary" @click="triggerConfirmPrimary">命令式常规确认</MyButton>
+          <MyButton @click="triggerPrompt">输入文件名</MyButton>
           <MyButton variant="danger" @click="triggerConfirmDanger">命令式危险删除确认</MyButton>
         </div>
       </template>
@@ -571,7 +573,7 @@
           <MyAlert tone="success" title="成功">测试服部署完成。</MyAlert>
         </div>
         <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <MyProgress :value="38" tone="accent" />
+          <MyProgress :value="38" height="6px" fill="linear-gradient(90deg, #38bdf8, #67e8f9)" aria-label="CPU" />
           <MyProgress :value="74" tone="success" />
         </div>
         <div class="my-row" style="gap: 1rem;">
@@ -918,6 +920,11 @@ async function triggerConfirmPrimary() {
   })
   if (ok) toast.success('用户点击了「开始构建」')
   else toast.info('已取消操作')
+}
+
+async function triggerPrompt() {
+  const name = await confirmApi.prompt({ title: '重命名', initial: '文档', placeholder: '文件名' })
+  if (name !== null) toast.success(`已输入「${name}」`)
 }
 
 async function triggerConfirmDanger() {

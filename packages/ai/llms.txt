@@ -53,7 +53,7 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 - Feedback & Data: `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
 - Overlays (auto `<Teleport to="body">`): `MyModal`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
 - Directive: `v-my-glass`
-- Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `resolve`, `state`), `useAppHeader({ refresh })`
+- Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `prompt`, `resolve`, `state`), `useAppHeader({ refresh })`
 
 ## 5. Hard Anti-Patterns (Checked by `mingyue-ui check`)
 
@@ -68,3 +68,11 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 npx @mingyue-ui/ai check src/
 npx @mingyue-ui/ai init --target agents
 ```
+
+
+## Integration notes
+- Mount one uncontrolled `MyConfirmDialog`. Use `await useConfirm().prompt({ title, initial })`. Cancellation returns null and an empty submission returns an empty string.
+- Use `MyInput v-model.number` for numeric fields. Clearing yields an empty string. Bind numeric `MySelect` options via `:value`.
+- Label icon-only switches and checkboxes with `aria-label` or `aria-labelledby`. Set `height` and `fill` on `MyProgress` instead of targeting its children.
+- Enable `wrapCenter` on split `MyNavbar` or `MyAppShell` to move center controls to a second row below 640px. For a delayed portal use `centerId` on the navbar itself.
+- Localize `MyPagination` via `ariaLabel`, `prevLabel`, `nextLabel` and the total, prev, next slots. Use `closeLabel` on dialogs.

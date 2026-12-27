@@ -325,7 +325,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 </MyNavbar>
 
 <!-- 三段式悬浮玻璃顶栏 -->
-<MyNavbar variant="split" title="共享管理" show-back @back="onBack">
+<MyNavbar variant="split" wrap-center title="共享管理" show-back @back="onBack">
   <template #icon><Share2 :size="16" style="color: #818cf8;" /></template>
   <template #center>
     <MySegmented v-model="tab" variant="glass" :options="tabs" />
@@ -363,6 +363,8 @@ export const DOC_PAGES: DocPageMeta[] = [
 </header>`,
     props: [
       { name: 'variant', type: "'unified' | 'split'", default: "'unified'", desc: '一体式药丸通栏或左中右三段式顶栏' },
+      { name: 'wrapCenter', type: 'boolean', default: 'false', desc: 'split 模式与 MyAppShell 可选。屏宽小于 640px 时中央控件独占第二行，MyAppShell 自动为内容区和顶部渐变预留 52px。' },
+      { name: 'centerId', type: 'string', default: '—', desc: '将中央容器直接用作 Teleport 目标。使用元素节点包裹内容，空容器不占行。' },
       { name: 'sticky / container', type: 'boolean', default: 'true', desc: '是否启用吸顶定位与 .my-container 居中限宽' },
       { name: 'title / showBack / backLabel', type: 'string / boolean / string', default: "'' / false / '返回'", desc: 'split 模式左胶囊返回按钮与标题' },
     ],
@@ -621,7 +623,12 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueNames: ['MyPagination'],
     cssClasses: ['.my-pagination', '.my-page-btn'],
     keywords: ['MyPagination', 'pagination', 'page', '分页'],
-    vueCode: `<MyPagination v-model:page="page" :total="186" :page-size="20" />`,
+    vueCode: `<MyPagination v-model:page="page" :total="186" :page-size="20"
+  aria-label="分页" prev-label="上一页" next-label="下一页">
+  <template #total="{ total }">共 {{ total }} 个应用</template>
+  <template #prev>上一页</template>
+  <template #next>下一页</template>
+</MyPagination>`,
     htmlCode: `<nav class="my-pagination" aria-label="分页导航">
   <button class="my-page-btn" disabled aria-label="上一页">‹</button>
   <button class="my-page-btn" data-active="true">1</button>
@@ -634,6 +641,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'page / total', type: 'number', default: '—', desc: '当前页码（1-indexed）与总条数' },
       { name: 'pageSize', type: 'number', default: '20', desc: '每页条数' },
+      { name: 'ariaLabel / prevLabel / nextLabel', type: 'string', default: 'Pagination / 上一页 / 下一页', desc: '导航区与翻页按钮的可访问名称，文字可用 total、prev、next 插槽定制。' },
       { name: 'siblingCount', type: 'number', default: '1', desc: '当前页两侧显示的页码数量' },
       { name: 'showTotal / disabled', type: 'boolean', default: 'true / false', desc: '是否显示总数及禁用状态' },
     ],
@@ -653,6 +661,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     legacyAlias: ['my-input'],
     keywords: ['MyInput', 'MySelect', 'MyTextarea', 'input', 'select', 'textarea', '输入框', '下拉', '文本框'],
     vueCode: `<MyInput v-model="name" placeholder="请输入名称…" />
+<MyInput v-model.number="port" type="number" min="1" />
 <MySelect v-model="env" :options="options" />
 <MyInput v-model="bad" :invalid="true" placeholder="错误状态" />
 <MyTextarea v-model="note" :rows="3" placeholder="多行备注…" />`,
@@ -661,8 +670,9 @@ export const DOC_PAGES: DocPageMeta[] = [
 <textarea class="my-textarea" rows="3"></textarea>`,
     props: [
       { name: 'modelValue', type: 'string | number', default: '—', desc: '双向绑定值' },
-      { name: 'size (Input/Select)', type: "'sm' | 'md' | 'lg'", default: "'md'", desc: '对应高度 32 / 36 / 42px' },
-      { name: 'options (Select)', type: 'MySelectOption[]', default: '[]', desc: '下拉选项数组' },
+      { name: 'v-model.number (Input)', type: 'number | string', default: '—', desc: '数字输入清空时返回空字符串。Input 和 Textarea 会在中文选字结束后更新模型。' },
+      { name: 'size (Input)', type: "'sm' | 'md'", default: "'md'", desc: '输入框尺寸' },
+      { name: 'options (Select)', type: 'MySelectOption[]', default: '[]', desc: '保留数值选项的类型。插槽中请用 :value 绑定数字。' },
       { name: 'rows (Textarea)', type: 'number', default: '3', desc: '默认文本行数' },
       { name: 'invalid', type: 'boolean', default: 'false', desc: '显示红色校验描边' },
     ],
@@ -706,6 +716,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前路径字符串' },
+      { name: 'size / required / inputClass', type: 'string / boolean / string', default: 'md / false / —', desc: '原生输入框尺寸、必填校验和附加类名' },
       { name: 'fetchSuggestions', type: '(q: string) => MyPathSuggestion[]', default: '—', desc: '同步或异步补全函数' },
       { name: 'debounceMs', type: 'number', default: '150', desc: '防抖延迟（ms）' },
     ],
@@ -776,6 +787,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 </label>`,
     props: [
       { name: 'modelValue', type: 'boolean', default: 'false', desc: '开关或勾选状态' },
+      { name: 'aria-label / aria-labelledby', type: 'string', default: '—', desc: '直接为内部复选框命名，已有可见标题时可引用标题 ID。' },
       { name: 'label', type: 'string', default: "''", desc: '文字标签' },
       { name: 'disabled', type: 'boolean', default: 'false', desc: '禁用状态' },
     ],
@@ -877,7 +889,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'title', type: 'string', default: "''", desc: '标题文案' },
-      { name: 'width', type: 'string', default: "'460px'", desc: '弹窗最大宽度' },
+      { name: 'width', type: 'string', default: "'460px'", desc: '弹窗最大宽度。长正文独立滚动，标题和页脚固定可见。' },
+      { name: 'closeLabel / closeDisabled / zIndex', type: 'string / boolean / number', default: 'Close / false / —', desc: '关闭按钮文案、锁定关闭及遮罩层级。用 data-my-autofocus 指定初始焦点。' },
       { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
     ],
   },
@@ -926,7 +939,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'confirm-dialog',
     title: '确认对话框',
-    subtitle: '同时支持声明式 v-model:open 与全局 Promise 命令式调用 useConfirm().ask() / .danger()。',
+    subtitle: '同时支持声明式 v-model:open 与全局 Promise 命令式调用 useConfirm().ask()、.danger() 和 .prompt()。',
     group: 'feedback',
     vueNames: ['MyConfirmDialog', 'useConfirm'],
     keywords: ['MyConfirmDialog', 'useConfirm', 'confirm', 'danger', '确认框', '删除确认'],
@@ -935,6 +948,10 @@ export const DOC_PAGES: DocPageMeta[] = [
 
 // 任意组件内异步调用
 const confirm = useConfirm()
+const name = await confirm.prompt({ title: '重命名', initial: '文档', placeholder: '文件名' })
+// 取消、被新请求替代或宿主卸载均返回 null。提交空字符串仍是有效结果。
+if (name !== null) await rename(name)
+
 const ok = await confirm.danger('删除容器', '删除后数据将无法恢复。', '确认删除')
 if (ok) {
   toast.success('已确认删除')
@@ -955,6 +972,7 @@ if (ok) {
       { name: 'title / message', type: 'string', default: "''", desc: '标题与正文说明' },
       { name: 'tone', type: "'primary' | 'danger'", default: "'primary'", desc: 'danger 自动使用实心红色确认按钮' },
       { name: 'loading', type: 'boolean', default: 'false', desc: '确认按钮加载态并锁定关闭' },
+      { name: 'closeLabel / zIndex', type: 'string / number', default: 'Close / —', desc: '控制关闭按钮的可访问名称和遮罩层级。确认框默认聚焦取消，输入框自动选中初值。' },
     ],
   },
   {
@@ -1095,6 +1113,7 @@ toast.error('网络请求失败')`,
     props: [
       { name: 'tone (Alert)', type: "'info' | 'success' | 'warning' | 'danger'", default: "'info'", desc: '横幅语义色' },
       { name: 'value / max (Progress)', type: 'number', default: '— / 100', desc: '进度当前值与上限' },
+      { name: 'height / fill (Progress)', type: 'string', default: '—', desc: '传入 CSS 高度和背景值，支持纯色或渐变。显式 fill 优先于 tone。' },
       { name: 'tone (Progress)', type: "'accent' | 'success' | 'warning' | 'danger'", default: "'accent'", desc: '填充颜色' },
     ],
   },
