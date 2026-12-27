@@ -243,11 +243,9 @@
     0 16px 42px rgba(15, 23, 42, 0.14);
 }
 
-/* Preserve light text inside fixed dark islands (code blocks / terminals) when light theme is active */
+/* Preserve light text & dark-island tokens inside fixed dark areas (code blocks, terminals, colored badges) */
 .keep-light-text {
-  background-color: #0b0e16;
   color: #e4e4e7;
-  border: 1px solid rgba(255, 255, 255, 0.1);
   --my-ctrl-text: #a1a1aa;
   --my-ctrl-text-hover: #ffffff;
 }
