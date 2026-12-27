@@ -37,10 +37,16 @@ jobs:
           npm test
           npm run ai:check
 
-      - name: Publish packages to npm
+      - name: Upgrade npm CLI for staged publishing
+        run: |
+          npm install -g npm@latest
+          node -v
+          npm -v
+
+      - name: Stage packages on npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          npm publish --workspace=@mingyue-ui/core --access public
-          npm publish --workspace=@mingyue-ui/vue --access public
-          npm publish --workspace=@mingyue-ui/ai --access public
+          (cd packages/core && npm stage publish --access public)
+          (cd packages/vue && npm stage publish --access public)
+          (cd packages/ai && npm stage publish --access public)
