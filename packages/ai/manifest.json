@@ -124,6 +124,7 @@
     ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-capsule-glass", ".my-panel", ".my-subpanel",
     ".my-card", ".my-card-head", ".my-card-body", ".my-card-foot",
     ".my-window-shell", ".my-window-glass-bg", ".my-window-top-scrim", ".my-header-scrim", ".my-sticky-bar",
+    ".my-app-shell", ".my-app-shell-main", ".my-modal-body",
     ".my-split-shell", ".my-split-main", ".my-sidebar", ".my-sidebar-backdrop", ".my-modal-backdrop",
     ".my-btn", ".my-segmented", ".my-tab", ".my-chip", ".my-nav-list", ".my-nav-item",
     ".my-input", ".my-textarea", ".my-select", ".my-search", ".my-range", ".my-checkbox", ".my-switch",

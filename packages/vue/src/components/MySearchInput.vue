@@ -12,7 +12,7 @@
     </svg>
     <input
       ref="inputEl"
-      :value="modelValue"
+      v-model="value"
       type="text"
       :class="inputClass"
       :placeholder="placeholder"
@@ -52,7 +52,7 @@
     </svg>
     <input
       ref="inputEl"
-      :value="modelValue"
+      v-model="value"
       type="text"
       :class="inputClass"
       :placeholder="placeholder"
@@ -82,10 +82,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: string
     placeholder?: string
@@ -120,10 +120,13 @@ const emit = defineEmits<{
 
 const inputEl = ref<HTMLInputElement | null>(null)
 
+const value = computed({
+  get: () => props.modelValue,
+  set: (next) => emit('update:modelValue', next),
+})
+
 function onInput(event: Event) {
-  const val = (event.target as HTMLInputElement).value
-  emit('update:modelValue', val)
-  emit('input', event)
+  if (!(event as InputEvent).isComposing) emit('input', event)
 }
 
 function handleClear() {

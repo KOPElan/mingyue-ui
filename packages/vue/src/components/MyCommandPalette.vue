@@ -144,6 +144,7 @@ function activate(item: MyCommandItem) {
 }
 
 function onInputKeydown(e: KeyboardEvent) {
+  if (e.isComposing) return
   if (e.key === 'Escape') {
     e.preventDefault()
     close()
@@ -167,7 +168,7 @@ function onInputKeydown(e: KeyboardEvent) {
 }
 
 function onGlobalKeydown(e: KeyboardEvent) {
-  if (!props.hotkey) return
+  if (!props.hotkey || e.isComposing || e.defaultPrevented) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     emit('update:open', !props.open)

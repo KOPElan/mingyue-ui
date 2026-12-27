@@ -20,9 +20,11 @@ export function useModalFocus(dialog: Ref<HTMLElement | null>, onEscape: () => v
     const isTop = () => stack.at(-1) === panel
 
     function onKeydown(event: KeyboardEvent) {
-      if (!isTop() || event.defaultPrevented) return
+      if (!isTop()) return
+      // Keep global app shortcuts (for example Ctrl+K) out of a focused form.
+      event.stopPropagation()
+      if (event.defaultPrevented) return
       if (event.key === 'Escape') {
-        event.stopPropagation()
         if (!event.isComposing) {
           event.preventDefault()
           onEscape()

@@ -201,15 +201,16 @@ function onInput(val: string) {
 
 function onFocus() {
   if (props.disabled) return
+  cancelFetch()
   open.value = true
   updateAnchor()
   void runFetch(props.modelValue)
 }
 
 function onBlur() {
-  setTimeout(() => {
-    open.value = false
-  }, 120)
+  // Suggestion mousedown prevents blur. Don't leave a timer that can close a refocused field.
+  open.value = false
+  cancelFetch()
 }
 
 function selectSuggestion(item: MyPathSuggestion) {
@@ -242,6 +243,8 @@ function onKeydown(e: KeyboardEvent) {
     }
   } else if (e.key === 'Escape') {
     e.preventDefault()
+    e.stopPropagation()
+    cancelFetch()
     open.value = false
   }
 }

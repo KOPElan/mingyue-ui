@@ -69,6 +69,8 @@ describe('@mingyue-ui/vue Phase 2B components', () => {
     expect(fetchSuggestions).toHaveBeenCalledWith('/srv')
     expect(document.body.querySelectorAll('[role="option"]').length).toBe(2)
 
+    await wrapper.find('input').trigger('keydown', { key: 'Enter', isComposing: true })
+    expect(wrapper.emitted('select')).toBeUndefined()
     await wrapper.find('input').trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['/srv/apps/'])
     wrapper.unmount()
@@ -91,6 +93,8 @@ describe('@mingyue-ui/vue Phase 2B components', () => {
     input.dispatchEvent(new Event('input'))
     await nextTick()
 
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true }))
+    expect(wrapper.emitted('select')).toBeUndefined()
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
     expect(wrapper.emitted('select')?.[0]).toEqual([items[1]])
     wrapper.unmount()

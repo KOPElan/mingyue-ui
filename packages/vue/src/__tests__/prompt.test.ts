@@ -71,6 +71,7 @@ describe('prompt and modal keyboard interactions', () => {
     expect(api.state.open).toBe(true)
     const listener = vi.fn()
     window.addEventListener('keydown', listener)
+    key('k', { ctrlKey: true })
     key('Escape')
     window.removeEventListener('keydown', listener)
     expect(listener).not.toHaveBeenCalled()

@@ -4,6 +4,7 @@ import { defineComponent, ref } from 'vue'
 import MyCheckbox from '../components/MyCheckbox.vue'
 import MyInput from '../components/MyInput.vue'
 import MyPathInput from '../components/MyPathInput.vue'
+import MySearchInput from '../components/MySearchInput.vue'
 import MySelect from '../components/MySelect.vue'
 import MySwitch from '../components/MySwitch.vue'
 import MyTextarea from '../components/MyTextarea.vue'
@@ -11,10 +12,10 @@ import MyTextarea from '../components/MyTextarea.vue'
 describe('native form behavior', () => {
   it('commits Chinese composition once, including after an unrelated re-render', async () => {
     const host = mount({
-      components: { MyInput, MyTextarea, MyPathInput },
-      template: '<div><MyInput model-value="" /><MyTextarea model-value="" /><MyPathInput model-value="" size="sm" /></div>',
+      components: { MyInput, MyTextarea, MyPathInput, MySearchInput },
+      template: '<div><MyInput model-value="" /><MyTextarea model-value="" /><MyPathInput model-value="" size="sm" /><MySearchInput model-value="" /></div>',
     })
-    for (const component of [MyInput, MyTextarea, MyPathInput]) {
+    for (const component of [MyInput, MyTextarea, MyPathInput, MySearchInput]) {
       const field = host.getComponent(component)
       const input = field.get('input,textarea')
       await input.trigger('compositionstart')
