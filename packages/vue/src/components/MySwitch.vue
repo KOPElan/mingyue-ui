@@ -2,6 +2,8 @@
   <label class="my-switch" :style="{ opacity: disabled ? 0.5 : 1 }">
     <input
       type="checkbox"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
       :checked="modelValue"
       :disabled="disabled"
       @change="onChange"
@@ -16,6 +18,8 @@ withDefaults(
   defineProps<{
     modelValue: boolean
     label?: string
+    ariaLabel?: string
+    ariaLabelledby?: string
     disabled?: boolean
   }>(),
   {

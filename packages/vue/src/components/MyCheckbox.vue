@@ -12,6 +12,8 @@
     <input
       type="checkbox"
       class="my-checkbox"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
       :checked="modelValue"
       :disabled="disabled"
       @change="onChange"
@@ -25,6 +27,8 @@ withDefaults(
   defineProps<{
     modelValue: boolean
     label?: string
+    ariaLabel?: string
+    ariaLabelledby?: string
     disabled?: boolean
   }>(),
   {

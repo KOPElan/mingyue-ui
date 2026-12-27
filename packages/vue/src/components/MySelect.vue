@@ -1,11 +1,10 @@
 <template>
   <select
     class="my-select"
-    :value="modelValue"
+    v-model="value"
     :disabled="disabled"
     :data-invalid="invalid ? 'true' : undefined"
     :aria-invalid="invalid ? 'true' : undefined"
-    @change="onChange"
   >
     <option
       v-for="opt in options"
@@ -20,13 +19,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 export interface MySelectOption {
   value: string | number
   label: string
   disabled?: boolean
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: string | number
     options?: MySelectOption[]
@@ -41,10 +42,12 @@ withDefaults(
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
+  'update:modelValue': [value: string | number]
 }>()
 
-function onChange(event: Event) {
-  emit('update:modelValue', (event.target as HTMLSelectElement).value)
-}
+// Native v-model preserves bound option values, including number-valued slotted options.
+const value = computed({
+  get: () => props.modelValue,
+  set: (next) => emit('update:modelValue', next),
+})
 </script>
