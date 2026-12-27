@@ -3,22 +3,30 @@
     <div
       v-if="open"
       class="my-modal-backdrop"
+      :style="{ zIndex }"
       @click.self="onBackdropClick"
     >
       <div
+        ref="dialog"
         v-my-glass
+        tabindex="-1"
+        :aria-label="title || undefined"
         class="my-glass my-glass-popover"
         role="dialog"
         aria-modal="true"
         :style="{
           width: `min(${width}, 100%)`,
           padding: '1.5rem',
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          maxHeight: 'calc(100dvh - 2rem)',
           borderRadius: 'var(--my-radius-xl)',
         }"
       >
         <div
           v-if="title || $slots.header"
-          style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.875rem;"
+          style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.875rem;"
         >
           <slot name="header">
             <span style="font-size: 0.9375rem; font-weight: 600;">{{ title }}</span>
@@ -28,7 +36,8 @@
             class="my-btn"
             data-variant="ghost"
             data-size="icon-xs"
-            aria-label="Close"
+            :aria-label="closeLabel"
+            :disabled="closeDisabled"
             @click="emit('update:open', false)"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -37,11 +46,13 @@
           </button>
         </div>
 
-        <slot />
+        <div class="my-modal-body" style="min-height: 0; overflow-y: auto; overflow-wrap: anywhere;">
+          <slot />
+        </div>
 
         <div
           v-if="$slots.footer"
-          style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem;"
+          style="flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem;"
         >
           <slot name="footer" />
         </div>
@@ -51,7 +62,8 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, watch } from 'vue'
+import { ref, watch } from 'vue'
+import { useModalFocus } from '../composables/useModalFocus'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
 
@@ -60,12 +72,17 @@ const props = withDefaults(
     open: boolean
     title?: string
     width?: string
+    closeLabel?: string
+    closeDisabled?: boolean
+    zIndex?: number
     closeOnBackdrop?: boolean
     closeOnEsc?: boolean
   }>(),
   {
     title: '',
     width: '460px',
+    closeLabel: 'Close',
+    closeDisabled: false,
     closeOnBackdrop: true,
     closeOnEsc: true,
   },
@@ -76,34 +93,16 @@ const emit = defineEmits<{
 }>()
 
 function onBackdropClick() {
-  if (props.closeOnBackdrop) {
+  if (!props.closeDisabled && props.closeOnBackdrop) {
     emit('update:open', false)
   }
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && props.open && props.closeOnEsc) {
-    emit('update:open', false)
-  }
-}
-
-watch(
-  () => props.open,
-  (isOpen) => {
-    if (typeof document === 'undefined') return
-    if (isOpen) {
-      document.addEventListener('keydown', onKeydown)
-      void nextTick(() => refreshAllLiquidGlass())
-    } else {
-      document.removeEventListener('keydown', onKeydown)
-    }
-  },
-  { immediate: true },
-)
-
-onBeforeUnmount(() => {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('keydown', onKeydown)
-  }
+const dialog = ref<HTMLElement | null>(null)
+useModalFocus(dialog, () => {
+  if (!props.closeDisabled && props.closeOnEsc) emit('update:open', false)
 })
+watch(dialog, (el) => {
+  if (el) refreshAllLiquidGlass()
+}, { flush: 'post' })
 </script>
