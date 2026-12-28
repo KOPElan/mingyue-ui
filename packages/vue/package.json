@@ -1,6 +1,6 @@
 {
   "name": "@mingyue-ui/vue",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "dist"
   ],
   "dependencies": {
-    "@mingyue-ui/core": "^0.2.4"
+    "@mingyue-ui/core": "^0.2.5"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

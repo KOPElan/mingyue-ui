@@ -1,11 +1,11 @@
 {
   "name": "mingyue-ui",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "prefix": "my-",
   "packages": {
-    "core": "@mingyue-ui/core@0.2.4",
-    "vue": "@mingyue-ui/vue@0.2.4",
-    "ai": "@mingyue-ui/ai@0.2.4",
+    "core": "@mingyue-ui/core@0.2.5",
+    "vue": "@mingyue-ui/vue@0.2.5",
+    "ai": "@mingyue-ui/ai@0.2.5",
     "react": "@mingyue-ui/react (planned)"
   },
   "surfaces": [
