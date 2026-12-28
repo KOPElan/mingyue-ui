@@ -660,6 +660,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 <!-- 液态玻璃带图标与计数 -->
 <MySegmented
   v-model="shareTab"
+  responsive
   variant="glass"
   :options="[
     { value: 'smb', label: 'Samba 共享', count: 0 },
@@ -682,6 +683,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前选中项 value' },
+      { name: 'responsive', type: 'boolean', default: 'false', desc: '父容器不足 384px 时压缩间距并隐藏装饰图标。纯图标模式保留图标，超长内容可横向滚动。' },
       { name: 'iconOnly', type: 'boolean', default: 'false', desc: '配合 item-icon 插槽隐藏文字。保留选项 label 作为提示，可用 ariaLabel 指定读屏名称。方向键和 Home / End 切换。' },
       { name: 'options', type: 'MySegmentedOption[]', default: '—', desc: '包含 value、label、可选 badge 与 count' },
       { name: 'variant', type: "'capsule' | 'glass'", default: "'capsule'", desc: '水晶态（滚动区安全）或悬浮液态玻璃态' },
@@ -880,7 +882,12 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-window-shell', '.my-window-glass-bg', '.my-window-top-scrim'],
     legacyAlias: ['my-window-modal'],
     keywords: ['MyWindowModal', 'MyAppShell', 'MyHeaderPortal', 'useAppHeader', 'header', 'window', '窗口', '标题栏'],
-    vueCode: `<MyWindowModal v-model:open="open" v-model:maximized="max" title="文件管理器"
+    vueCode: `<MyAppShell compact-title wrap-center title="文件管理器" @back="goBack">
+  <template #icon><Folder :size="16" /></template>
+  <FileList />
+</MyAppShell>
+
+<MyWindowModal v-model:open="open" v-model:maximized="max" title="文件管理器"
   :labels="{ close: '关闭', maximize: '最大化', restore: '还原' }" :z-index="30">
   <template #icon><Folder :size="16" /></template>
   <WindowPortalDemo />
@@ -910,6 +917,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   </div>
 </div>`,
     props: [
+      { name: 'compactTitle (MyAppShell)', type: 'boolean', default: 'false', desc: '标题栏不足 380px 时隐藏图标和分隔线，保留返回按钮及右侧操作。可配合 wrapCenter 使用。' },
       { name: 'open / maximized', type: 'boolean', default: 'false', desc: '窗口显隐与最大化状态（双向绑定）' },
       { name: 'title', type: 'string', default: "''", desc: '标题栏名称' },
       { name: 'labels', type: 'object', default: '{}', desc: '可分别翻译 refresh、fullscreen、maximize、restore 和 close。业务刷新标题优先。' },
@@ -1310,7 +1318,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueCode: `<MyFormField label="部署环境" required :error="errorMsg" hint="默认部署至测试服。">
   <MyRadioGroup
     v-model="env"
-    direction="column"
+    variant="card"
+    aria-label="部署环境"
     :options="[
       { value: 'dev', label: '开发环境', description: '本地热更新预览' },
       { value: 'staging', label: '测试服', description: '192.168.100.200:7071' },
@@ -1337,8 +1346,10 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'hint / error', type: 'string', default: "''", desc: '说明与错误文案（error 优先显示）' },
       { name: 'id / name / required (RadioGroup)', type: 'string / boolean', desc: 'id 指向首个可选项，name 用于整组提交，required 要求选中一项。' },
       { name: 'options (RadioGroup)', type: 'MyRadioOption[]', default: '—', desc: 'value、label、可选 description / disabled' },
+      { name: 'variant (RadioGroup)', type: "'default' | 'card'", default: "'default'", desc: '单选卡片在横排下自动换行，使用 --my-radio-card-min 设置最小期望宽度，默认 9rem。' },
       { name: 'direction (RadioGroup)', type: "'row' | 'column'", default: "'row'", desc: '选项排列方向' },
     ],
+    slots: [{ name: 'icon', desc: '单选项图标，接收 { option }。' }],
   },
 
   // ─── 反馈与浮层 ───

@@ -1,3 +1,10 @@
+# MingYue UI 0.3.2
+
+- `MySegmented responsive` 随父容器收紧间距，优先显示文字，保留纯图标模式和横向滚动。
+- `MyAppShell compactTitle` 在标题栏不足 380px 时隐藏装饰图标和分隔线，保留返回、标题和操作。
+- `MyRadioGroup variant="card"` 支持自动换行的单选卡片、描述和 `icon` 插槽。保留原生单选、禁用和校验。
+- 三项能力均需显式开启。同步更新 Core、Vue、文档示例与 AI 清单。
+
 # MingYue UI 0.3.1
 
 - MyDataTable 新增 `responsive="list"` 和 `actionColumn`。窄屏展示紧凑记录，原有布尔属性保留卡片模式，桌面布局和勾选事件不变。

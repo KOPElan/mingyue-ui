@@ -75,7 +75,7 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
 
-## 0.3.1 application defaults
+## 0.3.2 application defaults
 
 - Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
 - Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
@@ -84,10 +84,16 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
 - Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
 
-## Responsive integration in 0.3.1
+## Responsive integration in 0.3.2
 
 - Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
 - Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.
 - Set MyDatePicker width on the component to size the root. Native attributes target its input.
 - MyForm nativeValidation runs browser constraints before the component validator. Leave it off for inline field errors.
 - Pass a ref or getter as the locale option to createMingYueLocale for live updates. Explicit labels, messages and firstDayOfWeek take precedence.
+
+## Narrow layouts in 0.3.2
+
+- Opt into `MySegmented responsive` inside a width-constrained parent. Below 384px, decorative icons collapse and tab padding shrinks. Icon-only tabs retain their icons. Long labels scroll horizontally.
+- Use `MyAppShell compactTitle` to hide the icon and divider below 380px. Combine with `wrapCenter` for a second row of controls.
+- For a single choice with descriptions use `MyRadioGroup variant="card"` with an accessible group name. The optional `icon` slot receives `option`. Row cards wrap at `--my-radio-card-min` (9rem by default).

@@ -102,8 +102,12 @@
             </MySegmented>
             <MySegmented v-model="segVal" size="sm" :options="[{ value: 'overview', label: '紧凑' }, { value: 'tasks', label: '模式' }]" />
           </div>
-          <div class="my-row">
-            <MySegmented v-model="shareTab" variant="glass" :options="shareSegOptions">
+          <label class="my-stack" data-gap="sm">
+            <span>容器最大宽度 {{ segmentWidth }}px · 小于 384px 时收起图标</span>
+            <MyRange v-model="segmentWidth" :min="200" :max="520" />
+          </label>
+          <div class="my-row" :style="{ maxWidth: segmentWidth + 'px' }">
+            <MySegmented v-model="shareTab" responsive aria-label="共享类型" variant="glass" :options="shareSegOptions">
               <template #item-icon="{ option }">
                 <Share2 class="my-accent-text" v-if="option.value === 'smb'" :size="14" />
                 <Network class="my-accent-text" v-else :size="14" />
@@ -149,7 +153,7 @@
               <div class="my-row my-nowrap">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong class="my-sm">MingYue UI</strong>
-                <MyBadge tone="accent">v0.3.1</MyBadge>
+                <MyBadge tone="accent">v0.3.2</MyBadge>
               </div>
             </template>
             <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>
@@ -323,6 +327,16 @@
           <MySwitch v-model="windowBackdrop" label="点击遮罩关闭" />
           <MySwitch v-model="windowEsc" label="按 Esc 关闭" />
         </div>
+        <label class="my-stack" data-gap="sm">
+          <span>全屏标题栏最大宽度 {{ shellWidth }}px · 小于 380px 时收起图标</span>
+          <MyRange v-model="shellWidth" :min="260" :max="600" />
+        </label>
+        <MyPreview :max-width="shellWidth + 'px'" height="74px">
+          <MyAppShell compact-title wrap-center title="文件管理器" @back="toast.info('返回上一级')">
+            <template #icon><Folder :size="16" /></template>
+            <template #actions><MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新列表')"><RefreshCw :size="15" /></MyButton></template>
+          </MyAppShell>
+        </MyPreview>
         <MyWindowModal
           v-model:open="windowDemoOpen"
           v-model:maximized="windowDemoMax"
@@ -531,7 +545,8 @@
           <MyFormField label="部署目标" hint="选择发布后的预览环境。">
             <MyRadioGroup
               v-model="demoRadioEnv"
-              direction="column"
+              variant="card"
+              aria-label="部署目标"
               :options="radioEnvOptions"
             />
           </MyFormField>
@@ -805,6 +820,7 @@ import {
   MyAvatar,
   MyAvatarGroup,
   MyBadge,
+  MyAppShell,
   MyBreadcrumb,
   MyButton,
   MyCapsule,
@@ -830,6 +846,7 @@ import {
   MyPathInput,
   MyPopover,
   MyProgress,
+  MyPreview,
   MyRadioGroup,
   MyRange,
   MySearchInput,
@@ -920,6 +937,8 @@ const windowDemoMax = ref(false)
 const windowBackdrop = ref(false)
 const windowEsc = ref(true)
 
+const segmentWidth = ref(440)
+const shellWidth = ref(480)
 const segVal = ref('overview')
 const segOptions = [
   { value: 'overview', label: '概览' },
