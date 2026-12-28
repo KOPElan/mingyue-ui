@@ -78,6 +78,11 @@
     }
   ],
   "components": [
+    { "name": "MyUpload", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "accept", "multiple", "limit", "maxSize", "disabled", "required", "invalid", "label", "hint", "name", "action", "request", "autoUpload"], "emits": ["update:modelValue", "reject", "remove", "success", "error", "cancel"], "slots": ["trigger"] },
+    { "name": "MyCascader", "category": "form", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "name", "required", "invalid", "disabled", "clearable", "placeholder", "emptyText", "clearLabel", "backLabel", "separator"], "emits": ["update:modelValue", "select"], "slots": ["default"] },
+    { "name": "MyCollapse", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "items", "accordion"], "emits": ["update:modelValue"], "slots": ["title", "default"] },
+    { "name": "MySteps", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "items", "label", "direction", "clickable"], "emits": ["update:modelValue"], "slots": ["icon"] },
+    { "name": "MyActionSheet", "category": "mobile", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "actions", "title", "description", "label", "cancelLabel", "closeOnSelect", "closeOnEsc", "closeOnBackdrop", "surfaceOpacity"], "emits": ["update:open", "select", "cancel"], "slots": ["icon"] },
     { "name": "MyDatePicker", "category": "form", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "type", "min", "max", "clearable", "disabled", "readonly", "invalid", "pickerLabel", "clearLabel"], "emits": ["update:modelValue"], "slots": [] },
     { "name": "MySearchSelect", "category": "form", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "placeholder", "emptyText", "clearLabel", "clearable", "disabled", "invalid", "required", "name"], "emits": ["update:modelValue", "select"], "slots": ["option", "empty"] },
     { "name": "MyTree", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "nodes", "label", "emptyText", "checkable", "checkedKeys", "expandedKeys"], "emits": ["update:modelValue", "update:expandedKeys", "update:checkedKeys", "select"], "slots": ["default", "icon", "empty"] },
@@ -147,6 +152,7 @@
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
+    ".my-upload", ".my-upload-zone", ".my-cascader", ".my-cascade-panel", ".my-collapse", ".my-collapse-item", ".my-steps", ".my-step", ".my-action-sheet", ".my-action-item",
     ".my-picker", ".my-date-picker", ".my-calendar", ".my-search-select", ".my-search-options", ".my-tree", ".my-tree-item", ".my-table-responsive", ".my-table-caption",
     ".my-form", ".my-form-actions", ".my-text", ".my-icon", ".my-divider", ".my-separator", ".my-input-number", ".my-descriptions",
     ".my-grid", ".my-flex", ".my-flexible", ".my-scroll-area", ".my-canvas",

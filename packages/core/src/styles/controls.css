@@ -2723,3 +2723,233 @@
   .my-table-responsive .my-table-check input { margin: 0; }
   .my-table-responsive tbody td.my-table-check + td { padding-inline-start: 1.625rem; }
 }
+
+/* Local file selection and per-file transfers. */
+.my-upload { display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; overflow-wrap: anywhere; }
+.my-upload-zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  text-align: center;
+  padding: 1.5rem .75rem;
+  background: var(--my-canvas-sub);
+  border: 1px dashed var(--my-accent-soft-border);
+  border-radius: var(--my-radius-lg);
+  color: var(--my-fg);
+  font-size: var(--my-type-label);
+}
+.my-upload-zone > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.my-upload-zone > input::file-selector-button { cursor: pointer; }
+.my-upload-zone > svg { color: var(--my-accent-soft-text); }
+.my-upload:not([data-disabled]) .my-upload-zone:is(:hover, [data-dragging]) {
+  background: var(--my-accent-soft-bg);
+  border-color: var(--my-accent-dot);
+}
+.my-upload-zone:focus-within { outline: 2px solid var(--my-accent-top); outline-offset: 2px; }
+.my-upload[data-invalid] .my-upload-zone { border-color: var(--my-danger-text); }
+.my-upload[data-disabled] .my-upload-zone { opacity: .55; }
+.my-upload[data-disabled] input { cursor: not-allowed; }
+.my-upload small, .my-step-copy > span, .my-action-item small {
+  color: var(--my-fg-muted);
+  font-size: var(--my-type-caption);
+  line-height: 1.45;
+}
+.my-upload-file { display: flex; gap: .5rem; align-items: center; }
+.my-upload-info { display: grid; flex: 1; min-width: 0; gap: .25rem; font-size: var(--my-type-label); }
+.my-upload-info > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Shared button reset leaves native keyboard and disabled behavior intact. */
+:where(.my-cascader-trigger, .my-collapse-toggle, .my-action-item, button.my-step) {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+:where(.my-cascader-trigger, .my-collapse-toggle, .my-action-item, button.my-step):focus-visible {
+  outline: 2px solid var(--my-accent-top);
+  outline-offset: -2px;
+  border-radius: var(--my-radius-sm);
+}
+:where(.my-cascader-trigger, .my-collapse-toggle, .my-action-item, button.my-step):disabled { opacity: .5; cursor: default; }
+.my-cascader-trigger, .my-collapse-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.my-cascader-trigger {
+  flex: 1;
+  align-self: stretch;
+  font-size: .8125rem;
+  padding: .5rem;
+  padding-inline-start: 0;
+}
+.my-cascader-trigger > svg, .my-collapse-toggle > svg { flex: none; }
+.my-cascader-trigger [data-placeholder] { color: var(--my-input-placeholder); }
+.my-cascade-panel {
+  box-sizing: border-box;
+  width: min(19rem, calc(100vw - 1rem));
+  max-height: min(22rem, 58dvh);
+  border-radius: var(--my-radius-lg);
+  background: var(--my-canvas-surface-hover);
+  overscroll-behavior: contain;
+}
+.my-cascade-panel .my-menu-item { flex: none; min-height: var(--my-h-md); overflow-wrap: anywhere; }
+.my-cascade-back { position: sticky; top: 0; background: var(--my-canvas-bg); }
+.my-cascade-back > :first-child { flex: none; color: var(--my-accent-soft-text); }
+.my-cascade-back > :last-child { font-size: var(--my-type-caption); text-align: end; }
+.my-cascade-option[aria-current] { background: var(--my-accent-soft-bg); color: var(--my-accent-soft-text); }
+
+.my-collapse { border: 1px solid var(--my-canvas-border); border-radius: var(--my-radius-lg); overflow: hidden; }
+.my-collapse-item + .my-collapse-item { border-top: 1px solid var(--my-canvas-border); }
+.my-collapse-toggle {
+  padding: .875rem 1rem;
+  font-weight: 600;
+  font-size: var(--my-type-label);
+  color: var(--my-fg);
+  min-height: var(--my-touch-size);
+}
+.my-collapse-toggle:hover:enabled, .my-action-item:hover:enabled { background: var(--my-canvas-row-hover); }
+.my-collapse-toggle > svg { color: var(--my-fg-muted); }
+.my-collapse-toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.my-collapse-body {
+  padding: 0 1rem 1rem;
+  color: var(--my-fg-muted);
+  font-size: var(--my-type-label);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Step connections are drawn between markers, independent of wrapping labels. */
+.my-steps { container: my-steps / inline-size; min-width: 0; width: 100%; }
+.my-steps > ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-direction: var(--my-steps-axis);
+  gap: var(--my-step-gap, 0);
+  --my-steps-axis: row;
+  --my-step-axis: column;
+  --my-step-align: center;
+  --my-line-width: calc(100% - 2.75rem);
+  --my-line-height: 2px;
+  --my-line-start: calc(50% + 1.375rem);
+  --my-line-top: 1rem;
+}
+.my-steps li { position: relative; flex: 1 1 0; min-width: 0; }
+.my-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: var(--my-canvas-border);
+  width: var(--my-line-width);
+  height: var(--my-line-height);
+  inset-inline-start: var(--my-line-start);
+  top: var(--my-line-top);
+}
+.my-steps li[data-state="done"]::after { background: var(--my-accent-dot); }
+.my-step {
+  width: 100%;
+  display: flex;
+  flex-direction: var(--my-step-axis);
+  align-items: var(--my-marker-align, center);
+  gap: .625rem;
+}
+.my-step-marker {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  font-weight: 600;
+  background: var(--my-ctrl-bg);
+  color: var(--my-fg-muted);
+  font-size: var(--my-type-label);
+}
+.my-step-copy {
+  display: grid;
+  gap: .125rem;
+  padding-inline: .25rem;
+  text-align: var(--my-step-align);
+  overflow-wrap: anywhere;
+  color: var(--my-fg-muted);
+  font-size: var(--my-type-label);
+}
+.my-steps [data-state="active"] .my-step-marker {
+  background: linear-gradient(var(--my-accent-top), var(--my-accent-bottom));
+  color: white;
+  box-shadow: 0 3px 10px var(--my-accent-shadow);
+}
+.my-steps [data-state="active"] strong { color: var(--my-fg); }
+.my-steps [data-state="done"] .my-step-marker { background: var(--my-accent-soft-bg); color: var(--my-accent-soft-text); }
+.my-steps [data-state="error"] .my-step-marker { background: var(--my-danger-bg); color: var(--my-danger-text); }
+.my-steps [data-state="error"] strong { color: var(--my-danger-text); }
+.my-steps button:enabled:hover .my-step-marker { outline: 2px solid var(--my-accent-ring); }
+.my-steps[data-direction="vertical"] > ol {
+  --my-steps-axis: column;
+  --my-step-axis: row;
+  --my-marker-align: flex-start;
+  --my-step-align: start;
+  --my-step-gap: 1.5rem;
+  --my-line-width: 2px;
+  --my-line-height: calc(100% - .75rem);
+  --my-line-top: 2.375rem;
+  --my-line-start: 1rem;
+}
+@container my-steps (width < 30rem) {
+  .my-steps[data-direction="auto"] > ol {
+    --my-steps-axis: column;
+    --my-step-axis: row;
+    --my-marker-align: flex-start;
+    --my-step-align: start;
+    --my-step-gap: 1.5rem;
+    --my-line-width: 2px;
+    --my-line-height: calc(100% - .75rem);
+    --my-line-top: 2.375rem;
+    --my-line-start: 1rem;
+  }
+}
+
+/* The drawer provides the safe-area inset, focus loop and scroll lock. */
+.my-drawer-layer[data-side="bottom"] > .my-drawer:has(> .my-drawer-body > .my-action-sheet) {
+  max-width: min(100%, 30rem);
+  margin-inline: auto;
+}
+.my-drawer-body:has(> .my-action-sheet) { flex: 0 1 auto; padding: .5rem; }
+.my-action-description { margin: .5rem .75rem; color: var(--my-fg-muted); font-size: var(--my-type-label); }
+.my-action-item {
+  display: flex;
+  width: 100%;
+  border-radius: var(--my-radius-md);
+  padding: .875rem .75rem;
+  min-height: var(--my-touch-size);
+  align-items: center;
+  gap: .875rem;
+  color: var(--my-fg);
+  font-size: var(--my-type-body);
+  overflow-wrap: anywhere;
+}
+.my-action-item > span { display: grid; gap: .2rem; }
+.my-action-item[data-tone="danger"] { color: var(--my-danger-text); }
+.my-action-cancel { width: 100%; min-height: var(--my-touch-size); }
+@media (pointer: coarse) {
+  .my-cascade-panel .my-menu-item, .my-cascader-trigger { min-height: var(--my-touch-size); }
+}

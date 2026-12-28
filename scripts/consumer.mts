@@ -70,3 +70,21 @@ const tree: InstanceType<typeof MyTree>['$props'] = { nodes: [leaf], checkedKeys
 const responsive: InstanceType<typeof MyDataTable>['$props'] = { responsive: true, columns: [], rows: [] }
 // @ts-expect-error picker accepts local date, time and datetime-local only
 const unsupportedDate: MyDatePickerType = 'utc'
+
+import { MyUpload, MyCascader, MyCollapse, MySteps, MyActionSheet, type MyUploadRequest, type MyUploadContext,
+  type MyUploadRejection, type MyCascaderOption, type MyCollapseItem, type MyStepItem, type MyStepStatus,
+  type MySheetAction } from '@mingyue-ui/vue'
+const uploadRequest: MyUploadRequest = async (file, context: MyUploadContext) => context.onProgress(100)
+const upload: InstanceType<typeof MyUpload>['$props'] = { request: uploadRequest, modelValue: [] }
+const rejection: MyUploadRejection = 'size'
+const directory: MyCascaderOption = { value: 'home', label: 'Home' }
+const cascade: InstanceType<typeof MyCascader>['$props'] = { options: [directory], modelValue: ['home'] }
+const section: MyCollapseItem = { key: 0, title: 'Section' }
+const collapse: InstanceType<typeof MyCollapse>['$props'] = { items: [section], modelValue: [0] }
+const status: MyStepStatus = 'active'
+const step: MyStepItem = { key: 'first', title: 'First', status }
+const steps: InstanceType<typeof MySteps>['$props'] = { items: [step], modelValue: 0 }
+const action: MySheetAction = { key: 0, label: 'Copy' }
+const sheetActions: InstanceType<typeof MyActionSheet>['$props'] = { open: false, actions: [action] }
+// @ts-expect-error unsupported direction
+const unsupportedSteps: InstanceType<typeof MySteps>['$props']['direction'] = 'grid'

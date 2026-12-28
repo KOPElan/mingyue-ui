@@ -1,3 +1,8 @@
+import uploadExample from '../examples/UploadExample.vue?raw'
+import cascaderExample from '../examples/CascaderExample.vue?raw'
+import collapseExample from '../examples/CollapseExample.vue?raw'
+import stepsExample from '../examples/StepsExample.vue?raw'
+import actionSheetExample from '../examples/ActionSheetExample.vue?raw'
 import datePickerExample from '../examples/DatePickerExample.vue?raw'
 import searchSelectExample from '../examples/SearchSelectExample.vue?raw'
 import treeExample from '../examples/TreeExample.vue?raw'
@@ -72,6 +77,97 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  {
+    id: 'upload', title: '文件上传', group: 'form',
+    subtitle: '点击或拖入文件，逐项上传、取消和重试。示例使用本地计时器，不会发送文件。',
+    vueNames: ['MyUpload'], cssClasses: ['.my-upload', '.my-upload-zone'], keywords: ['附件', '拖放', '文件', '上传', 'upload', 'file'],
+    vueCode: uploadExample,
+    props: [
+      { name: 'modelValue', type: 'File[]', default: '[]', desc: '已选文件列表。可用模板引用调用 submit() 上传全部待处理文件，或调用 cancel(file)。' },
+      { name: 'action / name', type: 'string', default: '未配置 / file', desc: '指定上传地址后，逐文件发送 multipart/form-data POST。name 为字段名。未配置上传方式时由表单提交文件。' },
+      { name: 'request', type: 'MyUploadRequest', desc: '自定义异步函数 (file, { signal, onProgress })，优先于 action。监听 signal 以中止请求，进度为 0 到 100。' },
+      { name: 'autoUpload / multiple', type: 'boolean', default: 'false', desc: '选中后自动开始、允许多选。单选时新文件替换当前文件。' },
+      { name: 'accept', type: 'string', desc: '扩展名或 MIME 类型，逗号分隔。服务端仍需独立校验文件。' },
+      { name: 'maxSize / limit', type: 'number', desc: '单文件最大字节数与文件数量上限。' },
+      { name: 'disabled / required / invalid', type: 'boolean', default: 'false', desc: '禁用、必填和错误状态。可绑定 MyFormField 的 control。' },
+      { name: 'label / hint', type: 'string', desc: '选择区主文案和辅助说明。' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'File[]', desc: '选择、替换或移除后更新。' },
+      { name: 'reject', payload: 'File, MyUploadRejection', desc: '拒绝原因包括 type、size、limit、duplicate。' },
+      { name: 'success / error', payload: 'File, unknown', desc: '上传成功时返回响应，失败时返回错误。' },
+      { name: 'cancel / remove', payload: 'File', desc: '中止请求或移除列表项。' },
+    ],
+    slots: [{ name: 'trigger', desc: '自定义选择区内容，保留原生文件输入框。' }],
+  },
+  {
+    id: 'cascader', title: '级联选择器', group: 'form',
+    subtitle: '逐层选择目标，只在选中末级时提交。方向键上下移动，向右进入，向左返回，Esc 放弃本次选择。',
+    vueNames: ['MyCascader'], cssClasses: ['.my-cascader', '.my-cascade-panel'], keywords: ['级联', '目录', '多级', '路径', 'cascader'],
+    vueCode: cascaderExample,
+    props: [
+      { name: 'options', type: 'MyCascaderOption[]', desc: '每项包含 label、同级唯一的非空 value，可选 children 与 disabled。' },
+      { name: 'modelValue', type: '(string | number)[]', default: '[]', desc: '从根节点到末级节点的完整值路径。清空时返回空数组。' },
+      { name: 'name / required', type: 'string / boolean', desc: '表单按字段名提交末级值。需要完整路径时读取 v-model。' },
+      { name: 'clearable / disabled / invalid', type: 'boolean', default: 'false', desc: '显示清空按钮、禁用或标记错误。' },
+      { name: 'separator', type: 'string', default: ' / ', desc: '路径分隔符。' },
+      { name: 'placeholder / emptyText / clearLabel / backLabel', type: 'string', desc: '占位、空列表、清空与返回文案。' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: '(string | number)[]', desc: '选中末级或清空时更新。' },
+      { name: 'select', payload: 'MyCascaderOption[]', desc: '当前路径的完整选项对象。' },
+    ],
+    slots: [{ name: 'default', desc: '通过 option 与从 0 起算的 depth 自定义选项内容。' }],
+  },
+  {
+    id: 'collapse', title: '折叠面板', group: 'data',
+    subtitle: '单独展开一项或同时查看多个面板。折叠保留内部控件状态，可用上下键、Home 和 End 在标题之间移动。',
+    vueNames: ['MyCollapse'], cssClasses: ['.my-collapse', '.my-collapse-item'], keywords: ['折叠', '展开', '手风琴', 'collapse', 'accordion'],
+    vueCode: collapseExample,
+    props: [
+      { name: 'items', type: 'MyCollapseItem[]', desc: '每项包含唯一 key、title，可选 content 和 disabled。' },
+      { name: 'modelValue', type: '(string | number)[]', default: '[]', desc: '已展开项的键值。' },
+      { name: 'accordion', type: 'boolean', default: 'false', desc: '只允许展开一项，开启时保留第一个展开项。' },
+    ],
+    events: [{ name: 'update:modelValue', payload: '(string | number)[]', desc: '展开或折叠后更新。' }],
+    slots: [{ name: 'title / default', desc: '读取 item、open 自定义标题和面板内容。' }],
+  },
+  {
+    id: 'steps', title: '步骤条', group: 'navigation',
+    subtitle: '点击步骤或下方按钮切换进度。自动模式在容器宽度小于 30rem 时改为纵向排列。',
+    vueNames: ['MySteps'], cssClasses: ['.my-steps', '.my-step'], keywords: ['步骤', '向导', '进度', 'steps', '流程'],
+    vueCode: stepsExample,
+    props: [
+      { name: 'items', type: 'MyStepItem[]', desc: '每项包含唯一 key、title，可选 description、disabled 和 status。' },
+      { name: 'modelValue', type: 'number', default: '0', desc: '当前步骤索引，从 0 开始。设为步骤数量表示全部完成。' },
+      { name: 'items[].status', type: 'MyStepStatus', desc: '覆盖自动状态，可选 pending、active、done 或 error。' },
+      { name: 'clickable', type: 'boolean', default: 'false', desc: '允许直接点击未禁用的步骤。' },
+      { name: 'direction', type: 'auto | horizontal | vertical', default: 'auto', desc: '跟随容器宽度或固定方向。' },
+      { name: 'label', type: 'string', default: '步骤', desc: '步骤列表的无障碍名称。' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'number', desc: '点击步骤时更新索引。' }],
+    slots: [{ name: 'icon', desc: '通过 item、index 和 status 自定义标记。' }],
+  },
+  {
+    id: 'action-sheet', title: '移动端操作面板', group: 'mobile',
+    subtitle: '从屏幕底部打开操作列表。面板适配安全区，关闭后焦点回到触发按钮。',
+    vueNames: ['MyActionSheet'], cssClasses: ['.my-action-sheet', '.my-action-item'], keywords: ['底部', '移动端', '操作面板', 'action sheet', '菜单'],
+    vueCode: actionSheetExample,
+    props: [
+      { name: 'open', type: 'boolean', desc: '用 v-model:open 控制显示。' },
+      { name: 'actions', type: 'MySheetAction[]', desc: '每项需要唯一 key 和 label，可选 description、disabled 与 danger。危险样式只作提示，删除前应由业务确认。' },
+      { name: 'title / description', type: 'string', desc: '面板标题与补充说明。' },
+      { name: 'label / cancelLabel', type: 'string', default: '选择操作 / 取消', desc: '无标题时的无障碍名称与取消按钮文字。' },
+      { name: 'closeOnSelect / closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '选择后、点击遮罩或按 Esc 时关闭。' },
+      { name: 'surfaceOpacity', type: 'number', default: '0.95', desc: '传给 MyDrawer，面板不透明度范围 0 到 1。' },
+    ],
+    events: [
+      { name: 'update:open', payload: 'boolean', desc: '同步显示状态。' },
+      { name: 'select', payload: 'MySheetAction', desc: '选择可用操作。' },
+      { name: 'cancel', payload: '无', desc: '点击取消、遮罩或按 Esc 关闭时触发。' },
+    ],
+    slots: [{ name: 'icon', desc: '按 action 自定义操作图标。' }],
+  },
   {
     id: 'date-picker', title: '日期时间选择器', group: 'form',
     subtitle: '支持日期、时间和本地日期时间。打开日历后用方向键移动，PageUp 和 PageDown 切换月份，Esc 取消。',
@@ -1630,12 +1726,12 @@ const PAGE_ORDER = [
   'foundations', 'optical-system', 'typography-theme', 'responsive',
   'button', 'text', 'glass-capsule', 'icon-tile', 'icons',
   'layout', 'page-layout', 'card', 'sidebar', 'ambient-bg',
-  'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
-  'form', 'input-select', 'input-number', 'date-picker', 'search-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
-  'table-empty', 'responsive-table', 'tree', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
+  'navbar', 'nav-list', 'segmented', 'breadcrumb', 'steps', 'pagination',
+  'form', 'input-select', 'input-number', 'date-picker', 'search-select', 'cascader', 'upload', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
+  'table-empty', 'responsive-table', 'tree', 'collapse', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
   'modal', 'drawer', 'confirm-dialog', 'command-palette', 'popover-menu', 'tooltip',
   'toast', 'notification-bell', 'alert-progress',
-  'mobile-navigation',
+  'mobile-navigation', 'action-sheet',
   'window-header', 'dock',
   'css-reference', 'ai-toolkit',
 ]

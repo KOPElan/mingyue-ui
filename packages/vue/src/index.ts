@@ -16,6 +16,11 @@ import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
 import MyConfirmDialog from './components/MyConfirmDialog.vue'
 import MySearchSelect from './components/MySearchSelect.vue'
+import MyActionSheet from './components/MyActionSheet.vue'
+import MyCascader from './components/MyCascader.vue'
+import MyCollapse from './components/MyCollapse.vue'
+import MySteps from './components/MySteps.vue'
+import MyUpload from './components/MyUpload.vue'
 import MyDatePicker from './components/MyDatePicker.vue'
 import MyTree from './components/MyTree.vue'
 import MyDataTable from './components/MyDataTable.vue'
@@ -96,6 +101,11 @@ export {
   MyCommandPalette,
   MyConfirmDialog,
   MySearchSelect,
+  MyActionSheet,
+  MyCascader,
+  MyCollapse,
+  MySteps,
+  MyUpload,
   MyDatePicker,
   MyTree,
   MyDataTable,
@@ -170,6 +180,11 @@ export type { MyCardPadding } from './components/MyCard.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
 export type { MyConfirmOptions, MyConfirmTone, MyPromptOptions } from './composables/useConfirm'
 export type { MyTreeNode, MyTreeKey } from './components/MyTree.vue'
+export type { MySheetAction } from './components/MyActionSheet.vue'
+export type { MyCascaderOption } from './components/MyCascader.vue'
+export type { MyCollapseItem } from './components/MyCollapse.vue'
+export type { MyStepItem, MyStepStatus } from './components/MySteps.vue'
+export type { MyUploadContext, MyUploadRequest, MyUploadRejection } from './components/MyUpload.vue'
 export type { MyDatePickerType } from './components/MyDatePicker.vue'
 export type { MySearchOption } from './components/MySearchSelect.vue'
 export type { MyTableColumn, MyTableSelectionChange } from './components/MyDataTable.vue'
@@ -216,6 +231,11 @@ export const MingYueUIPlugin: Plugin = {
       MyCommandPalette,
       MyConfirmDialog,
       MySearchSelect,
+      MyActionSheet,
+      MyCascader,
+      MyCollapse,
+      MySteps,
+      MyUpload,
       MyDatePicker,
       MyTree,
       MyDataTable,

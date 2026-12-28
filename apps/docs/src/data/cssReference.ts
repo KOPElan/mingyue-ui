@@ -27,6 +27,31 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
   {
+    selector: '.my-upload / .my-upload-zone', category: 'controls', docPageId: 'upload',
+    summary: '文件选择区与拖放状态，使用 MyUpload 管理队列。',
+    snippet: '<div class="my-upload"><label class="my-upload-zone"><input type="file" multiple>选择文件</label></div>',
+  },
+  {
+    selector: '.my-cascader / .my-cascade-panel', category: 'controls', docPageId: 'cascader',
+    summary: '级联路径触发器与逐层选择面板。',
+    snippet: '<div class="my-picker my-cascader"><button type="button" class="my-cascader-trigger">选择目录</button></div>',
+  },
+  {
+    selector: '.my-collapse / .my-collapse-item', category: 'data', docPageId: 'collapse',
+    summary: '按标题展开内容，MyCollapse 提供键盘交互与单开模式。',
+    snippet: '<div class="my-collapse"><div class="my-collapse-item"><button type="button" class="my-collapse-toggle" aria-expanded="true">网络</button><div class="my-collapse-body">已连接</div></div></div>',
+  },
+  {
+    selector: '.my-steps / .my-step', category: 'navigation', docPageId: 'steps',
+    summary: '按容器宽度排列步骤及连接线。', attrs: 'data-direction / data-state',
+    snippet: '<div class="my-steps" data-direction="auto"><ol><li aria-current="step" data-state="active"><div class="my-step"><span class="my-step-marker">1</span>选择目录</div></li></ol></div>',
+  },
+  {
+    selector: '.my-action-sheet / .my-action-item', category: 'feedback', docPageId: 'action-sheet',
+    summary: '放在底部抽屉中的操作列表，支持危险操作提示。',
+    snippet: '<div class="my-action-sheet"><button class="my-action-item" type="button">分享</button></div>',
+  },
+  {
     selector: '.my-picker / .my-date-picker / .my-calendar', category: 'controls', docPageId: 'date-picker',
     summary: '本地日期输入与日历面板，使用 MyDatePicker 提供完整键盘交互。',
     snippet: '<div class="my-picker"><input type="date" aria-label="开始日期" class="my-input"></div>',

@@ -414,6 +414,11 @@
       </template>
 
       <!-- 输入框与选择器 -->
+      <UploadExample v-else-if="meta.id === 'upload'" />
+      <CascaderExample v-else-if="meta.id === 'cascader'" />
+      <CollapseExample v-else-if="meta.id === 'collapse'" />
+      <StepsExample v-else-if="meta.id === 'steps'" />
+      <ActionSheetExample v-else-if="meta.id === 'action-sheet'" />
       <DatePickerExample v-else-if="meta.id === 'date-picker'" />
       <SearchSelectExample v-else-if="meta.id === 'search-select'" />
       <TreeExample v-else-if="meta.id === 'tree'" />
@@ -848,6 +853,11 @@ import {
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
+import UploadExample from '../examples/UploadExample.vue'
+import CascaderExample from '../examples/CascaderExample.vue'
+import CollapseExample from '../examples/CollapseExample.vue'
+import StepsExample from '../examples/StepsExample.vue'
+import ActionSheetExample from '../examples/ActionSheetExample.vue'
 import DatePickerExample from '../examples/DatePickerExample.vue'
 import SearchSelectExample from '../examples/SearchSelectExample.vue'
 import TreeExample from '../examples/TreeExample.vue'
