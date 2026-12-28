@@ -101,7 +101,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueNames: ['MyToolbar'], cssClasses: ['.my-toolbar', '.my-toolbar-row'], keywords: ['MyToolbar', '自适应工具栏', 'toolbar'],
     vueCode: toolbarExample,
     props: [
-      { name: 'actions', type: 'MyToolbarAction[]', desc: '每项包含唯一 id 和 label，可选 disabled 与 tone（default 或 danger）。' },
+      { name: 'actions', type: 'MyToolbarAction[]', desc: '每项包含唯一 id 和 label，可选 disabled、tone 与数字 priority。空间不足时优先展示数值较高的操作，默认值为 0。' },
       { name: 'label / moreLabel', type: 'string', desc: '工具栏与更多操作的无障碍名称。' },
       { name: 'sticky', type: 'boolean', desc: '固定在滚动容器底部，留出移动端安全区。' },
     ],
@@ -110,6 +110,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
     slots: [
       { name: 'default', desc: '左侧标题或筛选条件。' },
+      { name: 'icon', desc: '通过 item 为按钮和收纳菜单提供相同图标。' },
       { name: 'end', desc: '右侧主操作。' },
     ],
   },
@@ -313,6 +314,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueNames: ['MyDatePicker'], cssClasses: ['.my-picker', '.my-date-picker', '.my-calendar'],
     keywords: ['日历', '日期', '时间', 'datetime', 'time', 'calendar', 'date'], vueCode: datePickerExample,
     props: [
+      { name: 'width', type: 'string', desc: '外层宽度。弹性行内默认提供 13rem 的基准宽度。' },
       { name: 'type', type: 'MyDatePickerType', default: 'date', desc: 'date、time 或 datetime-local。输入区使用浏览器本地格式，也可按 Alt + ↓ 打开面板。' },
       { name: 'modelValue', type: 'string', desc: '按模式传入 YYYY-MM-DD、HH:mm 或 YYYY-MM-DDTHH:mm。本地时间不含时区，空值传空字符串。' },
       { name: 'min / max', type: 'string', desc: '与当前模式同格式的起止边界。手动输入可通过 MyForm 校验。' },
@@ -362,11 +364,12 @@ export const DOC_PAGES: DocPageMeta[] = [
   },
   {
     id: 'responsive-table', title: '响应式表格', group: 'data',
-    subtitle: '用预览区右上角的设备按钮切换宽度。表格容器窄于 40rem 时，每行会变成一张卡片，勾选状态和操作保持不变。',
+    subtitle: '用预览区右上角的设备按钮切换宽度。表格容器窄于 40rem 时，可切换紧凑列表和卡片，勾选状态和操作保持不变。',
     vueNames: ['MyDataTable'], cssClasses: ['.my-table-responsive', '.my-table-caption'],
     keywords: ['响应式', '表格', '卡片', '手机', 'table', 'responsive'], vueCode: responsiveTableExample,
     props: [
-      { name: 'responsive', type: 'boolean', default: 'false', desc: '启用容器查询。卡片模式忽略表格和列的最小宽度，关闭时沿用横向滚动。' },
+      { name: 'responsive', type: "boolean | 'list'", default: 'false', desc: 'true 显示卡片，list 将首列作为标题并在下方列出详情，false 保留横向滚动。' },
+      { name: 'actionColumn', type: 'string', desc: '紧凑列表中的操作列 key，操作靠右并可自动换行。' },
       { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', desc: '卡片以列的 label 作为字段名，请为操作列也提供名称。' },
       { name: 'label', type: 'string', desc: '表格的无障碍名称。其余属性与数据表格相同。' },
     ],
@@ -401,6 +404,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'layout', type: 'vertical | horizontal', desc: '默认纵向。横向表单在容器不足 32rem 时自动改为纵向。' },
       { name: 'stickyActions', type: 'boolean', desc: '将操作栏吸附在滚动容器底部。' },
+      { name: 'nativeValidation', type: 'boolean', default: 'false', desc: '启用时先显示浏览器约束提示，通过后仍调用 validator。默认使用字段内联错误。' },
       { name: 'validator', type: '(data: FormData) => MyFormErrors', desc: '同步返回按 name 索引的错误信息。仅处理可校验的原生输入、选择和多行文本控件，自定义消息优先于原生约束提示。' },
       { name: 'busy', type: 'boolean', default: 'false', desc: '阻止重复提交及重置。操作按钮可单独绑定 loading 或 disabled。' },
       { name: 'MyFormField.name', type: 'string', desc: '字段名，同时用于 FormData 和错误匹配。' },
@@ -1750,7 +1754,7 @@ toast.error('网络请求失败')`,
 </div>
 <div class="my-empty">暂无匹配的记录</div>`,
     props: [
-      { name: 'responsive / label', type: 'boolean / string', desc: '启用窄屏卡片展示并为表格提供无障碍名称。参见响应式表格。' },
+      { name: 'responsive / label', type: "boolean | 'list' / string" , desc: '启用窄屏卡片展示并为表格提供无障碍名称。参见响应式表格。' },
       { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', default: '—', desc: '列定义与行数据' },
       { name: 'rowKey / columns[].class', type: 'string | function / string', default: 'id / —', desc: '使用稳定键或 (row, index) 函数。列样式同时作用于表头和数据单元格，支持 header-{key} 和 cell-{key} 插槽。' },
       { name: 'rangeSelection / preserveSelection', type: 'boolean', default: 'false', desc: 'Shift 跨行选择、全选时保留隐藏项。用 v-model:selection-anchor 跨视图共享选择起点。' },

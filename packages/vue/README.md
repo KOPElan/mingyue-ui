@@ -35,7 +35,7 @@ const emit = defineEmits<{ save: [data: FormData] }>()
 
 ## Upgrading from 0.2.5
 
-Version 0.3.0 requires Vue ^3.5.13 for the published TypeScript declarations and Vue 3.5 composition APIs. Upgrade Core and Vue together. Compact MyNavList includes a tooltip by default. Set :tooltip="false" if your app already provides one. MyDataTable card layout is opt-in via responsive.
+Version 0.3.1 requires Vue ^3.5.13 for the published TypeScript declarations and Vue 3.5 composition APIs. Upgrade Core and Vue together. Compact MyNavList includes a tooltip by default. Set :tooltip="false" if your app already provides one. MyDataTable card layout is opt-in via responsive.
 
 Configure language once at startup. Component labels override the dictionary. Supported locales are zh-CN, zh-TW and en. Existing defaults are preserved when the plugin is omitted.
 
@@ -49,3 +49,11 @@ app.use(createMingYueLocale({
 ```
 
 Apply data-my-density="comfortable" on html to include teleported content. Use "compact" in dense desktop views or "default" to restore the original scale.
+
+## Responsive integration in 0.3.1
+
+- Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
+- Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.
+- Set MyDatePicker width on the component to size the root. Native attributes target its input.
+- MyForm nativeValidation runs browser constraints before the component validator. Leave it off for inline field errors.
+- Pass a ref or getter as the locale option to createMingYueLocale for live updates. Explicit labels, messages and firstDayOfWeek take precedence.

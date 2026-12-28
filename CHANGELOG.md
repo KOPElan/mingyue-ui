@@ -1,3 +1,11 @@
+# MingYue UI 0.3.1
+
+- MyDataTable 新增 `responsive="list"` 和 `actionColumn`。窄屏展示紧凑记录，原有布尔属性保留卡片模式，桌面布局和勾选事件不变。
+- MyToolbar 支持数字 priority 和共享 icon 插槽，按优先级保留按钮，菜单与按钮沿用原始顺序。
+- MyDatePicker 在弹性布局中保留默认宽度，可用 width 设置外层宽度，表单属性仍传给 input。
+- MyForm 可开启 nativeValidation。浏览器先检查输入约束，通过后仍运行自定义校验。
+- createMingYueLocale 接受响应式语言或 getter，已挂载组件的默认文案、日历和数值格式随语言更新，显式标签优先。
+
 # MingYue UI 0.3.0
 
 ## 从 0.2.5 升级

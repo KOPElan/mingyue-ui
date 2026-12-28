@@ -1,9 +1,9 @@
 <template>
   <MyFlex align="center" justify="space-between">
-    <MySwitch v-model="responsive" label="窄屏转为卡片" />
+    <MySwitch v-model="compact" label="窄屏使用紧凑列表" />
     <MyBadge tone="accent">已选 {{ selected.length }} / {{ rows.length }}</MyBadge>
   </MyFlex>
-  <MyDataTable v-model:selected-keys="selected" :responsive="responsive" :columns="columns"
+  <MyDataTable v-model:selected-keys="selected" :responsive="compact ? 'list' : true" action-column="action" :columns="columns"
     :rows="rows" selectable range-selection min-width="36rem" label="备份任务"
     :row-select-label="row => '选择' + row.task">
     <template #cell-status="{ value }">
@@ -25,7 +25,7 @@
 import { ref } from 'vue'
 import { MyBadge, MyButton, MyDataTable, MyDescriptions, MyDrawer, MyFlex, MySwitch, type MyTableColumn } from '@mingyue-ui/vue'
 
-const responsive = ref(true)
+const compact = ref(true)
 const selected = ref<(string | number)[]>([1])
 const details = ref<Record<string, string | number> | null>(null)
 const columns: MyTableColumn[] = [

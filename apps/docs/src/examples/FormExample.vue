@@ -2,7 +2,8 @@
   <MyContainer flush max-width="34rem">
     <MyCard title="备份计划" subtitle="仅预览，不创建任务。">
       <template #icon><MyIcon :icon="CalendarClock" :size="22" /></template>
-      <MyForm :validator="validate" @submit="preview" @reset="reset">
+      <MySwitch v-model="native" label="优先使用浏览器校验" />
+      <MyForm :key="String(native)" :native-validation="native" :validator="validate" @submit="preview" @reset="reset">
         <MyFormField v-slot="{ control }" for-id="plan-name" name="plan" label="计划名称"
           hint="输入 2 到 24 个字符。" required>
           <MyInput v-model="plan" v-bind="control" placeholder="例如，每日相册备份" />
@@ -35,10 +36,11 @@
 import { ref, watch } from 'vue'
 import { CalendarClock, CircleCheck } from 'lucide-vue-next'
 import {
-  MyButton, MyCard, MyContainer, MyDivider, MyForm, MyFormField, MyGrid,
+  MySwitch, MyButton, MyCard, MyContainer, MyDivider, MyForm, MyFormField, MyGrid,
   MyIcon, MyInput, MyInputNumber, MySelect, MyText, type MyFormErrors,
 } from '@mingyue-ui/vue'
 
+const native = ref(false)
 const plan = ref('')
 const period = ref('每天')
 const copies = ref<number | null>(7)
