@@ -316,7 +316,7 @@
       v-if="showDock"
       :items="dockItems"
       :auto-hide="dockAutoHide"
-      :max-visible="5"
+      :max-visible="dockLimit"
       @select="onDockSelect"
     >
       <template #item-icon="{ item }">
@@ -413,6 +413,11 @@ const inspectorOpenState = computed(() => (isMobile.value ? mobileInspectorOpen.
 
 const dockPinned = ref(false)
 const dockAutoHide = ref(false)
+// 预留左右空隙、分隔线与一个溢出按钮。
+function visibleDockItems() {
+  return typeof window !== 'undefined' && window.innerWidth < 370 ? 4 : 5
+}
+const dockLimit = ref(visibleDockItems())
 const cmdOpen = ref(false)
 
 const activePageId = ref(typeof window !== 'undefined' ? resolvePageId(window.location.hash) : 'quickstart')
@@ -458,6 +463,7 @@ function onHashChange() {
 }
 
 function onResize() {
+  dockLimit.value = visibleDockItems()
   isMobile.value = window.innerWidth <= 900
   if (!isMobile.value) {
     mobileNavOpen.value = false
@@ -569,6 +575,7 @@ const dockIconMap: Record<string, Component> = {
   'optical-system': Layers,
   button: Sparkles,
   'window-header': AppWindow,
+  'nav-list': Folder,
   'ai-toolkit': Bot,
   sparkline: Activity,
   'icon-tile': Folder,
@@ -580,6 +587,7 @@ const dockItems = computed<MyDockItem[]>(() => [
   { id: 'button', title: '按钮', active: activePageId.value === 'button', background: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' },
   { id: 'window-header', title: '窗口', active: activePageId.value === 'window-header', background: 'linear-gradient(135deg,#f59e0b,#d97706)', badge: 2 },
   { id: 'ai-toolkit', title: 'AI 工具', active: activePageId.value === 'ai-toolkit', background: 'linear-gradient(135deg,#8b5cf6,#6d28d9)' },
+  { id: 'nav-list', title: '侧边导航', active: activePageId.value === 'nav-list', background: 'linear-gradient(135deg,#06b6d4,#0369a1)' },
   { id: 'sparkline', title: '趋势图', active: activePageId.value === 'sparkline', background: 'linear-gradient(135deg,#10b981,#047857)' },
   { id: 'icon-tile', title: '图标砖', active: activePageId.value === 'icon-tile', background: 'linear-gradient(135deg,#f43f5e,#be123c)' },
 ])

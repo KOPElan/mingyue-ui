@@ -197,7 +197,14 @@
       <!-- 侧边导航列表 -->
       <template v-else-if="meta.id === 'nav-list'">
         <MyPanel style="max-width: 268px; padding: 1rem;">
-          <MyNavList v-model="demoNavActive" :groups="demoNavGroups" style="min-height: 360px;">
+          <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
+          <MyNavList
+            v-model="demoNavActive"
+            :groups="demoNavGroups"
+            :accent="demoNavAccent"
+            aria-label="系统导航示例"
+            style="min-height: 360px; margin-top: 1rem;"
+          >
             <template #header>
               <button
                 type="button"
@@ -286,11 +293,15 @@
             <AppWindow :size="15" />
             <span>打开应用窗口（含 HeaderPortal）</span>
           </MyButton>
-          <MySwitch v-model="windowDemoMax" label="默认最大化" />
+          <MySwitch v-model="windowDemoMax" label="最大化" />
+          <MySwitch v-model="windowBackdrop" label="点击遮罩关闭" />
+          <MySwitch v-model="windowEsc" label="按 Esc 关闭" />
         </div>
         <MyWindowModal
           v-model:open="windowDemoOpen"
           v-model:maximized="windowDemoMax"
+          :close-on-backdrop="windowBackdrop"
+          :close-on-esc="windowEsc"
           title="文件管理器示例"
           @fullscreen="toast.info('已触发 @fullscreen 事件')"
         >
@@ -334,7 +345,8 @@
       <!-- 底部程序坞 -->
       <template v-else-if="meta.id === 'dock'">
         <div class="my-row">
-          <MyBadge tone="success">当前页面已挂载底部实时 Dock</MyBadge>
+          <MyBadge tone="success">底部 Dock 已启用</MyBadge>
+          <span class="my-muted">点击窗口图标打开应用窗口示例，在“更多”中切换到侧边导航。</span>
           <MySwitch
             :model-value="dockAutoHide"
             label="自动隐藏（悬停屏幕底部热区展开）"
@@ -856,6 +868,8 @@ const demoLeftCollapsed = ref(false)
 const demoRightCollapsed = ref(false)
 const windowDemoOpen = ref(false)
 const windowDemoMax = ref(false)
+const windowBackdrop = ref(false)
+const windowEsc = ref(true)
 
 const segVal = ref('overview')
 const segOptions = [
@@ -869,6 +883,7 @@ const shareSegOptions = [
   { value: 'nfs', label: 'NFS 导出', count: 0 },
 ]
 
+const demoNavAccent = ref(true)
 const demoNavActive = ref('system')
 const demoNavGroups: MyNavListGroup[] = [
   {

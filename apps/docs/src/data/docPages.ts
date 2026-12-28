@@ -390,7 +390,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueNames: ['MyNavList'],
     cssClasses: ['.my-nav-list', '.my-nav-list-header', '.my-nav-list-group', '.my-nav-list-footer', '.my-nav-item'],
     keywords: ['MyNavList', 'navlist', 'menu', 'sidebar', '侧边导航', '导航列表', '菜单'],
-    vueCode: `<MyNavList v-model="activeId" :groups="navGroups">
+    vueCode: `<MyNavList v-model="activeId" :groups="navGroups" :accent="false" aria-label="系统导航">
   <template #header>
     <button class="my-btn" data-variant="ghost" data-size="sm">← 返回门户桌面</button>
     <MyBadge>系统</MyBadge>
@@ -420,6 +420,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'modelValue', type: 'string', default: "''", desc: '当前激活项 id' },
       { name: 'groups', type: 'MyNavListGroup[]', default: '[]', desc: '分组列表（每组含 label 与 items）' },
+      { name: 'ariaLabel', type: 'string', default: '侧边导航', desc: '同页有多个导航区时，给每组设置不同的可访问名称。' },
       { name: 'items', type: 'MyNavListItem[]', default: '[]', desc: '扁平列表（无分组快捷模式）' },
       { name: 'accent', type: 'boolean', default: 'true', desc: '激活项使用强调色柔底高亮描边' },
     ],
@@ -429,13 +430,13 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
     slots: [
       { name: 'header / footer', desc: '顶部返回区与底部状态卡/版本脚注' },
-      { name: 'item-icon / item-extra', desc: '图标槽与右侧扩展槽（默认渲染 item.badge）' },
+      { name: 'item-icon / item-extra', desc: '图标与尾部内容。两个插槽都位于导航按钮内，独立的编辑、移除按钮应放在导航按钮外。' },
     ],
   },
   {
     id: 'window-header',
     title: '应用窗口与全屏壳',
-    subtitle: 'MingYue 多窗口应用壳、全屏页壳与标题栏投射（HeaderPortal），内置兄妹级模糊背景避免嵌套缺陷。',
+    subtitle: '应用窗口与全屏页可共享搜索框和刷新操作。顶栏和模糊背景位于同一层级，避免嵌套模糊。',
     group: 'navigation',
     vueNames: ['MyWindowModal', 'MyAppShell', 'MyHeaderPortal', 'useAppHeader'],
     cssClasses: ['.my-window-shell', '.my-window-glass-bg', '.my-window-top-scrim'],
@@ -451,7 +452,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   <MySearchInput v-model="q" variant="glass" size="sm" />
 </MyHeaderPortal>`,
     htmlCode: `<div class="my-window-shell" style="position: relative; border-radius: 1.25rem; overflow: hidden;">
-  <!-- 兄妹级模糊底板，避免破坏标题栏子玻璃的折射 -->
+  <!-- 同级模糊底板，避免破坏标题栏子玻璃的折射 -->
   <div class="my-window-glass-bg" aria-hidden="true"></div>
 
   <div style="position: relative; z-index: 1;">
@@ -472,11 +473,13 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'open / maximized', type: 'boolean', default: 'false', desc: '窗口显隐与最大化状态（双向绑定）' },
       { name: 'title', type: 'string', default: "''", desc: '标题栏名称' },
+      { name: 'closeOnBackdrop', type: 'boolean', default: 'false', desc: '允许点击遮罩关闭。适合应用列表等可随时退出的窗口。' },
+      { name: 'closeOnEsc', type: 'boolean', default: 'true', desc: '终端需要接收 Esc 时设为 false。标题栏关闭按钮仍然可用。' },
       { name: 'showFullscreen / showMaximize', type: 'boolean', default: 'true', desc: '是否显示全屏页与最大化按钮' },
       { name: 'mobileFlex / mobileBottom (AppShell)', type: 'boolean / string', default: 'false / 1rem', desc: '在 48rem 以下锁定动态视口高度，底部预留指定空间。' },
       { name: 'refreshLabel (AppShell)', type: 'string', default: 'Refresh', desc: '未提供自定义操作标题时的刷新按钮文案。' },
       { name: 'flexContent', type: 'boolean', default: 'false', desc: '内容区启用固定高度 flex 布局' },
-      { name: 'position (HeaderPortal)', type: "'center' | 'extra'", default: "'extra'", desc: '投射位置：中央或右侧操作组' },
+      { name: 'position (HeaderPortal)', type: "'center' | 'actions'", default: "'actions'", desc: '投射位置：中央或右侧操作组' },
     ],
     events: [
       { name: 'update:open / update:maximized', payload: '(val: boolean)', desc: '状态变更触发' },
@@ -551,9 +554,13 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'items', type: 'MyDockItem[]', default: '—', desc: 'id、title、active、badge、background、util、dividerAfter' },
       { name: 'autoHide', type: 'boolean', default: 'false', desc: '自动隐藏并保留底部展开热区' },
-      { name: 'maxVisible', type: 'number', default: '0', desc: '超出自动收拢到“更多”菜单' },
+      { name: 'maxVisible', type: 'number', default: '0', desc: '0 表示全部展示。按视口计算时，额外为“更多”按钮预留一个图标的宽度。' },
     ],
-    events: [{ name: 'select', payload: '(item: MyDockItem)', desc: '点击图标触发' }],
+    events: [{ name: 'select', payload: '(item: MyDockItem)', desc: '点击主栏或溢出菜单中的应用时触发。' }],
+    slots: [
+      { name: 'item-icon', desc: '根据 item.id 选择图标。主栏与溢出菜单共用这一插槽。' },
+      { name: 'trailing', desc: '追加搜索按钮、连接状态等常驻内容。计算 maxVisible 时须预留它们的宽度。' },
+    ],
   },
   {
     id: 'command-palette',
