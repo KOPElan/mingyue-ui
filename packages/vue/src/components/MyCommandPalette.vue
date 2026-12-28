@@ -81,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
@@ -103,10 +104,10 @@ const props = withDefaults(
   }>(),
   {
     placeholder: 'Search commands or apps…',
-    emptyText: 'No matching results',
     hotkey: true,
   },
 )
+const emptyText = useLocaleText(() => props.emptyText, 'noMatches', 'No matching results')
 
 const emit = defineEmits<{
   'update:open': [value: boolean]
@@ -144,6 +145,7 @@ function activate(item: MyCommandItem) {
 }
 
 function onInputKeydown(e: KeyboardEvent) {
+  if (e.isComposing) return
   if (e.key === 'Escape') {
     e.preventDefault()
     close()
@@ -167,7 +169,7 @@ function onInputKeydown(e: KeyboardEvent) {
 }
 
 function onGlobalKeydown(e: KeyboardEvent) {
-  if (!props.hotkey) return
+  if (!props.hotkey || e.isComposing || e.defaultPrevented) return
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     emit('update:open', !props.open)

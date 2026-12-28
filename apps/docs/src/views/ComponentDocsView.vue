@@ -1,8 +1,7 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+  <div class="my-stack my-flow">
     <DocDemoCard
-      :title="`${meta.title} 交互预览`"
-      :description="meta.subtitle"
+      title="交互预览"
       :vue-code="meta.vueCode"
       :html-code="meta.htmlCode"
     >
@@ -31,19 +30,18 @@
 
       <!-- 图标砖与裸图标 -->
       <template v-else-if="meta.id === 'icon-tile'">
-        <div class="my-row" style="gap: 1rem;">
-          <div
+        <div class="my-row">
+          <div class="my-field my-center"
             v-for="item in tileExamples"
             :key="item.surface"
-            style="display: flex; flex-direction: column; align-items: center; gap: 0.375rem;"
           >
             <MySquircleIcon :surface="item.surface" size="md">
               <component :is="item.icon" :size="18" />
             </MySquircleIcon>
-            <code style="font-size: 0.6875rem; color: var(--my-fg-subtle);">{{ item.surface }}</code>
+            <code class="my-muted my-xs">{{ item.surface }}</code>
           </div>
         </div>
-        <div class="my-row" style="gap: 0.75rem;">
+        <div class="my-row">
           <MySquircleIcon v-for="tone in bareTones" :key="tone" bare :tone="tone" size="sm">
             <Sparkles :size="16" />
           </MySquircleIcon>
@@ -61,15 +59,15 @@
             <MyAvatarGroup :max="3" :items="avatarMembers" size="sm" />
           </div>
           <!-- Verify zero transparency bleed over vertical timeline lines -->
-          <div style="position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding-left: 0.25rem;">
-            <div style="position: absolute; top: 8px; bottom: 8px; left: 16px; width: 2px; background: var(--my-canvas-border);" aria-hidden="true" />
-            <div style="display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1;">
+          <div class="my-stack my-thread">
+            <div class="my-thread-line" aria-hidden="true" />
+            <div class="my-row">
               <MyAvatar name="A" size="sm" tone="blue" />
-              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">@agent · 不透明实心底色，竖线不会穿透头像</span>
+              <span class="my-muted my-sm">@agent · 不透明实心底色，竖线不会穿透头像</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; position: relative; z-index: 1;">
+            <div class="my-row">
               <MyAvatar name="E" size="sm" tone="slate" />
-              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">@elan · 回复了该任务</span>
+              <span class="my-muted my-sm">@elan · 回复了该任务</span>
             </div>
           </div>
         </div>
@@ -85,11 +83,11 @@
           <MyBadge tone="warning">待审批</MyBadge>
           <MyBadge tone="danger">异常</MyBadge>
         </div>
-        <div class="my-row">
+        <MyChipGroup label="应用分类">
           <MyChip v-for="c in chipItems" :key="c" :active="activeChip === c" @click="activeChip = c">
             {{ c }}
           </MyChip>
-        </div>
+        </MyChipGroup>
       </template>
 
       <!-- 分段切换 -->
@@ -97,13 +95,22 @@
         <div class="my-stack" data-gap="md">
           <div class="my-row">
             <MySegmented v-model="segVal" :options="segOptions" />
+            <MySegmented v-model="viewMode" icon-only aria-label="显示方式" :options="[{value: 'list', label: '列表'}, {value: 'grid', label: '网格'}]">
+              <template #item-icon="{ option }">
+                <component :is="option.value === 'list' ? LayoutList : LayoutGrid" :size="15" />
+              </template>
+            </MySegmented>
             <MySegmented v-model="segVal" size="sm" :options="[{ value: 'overview', label: '紧凑' }, { value: 'tasks', label: '模式' }]" />
           </div>
-          <div class="my-row">
-            <MySegmented v-model="shareTab" variant="glass" :options="shareSegOptions">
+          <label class="my-stack" data-gap="sm">
+            <span>容器最大宽度 {{ segmentWidth }}px · 小于 384px 时收起图标</span>
+            <MyRange v-model="segmentWidth" :min="200" :max="520" />
+          </label>
+          <div class="my-row" :style="{ maxWidth: segmentWidth + 'px' }">
+            <MySegmented v-model="shareTab" responsive aria-label="共享类型" variant="glass" :options="shareSegOptions">
               <template #item-icon="{ option }">
-                <Share2 v-if="option.value === 'smb'" :size="14" style="color: #38bdf8;" />
-                <Network v-else :size="14" style="color: #a78bfa;" />
+                <Share2 class="my-accent-text" v-if="option.value === 'smb'" :size="14" />
+                <Network class="my-accent-text" v-else :size="14" />
               </template>
             </MySegmented>
           </div>
@@ -112,26 +119,26 @@
 
       <!-- 液态玻璃与胶囊 -->
       <template v-else-if="isGlassDemo">
-        <div class="my-row" style="gap: 1rem;">
-          <MyGlass pill hover style="height: 36px; padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+        <div class="my-row">
+          <MyGlass class="my-row my-pill-content" pill hover>
             <Sparkles :size="14" />
-            <span style="font-size: 0.8125rem; font-weight: 500;">L1 折射玻璃</span>
+            <span class="my-sm">L1 折射玻璃</span>
           </MyGlass>
           <MyCapsule>
             <MyButton variant="ghost"><LayoutList :size="14" /><span>列表</span></MyButton>
             <MyButton variant="ghost"><LayoutGrid :size="14" /><span>网格</span></MyButton>
             <MyButton variant="primary"><Plus :size="14" /><span>新建</span></MyButton>
           </MyCapsule>
-          <MyCapsule glass>
-            <MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
+          <MyCapsule glass label="窗口操作">
+            <MyButton variant="secondary" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="新窗口"><ExternalLink :size="14" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="全屏"><Maximize2 :size="14" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="关闭"><X :size="15" /></MyButton>
           </MyCapsule>
         </div>
-        <MyPanel style="padding: 1rem;">
-          <div style="font-size: 0.84rem; font-weight: 600;">L3 主工作区面板 (.my-panel)</div>
-          <MyPanel sub style="padding: 0.75rem 0.875rem; margin-top: 0.625rem; font-size: 0.8125rem; color: var(--my-fg-muted);">
+        <MyPanel class="my-inset">
+          <div class="my-semibold my-sm">L3 主工作区面板 (.my-panel)</div>
+          <MyPanel class="my-muted my-sm my-inset-sm my-offset" sub>
             次级内嵌面板 (.my-subpanel)
           </MyPanel>
         </MyPanel>
@@ -140,27 +147,28 @@
       <!-- 顶栏导航（Header） -->
       <template v-else-if="meta.id === 'navbar'">
         <div class="my-stack" data-gap="md">
-          <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle);">一体式通栏（variant="unified"）</div>
+          <div class="my-muted my-semibold my-xs">一体式通栏（variant="unified"）</div>
           <MyNavbar variant="unified" :sticky="false" :container="false">
             <template #brand>
-              <div class="my-row" style="flex-wrap: nowrap;">
+              <div class="my-row my-nowrap">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
-                <strong style="font-size: 0.875rem;">MingYue UI</strong>
-                <MyBadge tone="accent">v0.2.0</MyBadge>
+                <strong class="my-sm">MingYue UI</strong>
+                <MyBadge tone="accent">v0.3.2</MyBadge>
               </div>
             </template>
-            <button type="button" class="my-navbar-link" data-active="true">文档</button>
-            <button type="button" class="my-navbar-link">Class 速查</button>
-            <button type="button" class="my-navbar-link">Playground</button>
+            <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>
+            <a href="#/css-reference" class="my-navbar-link">Class 速查</a>
+            <a href="./playground/" target="_blank" rel="noopener" class="my-navbar-link">Playground</a>
             <template #actions>
-              <MyButton variant="ghost" size="icon-sm" aria-label="切换主题"><Sun :size="15" /></MyButton>
-              <MyButton variant="soft" size="icon-sm" aria-label="设置"><Settings :size="15" /></MyButton>
+              <MyButton variant="ghost" size="icon-sm" aria-label="切换主题" @click="$emit('toggle-theme')"><Sun :size="15" /></MyButton>
+              <MyButton variant="soft" size="icon-sm" aria-label="设置" @click="$emit('open-inspector')"><Settings :size="15" /></MyButton>
             </template>
           </MyNavbar>
 
-          <div style="font-size: 0.75rem; font-weight: 600; color: var(--my-fg-subtle); margin-top: 0.375rem;">三段式悬浮顶栏（variant="split"）</div>
+          <div class="my-muted my-semibold my-xs my-offset">三段式悬浮顶栏（variant="split"）</div>
           <MyNavbar
             variant="split"
+            wrap-center
             :sticky="false"
             :container="false"
             title="共享管理"
@@ -168,13 +176,13 @@
             @back="toast.info('触发 @back 返回门户桌面')"
           >
             <template #icon>
-              <Share2 :size="16" style="color: #818cf8;" />
+              <Share2 class="my-accent-text" :size="16" />
             </template>
             <template #center>
               <MySegmented v-model="shareTab" variant="glass" :options="shareSegOptions">
                 <template #item-icon="{ option }">
-                  <Share2 v-if="option.value === 'smb'" :size="14" style="color: #38bdf8;" />
-                  <Network v-else :size="14" style="color: #a78bfa;" />
+                  <Share2 class="my-accent-text" v-if="option.value === 'smb'" :size="14" />
+                  <Network class="my-accent-text" v-else :size="14" />
                 </template>
               </MySegmented>
             </template>
@@ -190,42 +198,77 @@
 
       <!-- 侧边导航列表 -->
       <template v-else-if="meta.id === 'nav-list'">
-        <MyPanel style="max-width: 268px; padding: 1rem;">
-          <MyNavList v-model="demoNavActive" :groups="demoNavGroups" style="min-height: 360px;">
-            <template #header>
-              <button
-                type="button"
-                class="my-btn"
-                data-variant="ghost"
-                data-size="xs"
-                style="padding: 0 0.25rem; color: var(--my-fg);"
-                @click="toast.info('返回门户桌面')"
-              >
-                <span>← 返回门户桌面</span>
-              </button>
-              <MyBadge>系统</MyBadge>
-            </template>
-            <template #item-icon="{ item }">
-              <component :is="demoNavIcons[item.id]" :size="15" />
-            </template>
-            <template #footer>
-              <MyPanel sub style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.375rem;">
-                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem;">
-                  <strong style="color: var(--my-fg);">juxing</strong>
-                  <span style="color: #34d399;">● 在线</span>
+        <MyFlex align="center" gap="md">
+          <MySwitch v-model="demoNavCompact" label="收起为图标栏" />
+          <MySwitch v-model="demoNavTooltip" label="图标提示" :disabled="!demoNavCompact" />
+          <MySwitch v-model="demoNavHorizontal" label="横向导航" />
+          <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
+        </MyFlex>
+        <MyFlex align="start" gap="lg">
+          <MyPanel class="my-inset-sm" :class="{ 'my-rail-width': !demoNavCompact && !demoNavHorizontal }">
+            <MyNavList
+              v-model="demoNavActive"
+              :groups="demoNavGroups"
+              :accent="demoNavAccent"
+              :compact="demoNavCompact"
+              :tooltip="demoNavTooltip"
+              :horizontal="demoNavHorizontal"
+              aria-label="系统导航示例"
+              :class="{ 'my-compact-rail': demoNavCompact && !demoNavHorizontal }"
+            >
+              <template v-if="!demoNavHorizontal && !demoNavCompact" #header>
+                <button
+                  type="button"
+                  class="my-btn my-ink"
+                  data-variant="ghost"
+                  data-size="xs"
+                  @click="toast.info('返回门户桌面')"
+                >
+                  <span>← 返回门户桌面</span>
+                </button>
+                <MyBadge>系统</MyBadge>
+              </template>
+              <template #item-icon="{ item }">
+                <component :is="demoNavIcons[item.id]" :size="15" />
+              </template>
+              <template v-if="!demoNavCompact" #item-action="{ item }">
+                <MyButton
+                  v-if="item.id === 'agent'"
+                  variant="ghost" size="icon-xs" aria-label="查看 Agent Hub 详情"
+                  @click="toast.info('查看 Agent Hub 详情，当前选中项保持不变')"
+                >
+                  <ExternalLink :size="14" />
+                </MyButton>
+              </template>
+              <template v-if="!demoNavHorizontal && !demoNavCompact" #footer>
+                <MyPanel class="my-field my-inset-sm" sub>
+                  <div class="my-row my-between my-xs">
+                    <strong class="my-ink">juxing</strong>
+                    <span class="my-positive">● 在线</span>
+                  </div>
+                  <div class="my-row my-between my-muted my-xs">
+                    <span>CPU 5%</span>
+                    <span>内存 (16%)</span>
+                  </div>
+                </MyPanel>
+                <div class="my-row my-between my-muted my-xs">
+                  <span>MingYue</span>
+                  <span>v3.0.0-dev</span>
                 </div>
-                <div class="my-row" style="justify-content: space-between; font-size: 0.72rem; color: var(--my-fg-subtle);">
-                  <span>CPU 5%</span>
-                  <span>内存 (16%)</span>
-                </div>
-              </MyPanel>
-              <div class="my-row" style="justify-content: space-between; font-size: 0.72rem; color: var(--my-fg-subtle); padding: 0 0.25rem;">
-                <span>MingYue</span>
-                <span>v3.0.0-dev</span>
-              </div>
-            </template>
-          </MyNavList>
-        </MyPanel>
+              </template>
+            </MyNavList>
+          </MyPanel>
+          <MyCard class="my-flexible" padding="sm">
+            <MyFlex direction="column" gap="md">
+              <MySquircleIcon surface="blue" size="md"><component :is="demoNavIcons[demoNavActive]" :size="22" /></MySquircleIcon>
+              <strong aria-live="polite">{{ demoNavGroups[0]?.items.find(item => item.id === demoNavActive)?.label }}</strong>
+              <span class="my-muted my-sm" v-if="demoNavCompact && demoNavTooltip">
+                悬停或按 Tab 聚焦图标可查看标题。试试机器人图标，提示中还会显示副标题和徽标。
+              </span>
+              <span v-else class="my-muted my-sm">选择导航项切换栏目，收起后可开启图标提示。</span>
+            </MyFlex>
+          </MyCard>
+        </MyFlex>
       </template>
 
       <!-- 卡片与 Widget -->
@@ -233,12 +276,12 @@
         <div class="my-stack" data-gap="md">
           <div class="my-grid-2">
             <MyCard title="处理器与系统负载" glass hover>
-              <template #icon><Cpu :size="16" style="color: #38bdf8;" /></template>
-              <div class="my-row" style="justify-content: space-between; align-items: baseline;">
-                <span style="font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;">
-                  4.2<small style="font-size: 0.9rem; font-weight: 500; color: #38bdf8; margin-left: 2px;">%</small>
+              <template #icon><Cpu class="my-accent-text" :size="16" /></template>
+              <div class="my-row my-between">
+                <span class="my-numeric my-stat-value">
+                  4.2<small class="my-accent-text">%</small>
                 </span>
-                <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">24 核心</span>
+                <span class="my-muted my-sm">24 核心</span>
               </div>
               <MyProgress :value="14" />
               <template #footer>
@@ -248,16 +291,16 @@
             </MyCard>
 
             <MyCard title="物理内存与主存储" glass hover>
-              <template #icon><HardDrive :size="16" style="color: #a78bfa;" /></template>
+              <template #icon><HardDrive class="my-accent-text" :size="16" /></template>
               <div class="my-stack" data-gap="sm">
-                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem;">
+                <div class="my-row my-between my-xs">
                   <span>内存 (16%)</span>
-                  <span style="color: var(--my-fg-muted); font-variant-numeric: tabular-nums;">4.8 GB / 30.6 GB</span>
+                  <span class="my-muted my-numeric">4.8 GB / 30.6 GB</span>
                 </div>
                 <MyProgress :value="16" />
-                <div class="my-row" style="justify-content: space-between; font-size: 0.78rem; margin-top: 0.25rem;">
+                <div class="my-row my-between my-xs my-offset">
                   <span>磁盘 / (47%)</span>
-                  <span style="color: var(--my-fg-muted); font-variant-numeric: tabular-nums;">175.7 GB / 392.7 GB</span>
+                  <span class="my-muted my-numeric">175.7 GB / 392.7 GB</span>
                 </div>
                 <MyProgress :value="47" tone="success" />
               </div>
@@ -266,7 +309,7 @@
 
           <MyCard title="普通内容区面板卡片（默认 L3）" subtitle="不开启 glass 时自动使用低干扰 .my-panel">
             <template #extra><MyBadge tone="success">运行中</MyBadge></template>
-            <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">
+            <span class="my-muted my-sm">
               所有内部区域均为自定义插槽，可放入表格、趋势图、快捷操作或表单内容。
             </span>
           </MyCard>
@@ -280,12 +323,27 @@
             <AppWindow :size="15" />
             <span>打开应用窗口（含 HeaderPortal）</span>
           </MyButton>
-          <MySwitch v-model="windowDemoMax" label="默认最大化" />
+          <MySwitch v-model="windowDemoMax" label="最大化" />
+          <MySwitch v-model="windowBackdrop" label="点击遮罩关闭" />
+          <MySwitch v-model="windowEsc" label="按 Esc 关闭" />
         </div>
+        <label class="my-stack" data-gap="sm">
+          <span>全屏标题栏最大宽度 {{ shellWidth }}px · 小于 380px 时收起图标</span>
+          <MyRange v-model="shellWidth" :min="260" :max="600" />
+        </label>
+        <MyPreview :max-width="shellWidth + 'px'" height="74px">
+          <MyAppShell compact-title wrap-center title="文件管理器" @back="toast.info('返回上一级')">
+            <template #icon><Folder :size="16" /></template>
+            <template #actions><MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新列表')"><RefreshCw :size="15" /></MyButton></template>
+          </MyAppShell>
+        </MyPreview>
         <MyWindowModal
           v-model:open="windowDemoOpen"
           v-model:maximized="windowDemoMax"
+          :close-on-backdrop="windowBackdrop"
+          :close-on-esc="windowEsc"
           title="文件管理器示例"
+          :labels="{ refresh: '刷新', fullscreen: '全屏打开', maximize: '最大化', restore: '还原', close: '关闭' }"
           @fullscreen="toast.info('已触发 @fullscreen 事件')"
         >
           <template #icon>
@@ -307,19 +365,19 @@
             {{ demoRightCollapsed ? '展开右侧栏' : '折叠右侧栏' }}
           </MyButton>
         </div>
-        <MySplitLayout style="min-height: 164px; border-radius: 0.75rem; border: 1px solid var(--my-canvas-border); overflow: hidden; background: var(--my-canvas-bg);">
+        <MySplitLayout class="my-subpanel my-split-frame">
           <template #left>
-            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px">
-              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">左侧导航区</div>
+            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px" collapsed-width="48px">
+              <div class="my-muted my-xs my-inset-sm">{{ demoLeftCollapsed ? '⚙' : '左侧导航区' }}</div>
             </MySidebar>
           </template>
-          <div style="padding: 1rem; font-size: 0.8125rem;">
+          <div class="my-sm my-inset">
             <strong>主内容区 (.my-split-main)</strong>
-            <p style="margin: 0.375rem 0 0; color: var(--my-fg-muted);">由 v-model:collapsed 驱动平滑展开/收起。</p>
+            <p class="my-muted my-offset">由 v-model:collapsed 驱动平滑展开/收起。</p>
           </div>
           <template #right>
             <MySidebar v-model:collapsed="demoRightCollapsed" side="right" width="170px">
-              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">右侧检查器</div>
+              <div class="my-muted my-xs my-inset-sm">右侧检查器</div>
             </MySidebar>
           </template>
         </MySplitLayout>
@@ -328,7 +386,8 @@
       <!-- 底部程序坞 -->
       <template v-else-if="meta.id === 'dock'">
         <div class="my-row">
-          <MyBadge tone="success">当前页面已挂载底部实时 Dock</MyBadge>
+          <MyBadge tone="success">底部 Dock 已启用</MyBadge>
+          <span class="my-muted">点击窗口图标打开应用窗口示例，在“更多”中切换到侧边导航。</span>
           <MySwitch
             :model-value="dockAutoHide"
             label="自动隐藏（悬停屏幕底部热区展开）"
@@ -369,6 +428,27 @@
       </template>
 
       <!-- 输入框与选择器 -->
+      <DensityExample v-else-if="meta.id === 'density'" />
+      <ToolbarExample v-else-if="meta.id === 'toolbar'" />
+      <TabsExample v-else-if="meta.id === 'tabs'" />
+      <PasswordExample v-else-if="meta.id === 'password'" />
+      <ListExample v-else-if="meta.id === 'list'" />
+      <StatisticExample v-else-if="meta.id === 'statistic'" />
+      <LoadingExample v-else-if="meta.id === 'loading'" />
+      <ResultExample v-else-if="meta.id === 'result'" />
+      <UploadExample v-else-if="meta.id === 'upload'" />
+      <CascaderExample v-else-if="meta.id === 'cascader'" />
+      <CollapseExample v-else-if="meta.id === 'collapse'" />
+      <StepsExample v-else-if="meta.id === 'steps'" />
+      <ActionSheetExample v-else-if="meta.id === 'action-sheet'" />
+      <DatePickerExample v-else-if="meta.id === 'date-picker'" />
+      <SearchSelectExample v-else-if="meta.id === 'search-select'" />
+      <TreeExample v-else-if="meta.id === 'tree'" />
+      <ResponsiveTableExample v-else-if="meta.id === 'responsive-table'" />
+      <TextExample v-else-if="meta.id === 'text'" />
+      <FormExample v-else-if="meta.id === 'form'" />
+      <NumberExample v-else-if="meta.id === 'input-number'" />
+      <DescriptionsExample v-else-if="meta.id === 'descriptions'" />
       <template v-else-if="meta.id === 'input-select'">
         <div class="my-grid-2">
           <MyInput v-model="demoText" placeholder="默认 36px 输入框…" />
@@ -377,6 +457,16 @@
           <MyInput model-value="禁用状态" disabled />
         </div>
         <MyTextarea v-model="demoTextarea" :rows="2" placeholder="输入多行描述…" />
+        <div class="my-grid-2">
+          <div class="my-capsule my-input-group my-input-prefix">
+            <MyInput v-model="demoImage" size="sm" aria-label="镜像名" placeholder="nginx:alpine" />
+            <MyButton size="sm" :disabled="!demoImage" @click="demoImage = ''">清空</MyButton>
+          </div>
+          <div class="my-capsule my-input-group my-input-prefix">
+            <MyTextarea v-model="demoMessage" :rows="1" aria-label="消息" placeholder="输入消息…" />
+            <MyButton size="sm" :disabled="!demoMessage" @click="demoMessage = ''">清空</MyButton>
+          </div>
+        </div>
       </template>
 
       <!-- 搜索框 -->
@@ -385,27 +475,27 @@
           <MySearchInput v-model="demoSearch" size="sm" placeholder="紧凑 32px 搜索框…" />
           <MySearchInput v-model="demoSearch" size="md" shortcut="⌘K" placeholder="默认 36px 搜索框…" />
         </div>
-        <div style="max-width: 420px;">
+        <div class="my-field-width">
           <MySearchInput v-model="demoSearch" variant="glass" size="lg" placeholder="玻璃态 42px 搜索框…" />
         </div>
       </template>
 
       <!-- 路径自动补全 -->
       <template v-else-if="meta.id === 'path-input'">
-        <div style="max-width: 440px; display: flex; flex-direction: column; gap: 0.5rem;">
+        <div class="my-stack my-field-width">
           <MyPathInput
             v-model="demoPath"
             :fetch-suggestions="fetchDemoPaths"
             placeholder="/home/elan/"
             @select="(item) => toast.info(`已选中：${item.path}`)"
           />
-          <span style="font-size: 0.75rem; color: var(--my-fg-muted);">支持键盘上下键与 Tab / Enter 自动补全目录。</span>
+          <span class="my-muted my-xs">支持键盘上下键与 Tab / Enter 自动补全目录。</span>
         </div>
       </template>
 
       <!-- 图标选择器 -->
       <template v-else-if="meta.id === 'icon-picker'">
-        <div style="max-width: 420px;">
+        <div class="my-field-width">
           <MyIconPicker v-model="pickedIcon" :options="pickerOptions" placeholder="搜索或选择 Lucide 图标…">
             <template #preview="{ value }">
               <MySquircleIcon surface="blue" size="md">
@@ -417,12 +507,12 @@
             </template>
           </MyIconPicker>
         </div>
-        <span style="font-size: 0.78rem; color: var(--my-fg-muted);">当前选中：<code class="my-code">{{ pickedIcon }}</code></span>
+        <span class="my-muted my-xs">当前选中：<code class="my-code">{{ pickedIcon }}</code></span>
       </template>
 
       <!-- 开关与复选框 -->
       <template v-else-if="meta.id === 'toggle'">
-        <div class="my-row" style="gap: 1.5rem;">
+        <div class="my-row">
           <MySwitch v-model="demoSwitch" label="全屏时自动隐藏 Dock" />
           <MyCheckbox v-model="demoCheck" label="启用 Chromium SVG 透镜折射" />
         </div>
@@ -430,8 +520,8 @@
 
       <!-- 光学滑块 -->
       <template v-else-if="meta.id === 'slider'">
-        <div style="max-width: 380px; display: flex; flex-direction: column; gap: 0.625rem;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
+        <div class="my-stack my-field-width">
+          <div class="my-row my-between my-sm">
             <span>模拟折射强度</span>
             <code class="my-code">{{ demoRange }}%</code>
           </div>
@@ -455,7 +545,8 @@
           <MyFormField label="部署目标" hint="选择发布后的预览环境。">
             <MyRadioGroup
               v-model="demoRadioEnv"
-              direction="column"
+              variant="card"
+              aria-label="部署目标"
               :options="radioEnvOptions"
             />
           </MyFormField>
@@ -468,9 +559,16 @@
 
       <!-- 弹窗对话框 -->
       <template v-else-if="meta.id === 'modal'">
-        <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
-        <MyModal v-model:open="modalOpen" title="确认发布文档站">
-          <p class="my-lead" style="font-size: 0.875rem;">
+        <div class="my-row" data-gap="md">
+          <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
+          <MySwitch v-model="modalShowClose" label="显示右上角关闭按钮" />
+        </div>
+        <MyModal v-model:open="modalOpen" :show-close="modalShowClose" close-label="关闭" :surface-opacity="modalAlpha / 100" title="确认发布文档站">
+          <label class="my-stack">
+            <span>背景不透明度 {{ modalAlpha }}%</span>
+            <MyRange v-model="modalAlpha" :min="0" :max="100" />
+          </label>
+          <p class="my-lead my-sm">
             遮罩层仅使用半透明暗底（零 blur），对话框主体保持清晰的折射模糊。
           </p>
           <template #footer>
@@ -480,32 +578,12 @@
         </MyModal>
       </template>
 
-      <!-- 抽屉面板 -->
-      <template v-else-if="meta.id === 'drawer'">
-        <div class="my-row">
-          <MyButton variant="primary" @click="openDrawer('right')">打开右侧抽屉</MyButton>
-          <MyButton variant="secondary" @click="openDrawer('left')">打开左侧抽屉</MyButton>
-        </div>
-        <MyDrawer v-model:open="drawerOpen" :title="drawerSide === 'left' ? '左侧导航抽屉' : '实例配置抽屉'" :side="drawerSide" width="380px">
-          <div class="my-stack">
-            <MyFormField label="服务端口" required hint="默认使用 7071。">
-              <MyInput v-model="drawerPort" />
-            </MyFormField>
-            <MyFormField label="运行模式">
-              <MyRadioGroup v-model="demoRadioEnv" direction="column" :options="radioEnvOptions" />
-            </MyFormField>
-          </div>
-          <template #footer>
-            <MyButton variant="ghost" @click="drawerOpen = false">取消</MyButton>
-            <MyButton variant="primary" @click="saveDrawer">保存配置</MyButton>
-          </template>
-        </MyDrawer>
-      </template>
 
       <!-- 确认对话框 -->
       <template v-else-if="meta.id === 'confirm-dialog'">
         <div class="my-row">
           <MyButton variant="primary" @click="triggerConfirmPrimary">命令式常规确认</MyButton>
+          <MyButton @click="triggerPrompt">输入文件名</MyButton>
           <MyButton variant="danger" @click="triggerConfirmDanger">命令式危险删除确认</MyButton>
         </div>
       </template>
@@ -517,19 +595,21 @@
             <template #trigger>
               <MyButton variant="secondary">打开气泡浮层</MyButton>
             </template>
-            <div style="padding: 0.875rem; min-width: 220px; display: flex; flex-direction: column; gap: 0.375rem;">
-              <strong style="font-size: 0.84rem;">毛玻璃浮层</strong>
-              <span style="font-size: 0.78rem; color: var(--my-fg-muted);">透明度跟随右侧检查器实时调节。</span>
+            <div class="my-field my-menu-width my-inset-sm">
+              <strong class="my-sm">毛玻璃浮层</strong>
+              <span class="my-muted my-xs">透明度跟随右侧检查器实时调节。</span>
             </div>
           </MyPopover>
           <MyMenu
             v-model:open="menuOpen"
+            label="操作菜单"
             :items="demoMenuItems"
             @select="(item) => toast.info(`点击菜单：${item.label}`)"
           >
             <template #trigger>
               <MyButton variant="soft">操作菜单</MyButton>
             </template>
+            <template #item="{ item }"><strong>{{ item.label }}</strong></template>
           </MyMenu>
         </div>
       </template>
@@ -556,7 +636,7 @@
           >
             <template #icon><Bell :size="16" /></template>
             <template #footer="{ close }">
-              <span style="color: var(--my-fg-subtle);">点击任意可跳转消息试试</span>
+              <span class="my-muted">点击任意可跳转消息试试</span>
               <MyButton variant="ghost" size="xs" @click="close">关闭</MyButton>
             </template>
           </MyNotificationBell>
@@ -570,16 +650,16 @@
           <MyAlert tone="info" title="提示">服务已就绪。</MyAlert>
           <MyAlert tone="success" title="成功">测试服部署完成。</MyAlert>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <MyProgress :value="38" tone="accent" />
+        <div class="my-stack">
+          <MyProgress :value="38" height="6px" fill="linear-gradient(90deg, #38bdf8, #67e8f9)" aria-label="CPU" />
           <MyProgress :value="74" tone="success" />
         </div>
-        <div class="my-row" style="gap: 1rem;">
+        <div class="my-row">
           <span class="my-spinner" data-size="sm" />
           <span class="my-spinner" />
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 0.375rem; max-width: 260px;">
-            <div class="my-skeleton" style="height: 12px; width: 80%;" />
-            <div class="my-skeleton" style="height: 10px; width: 52%;" />
+          <div class="my-field my-grow my-rail-width">
+            <div class="my-skeleton my-line" />
+            <div class="my-skeleton my-line-short" />
           </div>
         </div>
       </template>
@@ -609,22 +689,22 @@
       <template v-else-if="meta.id === 'pagination'">
         <div class="my-stack">
           <MyPagination v-model:page="demoPage" :total="186" :page-size="20" />
-          <span style="font-size: 0.78rem; color: var(--my-fg-muted);">当前页码：<code class="my-code">{{ demoPage }}</code></span>
+          <span class="my-muted my-xs">当前页码：<code class="my-code">{{ demoPage }}</code></span>
         </div>
       </template>
 
       <!-- 表格与空状态 -->
       <template v-else-if="meta.id === 'table-empty'">
         <div class="my-stack">
-          <div class="my-row" style="justify-content: space-between; min-height: 36px;">
+          <div class="my-row my-pill-content">
             <template v-if="tableSelected.length > 0">
               <MyCapsule>
-                <span style="padding: 0 0.625rem; font-size: 0.78rem;">已选 {{ tableSelected.length }} 项</span>
+                <span class="my-xs">已选 {{ tableSelected.length }} 项</span>
                 <MyButton variant="danger" size="xs" @click="tableSelected = []">清除选择</MyButton>
               </MyCapsule>
             </template>
             <template v-else>
-              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">勾选左侧多选框体验原地批量操作栏替换（零列表抖动）</span>
+              <span class="my-muted my-sm">勾选一行，再按住 Shift 勾选另一行即可连续选择</span>
             </template>
             <MySwitch v-model="tableEmptyMode" label="预览空状态" />
           </div>
@@ -633,7 +713,7 @@
             v-model:selected-keys="tableSelected"
             :columns="tableColumns"
             :rows="tableEmptyMode ? [] : tableRows"
-            selectable
+            responsive selectable range-selection preserve-selection
             empty-title="没有匹配的服务"
             empty-description="切换上方开关即可恢复示例数据。"
           >
@@ -656,10 +736,10 @@
 
       <!-- 迷你趋势图 -->
       <template v-else-if="meta.id === 'sparkline'">
-        <MyPanel style="padding: 1rem;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.5rem;">
-            <span style="font-weight: 600;">实时网络吞吐量</span>
-            <span style="color: var(--my-fg-muted);">↓ 42 MB/s · ↑ 18 MB/s</span>
+        <MyPanel class="my-inset">
+          <div class="my-row my-between my-xs">
+            <span class="my-semibold">实时网络吞吐量</span>
+            <span class="my-muted">↓ 42 MB/s · ↑ 18 MB/s</span>
           </div>
           <MySparkline
             :values="[12, 24, 18, 42, 35, 62, 48, 55, 38, 66]"
@@ -672,7 +752,7 @@
 
       <!-- 环境壁纸背景 -->
       <template v-else-if="meta.id === 'ambient-bg'">
-        <div style="font-size: 0.8125rem; color: var(--my-fg-muted);">点击预设即可实时切换背景氛围：</div>
+        <div class="my-muted my-sm">点击预设即可实时切换背景氛围：</div>
         <div class="my-row">
           <MyChip
             v-for="p in WALLPAPER_PRESETS"
@@ -740,15 +820,16 @@ import {
   MyAvatar,
   MyAvatarGroup,
   MyBadge,
+  MyAppShell,
   MyBreadcrumb,
   MyButton,
   MyCapsule,
   MyCard,
   MyCheckbox,
   MyChip,
+  MyChipGroup,
   MyCodeBlock,
   MyDataTable,
-  MyDrawer,
   MyEmptyState,
   MyFormField,
   MyGlass,
@@ -757,6 +838,7 @@ import {
   MyMenu,
   MyModal,
   MyNavbar,
+  MyFlex,
   MyNavList,
   MyNotificationBell,
   MyPagination,
@@ -764,6 +846,7 @@ import {
   MyPathInput,
   MyPopover,
   MyProgress,
+  MyPreview,
   MyRadioGroup,
   MyRange,
   MySearchInput,
@@ -782,7 +865,6 @@ import {
   useToast,
   type MyAvatarGroupItem,
   type MyBreadcrumbItem,
-  type MyDrawerSide,
   type MyIconPickerItem,
   type MyIconSurface,
   type MyIconTone,
@@ -796,6 +878,27 @@ import {
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
+import DensityExample from '../examples/DensityExample.vue'
+import ToolbarExample from '../examples/ToolbarExample.vue'
+import TabsExample from '../examples/TabsExample.vue'
+import PasswordExample from '../examples/PasswordExample.vue'
+import ListExample from '../examples/ListExample.vue'
+import StatisticExample from '../examples/StatisticExample.vue'
+import LoadingExample from '../examples/LoadingExample.vue'
+import ResultExample from '../examples/ResultExample.vue'
+import UploadExample from '../examples/UploadExample.vue'
+import CascaderExample from '../examples/CascaderExample.vue'
+import CollapseExample from '../examples/CollapseExample.vue'
+import StepsExample from '../examples/StepsExample.vue'
+import ActionSheetExample from '../examples/ActionSheetExample.vue'
+import DatePickerExample from '../examples/DatePickerExample.vue'
+import SearchSelectExample from '../examples/SearchSelectExample.vue'
+import TreeExample from '../examples/TreeExample.vue'
+import ResponsiveTableExample from '../examples/ResponsiveTableExample.vue'
+import TextExample from '../examples/TextExample.vue'
+import FormExample from '../examples/FormExample.vue'
+import NumberExample from '../examples/NumberExample.vue'
+import DescriptionsExample from '../examples/DescriptionsExample.vue'
 import WindowPortalDemo from '../components/WindowPortalDemo.vue'
 
 const props = defineProps<{
@@ -808,6 +911,8 @@ defineEmits<{
   'update-wallpaper': [id: string]
   'update-dock-auto-hide': [val: boolean]
   'open-command': []
+  'open-inspector': []
+  'toggle-theme': []
 }>()
 
 const toast = useToast()
@@ -829,7 +934,11 @@ const demoLeftCollapsed = ref(false)
 const demoRightCollapsed = ref(false)
 const windowDemoOpen = ref(false)
 const windowDemoMax = ref(false)
+const windowBackdrop = ref(false)
+const windowEsc = ref(true)
 
+const segmentWidth = ref(440)
+const shellWidth = ref(480)
 const segVal = ref('overview')
 const segOptions = [
   { value: 'overview', label: '概览' },
@@ -842,6 +951,10 @@ const shareSegOptions = [
   { value: 'nfs', label: 'NFS 导出', count: 0 },
 ]
 
+const demoNavAccent = ref(true)
+const demoNavCompact = ref(true)
+const demoNavTooltip = ref(true)
+const demoNavHorizontal = ref(false)
 const demoNavActive = ref('system')
 const demoNavGroups: MyNavListGroup[] = [
   {
@@ -851,7 +964,7 @@ const demoNavGroups: MyNavListGroup[] = [
       { id: 'portal', label: '门户设置' },
       { id: 'account', label: '账户设置' },
       { id: 'apps', label: '应用设置' },
-      { id: 'agent', label: 'Agent Hub 设置' },
+      { id: 'agent', label: 'Agent Hub 设置', subtitle: '任务与审批', badge: 3, badgeTone: 'accent' },
       { id: 'icons', label: '图标设置' },
       { id: 'store', label: '商店设置' },
     ],
@@ -879,6 +992,8 @@ const selectOptions = [
   { value: 'prod', label: '生产环境' },
 ]
 const demoTextarea = ref('')
+const demoImage = ref('')
+const demoMessage = ref('')
 const demoRange = ref(64)
 const demoCheck = ref(true)
 const demoSwitch = ref(true)
@@ -886,9 +1001,9 @@ const demoSearch = ref('')
 const demoPath = ref('/home/elan/')
 
 const modalOpen = ref(false)
-const drawerOpen = ref(false)
-const drawerSide = ref<MyDrawerSide>('right')
-const drawerPort = ref('7071')
+const modalShowClose = ref(true)
+const modalAlpha = ref(86)
+const viewMode = ref('list')
 const demoServiceName = ref('mingyue-ui-docs')
 const demoFieldInvalid = ref(false)
 const demoRadioEnv = ref('staging')
@@ -900,15 +1015,6 @@ const radioEnvOptions: MyRadioOption[] = [
 ]
 const popoverOpen = ref(false)
 
-function openDrawer(side: MyDrawerSide) {
-  drawerSide.value = side
-  drawerOpen.value = true
-}
-
-function saveDrawer() {
-  drawerOpen.value = false
-  toast.success(`已保存抽屉配置（端口 ${drawerPort.value}）`)
-}
 
 async function triggerConfirmPrimary() {
   const ok = await confirmApi.ask({
@@ -918,6 +1024,11 @@ async function triggerConfirmPrimary() {
   })
   if (ok) toast.success('用户点击了「开始构建」')
   else toast.info('已取消操作')
+}
+
+async function triggerPrompt() {
+  const name = await confirmApi.prompt({ title: '重命名', initial: '文档', placeholder: '文件名' })
+  if (name !== null) toast.success(`已输入「${name}」`)
 }
 
 async function triggerConfirmDanger() {

@@ -26,6 +26,135 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 ]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
+  {
+    selector: '[data-my-density]', category: 'layout', docPageId: 'density',
+    summary: '在 html 或局部容器设置 data-my-density，统一按钮、输入框、列表与表格行距。', snippet: '<div data-my-density="compact"><button class="my-btn">保存</button></div>',
+  },
+  {
+    selector: '.my-toolbar', category: 'layout', docPageId: 'toolbar',
+    summary: '首尾插槽保留常用操作。中间按钮按顺序排列，放不下的操作自动收入更多菜单。', snippet: '<div class="my-toolbar"><strong>已选 3 项</strong><button class="my-btn">分享</button></div>',
+  },
+  {
+    selector: '.my-tabs', category: 'navigation', docPageId: 'tabs',
+    summary: '用方向键、Home 或 End 切换内容。禁用项会被跳过，隐藏面板保留输入状态。', snippet: '<div class="my-tab-strip" role="tablist"><button role="tab" aria-selected="true" class="my-tab-trigger">文件</button></div>',
+  },
+  {
+    selector: '.my-field-group', category: 'controls', docPageId: 'password',
+    summary: '组合输入共用一个焦点环。密码框支持显示切换，将名称、校验和自动填充属性传给原生输入框。', snippet: '<div class="my-input-group my-field-group"><input class="my-input" aria-label="容量" /><span>GB</span></div>',
+  },
+  {
+    selector: '.my-list', category: 'data', docPageId: 'list',
+    summary: '主操作和尾部控件分开响应。适合账号偏好、设备管理与设置项。', snippet: '<ul class="my-list"><li class="my-list-row">自动备份</li></ul>',
+  },
+  {
+    selector: '.my-statistic', category: 'data', docPageId: 'statistic',
+    summary: '按语言环境格式化数值与百分比。可在底部补充对比周期或趋势图。', snippet: '<div class="my-stat-card my-statistic"><span class="my-stat-label">可用空间</span><strong class="my-stat-value">1.84 TB</strong></div>',
+  },
+  {
+    selector: '.my-loading', category: 'feedback', docPageId: 'loading',
+    summary: '首屏用骨架预留位置，刷新时保留内容并暂时禁止交互。全屏模式请在任务结束时解除。', snippet: '<div class="my-loading-status" role="status"><span class="my-spinner"></span>加载中</div>',
+  },
+  {
+    selector: '.my-result', category: 'feedback', docPageId: 'result',
+    summary: '在流程结束或访问受限时说明结果，提供明确的后续操作。', snippet: '<section class="my-empty my-result" data-status="success"><strong>备份完成</strong></section>',
+  },
+  {
+    selector: '.my-upload / .my-upload-zone', category: 'controls', docPageId: 'upload',
+    summary: '文件选择区与拖放状态，使用 MyUpload 管理队列。',
+    snippet: '<div class="my-upload"><label class="my-upload-zone"><input type="file" multiple>选择文件</label></div>',
+  },
+  {
+    selector: '.my-cascader / .my-cascade-panel', category: 'controls', docPageId: 'cascader',
+    summary: '级联路径触发器与逐层选择面板。',
+    snippet: '<div class="my-picker my-cascader"><button type="button" class="my-cascader-trigger">选择目录</button></div>',
+  },
+  {
+    selector: '.my-collapse / .my-collapse-item', category: 'data', docPageId: 'collapse',
+    summary: '按标题展开内容，MyCollapse 提供键盘交互与单开模式。',
+    snippet: '<div class="my-collapse"><div class="my-collapse-item"><button type="button" class="my-collapse-toggle" aria-expanded="true">网络</button><div class="my-collapse-body">已连接</div></div></div>',
+  },
+  {
+    selector: '.my-steps / .my-step', category: 'navigation', docPageId: 'steps',
+    summary: '按容器宽度排列步骤及连接线。', attrs: 'data-direction / data-state',
+    snippet: '<div class="my-steps" data-direction="auto"><ol><li aria-current="step" data-state="active"><div class="my-step"><span class="my-step-marker">1</span>选择目录</div></li></ol></div>',
+  },
+  {
+    selector: '.my-action-sheet / .my-action-item', category: 'feedback', docPageId: 'action-sheet',
+    summary: '放在底部抽屉中的操作列表，支持危险操作提示。',
+    snippet: '<div class="my-action-sheet"><button class="my-action-item" type="button">分享</button></div>',
+  },
+  {
+    selector: '.my-picker / .my-date-picker / .my-calendar', category: 'controls', docPageId: 'date-picker',
+    summary: '本地日期输入与日历面板，使用 MyDatePicker 提供完整键盘交互。',
+    snippet: '<div class="my-picker"><input type="date" aria-label="开始日期" class="my-input"></div>',
+  },
+  {
+    selector: '.my-search-select / .my-search-options', category: 'controls', docPageId: 'search-select',
+    summary: '关键词输入与候选项面板，使用 MySearchSelect 管理选项与焦点。',
+    snippet: '<div class="my-picker my-search-select"><input class="my-input" aria-label="搜索磁盘"></div>',
+  },
+  {
+    selector: '.my-tree / .my-tree-item', category: 'data', docPageId: 'tree', attrs: 'aria-expanded / aria-selected / --my-depth',
+    summary: '以层级缩进显示目录，选中和勾选相互独立。',
+    snippet: '<div class="my-tree" role="tree" aria-label="文件"><div role="treeitem" tabindex="0" class="my-tree-item">文档</div></div>',
+  },
+  {
+    selector: '.my-table-responsive / .my-table-caption', category: 'data', docPageId: 'responsive-table',
+    summary: '小于 40rem 的表格容器内，以卡片形式展示字段名与值。',
+    snippet: '<div class="my-table-wrap my-table-responsive"><table class="my-table"><thead><tr><th>任务</th></tr></thead><tbody><tr><td><span class="my-table-caption" aria-hidden="true">任务</span>家庭相册</td></tr></tbody></table></div>',
+  },
+  {
+    selector: '.my-text / .my-icon', category: 'layout', attrs: 'data-size / data-tone / data-strong / data-truncate',
+    summary: '主题文字与随字号缩放的行内图标。', docPageId: 'text',
+    snippet: '<span class="my-text" data-size="label" data-tone="success" data-strong>已完成</span>',
+  },
+  {
+    selector: '.my-separator', category: 'layout', attrs: 'data-align',
+    summary: '水平分隔线，可内嵌标签。', docPageId: 'text',
+    snippet: '<div class="my-separator" role="separator" data-align="start"><span>同步记录</span></div>',
+  },
+  {
+    selector: '.my-form / .my-form-actions', category: 'controls', summary: '单列表单与可换行的操作区。', docPageId: 'form',
+    snippet: '<form class="my-form"><input class="my-input" aria-label="名称" name="plan" required><div class="my-form-actions"><button class="my-btn">提交</button></div></form>',
+  },
+  {
+    selector: '.my-input-number', category: 'controls', attrs: 'data-size / data-invalid / data-disabled',
+    summary: '数字输入框外层，步进交互由 MyInputNumber 提供。', docPageId: 'input-number',
+    snippet: '<div class="my-input-number"><input class="my-input" type="number" min="0" step="0.1" aria-label="时长"></div>',
+  },
+  {
+    selector: '.my-descriptions', category: 'data', summary: '随容器宽度切换排版的描述列表。', docPageId: 'descriptions',
+    snippet: '<dl class="my-kv-list my-descriptions"><div class="my-kv-row"><dt class="my-kv-key">节点</dt><dd class="my-kv-val">Moon NAS</dd></div></dl>',
+  },
+  {
+    selector: '.my-responsive', category: 'layout', attrs: '.my-auto-grid · --my-column-min',
+    summary: '以容器为基准，宽度低于 40rem 时自动切换为单列。',
+    snippet: '<div class="my-responsive"><div class="my-auto-grid">…</div></div>', docPageId: 'responsive',
+  },
+  {
+    selector: '.my-safe-area', category: 'layout', attrs: '--my-safe-top / right / bottom / left',
+    summary: '根据设备安全区调整内边距。', snippet: '<main class="my-safe-area">…</main>', docPageId: 'responsive',
+  },
+  {
+    selector: '.my-touch-target', category: 'controls', attrs: '--my-touch-size',
+    summary: '窄屏或粗指针时扩大点击目标。', snippet: '<button class="my-btn my-touch-target">菜单</button>', docPageId: 'responsive',
+  },
+  {
+    selector: '.my-page-layout', category: 'layout', attrs: 'data-rail / data-aside',
+    summary: '页面主体、吸顶导航与辅助栏。两侧按视口宽度收起。',
+    snippet: '<div class="my-page-layout" data-rail><aside class="my-page-rail my-raised">导航</aside><main class="my-page-main">正文</main></div>',
+    docPageId: 'page-layout',
+  },
+  {
+    selector: '.my-preview', category: 'layout', attrs: '.my-preview-head / .my-preview-viewport / .my-preview-foot',
+    summary: '交互预览容器，可放置可操作的控件或局部抽屉。',
+    snippet: '<section class="my-preview my-raised"><header class="my-preview-head">示例</header><div class="my-preview-viewport">内容</div></section>',
+    docPageId: 'page-layout',
+  },
+  {
+    selector: '.my-raised', category: 'surfaces', summary: '带柔和边缘和阴影的半透明容器。无背景模糊，可承载玻璃浮层。',
+    snippet: '<section class="my-raised my-inset">内容</section>', docPageId: 'page-layout',
+  },
   // ─── 表面与材质 ───
   {
     selector: '.my-glass',
@@ -68,11 +197,19 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'window-header',
   },
   {
-    selector: '.my-modal-backdrop',
+    selector: '.my-modal-backdrop / .my-modal-panel',
     category: 'surfaces',
     attrs: '—',
-    summary: 'L4 模态暗色遮罩（严格零 blur，保证子弹窗模糊生效）。',
-    snippet: '<div class="my-modal-backdrop">\n  <div class="my-glass my-glass-popover" data-my-glass style="padding: 1.25rem; border-radius: 1rem;">对话框</div>\n</div>',
+    summary: '遮罩不做模糊，使用 --my-modal-opacity 调节面板底色。',
+    snippet: '<div class="my-modal-backdrop">\n  <div class="my-glass my-glass-popover my-modal-panel" data-my-glass style="--my-modal-opacity: 0.94; padding: 1.25rem; border-radius: 1rem;">对话框</div>\n</div>',
+    docPageId: 'modal',
+  },
+  {
+    selector: '.my-preview-image / .my-preview-nav / .my-preview-title',
+    category: 'surfaces',
+    attrs: '—',
+    summary: '图片适应视口，标题自动截断，导航区保持可见。',
+    snippet: '<img class="my-preview-image" src="/example.png" alt="预览" />',
     docPageId: 'modal',
   },
   {
@@ -112,10 +249,28 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-container',
     category: 'layout',
-    attrs: '—',
-    summary: '居中页面容器（max-width: 1320px，左右 1rem 内边距）。',
-    snippet: '<div class="my-container">页面主体</div>',
-    docPageId: 'quickstart',
+    attrs: '.my-responsive / data-flush',
+    summary: '默认上限 1320px，左右留白 1rem。添加 .my-responsive 开启容器查询，data-flush 移除水平留白。',
+    snippet: '<div class="my-container my-responsive" data-flush>页面主体</div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-grid', category: 'layout', attrs: 'data-gap / --my-grid-min / --my-cols-base / --my-cols-sm / --my-cols-md / --my-cols-lg / --my-cols-xl',
+    summary: '按最小列宽自动填充。使用 data-fixed 和列数变量按最近查询容器的宽度换列。',
+    snippet: '<div class="my-responsive"><div class="my-grid" data-fixed style="--my-cols-base:1;--my-cols-sm:2"><div>存储</div><div>网络</div></div></div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-flex', category: 'layout', attrs: 'data-gap="none|xs|sm|md|lg|xl" / .my-flexible',
+    summary: '默认按行换行，.my-flexible 让内容在空间不足时换行伸展。',
+    snippet: '<div class="my-flex my-between my-center"><strong>系统</strong><button class="my-btn">设置</button></div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-scroll-area', category: 'layout', attrs: 'data-axis="x|y|both"',
+    summary: '支持键盘焦点和滚动隔离。纵向滚动需要有限的容器高度。',
+    snippet: '<div class="my-scroll-area" data-axis="y" role="region" aria-label="日志" tabindex="0" style="max-height:16rem">…</div>',
+    docPageId: 'layout',
   },
   {
     selector: '.my-navbar',
@@ -221,10 +376,10 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'segmented',
   },
   {
-    selector: '.my-chip',
+    selector: '.my-chip / .my-chip-group',
     category: 'controls',
     attrs: 'data-active="true|false"',
-    summary: '32px 等高筛选标签按钮，常用于分类与过滤条件。',
+    summary: '筛选标签。横向滚动容器使用 .my-chip-group，组内为按钮阴影和焦点环预留空间。',
     snippet: '<button class="my-chip" data-active="true">全部</button>\n<button class="my-chip" data-active="false">运行中</button>',
     docPageId: 'badge-chip',
   },
@@ -234,6 +389,14 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     attrs: 'data-size="sm|md|lg" · data-invalid="true"',
     summary: '与按钮共享高度标尺的输入框、原生下拉框与多行文本域。',
     snippet: '<input class="my-input" placeholder="请输入…" />\n<select class="my-select"><option>选项 A</option></select>\n<textarea class="my-textarea" rows="3" placeholder="备注…"></textarea>',
+    docPageId: 'input-select',
+  },
+  {
+    selector: '.my-input-group',
+    category: 'controls',
+    attrs: '直接子元素 .my-input 或 .my-textarea',
+    summary: '组合输入框共用外层背景和焦点环。多行框由 rows 控制起始高度，适用于消息编辑器。',
+    snippet: '<div class="my-capsule my-input-group">\n  <input class="my-input" aria-label="镜像名" />\n  <button class="my-btn" type="button">拉取</button>\n</div>',
     docPageId: 'input-select',
   },
   {
@@ -289,7 +452,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-nav-list / .my-nav-item',
     category: 'navigation',
-    attrs: 'data-active="true|false" · data-accent="true" · .my-nav-list-header / .my-nav-list-group / .my-nav-list-footer',
+    attrs: 'data-compact / data-horizontal · .my-nav-row / .my-nav-copy / .my-nav-actions · --my-nav-compact-size',
     summary: '完整侧边导航列表（含返回头部、分组标题、强调激活态与底部状态卡槽）。',
     snippet: '<nav class="my-nav-list">\n  <div class="my-nav-group-label">基础</div>\n  <button class="my-nav-item" data-active="true" data-accent="true">概览</button>\n  <button class="my-nav-item" data-active="false">设置</button>\n</nav>',
     docPageId: 'nav-list',
@@ -297,7 +460,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-dock',
     category: 'navigation',
-    attrs: '.my-dock-item / .my-dock-tile / .my-dock-divider',
+    attrs: '.my-dock-item / .my-dock-tile / .my-dock-divider · --my-dock-size / --my-dock-gap / --my-dock-padding / --my-dock-radius',
     summary: '底部悬浮液态玻璃程序坞，配合 @media (hover: hover) 防止触屏误触发缩放。',
     snippet: '<div class="my-glass my-dock" data-my-glass>\n  <button class="my-dock-item" title="首页">\n    <span class="my-dock-tile" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">H</span>\n  </button>\n</div>',
     docPageId: 'dock',
@@ -400,7 +563,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'toast',
   },
   {
-    selector: '.my-menu / .my-menu-item',
+    selector: '.my-menu / .my-menu-item / .my-menu-panel / .my-menu-row / .my-suggestion-list',
     category: 'feedback',
     attrs: 'data-tone="danger" · .my-menu-label · .my-menu-divider',
     summary: '下拉操作菜单容器与单项（搭配 .my-popover）。',
@@ -411,7 +574,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     selector: '.my-drawer',
     category: 'feedback',
     attrs: '.my-drawer-head / .my-drawer-body / .my-drawer-foot',
-    summary: '侧滑毛玻璃抽屉结构（搭配 .my-modal-backdrop）。',
+    summary: '四向悬浮抽屉，搭配 .my-modal-backdrop.my-drawer-layer 和 data-side 使用。',
     snippet: '<div class="my-glass my-glass-popover my-drawer" data-my-glass style="width: 360px;">\n  <div class="my-drawer-head"><strong>配置</strong></div>\n  <div class="my-drawer-body">内容区</div>\n  <div class="my-drawer-foot"><button class="my-btn" data-variant="primary">保存</button></div>\n</div>',
     docPageId: 'drawer',
   },
@@ -462,7 +625,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.0</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.3.2</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {

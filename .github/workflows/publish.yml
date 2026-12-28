@@ -35,6 +35,7 @@ jobs:
         run: |
           npm run typecheck
           npm test
+          npm run test:packages
           npm run ai:check
 
       - name: Upgrade npm CLI for staged publishing

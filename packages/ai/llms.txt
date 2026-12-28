@@ -7,8 +7,8 @@
 
 ### Pure HTML (Zero Framework)
 ```html
-<link rel="stylesheet" href="@mingyue-ui/core/css" />
-<script src="@mingyue-ui/core/global"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.2/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.2/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -37,23 +37,24 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 ## 3. Core CSS Primitives & `data-*` Attributes
 
 - Surfaces: `.my-glass`, `.my-glass-popover`, `.my-pill`, `.my-glass-hover`, `.my-capsule`, `.my-capsule-glass`, `.my-panel`, `.my-subpanel`, `.my-card`, `.my-card-head`, `.my-card-body`, `.my-card-foot`, `.my-window-shell`, `.my-window-glass-bg`, `.my-window-top-scrim`, `.my-header-scrim`, `.my-sticky-bar`, `.my-canvas-page`, `.my-sidebar-rail`, `.my-modal-backdrop`, `.my-popover`, `.keep-light-text`, `.my-squircle`
-- Layout: `.my-split-shell`, `.my-split-main`, `.my-sidebar[data-side="left|right"][data-collapsed="true|false"][data-drawer="true|false"][data-open="true|false"]`, `.my-sidebar-backdrop`
+- Layout: `.my-tabs`, `.my-toolbar`, `.my-page-layout`, `.my-preview`, `.my-split-shell`, `.my-split-main`, `.my-sidebar[data-side="left|right"][data-collapsed="true|false"][data-drawer="true|false"][data-open="true|false"]`, `.my-sidebar-backdrop`
 - Buttons: `.my-btn[data-variant="primary|secondary|soft|ghost|danger|danger-solid"][data-size="xs|sm|md|lg|icon|icon-sm|icon-xs"]` (auto borderless inside `.my-pill` / `.my-capsule`)
 - Tabs & Chips: `.my-segmented` (`.my-glass`) + `.my-tab[data-active="true|false"]`, `.my-chip[data-active="true|false"]`, `.my-nav-list` + `.my-nav-item[data-active="true|false"][data-accent="true"]`
+- Compound fields: add `.my-input-group` to the outer surface with a direct `.my-input` or `.my-textarea` child. The group owns the focus ring. Use `rows="1"` for a compact composer.
 - Forms: `.my-input[data-size="sm|md|lg"][data-invalid="true"]`, `.my-textarea[data-invalid="true"]`, `.my-select[data-size="sm|md|lg"][data-invalid="true"]`, `.my-search[data-size="sm|lg"]`, `.my-checkbox`, `.my-radio` + `.my-radio-group[data-direction="column"]`, `.my-switch` + `.my-switch-track`, `.my-range` (`--my-range-pct`)
-- Feedback & Data: `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`, `.my-heading`, `.my-lead`, `.my-code`, `.my-code-block`, `.my-stat-card`, `.my-kv-list`, `.my-list-row`, `.my-breadcrumb`, `.my-tooltip`, `.my-pagination`, `.my-page-btn`, `.my-avatar` (opaque), `.my-avatar-group`, `.my-notify-badge`, `.my-notify-list`, `.my-notify-item`, `.my-icon-grid`, `.my-icon-option`
+- Feedback & Data: `.my-list`, `.my-statistic`, `.my-result`, `.my-skeleton-group`, `.my-loading`, `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`, `.my-heading`, `.my-lead`, `.my-code`, `.my-code-block`, `.my-stat-card`, `.my-kv-list`, `.my-list-row`, `.my-breadcrumb`, `.my-tooltip`, `.my-pagination`, `.my-page-btn`, `.my-avatar` (opaque), `.my-avatar-group`, `.my-notify-badge`, `.my-notify-list`, `.my-notify-item`, `.my-icon-grid`, `.my-icon-option`
 - Base Layout & Fields: `.my-container`, `.my-navbar` + `.my-navbar-pill` + `.my-navbar-split` + `.my-navbar-segment` + `.my-navbar-center` + `.my-navbar-link`, `.my-search-btn`, `.my-workspace` + `.my-workspace-rail[data-side="right"][data-collapsed="true"]` + `.my-workspace-sticky` + `.my-workspace-main`, `.my-nav-group-label`, `.my-stage` + `.my-stage-head` + `.my-stage-canvas`, `.my-card-link`, `.my-swatch-grid` + `.my-swatch`, `.my-stack[data-gap="sm|lg"]`, `.my-row[data-gap="md|lg"]`, `.my-grid-2`, `.my-grid-3`, `.my-eyebrow`, `.my-section-head`, `.my-section-title`, `.my-hr`, `.my-field`, `.my-field-label`, `.my-field-hint`, `.my-field-error`, `.my-hide-mobile`, `.my-show-mobile`
 - Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
 
-## 4. All 48 `@mingyue-ui/vue` Components
+## 4. All 82 `@mingyue-ui/vue` Components
 
 - Surfaces: `MyGlass`, `MyCapsule`, `MyPanel`, `MyCard`
-- Layout: `MyNavbar`, `MyNavList`, `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyBreadcrumb`, `MyPagination`
-- Controls: `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MySegmented`, `MyChip`
-- Feedback & Data: `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
-- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
+- Layout: `MyTabs`, `MyToolbar`, `MyPageLayout`, `MyPreview`, `MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyBreadcrumb`, `MySteps`, `MyPagination`
+- Controls: `MyPasswordInput`, `MyInputGroup`, `MyUpload`, `MyCascader`, `MyDatePicker`, `MySearchSelect`, `MyForm`, `MyInputNumber`, `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MyChipGroup`, `MySegmented`, `MyChip`
+- Feedback & Data: `MyList`, `MyListItem`, `MyStatistic`, `MyResult`, `MySkeleton`, `MyLoading`, `MyCollapse`, `MyTree`, `MyText`, `MyIcon`, `MyDivider`, `MyDescriptions`, `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
+- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyActionSheet`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
 - Directive: `v-my-glass`
-- Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `resolve`, `state`), `useAppHeader({ refresh })`
+- Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `prompt`, `resolve`, `state`), `useAppHeader({ refresh })`
 
 ## 5. Hard Anti-Patterns (Checked by `mingyue-ui check`)
 
@@ -68,3 +69,65 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 npx @mingyue-ui/ai check src/
 npx @mingyue-ui/ai init --target agents
 ```
+
+
+## Integration notes
+- Mount one uncontrolled `MyConfirmDialog`. Use `await useConfirm().prompt({ title, initial })`. Cancellation returns null and an empty submission returns an empty string.
+- Use `MyInput v-model.number` for numeric fields. Clearing yields an empty string. Bind numeric `MySelect` options via `:value`.
+- Label icon-only switches and checkboxes with `aria-label` or `aria-labelledby`. Set `height` and `fill` on `MyProgress` instead of targeting its children.
+- Enable `wrapCenter` on split `MyNavbar` or `MyAppShell` to move center controls to a second row below 640px. For a delayed portal use `centerId` on the navbar itself.
+- Localize `MyPagination` via `ariaLabel`, `prevLabel`, `nextLabel` and the total, prev, next slots. Use `closeLabel` on dialogs.
+
+## Grouped controls and workspaces
+
+- Place horizontally scrolling MyChip filters in MyChipGroup. Use a named MyCapsule for related actions. For icon-only MySegmented, supply labels and an item-icon slot.
+- MyModal includes a top-right close button even with a custom header. Set :show-close="false" to hide just the button. Use closeDisabled to lock dismissal.
+- MyModal surfaceOpacity accepts 0 to 1 and changes only the tint. Use 0.94 for dense content. Keep the backdrop unblurred.
+- MySidebar collapsedWidth keeps a compact rail. drawerBelow accepts a CSS length and switches to a focus-managed drawer within MySplitLayout. Bind mobileOpen and reset transient hover state on breakpoint.
+- MyAppShell mobileFlex and mobileBottom keep the composer above a mobile dock. Set refreshLabel for localization. Use MyCard bodyClass or --my-card-body-gap for spacing.
+
+## Responsive layout (0.3)
+- useBreakpoint('lg') is true below 64rem. Thresholds sm, md, lg, xl use 40, 48, 64, 80rem. Use .my-responsive > .my-auto-grid for container-based layout inside resizable windows.
+- MyNavList compact mode shows the label, subtitle and badge on hover or focus. Set :tooltip="false" when supplying a custom hint through item-enter and item-leave.
+- Use MyPageLayout for content pages. The rail appears at 64rem and the aside at 75rem. Use MyNavList with collapsible groups and href links for navigation, and variant="outline" for in-page links.
+- Use MyPreview to constrain a live example with maxWidth. Keep actions and footer outside the viewport. Set image for a wallpaper behind a contained drawer.
+- Keep MySidebar for workspace rails. Use MyResponsiveNav for page navigation. Its default lg breakpoint checks the viewport. Put a separate trigger outside a hidden rail and use externalTrigger with v-model:open. Selection closes the drawer.
+- Put MyGrid in MyContainer to size columns by container width. Pass minColumnWidth for auto-fit, or columns as a positive integer or a map with base, sm, md, lg and xl. Use MyFlex for actions and MyScrollArea with label and maxHeight for long lists.
+- MyDrawer supports left/right (width) and top/bottom (height), surfaceOpacity in [0,1], showClose, closeLabel and ariaLabel. Give every dialog a title or an accessible label. A normal drawer teleports to body, locks scrolling and restores focus. Only use contained in a positioned non-modal region.
+- For custom overlays use useScrollLock(open). Apply .my-safe-area and .my-touch-target where appropriate. Respect reduced motion.
+
+## Forms and display
+- MyForm validates enabled native controls and accepts a synchronous validator from FormData to MyFormErrors keyed by control name. Handle submit with FormData and reset the model in @reset. Use busy to block duplicate submissions.
+- Give MyFormField a name and a unique for-id. Pass v-bind="control" from its default slot to MyInput, MyInputNumber, MySelect, MyTextarea, MyCheckbox, MySwitch or MyRadioGroup to associate labels, hints and errors. Use a number or null for MyInputNumber.
+- Use MyText for theme-aware typography, MyIcon for inline SVG and MyDivider for separators. Give meaningful icons a label. Use MyDescriptions for one record with key, label and value per item. The list stacks below 24rem of available width.
+- MyDatePicker uses date, time or datetime-local. Bind local strings at minute precision and use the same format for min and max. The empty value is an empty string.
+- MySearchSelect commits one option value or null. Provide unique nonempty values, labels and optional keywords. Both pickers accept MyFormField control bindings.
+- MyTree separates the active key from expandedKeys and checkedKeys. Give each node a unique key. In checkable mode, bind checkedKeys to leaf keys. Disabled branches are skipped.
+- Opt into MyDataTable responsive mode for cards below 40rem of container width. Supply a label for every column. Keep existing cell slots and selection bindings.
+- Bind MyUpload to File[]. Set action for multipart POST or pass a request(file, { signal, onProgress }) promise. Without either, files remain local until the parent submits the form. Enforce limits server-side.
+- MyCascader commits a value path only at a leaf. FormData stores the final value. Each level needs distinct nonempty values.
+- Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
+- MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
+
+## 0.3.2 application defaults
+
+- Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
+- Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
+- MyTabs pairs tab buttons with panels. MyToolbar keeps primary actions in #end and collapses the actions array into MyMenu by available width.
+- Pair MyList and MyListItem for settings. Put independent controls in #actions. MyStatistic accepts trend in percentage points.
+- Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
+- Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
+
+## Responsive integration in 0.3.2
+
+- Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
+- Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.
+- Set MyDatePicker width on the component to size the root. Native attributes target its input.
+- MyForm nativeValidation runs browser constraints before the component validator. Leave it off for inline field errors.
+- Pass a ref or getter as the locale option to createMingYueLocale for live updates. Explicit labels, messages and firstDayOfWeek take precedence.
+
+## Narrow layouts in 0.3.2
+
+- Opt into `MySegmented responsive` inside a width-constrained parent. Below 384px, decorative icons collapse and tab padding shrinks. Icon-only tabs retain their icons. Long labels scroll horizontally.
+- Use `MyAppShell compactTitle` to hide the icon and divider below 380px. Combine with `wrapCenter` for a second row of controls.
+- For a single choice with descriptions use `MyRadioGroup variant="card"` with an accessible group name. The optional `icon` slot receives `option`. Row cards wrap at `--my-radio-card-min` (9rem by default).

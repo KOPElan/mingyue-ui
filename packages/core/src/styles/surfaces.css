@@ -54,6 +54,14 @@
   background: rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
 }
 
+/* Tint only the dialog surface. Text and interactive children stay fully opaque. */
+.my-modal-panel {
+  background-color: rgba(var(--my-lg-tint-rgb), var(--my-modal-opacity, max(var(--my-modal-opacity-min), var(--my-lg-popover-alpha))));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .my-modal-panel { background-color: rgb(var(--my-lg-tint-rgb)); }
+}
+
 .my-pill {
   border-radius: var(--my-radius-pill);
 }
@@ -208,7 +216,7 @@
 .my-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--my-z-overlay, 100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -477,7 +485,7 @@
 .my-sidebar[data-side="right"] {
   border-left: 1px solid var(--my-canvas-border);
 }
-.my-sidebar[data-collapsed="true"]:not([data-drawer="true"]) {
+.my-sidebar[data-collapsed="true"]:not([data-compact], [data-drawer="true"]) {
   width: 0;
   border-width: 0;
   opacity: 0;
@@ -488,6 +496,10 @@
   top: 0;
   bottom: 0;
   z-index: 40;
+  max-width: 90%;
+  background: var(--my-sidebar-drawer-bg, var(--my-canvas-bg));
+}
+.my-sidebar[data-drawer="true"]:not([data-open="false"]) {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 .my-sidebar[data-drawer="true"][data-side="left"] {
@@ -578,16 +590,66 @@
   pointer-events: auto;
 }
 
+.my-navbar-icon { display: inline-flex; flex: none; }
+.my-navbar-responsive { container: my-navbar / inline-size; }
+@container my-navbar (width < 380px) {
+  .my-navbar-split[data-compact-title] > .my-navbar-segment:not([data-compact]) {
+    flex-shrink: 1;
+  }
+  .my-navbar-split[data-compact-title] > .my-navbar-segment:not([data-compact]) > :is(.my-navbar-icon, .my-divider) {
+    display: none;
+  }
+}
+
+/* A center portal can fill or empty after the shell has mounted. */
+@media (max-width: 639px) {
+  .my-navbar-split[data-wrap-center] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-segment:not([data-compact]) {
+    flex-shrink: 1;
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: max-content;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-center {
+    order: 1;
+    flex: 0 0 100%;
+  }
+  .my-navbar-split[data-wrap-center] > .my-navbar-center:not(:has(> *)) {
+    display: none;
+  }
+  .my-app-shell:has(> header .my-navbar-split[data-wrap-center] > .my-navbar-center > *) {
+    --my-header-extra: 52px;
+  }
+}
+
 .my-app-shell-main {
   position: relative;
   z-index: 10;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 80px 1rem 2rem;
+  padding: calc(80px + var(--my-header-extra, 0px)) 1rem 2rem;
   box-sizing: border-box;
 }
 .my-app-shell-main[data-flex="true"] {
   padding-bottom: 1rem;
+}
+@media (max-width: 639px) {
+  .my-app-shell-main {
+    padding-top: calc(76px + var(--my-header-extra, 0px));
+    padding-inline: 0.75rem;
+  }
+}
+@media (width < 48rem) {
+  .my-app-shell-main[data-mobile-flex="true"] {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: var(--my-mobile-bottom, 1rem);
+  }
 }
 @media (min-width: 768px) {
   .my-app-shell-main[data-flex="true"] {
@@ -639,7 +701,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: var(--my-card-body-gap, 0.625rem);
 }
 .my-card-foot {
   display: flex;
@@ -858,4 +920,265 @@
   .my-workspace-rail {
     display: none;
   }
+}
+
+@media (max-width: 30rem) {
+  .my-modal-panel { --my-modal-padding: 1rem; }
+}
+
+.my-preview-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.my-preview-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.my-preview-image {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+  border-radius: var(--my-radius-lg);
+  cursor: zoom-out;
+}
+
+.my-responsive {
+  container-type: inline-size;
+  min-width: 0;
+}
+.my-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--my-column-min, 16rem)), 1fr));
+  gap: var(--my-page-gap);
+}
+@container (width < 40rem) {
+  .my-auto-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.my-safe-area {
+  padding: var(--my-safe-top) var(--my-safe-right) var(--my-safe-bottom) var(--my-safe-left);
+}
+
+/* Raised, scroll-safe panels. Keep the backdrop available to floating children. */
+.my-raised {
+  background: rgba(var(--my-lg-tint-rgb), .51);
+  border: 1px solid var(--my-lg-rim-mid);
+  box-shadow: inset 0 1px 0 var(--my-lg-rim-mid), 0 12px 36px rgba(10, 20, 50, .085);
+  border-radius: calc(var(--my-radius-xl) + .375rem);
+  box-sizing: border-box;
+}
+:is(html.light, [data-my-theme="light"]) .my-raised {
+  background: rgba(var(--my-lg-tint-rgb), .44);
+  border-color: var(--my-lg-rim-hi);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(html.light, [data-my-theme], :root) .my-raised { background: var(--my-canvas-bg); }
+}
+
+/* Page shell with independent sticky navigation and contextual rail. */
+.my-page {
+  --my-page-width: 100rem;
+  --my-page-inset: calc(6.75rem + var(--my-safe-top));
+  margin: 0;
+  min-height: 100dvh;
+  padding: var(--my-safe-top) max(var(--my-page-gap), var(--my-safe-right)) var(--my-safe-bottom) max(var(--my-page-gap), var(--my-safe-left));
+  box-sizing: border-box;
+}
+.my-page .my-navbar:not(.my-preview *) {
+  top: var(--my-safe-top);
+  max-width: var(--my-page-width);
+  margin: auto;
+  padding-block: 1rem;
+}
+.my-navbar-pill[data-size="lg"] {
+  min-height: 62px;
+  padding: .625rem 1.25rem .625rem 1.5rem;
+  background-color: rgba(var(--my-lg-tint-rgb), var(--my-nav-opacity));
+}
+.my-navbar-pill[data-size="lg"] .my-navbar-link { min-height: 38px; padding-inline: 1.25rem; font-size: 1rem; font-weight: 600; }
+.my-navbar-pill[data-size="lg"] .my-search-btn { min-width: clamp(180px,18vw,320px); height: 36px; font-size: .875rem; }
+.my-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-size: 1.375rem; font-weight: 700; white-space: nowrap; letter-spacing: -.04em; color: var(--my-fg); }
+.my-page-layout {
+  position: relative;
+  margin: 1rem auto 6rem;
+  display: grid;
+  grid-template-columns: var(--my-page-left, ) minmax(0,1fr) var(--my-page-right, );
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+  max-width: var(--my-page-width, 100rem);
+  align-items: start;
+}
+.my-page-main, .my-page-rail, .my-page-aside { min-width: 0; overflow-wrap: anywhere; }
+.my-page-rail, .my-page-aside {
+  display: none;
+  position: sticky;
+  top: var(--my-page-inset, 1rem);
+  max-height: calc(100dvh - var(--my-page-inset, 1rem) - 1.25rem - var(--my-safe-bottom));
+  padding: .875rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+@media (min-width:64rem) {
+  .my-page-layout[data-rail] { --my-page-left: var(--my-rail-width, clamp(236px,17.5vw,280px)); }
+  .my-page-rail { display: block; }
+}
+@media (min-width:75rem) {
+  .my-page-layout[data-aside] { --my-page-right: var(--my-aside-width, clamp(156px,12vw,220px)); }
+  .my-page-aside { display: block; padding-inline: .25rem; }
+}
+.my-page-heading { display: grid; gap: .625rem; margin-bottom: 1.625rem; }
+.my-page-heading .my-heading { font-size: var(--my-type-title); }
+.my-page-heading .my-lead { font-size: var(--my-type-body); }
+.my-page-heading .my-breadcrumb-item { font-size: .9375rem; }
+.my-page-subtitle { color: var(--my-fg-subtle); font-size: clamp(1.25rem, 1.85vw, 1.875rem); font-weight: 500; }
+.my-page-main :is(h2,h3,[data-heading]) { scroll-margin-top: var(--my-page-inset, 1rem); }
+.my-page-main > .my-row { margin-top: 1.5rem; }
+
+/* Responsive stage. The scene stays unfiltered so the content can use actual glass. */
+.my-preview { min-width: 0; padding: .875rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; container-type: inline-size; }
+.my-preview-head, .my-preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-inline: .5rem;
+}
+.my-preview-head .my-section-title { font-size: 1.0625rem; gap: .75rem; }
+.my-preview-viewport {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: var(--my-radius-xl);
+  background: var(--my-canvas-sub);
+  padding: var(--my-page-gap);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-x: auto;
+}
+.my-preview-viewport > * { min-width: 0; }
+/* Constrain fixed shell layers to the preview instead of the document. */
+.my-preview-viewport:has(> .my-app-shell) {
+  contain: layout paint;
+  padding: 0;
+  overflow: hidden;
+}
+.my-preview-viewport[data-scene] {
+  height: clamp(368px, 46cqi, 500px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  --my-drawer-gap: 1.25rem;
+}
+.my-preview-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.my-preview-viewport[data-scene] .my-drawer-layer[data-contained] { background: transparent; }
+.my-preview-viewport[data-scene] .my-drawer-body { padding: .875rem 1rem; }
+.my-preview-viewport[data-scene] .my-nav-item { color: var(--my-fg); min-height: var(--my-touch-size); font-size: .9375rem; gap: .875rem; }
+.my-preview-viewport[data-scene] .my-drawer-head { padding: 1rem 1.25rem .125rem 1.5rem; font-size: 1.125rem; border: 0; }
+@container (width < 38rem) {
+  .my-preview-head, .my-preview-foot { padding-inline: 0; gap: .5rem; }
+  .my-preview-head .my-section-title { font-size: .9375rem; gap: .5rem; }
+  .my-preview-head .my-segmented .my-tab[aria-label]:has(svg) span { display: none; }
+  .my-preview-head .my-segmented .my-tab { padding-inline: .625rem; }
+  .my-preview-viewport[data-scene] { --my-drawer-gap: .875rem; }
+  .my-preview-viewport[data-scene] .my-drawer-body { padding-inline: .75rem; }
+}
+@container (width < 24rem) {
+  .my-preview-head .my-section-title > .my-icon-tile, .my-preview-foot .my-preview-label { display: none; }
+  .my-preview-head .my-segmented .my-tab { padding-inline: .45rem; }
+  .my-preview-head .my-row { gap: .25rem; }
+  .my-preview-head .my-section-title { font-size: .875rem; }
+  .my-preview-foot .my-tab { padding-inline: .625rem; }
+}
+@media (width < 48rem) {
+  .my-page { --my-page-gap: .75rem; --my-page-inset: calc(5rem + var(--my-safe-top)); }
+  .my-page .my-navbar-pill[data-size="lg"] { min-height: 48px; padding: .25rem .375rem; gap: .25rem; }
+  .my-page-layout { margin-top: .5rem; }
+  .my-brand { font-size: 1rem; gap: .375rem; }
+  .my-page-heading { padding-inline: .25rem; gap: .4rem; margin-bottom: 1rem; }
+  .my-page-heading .my-lead, .my-page-heading .my-breadcrumb-item { font-size: var(--my-type-label); }
+  .my-preview { padding: .625rem; gap: .625rem; }
+  .my-page-subtitle { font-size: 1.125rem; }
+}
+@media (width < 23rem) { .my-brand .my-icon-tile { display: none; } }
+
+/* Width belongs to the container. Column choices belong to each grid, never its children. */
+.my-container.my-responsive { width: 100%; }
+.my-container[data-flush] { padding-inline: 0; }
+.my-flex, .my-grid { min-width: 0; gap: var(--my-space-4); }
+.my-flex { display: flex; flex-wrap: wrap; gap: var(--my-space-2); }
+:is(.my-flex, .my-grid) > * { min-width: 0; }
+:is(.my-flex, .my-grid)[data-gap="none"] { gap: 0; }
+:is(.my-flex, .my-grid)[data-gap="xs"] { gap: var(--my-space-1); }
+:is(.my-flex, .my-grid)[data-gap="sm"] { gap: var(--my-space-2); }
+:is(.my-flex, .my-grid)[data-gap="md"] { gap: var(--my-space-4); }
+:is(.my-flex, .my-grid)[data-gap="lg"] { gap: var(--my-space-5); }
+:is(.my-flex, .my-grid)[data-gap="xl"] { gap: var(--my-space-6); }
+.my-grid {
+  --my-grid-min: 16rem;
+  --my-cols-base: initial;
+  --my-cols-sm: initial;
+  --my-cols-md: initial;
+  --my-cols-lg: initial;
+  --my-cols-xl: initial;
+  --my-cols: var(--my-cols-base, auto-fit);
+  display: grid;
+  grid-template-columns: repeat(var(--my-cols), minmax(min(100%, var(--my-grid-min)), 1fr));
+}
+.my-grid[data-fixed] { --my-grid-min: 0px; }
+@container (min-width: 40rem) {
+  .my-grid { --my-cols: var(--my-cols-sm, var(--my-cols-base, auto-fit)); }
+}
+@container (min-width: 48rem) {
+  .my-grid { --my-cols: var(--my-cols-md, var(--my-cols-sm, var(--my-cols-base, auto-fit))); }
+}
+@container (min-width: 64rem) {
+  .my-grid { --my-cols: var(--my-cols-lg, var(--my-cols-md, var(--my-cols-sm, var(--my-cols-base, auto-fit)))); }
+}
+@container (min-width: 80rem) {
+  .my-grid { --my-cols: var(--my-cols-xl, var(--my-cols-lg, var(--my-cols-md, var(--my-cols-sm, var(--my-cols-base, auto-fit))))); }
+}
+.my-scroll-area {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.my-scroll-area[data-axis="x"] { overflow-y: hidden; overscroll-behavior-y: auto; }
+.my-scroll-area[data-axis="y"] { overflow-x: hidden; overscroll-behavior-x: auto; }
+.my-scroll-area:focus-visible, .my-nav-toggle:focus-visible, .my-nav-item:focus-visible {
+  outline: 2px solid var(--my-accent-top);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .my-glass.my-glass-popover, .my-glass.my-navbar-pill[data-size="lg"] {
+    background-color: rgb(var(--my-lg-tint-rgb));
+  }
+}
+.my-canvas { background: var(--my-canvas-bg); color: var(--my-fg); }
+
+/* Let neighboring controls wrap before flexible content becomes unreadable. */
+.my-flexible { flex: 1 1 min(100%, 14rem); min-width: 0; }
+@media (width < 30rem) {
+  .my-page-subtitle { order: 1; flex-basis: 100%; font-size: 1rem; }
+  .my-page-heading > .my-row { row-gap: .25rem; }
 }

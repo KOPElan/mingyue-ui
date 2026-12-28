@@ -2,13 +2,12 @@
   <textarea
     ref="el"
     class="my-textarea"
-    :value="modelValue"
+    v-model="value"
     :rows="rows"
     :placeholder="placeholder"
     :disabled="disabled"
     :data-invalid="invalid ? 'true' : undefined"
     :aria-invalid="invalid ? 'true' : undefined"
-    @input="onInput"
     @focus="$emit('focus', $event)"
     @blur="$emit('blur', $event)"
     @keydown="$emit('keydown', $event)"
@@ -16,9 +15,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: string
     rows?: number
@@ -43,9 +42,11 @@ const emit = defineEmits<{
 
 const el = ref<HTMLTextAreaElement | null>(null)
 
-function onInput(event: Event) {
-  emit('update:modelValue', (event.target as HTMLTextAreaElement).value)
-}
+// Let Vue defer model updates until the IME commits the composition.
+const value = computed({
+  get: () => props.modelValue,
+  set: (next) => emit('update:modelValue', next),
+})
 
 defineExpose({
   focus: () => el.value?.focus(),

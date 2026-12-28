@@ -10,13 +10,16 @@
   "scripts": {
     "build": "npm --workspace=@mingyue-ui/core run build && npm --workspace=@mingyue-ui/vue run build && npm --workspace=@mingyue-ui/ai run build",
     "build:demo": "npm run build:docs",
-    "build:docs": "npm run build && npm --workspace=@mingyue-ui/docs run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
+    "check:docs": "node scripts/check-docs.mjs && vue-tsc --noEmit -p apps/docs",
+    "build:docs": "npm run build && npm run check:docs && npm --workspace=@mingyue-ui/docs run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
     "typecheck": "npm --workspace=@mingyue-ui/core run typecheck && npm --workspace=@mingyue-ui/vue run typecheck && npm --workspace=@mingyue-ui/ai run typecheck",
     "test": "vitest run",
+    "test:packages": "node scripts/test-package-types.mjs",
     "ai:check": "node packages/ai/bin/mingyue-ui.mjs check packages/core/src packages/vue/src apps/docs/src apps/playground/src",
     "dev:demo": "vite apps/demo-html --port 5178",
     "dev:docs": "npm --workspace=@mingyue-ui/docs run dev",
-    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev"
+    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev",
+    "test:release": "npm run build:docs && npm run typecheck && npm test && npm run test:packages && npm run test:packages -- --minimum && npm run ai:check"
   },
   "devDependencies": {
     "@types/node": "^22.13.5",

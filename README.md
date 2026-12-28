@@ -1,6 +1,6 @@
 # MingYue UI
 
-> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **48 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
+> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **82 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 
 Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/mingyue`)](https://github.com/KOPElan/mingyue).
 
@@ -14,12 +14,12 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 
 | Package / App | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.2.0** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.2.0** | **48 Vue 3 thin wrapper components** (`MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.2.0** | `llms.txt`, `manifest.json` (48 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.2.0** | Official documentation site built with 100% pure MingYue UI (`0` custom CSS files), featuring global `Vue 3 / HTML` mode toggle, complete HTML examples on all 34 component pages, searchable CSS Class & Token reference (`CSS Class 速查`), `lucide-vue-next` icon gallery, and live browser-side AI checker |
-| [`@mingyue-ui/playground`](apps/playground) | **v0.2.0** | Interactive Vue 3 Playground preview (`/playground/`) |
-| [`apps/demo-html`](apps/demo-html) | **v0.2.0** | Zero-framework Pure HTML Demo preview (`/html/`) |
+| [`@mingyue-ui/core`](packages/core) | **v0.3.2** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.2** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.2** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.3.2** | 12 documentation sections built with Core CSS, MyPageLayout, MyNavList and MyPreview. Run `npm run check:docs` to check templates and types. Includes responsive design guidelines, interactive drawer and component previews, searchable CSS and API references |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.3.2** | Interactive Vue 3 Playground preview (`/playground/`) |
+| [`apps/demo-html`](apps/demo-html) | **v0.3.2** | Zero-framework Pure HTML Demo preview (`/html/`) |
 | `@mingyue-ui/react` | Roadmap | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) |
 
 ## Quick Start
@@ -27,8 +27,8 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 ### Pure HTML (Zero Frameworks, Zero Tailwind)
 
 ```html
-<link rel="stylesheet" href="@mingyue-ui/core/css" />
-<script src="@mingyue-ui/core/global"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.2/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.2/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -85,6 +85,7 @@ npm run typecheck
 npm test
 npm run ai:check
 npm run build
+npm run test:packages  # Check packed declarations with NodeNext and Bundler
 npm run dev:docs       # Preview apps/docs at http://localhost:5179
 npm run dev:playground # Preview apps/playground at http://localhost:5180
 npm run build:docs     # Build combined site: Docs (/), Vue Playground (/playground/), Pure HTML (/html/), llms.txt & manifest.json
@@ -94,3 +95,17 @@ npm run dev:demo       # Preview apps/demo-html at http://localhost:5178
 ## License
 
 MIT © KOPElan
+
+## Upgrading and verifying 0.3.2
+
+See [the migration notes](CHANGELOG.md) for the Vue ^3.5.13 peer requirement, navigation, locale and density options.
+
+Run `npm ci` and `npm run test:release` to build the combined site, check public types against the locked and minimum Vue versions, run tests, and check the AI rules. The minimum-version check downloads Vue into a temporary directory.
+
+For browser regression tests, serve `apps/demo-html/dist` at port 7071 and run `python scripts/test-docs.py` with Python Playwright and its Chromium browser installed. Set DOCS_URL, BROWSER or BROWSER_PATH to change the address, engine or executable.
+
+## Narrow layouts in 0.3.2
+
+- Opt into `MySegmented responsive` inside a width-constrained parent. Below 384px, decorative icons collapse and tab padding shrinks. Icon-only tabs retain their icons. Long labels scroll horizontally.
+- Use `MyAppShell compactTitle` to hide the icon and divider below 380px. Combine with `wrapCenter` for a second row of controls.
+- For a single choice with descriptions use `MyRadioGroup variant="card"` with an accessible group name. The optional `icon` slot receives `option`. Row cards wrap at `--my-radio-card-min` (9rem by default).

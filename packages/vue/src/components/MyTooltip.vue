@@ -1,5 +1,6 @@
 <template>
   <span
+    v-if="anchor === undefined"
     ref="triggerRef"
     style="display: inline-flex;"
     @mouseenter="scheduleShow"
@@ -15,8 +16,9 @@
       v-if="visible && (content || subtitle || $slots.content)"
       class="my-popover my-tooltip"
       :data-rich="subtitle ? 'true' : undefined"
+      ref="panel"
       role="tooltip"
-      :style="tooltipStyle"
+      :style="{ position: 'fixed', top: pos.top + 'px', left: pos.left + 'px', zIndex: 180 }"
     >
       <slot name="content">
         <div style="display: flex; align-items: center; gap: 0.375rem; min-width: 0;">
@@ -42,12 +44,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, ref, watch, watchPostEffect } from 'vue'
 
 export type MyTooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 
 const props = withDefaults(
   defineProps<{
+    anchor?: HTMLElement | null
     content?: string
     subtitle?: string
     badge?: string | number
@@ -69,42 +72,61 @@ const props = withDefaults(
 
 const triggerRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
+const pending = ref(false)
 const pos = ref({ top: 0, left: 0 })
 let timer: ReturnType<typeof setTimeout> | null = null
 
-const tooltipStyle = computed(() => {
-  const transforms: Record<MyTooltipPlacement, string> = {
-    top: 'translate(-50%, -100%)',
-    bottom: 'translate(-50%, 0)',
-    left: 'translate(-100%, -50%)',
-    right: 'translate(0, -50%)',
-  }
-  return {
-    position: 'fixed' as const,
-    top: `${pos.value.top}px`,
-    left: `${pos.value.left}px`,
-    transform: transforms[props.placement],
-    zIndex: 180,
-  }
-})
+const panel = ref<HTMLElement | null>(null)
 
+// Measure the teleported surface before paint. Prefer the requested side, then
+// flip at the viewport edge and clamp the cross axis for long labels.
 function updatePosition() {
-  const el = triggerRef.value
-  if (!el) return
+  const el = props.anchor ?? triggerRef.value
+  if (!el || !panel.value) return
   const r = el.getBoundingClientRect()
-  if (props.placement === 'bottom') {
-    pos.value = { top: r.bottom + props.offset, left: r.left + r.width / 2 }
-  } else if (props.placement === 'left') {
-    pos.value = { top: r.top + r.height / 2, left: r.left - props.offset }
-  } else if (props.placement === 'right') {
-    pos.value = { top: r.top + r.height / 2, left: r.right + props.offset }
+  const { width, height } = panel.value.getBoundingClientRect()
+  const gap = props.offset
+  const pad = 8
+  const vw = document.documentElement.clientWidth || window.innerWidth
+  const vh = document.documentElement.clientHeight || window.innerHeight
+  let left = r.left + (r.width - width) / 2
+  let top = r.top + (r.height - height) / 2
+  if (props.placement === 'right' || props.placement === 'left') {
+    const right = vw - r.right
+    const preferRight = props.placement === 'right'
+    const fits = (preferRight ? right : r.left) >= width + gap + pad
+    left = (fits ? preferRight : right >= r.left) ? r.right + gap : r.left - gap - width
   } else {
-    pos.value = { top: r.top - props.offset, left: r.left + r.width / 2 }
+    const below = vh - r.bottom
+    const preferBottom = props.placement === 'bottom'
+    const fits = (preferBottom ? below : r.top) >= height + gap + pad
+    top = (fits ? preferBottom : below >= r.top) ? r.bottom + gap : r.top - gap - height
+  }
+  pos.value = {
+    top: Math.max(pad, Math.min(top, vh - height - pad)),
+    left: Math.max(pad, Math.min(left, vw - width - pad)),
   }
 }
 
+watchPostEffect((onCleanup) => {
+  if (!panel.value) return
+  updatePosition()
+  const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updatePosition)
+  observer?.observe(panel.value)
+  const anchor = props.anchor ?? triggerRef.value
+  const clipping = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+    if (entry && !entry.isIntersecting) hide()
+  })
+  if (anchor) clipping?.observe(anchor)
+  onCleanup(() => {
+    observer?.disconnect()
+    clipping?.disconnect()
+  })
+})
+
 function clearTimer() {
-  if (timer) {
+  pending.value = false
+  if (timer !== null) {
     clearTimeout(timer)
     timer = null
   }
@@ -113,7 +135,6 @@ function clearTimer() {
 function showNow() {
   if (props.disabled) return
   clearTimer()
-  updatePosition()
   visible.value = true
 }
 
@@ -124,15 +145,42 @@ function scheduleShow() {
     showNow()
     return
   }
-  timer = setTimeout(() => {
-    showNow()
-  }, props.delay)
+  pending.value = true
+  timer = setTimeout(showNow, props.delay)
 }
 
 function hide() {
   clearTimer()
   visible.value = false
 }
+
+// An external anchor lets a list share one tooltip without wrapping its buttons.
+watch(() => [props.anchor, props.disabled, props.delay] as const, () => {
+  hide()
+  if (props.anchor) scheduleShow()
+}, { immediate: true })
+
+watch(() => visible.value || pending.value, (active, _, onCleanup) => {
+  if (!active || typeof window === 'undefined') return
+  function onKey(event: KeyboardEvent) {
+    if (event.key === 'Escape') hide()
+  }
+  function onScroll(event: Event) {
+    const anchor = props.anchor ?? triggerRef.value
+    if (event.target instanceof Element && !event.target.contains(anchor)) return
+    // Focusing an off-screen item also scrolls its container into view.
+    if (anchor?.contains(document.activeElement)) updatePosition()
+    else hide()
+  }
+  window.addEventListener('keydown', onKey, true)
+  window.addEventListener('scroll', onScroll, true)
+  window.addEventListener('resize', hide)
+  onCleanup(() => {
+    window.removeEventListener('keydown', onKey, true)
+    window.removeEventListener('scroll', onScroll, true)
+    window.removeEventListener('resize', hide)
+  })
+}, { immediate: true })
 
 onBeforeUnmount(clearTimer)
 </script>

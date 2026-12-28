@@ -1,9 +1,16 @@
 <template>
-  <div class="my-progress" role="progressbar" :aria-valuenow="value" aria-valuemin="0" :aria-valuemax="max">
+  <div
+    class="my-progress"
+    role="progressbar"
+    :style="{ height }"
+    :aria-valuenow="current"
+    aria-valuemin="0"
+    :aria-valuemax="limit"
+  >
     <div
       class="my-progress-bar"
       :data-tone="tone === 'accent' ? undefined : tone"
-      :style="{ width: `${pct}%` }"
+      :style="{ width: `${(current / limit) * 100}%`, background: fill }"
     />
   </div>
 </template>
@@ -15,6 +22,8 @@ const props = withDefaults(
   defineProps<{
     value: number
     max?: number
+    height?: string
+    fill?: string
     tone?: 'accent' | 'success' | 'warning' | 'danger'
   }>(),
   {
@@ -23,8 +32,9 @@ const props = withDefaults(
   },
 )
 
-const pct = computed(() => {
-  if (props.max <= 0) return 0
-  return Math.max(0, Math.min(100, (props.value / props.max) * 100))
+const limit = computed(() => Number.isFinite(props.max) && props.max > 0 ? props.max : 100)
+const current = computed(() => {
+  if (!Number.isFinite(props.value) || !Number.isFinite(props.max) || props.max <= 0) return 0
+  return Math.max(0, Math.min(limit.value, props.value))
 })
 </script>

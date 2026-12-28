@@ -16,7 +16,7 @@
         :size="size"
         :shape="shape"
         tone="slate"
-        :name="`还有 ${overflowCount} 人`"
+        :name="messages.others.replace('{n}', String(overflowCount))"
       >
         +{{ overflowCount }}
       </MyAvatar>
@@ -26,8 +26,11 @@
 </template>
 
 <script setup lang="ts">
+import { useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
 import MyAvatar, { type MyAvatarSize, type MyAvatarStatus, type MyAvatarTone } from './MyAvatar.vue'
+
+const { messages } = useMingYueLocale()
 
 export interface MyAvatarGroupItem {
   id?: string | number

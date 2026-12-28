@@ -1,12 +1,12 @@
 <template>
   <div class="my-stack" data-gap="lg">
-    <div v-if="showHeader" style="display: flex; align-items: center; justify-content: space-between;">
-      <strong style="font-size: 0.875rem;">主题与光学检查器</strong>
+    <div class="my-row my-between" v-if="showHeader">
+      <strong class="my-sm">主题与光学检查器</strong>
       <MyButton variant="ghost" size="xs" @click="$emit('reset')">重置</MyButton>
     </div>
 
     <div class="my-field">
-      <span class="my-field-label" style="font-size: 0.75rem; color: var(--my-fg-muted);">外观模式</span>
+      <span class="my-field-label my-muted my-xs">外观模式</span>
       <MySegmented
         :model-value="resolvedTheme"
         :options="[
@@ -18,7 +18,7 @@
     </div>
 
     <div class="my-field">
-      <span class="my-field-label" style="font-size: 0.75rem; color: var(--my-fg-muted);">强调色（8 套）</span>
+      <span class="my-field-label my-muted my-xs">强调色（8 套）</span>
       <div class="my-swatch-grid">
         <button
           v-for="p in ACCENT_PALETTES"
@@ -35,7 +35,7 @@
     </div>
 
     <div class="my-field">
-      <span class="my-field-label" style="font-size: 0.75rem; color: var(--my-fg-muted);">背景预设（5 套）</span>
+      <span class="my-field-label my-muted my-xs">背景预设（5 套）</span>
       <div class="my-row">
         <MyChip
           v-for="w in WALLPAPER_PRESETS"
@@ -49,30 +49,30 @@
     </div>
 
     <div class="my-stack" data-gap="sm">
-      <span class="my-field-label" style="font-size: 0.75rem; color: var(--my-fg-muted);">液态玻璃参数</span>
-      <label class="my-field" style="gap: 0.25rem; font-size: 0.75rem;">
-        <span style="display: flex; justify-content: space-between;">
+      <span class="my-field-label my-muted my-xs">液态玻璃参数</span>
+      <label class="my-field my-xs">
+        <span class="my-row my-between">
           <span>模糊半径</span>
           <code class="my-code">{{ glass.blur }}px</code>
         </span>
         <MyRange :model-value="glass.blur" :min="0" :max="24" @update:model-value="$emit('update:glass', 'blur', $event)" />
       </label>
-      <label class="my-field" style="gap: 0.25rem; font-size: 0.75rem;">
-        <span style="display: flex; justify-content: space-between;">
+      <label class="my-field my-xs">
+        <span class="my-row my-between">
           <span>不透明度</span>
           <code class="my-code">{{ glass.opacity }}%</code>
         </span>
         <MyRange :model-value="glass.opacity" :min="0" :max="60" @update:model-value="$emit('update:glass', 'opacity', $event)" />
       </label>
-      <label class="my-field" style="gap: 0.25rem; font-size: 0.75rem;">
-        <span style="display: flex; justify-content: space-between;">
+      <label class="my-field my-xs">
+        <span class="my-row my-between">
           <span>折射强度</span>
           <code class="my-code">{{ glass.refraction }}</code>
         </span>
         <MyRange :model-value="glass.refraction" :min="0" :max="44" @update:model-value="$emit('update:glass', 'refraction', $event)" />
       </label>
-      <label class="my-field" style="gap: 0.25rem; font-size: 0.75rem;">
-        <span style="display: flex; justify-content: space-between;">
+      <label class="my-field my-xs">
+        <span class="my-row my-between">
           <span>色散程度</span>
           <code class="my-code">{{ glass.chroma }}</code>
         </span>
@@ -80,7 +80,7 @@
       </label>
     </div>
 
-    <div class="my-hr" style="margin: 0.25rem 0;" />
+    <div class="my-hr my-offset" />
 
     <div class="my-stack" data-gap="sm">
       <MySwitch :model-value="dockPinned" label="常驻底部 Dock" @update:model-value="$emit('update:dockPinned', $event)" />

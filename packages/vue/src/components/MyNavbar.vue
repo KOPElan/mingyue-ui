@@ -1,6 +1,6 @@
 <template>
   <header :class="[container && 'my-container', sticky && 'my-navbar']">
-    <div v-if="variant === 'unified'" v-my-glass class="my-glass my-pill my-navbar-pill">
+    <div v-if="variant === 'unified'" v-my-glass class="my-glass my-pill my-navbar-pill" :data-size="size">
       <div class="my-row" style="flex-wrap: nowrap; min-width: 0;">
         <slot name="brand" />
       </div>
@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <div v-else class="my-navbar-split">
+    <div v-else class="my-navbar-split" :data-wrap-center="wrapCenter || undefined">
       <slot name="left">
         <div
           v-my-glass
@@ -46,7 +46,7 @@
         </div>
       </slot>
 
-      <div v-if="$slots.center" class="my-navbar-center">
+      <div v-if="$slots.center || centerId" :id="centerId" class="my-navbar-center">
         <slot name="center" />
       </div>
 
@@ -63,13 +63,17 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleText } from '../composables/locale'
 import { vMyGlass } from '../directives/vMyGlass'
 
 export type MyNavbarVariant = 'unified' | 'split'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     variant?: MyNavbarVariant
+    size?: 'md' | 'lg'
+    centerId?: string
+    wrapCenter?: boolean
     sticky?: boolean
     container?: boolean
     title?: string
@@ -82,9 +86,9 @@ withDefaults(
     container: true,
     title: '',
     showBack: false,
-    backLabel: '返回',
   },
 )
+const backLabel = useLocaleText(() => props.backLabel, 'back')
 
 const emit = defineEmits<{
   back: []

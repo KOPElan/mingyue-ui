@@ -82,10 +82,6 @@
   /* ── Typography, Control Heights & Radii ── */
   --my-font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --my-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --my-h-xs: 1.625rem;   /* 26px */
-  --my-h-sm: 2rem;       /* 32px */
-  --my-h-md: 2.25rem;    /* 36px */
-  --my-h-lg: 2.625rem;   /* 42px */
   --my-space-1: 0.25rem;
   --my-space-2: 0.5rem;
   --my-space-3: 0.75rem;
@@ -233,4 +229,56 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Responsive metrics. Media queries use the rem values exported by breakpoints. */
+:root {
+  --my-safe-top: env(safe-area-inset-top, 0px);
+  --my-safe-right: env(safe-area-inset-right, 0px);
+  --my-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --my-safe-left: env(safe-area-inset-left, 0px);
+  --my-touch-size: 2.75rem;
+  --my-page-gap: 1rem;
+  --my-drawer-gap: .75rem;
+  --my-motion-panel: 220ms;
+  --my-motion-control: 160ms;
+  --my-ease-panel: cubic-bezier(.2, .8, .2, 1);
+  --my-type-caption: .75rem;
+  --my-type-label: .875rem;
+  --my-type-body: 1rem;
+  --my-type-section: 1.5rem;
+  --my-type-title: clamp(2rem, 2.85vw, 2.875rem);
+  --my-nav-opacity: .52;
+  --my-drawer-opacity-min: .82;
+  --my-modal-opacity-min: .86;
+  --my-z-overlay: 100;
+}
+@media (min-width: 48rem) {
+  :root { --my-page-gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --my-motion-panel: 0ms; --my-motion-control: 0ms; }
+}
+
+/* Density is scoped. Reset size tokens explicitly when nesting a default area. */
+:root, [data-my-density="default"] {
+  --my-row-padding: .625rem;
+  --my-h-xs: 1.625rem;
+  --my-h-sm: 2rem;
+  --my-h-md: 2.25rem;
+  --my-h-lg: 2.625rem;
+}
+[data-my-density="compact"] {
+  --my-row-padding: .375rem;
+  --my-h-xs: 1.5rem;
+  --my-h-sm: 1.75rem;
+  --my-h-md: 2rem;
+  --my-h-lg: 2.375rem;
+}
+[data-my-density="comfortable"] {
+  --my-row-padding: .875rem;
+  --my-h-xs: 1.875rem;
+  --my-h-sm: 2.375rem;
+  --my-h-md: 2.75rem;
+  --my-h-lg: 3rem;
 }

@@ -3,13 +3,14 @@
     <div
       v-if="open"
       class="my-modal-backdrop"
-      :style="{ paddingBottom: maximized ? '0.875rem' : '5.5rem' }"
+      :style="{ zIndex, paddingBottom: maximized ? '0.875rem' : bottomInset }"
       @click.self="onBackdropClick"
     >
       <div
         class="my-window-shell"
         role="dialog"
         aria-modal="true"
+        :aria-label="title || undefined"
         :style="{
           position: 'relative',
           display: 'flex',
@@ -18,7 +19,8 @@
           borderRadius: '1.5rem',
           width: maximized ? '98vw' : 'min(94vw, 72rem)',
           height: maximized ? 'calc(100vh - 28px)' : '80vh',
-          minHeight: '500px',
+          minHeight: `min(${minHeight}, 100%)`,
+          maxHeight: '100%',
           transition: 'width 0.2s ease, height 0.2s ease',
         }"
       >
@@ -63,8 +65,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              :title="headerSlot.title.value || 'Refresh'"
-              :aria-label="headerSlot.title.value || 'Refresh'"
+              :title="headerSlot.title.value || labels.refresh || windowLabels.refresh"
+              :aria-label="headerSlot.title.value || labels.refresh || windowLabels.refresh"
               :disabled="headerSlot.disabled.value"
               @click="headerSlot.triggerRefresh()"
             >
@@ -84,8 +86,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              title="Open fullscreen"
-              aria-label="Open fullscreen"
+              :title="labels.fullscreen || windowLabels.fullscreen"
+              :aria-label="labels.fullscreen || windowLabels.fullscreen"
               @click="emit('fullscreen')"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -98,8 +100,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              :title="maximized ? 'Restore' : 'Maximize'"
-              :aria-label="maximized ? 'Restore' : 'Maximize'"
+              :title="maximizeLabel"
+              :aria-label="maximizeLabel"
               @click="emit('update:maximized', !maximized)"
             >
               <svg v-if="maximized" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -114,8 +116,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              title="Close"
-              aria-label="Close"
+              :title="labels.close || windowLabels.close"
+              :aria-label="labels.close || windowLabels.close"
               @click="close"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -157,10 +159,13 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, provide, watch } from 'vue'
+import { useWindowLabels } from '../composables/locale'
+import { computed, nextTick, onBeforeUnmount, provide, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { registerAppHeaderTarget, useAppHeaderSlot } from '../composables/useAppHeader'
 import { vMyGlass } from '../directives/vMyGlass'
+
+const windowLabels = useWindowLabels()
 
 provide('myInAppModal', true)
 registerAppHeaderTarget('modal')
@@ -170,6 +175,10 @@ const props = withDefaults(
   defineProps<{
     open: boolean
     title?: string
+    labels?: Partial<Record<'refresh' | 'fullscreen' | 'maximize' | 'restore' | 'close', string>>
+    zIndex?: number
+    minHeight?: string
+    bottomInset?: string
     maximized?: boolean
     showFullscreen?: boolean
     showMaximize?: boolean
@@ -179,6 +188,9 @@ const props = withDefaults(
   }>(),
   {
     title: '',
+    labels: () => ({}),
+    minHeight: '500px',
+    bottomInset: '5.5rem',
     maximized: false,
     showFullscreen: true,
     showMaximize: true,
@@ -194,6 +206,10 @@ const emit = defineEmits<{
   fullscreen: []
 }>()
 
+const maximizeLabel = computed(() => props.maximized
+  ? props.labels.restore || windowLabels.restore
+  : props.labels.maximize || windowLabels.maximize)
+
 function close() {
   emit('update:open', false)
 }
@@ -203,7 +219,7 @@ function onBackdropClick() {
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && props.open && props.closeOnEsc) {
+  if (e.key === 'Escape' && !e.defaultPrevented && !e.isComposing && props.open && props.closeOnEsc) {
     close()
   }
 }

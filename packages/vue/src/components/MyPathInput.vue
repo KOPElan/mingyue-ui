@@ -2,19 +2,19 @@
   <div ref="rootRef" style="position: relative; width: 100%;">
     <input
       ref="inputEl"
-      :value="modelValue"
+      v-model="value"
       type="text"
       autocomplete="off"
       spellcheck="false"
       class="my-input"
       :class="inputClass"
+      :data-size="size"
       :style="{ fontFamily: 'var(--my-font-mono)' }"
       :placeholder="placeholder"
       :required="required"
       :disabled="disabled"
       :data-invalid="invalid ? 'true' : undefined"
       :aria-invalid="invalid ? 'true' : undefined"
-      @input="onInput"
       @focus="onFocus"
       @blur="onBlur"
       @keydown="onKeydown"
@@ -99,6 +99,7 @@ const props = withDefaults(
   defineProps<{
     modelValue: string
     placeholder?: string
+    size?: 'sm' | 'md'
     required?: boolean
     disabled?: boolean
     inputClass?: string
@@ -108,6 +109,7 @@ const props = withDefaults(
   }>(),
   {
     placeholder: '/path/to/dir',
+    size: 'md',
     required: false,
     disabled: false,
     inputClass: '',
@@ -171,15 +173,26 @@ async function runFetch(raw: string) {
   }
 }
 
-function scheduleFetch(val: string) {
+function cancelFetch() {
+  requestSeq++
   if (debounceTimer) clearTimeout(debounceTimer)
+  suggestions.value = []
+  activeIndex.value = -1
+}
+
+function scheduleFetch(val: string) {
+  cancelFetch()
   debounceTimer = setTimeout(() => {
     void runFetch(val)
   }, props.debounceMs)
 }
 
-function onInput(e: Event) {
-  const val = (e.target as HTMLInputElement).value
+const value = computed({
+  get: () => props.modelValue,
+  set: onInput,
+})
+
+function onInput(val: string) {
   emit('update:modelValue', val)
   open.value = true
   updateAnchor()
@@ -188,18 +201,20 @@ function onInput(e: Event) {
 
 function onFocus() {
   if (props.disabled) return
+  cancelFetch()
   open.value = true
   updateAnchor()
   void runFetch(props.modelValue)
 }
 
 function onBlur() {
-  setTimeout(() => {
-    open.value = false
-  }, 120)
+  // Suggestion mousedown prevents blur. Don't leave a timer that can close a refocused field.
+  open.value = false
+  cancelFetch()
 }
 
 function selectSuggestion(item: MyPathSuggestion) {
+  cancelFetch()
   const next = item.isDir && item.path !== '/' && !item.path.endsWith('/') ? `${item.path}/` : item.path
   emit('update:modelValue', next)
   emit('select', item)
@@ -213,7 +228,7 @@ function selectSuggestion(item: MyPathSuggestion) {
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (!open.value || suggestions.value.length === 0) return
+  if (e.isComposing || !open.value || suggestions.value.length === 0) return
   if (e.key === 'ArrowDown') {
     e.preventDefault()
     activeIndex.value = (activeIndex.value + 1) % suggestions.value.length
@@ -228,11 +243,11 @@ function onKeydown(e: KeyboardEvent) {
     }
   } else if (e.key === 'Escape') {
     e.preventDefault()
+    e.stopPropagation()
+    cancelFetch()
     open.value = false
   }
 }
 
-onBeforeUnmount(() => {
-  if (debounceTimer) clearTimeout(debounceTimer)
-})
+onBeforeUnmount(cancelFetch)
 </script>

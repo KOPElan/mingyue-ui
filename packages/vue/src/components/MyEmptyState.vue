@@ -28,16 +28,17 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(
+import { useLocaleText } from '../composables/locale'
+const props = withDefaults(
   defineProps<{
     title?: string
     description?: string
     compact?: boolean
   }>(),
   {
-    title: '暂无数据',
     description: '',
     compact: false,
   },
 )
+const title = useLocaleText(() => props.title, 'empty')
 </script>

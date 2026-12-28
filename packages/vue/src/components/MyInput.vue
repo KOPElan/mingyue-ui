@@ -3,13 +3,12 @@
     ref="el"
     class="my-input"
     :type="type"
-    :value="modelValue"
+    v-model="value"
     :placeholder="placeholder"
     :disabled="disabled"
     :data-size="size"
     :data-invalid="invalid ? 'true' : undefined"
     :aria-invalid="invalid ? 'true' : undefined"
-    @input="onInput"
     @focus="$emit('focus', $event)"
     @blur="$emit('blur', $event)"
     @keydown="$emit('keydown', $event)"
@@ -17,11 +16,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue: string | number
+    modelModifiers?: { number?: boolean }
     type?: string
     size?: 'sm' | 'md'
     placeholder?: string
@@ -38,7 +38,7 @@ withDefaults(
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
+  'update:modelValue': [value: string | number]
   focus: [event: FocusEvent]
   blur: [event: FocusEvent]
   keydown: [event: KeyboardEvent]
@@ -46,9 +46,11 @@ const emit = defineEmits<{
 
 const el = ref<HTMLInputElement | null>(null)
 
-function onInput(event: Event) {
-  emit('update:modelValue', (event.target as HTMLInputElement).value)
-}
+// Let Vue defer model updates until the IME commits the composition.
+const value = computed({
+  get: () => props.modelValue,
+  set: (next) => emit('update:modelValue', props.modelModifiers?.number ? next : String(next)),
+})
 
 defineExpose({
   focus: () => el.value?.focus(),

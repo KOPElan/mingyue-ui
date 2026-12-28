@@ -1,56 +1,23 @@
 <template>
-  <section class="my-stage">
-    <div class="my-stage-head">
-      <div style="min-width: 0; flex: 1;">
-        <h3 class="my-section-title" style="font-size: 0.9375rem;">{{ title }}</h3>
-        <p v-if="description" style="margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
-          {{ description }}
-        </p>
-      </div>
-      <div v-if="hasBoth && !activeCode" class="my-segmented" data-size="sm">
-        <button type="button" class="my-tab" :data-active="tab === 'vue' ? 'true' : 'false'" @click="tab = 'vue'">Vue</button>
-        <button type="button" class="my-tab" :data-active="tab === 'html' ? 'true' : 'false'" @click="tab = 'html'">HTML</button>
-      </div>
-    </div>
-
-    <div class="my-stage-canvas">
-      <slot />
-    </div>
-
-    <MyCodeBlock
-      v-if="activeCode"
-      :code="activeCode"
-      :language="tab === 'html' ? 'html' : 'vue'"
-      style="border-radius: 0; border-width: 1px 0 0 0;"
-      @copy="() => toast.success('示例代码已复制')"
-    >
-      <template v-if="hasBoth" #actions>
-        <button
-          type="button"
-          class="my-btn"
-          :data-variant="tab === 'vue' ? 'soft' : 'ghost'"
-          data-size="xs"
-          @click="tab = 'vue'"
-        >
-          Vue
-        </button>
-        <button
-          type="button"
-          class="my-btn"
-          :data-variant="tab === 'html' ? 'soft' : 'ghost'"
-          data-size="xs"
-          @click="tab = 'html'"
-        >
-          HTML
-        </button>
-      </template>
-    </MyCodeBlock>
-  </section>
+  <MyPreview :title="title" :description="description" :max-width="size">
+    <template #icon><MySquircleIcon surface="blue" size="sm"><Play :size="14" fill="currentColor" /></MySquircleIcon></template>
+    <template #actions><DevicePicker v-model="size" /></template>
+    <slot />
+    <template v-if="activeCode" #extra>
+      <MyCodeBlock :code="activeCode" :language="tab === 'html' ? 'html' : 'vue'" @copy="toast.success('示例代码已复制')">
+        <template v-if="hasBoth" #actions>
+          <MyButton v-for="mode in modes" :key="mode" :variant="tab === mode ? 'soft' : 'ghost'" size="xs"
+            @click="tab = mode">{{ mode === 'vue' ? 'Vue' : 'HTML' }}</MyButton>
+        </template>
+      </MyCodeBlock>
+    </template>
+  </MyPreview>
 </template>
-
 <script setup lang="ts">
+import DevicePicker from './DevicePicker.vue'
 import { computed, ref, watch } from 'vue'
-import { MyCodeBlock, useToast } from '@mingyue-ui/vue'
+import { Play } from 'lucide-vue-next'
+import { MyButton, MySquircleIcon, MyPreview, MyCodeBlock, useToast } from '@mingyue-ui/vue'
 import { useDocMode } from '../composables/useDocMode'
 
 const props = withDefaults(
@@ -67,6 +34,8 @@ const props = withDefaults(
   },
 )
 
+const modes = ['vue', 'html'] as const
+const size = ref('100%')
 const toast = useToast()
 const { codeMode } = useDocMode()
 

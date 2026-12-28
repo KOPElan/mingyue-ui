@@ -11,7 +11,15 @@
   >
     <input
       type="checkbox"
+      :id="id"
+      :name="name"
+      :value="value"
+      :required="required"
+      :aria-invalid="invalid || ariaInvalid || undefined"
+      :aria-describedby="ariaDescribedby"
       class="my-checkbox"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
       :checked="modelValue"
       :disabled="disabled"
       @change="onChange"
@@ -24,11 +32,21 @@
 withDefaults(
   defineProps<{
     modelValue: boolean
+    id?: string
+    name?: string
+    value?: string | number
+    required?: boolean
+    invalid?: boolean
+    ariaInvalid?: 'true' | 'false' | boolean
+    ariaDescribedby?: string
     label?: string
+    ariaLabel?: string
+    ariaLabelledby?: string
     disabled?: boolean
   }>(),
   {
     label: '',
+    value: 'on',
     disabled: false,
   },
 )

@@ -1,0 +1,31 @@
+# MingYue UI 0.3.2
+
+- `MySegmented responsive` 随父容器收紧间距，优先显示文字，保留纯图标模式和横向滚动。
+- `MyAppShell compactTitle` 在标题栏不足 380px 时隐藏装饰图标和分隔线，保留返回、标题和操作。
+- `MyRadioGroup variant="card"` 支持自动换行的单选卡片、描述和 `icon` 插槽。保留原生单选、禁用和校验。
+- 三项能力均需显式开启。同步更新 Core、Vue、文档示例与 AI 清单。
+
+# MingYue UI 0.3.1
+
+- MyDataTable 新增 `responsive="list"` 和 `actionColumn`。窄屏展示紧凑记录，原有布尔属性保留卡片模式，桌面布局和勾选事件不变。
+- MyToolbar 支持数字 priority 和共享 icon 插槽，按优先级保留按钮，菜单与按钮沿用原始顺序。
+- MyDatePicker 在弹性布局中保留默认宽度，可用 width 设置外层宽度，表单属性仍传给 input。
+- MyForm 可开启 nativeValidation。浏览器先检查输入约束，通过后仍运行自定义校验。
+- createMingYueLocale 接受响应式语言或 getter，已挂载组件的默认文案、日历和数值格式随语言更新，显式标签优先。
+
+# MingYue UI 0.3.0
+
+## 从 0.2.5 升级
+
+1. Vue 项目需要 Vue ^3.5.13。旧版类型声明在 Vue 3.4 和早期 3.5 下存在泛型兼容问题。纯 HTML 仍可独立使用 Core。
+2. 将 @mingyue-ui/core、@mingyue-ui/vue 和可选的 @mingyue-ui/ai 一起升级到 0.3.0。继续在入口先后导入 Core CSS 和 Vue CSS。
+3. MyNavList 的 compact 模式自带悬停与键盘提示。删除重复的业务提示，或传入 `:tooltip="false"`。MyResponsiveNav 默认在 lg 以下打开抽屉。MyDrawer 默认挂载到 body，contained 仅用于局部非模态场景。
+4. MyDataTable 的 responsive 需要显式开启。表单默认仍为纵向，layout="horizontal" 在容器小于 32rem 时回到纵向。
+5. 语言配置与密度均为可选项。用 `app.use(createMingYueLocale({ locale: 'zh-CN' }))` 设置语言。需要覆盖全局浮层时将 data-my-density 设在 html 上。
+
+## 新增能力
+
+- 从 51 个 Vue 组件扩展到 82 个。新增响应式布局、抽屉、页面导航、表单校验、日期时间、搜索选择、上传、级联、树形、折叠、步骤条和移动端操作面板。
+- 增加 MyLoading、MySkeleton、MyResult、MyTabs、MyToolbar、MyList、MyListItem、MyInputGroup、MyPasswordInput 和 MyStatistic。
+- 新增简中、繁中和英文文案、每周起始日、三档密度、移动端安全区及底部吸附操作。复用 Core 样式，支持键盘焦点与减少动效。
+- 文档分为 12 类，包含交互示例、设计规范、响应式预览与 CSS 索引。AI 清单、组件类型和消费端测试同步更新。

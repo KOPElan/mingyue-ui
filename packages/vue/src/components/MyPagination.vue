@@ -1,20 +1,20 @@
 <template>
-  <nav class="my-pagination" aria-label="Pagination">
+  <nav class="my-pagination" :aria-label="ariaLabel">
     <span
       v-if="showTotal"
       style="margin-right: 0.5rem; font-size: 0.78rem; color: var(--my-fg-muted); font-variant-numeric: tabular-nums;"
     >
-      共 {{ total }} 条
+      <slot name="total" :total="total" :page="safePage" :total-pages="totalPages">{{ messages.total.replace('{n}', String(total)) }}</slot>
     </span>
 
     <button
       type="button"
       class="my-page-btn"
-      aria-label="上一页"
+      :aria-label="prevLabel"
       :disabled="disabled || safePage <= 1"
       @click="go(safePage - 1)"
     >
-      ‹
+      <slot name="prev">‹</slot>
     </button>
 
     <template v-for="(entry, idx) in entries" :key="entry === 'ellipsis' ? `e-${idx}` : entry">
@@ -35,22 +35,28 @@
     <button
       type="button"
       class="my-page-btn"
-      aria-label="下一页"
+      :aria-label="nextLabel"
       :disabled="disabled || safePage >= totalPages"
       @click="go(safePage + 1)"
     >
-      ›
+      <slot name="next">›</slot>
     </button>
   </nav>
 </template>
 
 <script setup lang="ts">
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
+
+const { messages } = useMingYueLocale()
 
 const props = withDefaults(
   defineProps<{
     page: number
     total: number
+    ariaLabel?: string
+    prevLabel?: string
+    nextLabel?: string
     pageSize?: number
     siblingCount?: number
     showTotal?: boolean
@@ -63,6 +69,9 @@ const props = withDefaults(
     disabled: false,
   },
 )
+const ariaLabel = useLocaleText(() => props.ariaLabel, 'pagination', 'Pagination')
+const prevLabel = useLocaleText(() => props.prevLabel, 'previous')
+const nextLabel = useLocaleText(() => props.nextLabel, 'next')
 
 const emit = defineEmits<{
   'update:page': [page: number]
