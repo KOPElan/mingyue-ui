@@ -478,7 +478,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.3</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.4</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {
