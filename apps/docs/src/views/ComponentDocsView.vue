@@ -153,7 +153,7 @@
               <div class="my-row my-nowrap">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong class="my-sm">MingYue UI</strong>
-                <MyBadge tone="accent">v0.3.2</MyBadge>
+                <MyBadge tone="accent">v0.3.3</MyBadge>
               </div>
             </template>
             <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>

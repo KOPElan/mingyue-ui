@@ -66,16 +66,16 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - MyForm validates enabled native controls and accepts a synchronous validator from FormData to MyFormErrors keyed by control name. Handle submit with FormData and reset the model in @reset. Use busy to block duplicate submissions.
 - Give MyFormField a name and a unique for-id. Pass v-bind="control" from its default slot to MyInput, MyInputNumber, MySelect, MyTextarea, MyCheckbox, MySwitch or MyRadioGroup to associate labels, hints and errors. Use a number or null for MyInputNumber.
 - Use MyText for theme-aware typography, MyIcon for inline SVG and MyDivider for separators. Give meaningful icons a label. Use MyDescriptions for one record with key, label and value per item. The list stacks below 24rem of available width.
-- MyDatePicker uses date, time or datetime-local. Bind local strings at minute precision and use the same format for min and max. The empty value is an empty string.
+- MyDatePicker uses date, time or datetime-local. Bind local strings. Time limits accept optional seconds and milliseconds. For time ranges crossing midnight, set min later than max. The empty value is an empty string.
 - MySearchSelect commits one option value or null. Provide unique nonempty values, labels and optional keywords. Both pickers accept MyFormField control bindings.
 - MyTree separates the active key from expandedKeys and checkedKeys. Give each node a unique key. In checkable mode, bind checkedKeys to leaf keys. Disabled branches are skipped.
 - Opt into MyDataTable responsive mode for cards below 40rem of container width. Supply a label for every column. Keep existing cell slots and selection bindings.
-- Bind MyUpload to File[]. Set action for multipart POST or pass a request(file, { signal, onProgress }) promise. Without either, files remain local until the parent submits the form. Enforce limits server-side.
+- Bind MyUpload to File[]. Set action for multipart POST or pass a request(file, { signal, onProgress }) promise. Without either, files remain local until the parent submits the form. Await submit() to include in-flight requests and handle failures through the error event. Enforce limits server-side.
 - MyCascader commits a value path only at a leaf. FormData stores the final value. Each level needs distinct nonempty values.
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
 
-## 0.3.2 application defaults
+## 0.3.3 application defaults
 
 - Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
 - Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
@@ -84,7 +84,7 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
 - Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
 
-## Responsive integration in 0.3.2
+## Responsive integration in 0.3.3
 
 - Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
 - Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.
