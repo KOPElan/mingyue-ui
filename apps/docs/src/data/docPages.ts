@@ -424,21 +424,22 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'nav-list',
     title: '侧边导航列表',
-    subtitle: '开箱即用的分组导航列表，内置顶部返回/标题槽、强调色激活项、徽章、禁用态与底部状态卡槽。',
+    subtitle: '支持分组和横向导航。收起为图标栏后，悬停或键盘聚焦可查看标题、副标题和徽标。',
     group: 'navigation',
     vueNames: ['MyNavList'],
     cssClasses: ['.my-nav-list', '.my-nav-list-header', '.my-nav-list-group', '.my-nav-list-footer', '.my-nav-item'],
-    keywords: ['MyNavList', 'navlist', 'menu', 'sidebar', '侧边导航', '导航列表', '菜单'],
-    vueCode: `<MyNavList v-model="activeId" :groups="navGroups" :accent="false" aria-label="系统导航">
-  <template #header>
+    keywords: ['MyNavList', 'navlist', 'menu', 'sidebar', '侧边导航', '导航列表', '菜单', '悬停', 'tooltip', '折叠'],
+    vueCode: `<MyNavList v-model="activeId" :groups="navGroups" :compact="compact"
+  :tooltip="true" :tooltip-delay="60" aria-label="系统导航">
+  <template v-if="!compact" #header>
     <button class="my-btn" data-variant="ghost" data-size="sm">← 返回门户桌面</button>
     <MyBadge>系统</MyBadge>
   </template>
   <template #item-icon="{ item }">
     <component :is="iconMap[item.id]" :size="15" />
   </template>
-  <template #footer>
-    <MyPanel sub style="padding: 0.75rem;">juxing · 在线</MyPanel>
+  <template v-if="!compact" #footer>
+    <MyPanel sub class="my-inset-sm">juxing · 在线</MyPanel>
   </template>
 </MyNavList>`,
     htmlCode: `<nav class="my-nav-list" aria-label="侧边导航">
@@ -462,6 +463,9 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'variant', type: "'soft' | 'solid' | 'outline'", default: "'soft'", desc: '默认柔和选中、实色选中、页内目录' },
       { name: 'item.href', type: 'string', desc: '提供链接时渲染原生锚点，支持在新标签页打开。' },
       { name: 'groups', type: 'MyNavListGroup[]', default: '[]', desc: '分组列表（每组含 label 与 items）' },
+      { name: 'tooltip', type: 'boolean', default: 'true', desc: '图标栏悬停或聚焦时显示标题、副标题和徽标。已有自定义提示时设为 false，item-enter 和 item-leave 仍会触发。' },
+      { name: 'tooltipDelay', type: 'number', default: '60', desc: '悬停延迟（ms）。键盘聚焦立即显示，Esc 可关闭。' },
+      { name: 'tooltipPlacement', type: 'top | bottom | left | right', default: '竖向 right / 横向 top', desc: '优先显示方向，遇到视口边缘自动避让。' },
       { name: 'compact / horizontal', type: 'boolean', default: 'false', desc: '收为图标栏或横向排列。紧凑模式保留可访问名称，隐藏副标题与操作按钮。' },
       { name: 'ariaLabel', type: 'string', default: '侧边导航', desc: '同页有多个导航区时，给每组设置不同的可访问名称。' },
       { name: 'items', type: 'MyNavListItem[]', default: '[]', desc: '扁平列表。条目支持 subtitle 副标题、meta 信息和 badge 徽标。' },
@@ -1253,6 +1257,7 @@ toast.error('网络请求失败')`,
   <span style="font-size: 0.72rem; color: var(--my-fg-muted);">3 个待审批事项</span>
 </div>`,
     props: [
+      { name: 'anchor', type: 'HTMLElement | null', desc: '传入外部触发元素时无需包裹默认插槽，传 null 关闭。适合列表共用一个提示。' },
       { name: 'content', type: 'string', default: "''", desc: '主提示文案' },
       { name: 'subtitle / badge', type: 'string / string | number', default: "''", desc: '富文本副标题与角标（自动启用圆角卡片形态）' },
       { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", desc: '弹出方位' },

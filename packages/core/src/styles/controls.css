@@ -1872,7 +1872,9 @@
   display: inline-flex;
   flex-direction: column;
   gap: 0.125rem;
-  max-width: 280px;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 1rem));
+  box-sizing: border-box;
   padding: 0.375rem 0.75rem;
   border-radius: var(--my-radius-pill);
   font-size: 0.75rem;

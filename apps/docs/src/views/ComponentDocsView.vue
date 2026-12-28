@@ -194,63 +194,77 @@
 
       <!-- 侧边导航列表 -->
       <template v-else-if="meta.id === 'nav-list'">
-        <MyPanel class="my-rail-width my-inset">
-          <div class="my-stack" data-gap="sm">
-            <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
-            <MySwitch v-model="demoNavCompact" label="收起为图标栏" />
-            <MySwitch v-model="demoNavHorizontal" label="横向导航" />
-          </div>
-          <MyNavList
-            v-model="demoNavActive"
-            :groups="demoNavGroups"
-            :accent="demoNavAccent"
-            :compact="demoNavCompact"
-            :horizontal="demoNavHorizontal"
-            aria-label="系统导航示例"
-            :class="{ 'my-compact-rail': demoNavCompact && !demoNavHorizontal }"
-          >
-            <template v-if="!demoNavHorizontal && !demoNavCompact" #header>
-              <button
-                type="button"
-                class="my-btn my-ink"
-                data-variant="ghost"
-                data-size="xs"
-                @click="toast.info('返回门户桌面')"
-              >
-                <span>← 返回门户桌面</span>
-              </button>
-              <MyBadge>系统</MyBadge>
-            </template>
-            <template #item-icon="{ item }">
-              <component :is="demoNavIcons[item.id]" :size="15" />
-            </template>
-            <template v-if="!demoNavCompact" #item-action="{ item }">
-              <MyButton
-                v-if="item.id === 'agent'"
-                variant="ghost" size="icon-xs" aria-label="查看 Agent Hub 详情"
-                @click="toast.info('查看 Agent Hub 详情，当前选中项保持不变')"
-              >
-                <ExternalLink :size="14" />
-              </MyButton>
-            </template>
-            <template v-if="!demoNavHorizontal && !demoNavCompact" #footer>
-              <MyPanel class="my-field my-inset-sm" sub>
-                <div class="my-row my-between my-xs">
-                  <strong class="my-ink">juxing</strong>
-                  <span class="my-positive">● 在线</span>
-                </div>
+        <MyFlex align="center" gap="md">
+          <MySwitch v-model="demoNavCompact" label="收起为图标栏" />
+          <MySwitch v-model="demoNavTooltip" label="图标提示" :disabled="!demoNavCompact" />
+          <MySwitch v-model="demoNavHorizontal" label="横向导航" />
+          <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
+        </MyFlex>
+        <MyFlex align="start" gap="lg">
+          <MyPanel class="my-inset-sm" :class="{ 'my-rail-width': !demoNavCompact && !demoNavHorizontal }">
+            <MyNavList
+              v-model="demoNavActive"
+              :groups="demoNavGroups"
+              :accent="demoNavAccent"
+              :compact="demoNavCompact"
+              :tooltip="demoNavTooltip"
+              :horizontal="demoNavHorizontal"
+              aria-label="系统导航示例"
+              :class="{ 'my-compact-rail': demoNavCompact && !demoNavHorizontal }"
+            >
+              <template v-if="!demoNavHorizontal && !demoNavCompact" #header>
+                <button
+                  type="button"
+                  class="my-btn my-ink"
+                  data-variant="ghost"
+                  data-size="xs"
+                  @click="toast.info('返回门户桌面')"
+                >
+                  <span>← 返回门户桌面</span>
+                </button>
+                <MyBadge>系统</MyBadge>
+              </template>
+              <template #item-icon="{ item }">
+                <component :is="demoNavIcons[item.id]" :size="15" />
+              </template>
+              <template v-if="!demoNavCompact" #item-action="{ item }">
+                <MyButton
+                  v-if="item.id === 'agent'"
+                  variant="ghost" size="icon-xs" aria-label="查看 Agent Hub 详情"
+                  @click="toast.info('查看 Agent Hub 详情，当前选中项保持不变')"
+                >
+                  <ExternalLink :size="14" />
+                </MyButton>
+              </template>
+              <template v-if="!demoNavHorizontal && !demoNavCompact" #footer>
+                <MyPanel class="my-field my-inset-sm" sub>
+                  <div class="my-row my-between my-xs">
+                    <strong class="my-ink">juxing</strong>
+                    <span class="my-positive">● 在线</span>
+                  </div>
+                  <div class="my-row my-between my-muted my-xs">
+                    <span>CPU 5%</span>
+                    <span>内存 (16%)</span>
+                  </div>
+                </MyPanel>
                 <div class="my-row my-between my-muted my-xs">
-                  <span>CPU 5%</span>
-                  <span>内存 (16%)</span>
+                  <span>MingYue</span>
+                  <span>v3.0.0-dev</span>
                 </div>
-              </MyPanel>
-              <div class="my-row my-between my-muted my-xs">
-                <span>MingYue</span>
-                <span>v3.0.0-dev</span>
-              </div>
-            </template>
-          </MyNavList>
-        </MyPanel>
+              </template>
+            </MyNavList>
+          </MyPanel>
+          <MyCard class="my-flexible" padding="sm">
+            <MyFlex direction="column" gap="md">
+              <MySquircleIcon surface="blue" size="md"><component :is="demoNavIcons[demoNavActive]" :size="22" /></MySquircleIcon>
+              <strong aria-live="polite">{{ demoNavGroups[0]?.items.find(item => item.id === demoNavActive)?.label }}</strong>
+              <span class="my-muted my-sm" v-if="demoNavCompact && demoNavTooltip">
+                悬停或按 Tab 聚焦图标可查看标题。试试机器人图标，提示中还会显示副标题和徽标。
+              </span>
+              <span v-else class="my-muted my-sm">选择导航项切换栏目，收起后可开启图标提示。</span>
+            </MyFlex>
+          </MyCard>
+        </MyFlex>
       </template>
 
       <!-- 卡片与 Widget -->
@@ -787,6 +801,7 @@ import {
   MyMenu,
   MyModal,
   MyNavbar,
+  MyFlex,
   MyNavList,
   MyNotificationBell,
   MyPagination,
@@ -876,7 +891,8 @@ const shareSegOptions = [
 ]
 
 const demoNavAccent = ref(true)
-const demoNavCompact = ref(false)
+const demoNavCompact = ref(true)
+const demoNavTooltip = ref(true)
 const demoNavHorizontal = ref(false)
 const demoNavActive = ref('system')
 const demoNavGroups: MyNavListGroup[] = [

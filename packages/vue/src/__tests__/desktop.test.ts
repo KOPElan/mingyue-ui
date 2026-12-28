@@ -122,3 +122,73 @@ it('MyDock preserves keyboard focus while auto-hidden and clears a stale tooltip
   expect(dock.find('.my-dock-reveal-bar').exists()).toBe(true)
   expect(document.querySelector('[role=tooltip]')).toBeNull()
 })
+
+it('shares one rich hint for compact items and cancels hover when leaving or expanding', async () => {
+  vi.useFakeTimers()
+  const items = [{ id: 'a', label: '首页' }, { id: 'b', label: '任务', subtitle: '待审批', badge: 3 }]
+  const nav = mount(MyNavList, { attachTo: document.body, props: { items, compact: true } })
+  const [first, second] = nav.findAll('.my-nav-item')
+  const hint = () => document.querySelector('[role=tooltip]')
+  await first!.trigger('mouseenter')
+  await vi.advanceTimersByTimeAsync(30)
+  expect(hint()).toBeNull()
+  await first!.trigger('mouseleave')
+  await vi.advanceTimersByTimeAsync(60)
+  expect(hint()).toBeNull()
+  await second!.trigger('mouseenter')
+  await vi.advanceTimersByTimeAsync(60)
+  expect(hint()?.textContent).toContain('任务')
+  expect(hint()?.textContent).toContain('待审批')
+  expect(hint()?.textContent).toContain('3')
+  expect(nav.find('[role=tooltip]').exists()).toBe(false)
+  await nav.setProps({ compact: false })
+  expect(hint()).toBeNull()
+  await first!.trigger('mouseenter')
+  await vi.advanceTimersByTimeAsync(100)
+  expect(hint()).toBeNull()
+})
+
+it('shows compact labels on focus and honors Escape, selection and custom hint opt-out', async () => {
+  const item = { id: 'a', label: '设置' }
+  const nav = mount(MyNavList, { attachTo: document.body, props: { items: [item], compact: true } })
+  const button = nav.get('.my-nav-item')
+  const hint = () => document.querySelector('[role=tooltip]')
+  button.element.focus()
+  await nextTick()
+  expect(hint()?.textContent).toBe('设置')
+  await nav.trigger('scroll')
+  expect(hint()?.textContent).toBe('设置')
+  await button.trigger('keydown', { key: 'Escape' })
+  expect(hint()).toBeNull()
+  await button.trigger('blur')
+  await button.trigger('focus')
+  await button.trigger('click')
+  expect(nav.emitted('select')).toEqual([[item]])
+  expect(hint()).toBeNull()
+  await nav.setProps({ tooltip: false })
+  await button.trigger('focus')
+  expect(nav.emitted('item-enter')).toHaveLength(3)
+  expect(button.attributes('aria-label')).toBe('设置')
+  expect(hint()).toBeNull()
+})
+
+it('flips hints beside a right rail, clamps to the viewport and removes stale anchors', async () => {
+  const nav = mount(MyNavList, {
+    attachTo: document.body, props: { items: [{ id: 'a', label: '侧栏' }], compact: true, tooltipDelay: 0 },
+  })
+  const button = nav.get('.my-nav-item')
+  const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    return this === button.element ? new DOMRect(window.innerWidth - 44, 0, 40, 40) : new DOMRect(0, 0, 120, 70)
+  })
+  try {
+    await button.trigger('mouseenter')
+    await nextTick()
+    const hint = document.querySelector<HTMLElement>('[role=tooltip]')!
+    expect(hint.style.left).toBe(window.innerWidth - 44 - 10 - 120 + 'px')
+    expect(hint.style.top).toBe('8px')
+    await nav.setProps({ items: [] })
+    expect(document.querySelector('[role=tooltip]')).toBeNull()
+  } finally {
+    rect.mockRestore()
+  }
+})
