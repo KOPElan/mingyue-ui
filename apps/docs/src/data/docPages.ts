@@ -420,17 +420,20 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'modelValue', type: 'string', default: "''", desc: '当前激活项 id' },
       { name: 'groups', type: 'MyNavListGroup[]', default: '[]', desc: '分组列表（每组含 label 与 items）' },
+      { name: 'compact / horizontal', type: 'boolean', default: 'false', desc: '收为图标栏或横向排列。紧凑模式保留可访问名称，隐藏副标题与操作按钮。' },
       { name: 'ariaLabel', type: 'string', default: '侧边导航', desc: '同页有多个导航区时，给每组设置不同的可访问名称。' },
-      { name: 'items', type: 'MyNavListItem[]', default: '[]', desc: '扁平列表（无分组快捷模式）' },
+      { name: 'items', type: 'MyNavListItem[]', default: '[]', desc: '扁平列表。条目支持 subtitle 副标题、meta 信息和 badge 徽标。' },
       { name: 'accent', type: 'boolean', default: 'true', desc: '激活项使用强调色柔底高亮描边' },
     ],
     events: [
       { name: 'update:modelValue', payload: '(id: string)', desc: '切换激活项时触发' },
+      { name: 'item-enter / item-leave', payload: '(event, item)', desc: '鼠标进入与离开、键盘聚焦与失焦。可用 event.currentTarget 定位提示。' },
       { name: 'select', payload: '(item: MyNavListItem)', desc: '点击非禁用项时触发' },
     ],
     slots: [
       { name: 'header / footer', desc: '顶部返回区与底部状态卡/版本脚注' },
-      { name: 'item-icon / item-extra', desc: '图标与尾部内容。两个插槽都位于导航按钮内，独立的编辑、移除按钮应放在导航按钮外。' },
+      { name: 'item-icon / item-extra', desc: '图标与尾部内容，两个插槽均位于导航按钮内。' },
+      { name: 'item-action', desc: '与导航按钮同级的编辑或移除操作，接收 item 和 active，点击不会切换选中项。' },
     ],
   },
   {
@@ -442,7 +445,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-window-shell', '.my-window-glass-bg', '.my-window-top-scrim'],
     legacyAlias: ['my-window-modal'],
     keywords: ['MyWindowModal', 'MyAppShell', 'MyHeaderPortal', 'useAppHeader', 'header', 'window', '窗口', '标题栏'],
-    vueCode: `<MyWindowModal v-model:open="open" v-model:maximized="max" title="文件管理器">
+    vueCode: `<MyWindowModal v-model:open="open" v-model:maximized="max" title="文件管理器"
+  :labels="{ close: '关闭', maximize: '最大化', restore: '还原' }" :z-index="30">
   <template #icon><Folder :size="16" /></template>
   <WindowPortalDemo />
 </MyWindowModal>
@@ -473,6 +477,9 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'open / maximized', type: 'boolean', default: 'false', desc: '窗口显隐与最大化状态（双向绑定）' },
       { name: 'title', type: 'string', default: "''", desc: '标题栏名称' },
+      { name: 'labels', type: 'object', default: '{}', desc: '可分别翻译 refresh、fullscreen、maximize、restore 和 close。业务刷新标题优先。' },
+      { name: 'zIndex', type: 'number', default: '100', desc: '遮罩层级。需要在窗口上方保留 Dock 时，设为低于 Dock 的层级。' },
+      { name: 'minHeight / bottomInset', type: 'string', default: '500px / 5.5rem', desc: '最小高度受可用空间限制。底部留白仅对普通窗口生效。' },
       { name: 'closeOnBackdrop', type: 'boolean', default: 'false', desc: '允许点击遮罩关闭。适合应用列表等可随时退出的窗口。' },
       { name: 'closeOnEsc', type: 'boolean', default: 'true', desc: '终端需要接收 Esc 时设为 false。标题栏关闭按钮仍然可用。' },
       { name: 'showFullscreen / showMaximize', type: 'boolean', default: 'true', desc: '是否显示全屏页与最大化按钮' },
@@ -534,7 +541,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-dock', '.my-dock-item', '.my-dock-tile'],
     legacyAlias: ['my-dock'],
     keywords: ['MyDock', 'dock', 'launcher', '程序坞', '底部'],
-    vueCode: `<MyDock :items="dockItems" :auto-hide="false" :max-visible="5" @select="onSelect">
+    vueCode: `<MyDock :items="dockItems" fit more-label="更多" :max-visible="5" @select="onSelect">
   <template #item-icon="{ item }">
     <component :is="iconMap[item.id]" :size="19" />
   </template>
@@ -552,14 +559,23 @@ export const DOC_PAGES: DocPageMeta[] = [
   </button>
 </div>`,
     props: [
-      { name: 'items', type: 'MyDockItem[]', default: '—', desc: 'id、title、active、badge、background、util、dividerAfter' },
+      { name: 'items', type: 'MyDockItem[]', default: '—', desc: 'id、title、active、badge、background、util、dividerAfter、draggable 和 class' },
       { name: 'autoHide', type: 'boolean', default: 'false', desc: '自动隐藏并保留底部展开热区' },
-      { name: 'maxVisible', type: 'number', default: '0', desc: '0 表示全部展示。按视口计算时，额外为“更多”按钮预留一个图标的宽度。' },
+      { name: 'maxVisible / fit', type: 'number / boolean', default: '0 / false', desc: '0 不限制数量。fit 按视口、图标尺寸和尾部内容为更多按钮留位，与数量上限取较小值。' },
+      { name: 'inline / visible', type: 'boolean', default: 'false / 未指定', desc: 'inline 由父容器定位和唤醒。visible 可控制显隐，隐藏时禁止聚焦。' },
+      { name: 'tooltip / overflowOpen', type: 'boolean', default: 'true / false', desc: '开关图标提示。v-model:overflow-open 管理溢出菜单。' },
+      { name: 'ariaLabel / moreLabel / expandLabel', type: 'string', default: 'Dock / More apps / Expand Dock', desc: '导航名称、更多应用和展开入口文案。' },
     ],
-    events: [{ name: 'select', payload: '(item: MyDockItem)', desc: '点击主栏或溢出菜单中的应用时触发。' }],
+    events: [
+      { name: 'select', payload: '(item: MyDockItem)', desc: '点击主栏或溢出菜单中的应用时触发。' },
+      { name: 'update:visible / update:overflowOpen', payload: '(value: boolean)', desc: '自动显隐请求与菜单状态变化。' },
+      { name: 'item-dragstart / item-dragover / item-drop / item-dragend', payload: '(event, item)', desc: '拖拽事件。业务层决定是否允许放置，并负责保存或回滚顺序。' },
+    ],
     slots: [
       { name: 'item-icon', desc: '根据 item.id 选择图标。主栏与溢出菜单共用这一插槽。' },
-      { name: 'trailing', desc: '追加搜索按钮、连接状态等常驻内容。计算 maxVisible 时须预留它们的宽度。' },
+      { name: 'item-action / overflow-action', desc: '与应用按钮同级的独立操作，接收 item。溢出操作可使用 role="menuitem"。' },
+      { name: 'overflow-icon', desc: '单独设置溢出菜单图标，默认复用 item-icon。' },
+      { name: 'trailing', desc: '追加搜索按钮、连接状态等常驻内容。fit 会为它们留出空间。' },
     ],
   },
   {

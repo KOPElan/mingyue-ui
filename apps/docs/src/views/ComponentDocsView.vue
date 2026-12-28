@@ -197,15 +197,21 @@
       <!-- 侧边导航列表 -->
       <template v-else-if="meta.id === 'nav-list'">
         <MyPanel style="max-width: 268px; padding: 1rem;">
-          <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
+          <div class="my-stack" data-gap="sm">
+            <MySwitch v-model="demoNavAccent" label="选中项使用强调色" />
+            <MySwitch v-model="demoNavCompact" label="收起为图标栏" />
+            <MySwitch v-model="demoNavHorizontal" label="横向导航" />
+          </div>
           <MyNavList
             v-model="demoNavActive"
             :groups="demoNavGroups"
             :accent="demoNavAccent"
+            :compact="demoNavCompact"
+            :horizontal="demoNavHorizontal"
             aria-label="系统导航示例"
-            style="min-height: 360px; margin-top: 1rem;"
+            :style="{ marginTop: '1rem', width: demoNavCompact && !demoNavHorizontal ? '3.5rem' : '100%' }"
           >
-            <template #header>
+            <template v-if="!demoNavHorizontal && !demoNavCompact" #header>
               <button
                 type="button"
                 class="my-btn"
@@ -221,7 +227,16 @@
             <template #item-icon="{ item }">
               <component :is="demoNavIcons[item.id]" :size="15" />
             </template>
-            <template #footer>
+            <template v-if="!demoNavCompact" #item-action="{ item }">
+              <MyButton
+                v-if="item.id === 'agent'"
+                variant="ghost" size="icon-xs" aria-label="查看 Agent Hub 详情"
+                @click="toast.info('查看 Agent Hub 详情，当前选中项保持不变')"
+              >
+                <ExternalLink :size="14" />
+              </MyButton>
+            </template>
+            <template v-if="!demoNavHorizontal && !demoNavCompact" #footer>
               <MyPanel sub style="padding: 0.75rem; display: flex; flex-direction: column; gap: 0.375rem;">
                 <div class="my-row" style="justify-content: space-between; font-size: 0.78rem;">
                   <strong style="color: var(--my-fg);">juxing</strong>
@@ -303,6 +318,7 @@
           :close-on-backdrop="windowBackdrop"
           :close-on-esc="windowEsc"
           title="文件管理器示例"
+          :labels="{ refresh: '刷新', fullscreen: '全屏打开', maximize: '最大化', restore: '还原', close: '关闭' }"
           @fullscreen="toast.info('已触发 @fullscreen 事件')"
         >
           <template #icon>
@@ -884,6 +900,8 @@ const shareSegOptions = [
 ]
 
 const demoNavAccent = ref(true)
+const demoNavCompact = ref(false)
+const demoNavHorizontal = ref(false)
 const demoNavActive = ref('system')
 const demoNavGroups: MyNavListGroup[] = [
   {
@@ -893,7 +911,7 @@ const demoNavGroups: MyNavListGroup[] = [
       { id: 'portal', label: '门户设置' },
       { id: 'account', label: '账户设置' },
       { id: 'apps', label: '应用设置' },
-      { id: 'agent', label: 'Agent Hub 设置' },
+      { id: 'agent', label: 'Agent Hub 设置', subtitle: '任务与审批', badge: 3, badgeTone: 'accent' },
       { id: 'icons', label: '图标设置' },
       { id: 'store', label: '商店设置' },
     ],

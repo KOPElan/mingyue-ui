@@ -305,7 +305,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-nav-list / .my-nav-item',
     category: 'navigation',
-    attrs: 'data-active="true|false" · data-accent="true" · .my-nav-list-header / .my-nav-list-group / .my-nav-list-footer',
+    attrs: 'data-compact / data-horizontal · .my-nav-row / .my-nav-copy / .my-nav-actions · --my-nav-compact-size',
     summary: '完整侧边导航列表（含返回头部、分组标题、强调激活态与底部状态卡槽）。',
     snippet: '<nav class="my-nav-list">\n  <div class="my-nav-group-label">基础</div>\n  <button class="my-nav-item" data-active="true" data-accent="true">概览</button>\n  <button class="my-nav-item" data-active="false">设置</button>\n</nav>',
     docPageId: 'nav-list',
@@ -313,7 +313,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-dock',
     category: 'navigation',
-    attrs: '.my-dock-item / .my-dock-tile / .my-dock-divider',
+    attrs: '.my-dock-item / .my-dock-tile / .my-dock-divider · --my-dock-size / --my-dock-gap / --my-dock-padding / --my-dock-radius',
     summary: '底部悬浮液态玻璃程序坞，配合 @media (hover: hover) 防止触屏误触发缩放。',
     snippet: '<div class="my-glass my-dock" data-my-glass>\n  <button class="my-dock-item" title="首页">\n    <span class="my-dock-tile" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">H</span>\n  </button>\n</div>',
     docPageId: 'dock',

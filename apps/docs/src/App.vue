@@ -316,7 +316,10 @@
       v-if="showDock"
       :items="dockItems"
       :auto-hide="dockAutoHide"
-      :max-visible="dockLimit"
+      fit
+      :max-visible="5"
+      more-label="更多"
+      expand-label="展开快捷 Dock"
       @select="onDockSelect"
     >
       <template #item-icon="{ item }">
@@ -413,11 +416,7 @@ const inspectorOpenState = computed(() => (isMobile.value ? mobileInspectorOpen.
 
 const dockPinned = ref(false)
 const dockAutoHide = ref(false)
-// 预留左右空隙、分隔线与一个溢出按钮。
-function visibleDockItems() {
-  return typeof window !== 'undefined' && window.innerWidth < 370 ? 4 : 5
-}
-const dockLimit = ref(visibleDockItems())
+
 const cmdOpen = ref(false)
 
 const activePageId = ref(typeof window !== 'undefined' ? resolvePageId(window.location.hash) : 'quickstart')
@@ -463,7 +462,6 @@ function onHashChange() {
 }
 
 function onResize() {
-  dockLimit.value = visibleDockItems()
   isMobile.value = window.innerWidth <= 900
   if (!isMobile.value) {
     mobileNavOpen.value = false
