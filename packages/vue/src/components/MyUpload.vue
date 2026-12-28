@@ -42,7 +42,9 @@ export interface MyUploadContext {
 }
 export type MyUploadRequest = (file: File, context: MyUploadContext) => Promise<unknown>
 export type MyUploadRejection = 'type' | 'size' | 'limit' | 'duplicate'
+let disposed = false
 interface Job {
+  done?: Promise<void>
   status: 'uploading' | 'success' | 'failed' | 'cancelled'
   controller: AbortController
   progress: number
@@ -130,6 +132,7 @@ function add(batch: File[]) {
   if (added.length) files.value = next
   // A rejected selection must not replace the accepted native FileList.
   void nextTick(() => {
+    if (disposed) return
     if (!added.length) syncInput()
     if (props.autoUpload) for (const file of added) void upload(file)
   })
@@ -178,12 +181,18 @@ function post(file: File, context: MyUploadContext) {
   })
 }
 async function upload(file: File) {
-  if (props.disabled || !files.value.includes(file) || (!props.request && !props.action)) return
+  if (disposed) return
   const previous = jobs.get(file)
-  if (previous?.status === 'uploading' || previous?.status === 'success') return
+  if (previous?.status === 'uploading') return previous.done
+  if (previous?.status === 'success' || props.disabled || !files.value.includes(file) || (!props.request && !props.action)) return
   const controller = new AbortController()
   const job = reactive<Job>({ status: 'uploading', progress: 0, controller })
   jobs.set(file, job)
+  job.done = runUpload(file, job)
+  return job.done
+}
+async function runUpload(file: File, job: Job) {
+  const { controller } = job
   const context: MyUploadContext = {
     signal: controller.signal,
     onProgress: percent => {
@@ -209,6 +218,7 @@ watch(() => [...files.value], () => {
 }, { flush: 'post' })
 onMounted(() => { if (files.value.length) syncInput() })
 onBeforeUnmount(() => {
+  disposed = true
   for (const job of jobs.values()) if (job.status === 'uploading') job.controller.abort()
 })
 defineExpose({ submit: () => Promise.all(files.value.map(upload)), cancel, focus: () => input.value?.focus() })

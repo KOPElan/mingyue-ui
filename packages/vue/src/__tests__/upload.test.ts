@@ -99,3 +99,32 @@ it('sends a named multipart POST only on request and rejects HTTP errors', async
   await field.vm.submit()
   expect(field.emitted('success')).toEqual([[photo, 'ok']])
 })
+
+it('does not start a queued upload after unmount', async () => {
+  const request = vi.fn(async () => 'done')
+  const field = mount(MyUpload, { props: { autoUpload: true, request } })
+  const input = field.get('input').element
+  Object.defineProperty(input, 'files', { value: [photo] })
+  input.dispatchEvent(new Event('change'))
+  field.unmount()
+  await flushPromises()
+  expect(request).not.toHaveBeenCalled()
+})
+
+it.each([true, false])('submit waits for the active request (autoUpload=%s)', async autoUpload => {
+  let finish!: () => void
+  const request = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
+  const field = mount(MyUpload, { props: { autoUpload, request } })
+  await field.get('label').trigger('drop', drop([photo]))
+  await nextTick()
+  if (!autoUpload) await field.get('button').trigger('click')
+  expect(request).toHaveBeenCalledTimes(1)
+  const after = vi.fn()
+  const pending = field.vm.submit().then(after)
+  await flushPromises()
+  expect(after).not.toHaveBeenCalled()
+  finish()
+  await pending
+  expect(after).toHaveBeenCalledTimes(1)
+  expect(request).toHaveBeenCalledTimes(1)
+})
