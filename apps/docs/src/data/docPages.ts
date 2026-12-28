@@ -1,10 +1,16 @@
 export type DocGroupId =
   | 'guide'
+  | 'design'
   | 'basic'
+  | 'layout'
   | 'navigation'
   | 'form'
-  | 'feedback'
   | 'data'
+  | 'overlay'
+  | 'feedback'
+  | 'mobile'
+  | 'desktop'
+  | 'tools'
 
 export interface ApiPropRow {
   name: string
@@ -43,15 +49,24 @@ export interface DocPageMeta {
 
 export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
   { id: 'guide', label: '开始使用' },
-  { id: 'basic', label: '材质与基础' },
-  { id: 'navigation', label: '布局与导航' },
-  { id: 'form', label: '表单录入' },
-  { id: 'feedback', label: '浮层与反馈' },
+  { id: 'design', label: '设计规范' },
+  { id: 'basic', label: '基础组件' },
+  { id: 'layout', label: '布局组件' },
+  { id: 'navigation', label: '导航组件' },
+  { id: 'form', label: '表单组件' },
   { id: 'data', label: '数据展示' },
+  { id: 'overlay', label: '浮层组件' },
+  { id: 'feedback', label: '反馈组件' },
+  { id: 'mobile', label: '移动端组件' },
+  { id: 'desktop', label: '桌面与应用' },
+  { id: 'tools', label: '工具与扩展' },
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
-  // ─── 开始使用 ───
+  { id: 'overview', title: '组件总览', subtitle: '按用途浏览组件和组合示例，点击名称查看用法。', group: 'guide', keywords: ['overview', '组件', '目录'] },
+  { id: 'foundations', title: '设计基础', subtitle: '用统一的色彩、间距、圆角与动效，组织明暗两套界面。', group: 'design', keywords: ['tokens', '颜色', '尺寸', '动效', '间距', '圆角'] },
+  { id: 'responsive', title: '响应式布局', subtitle: '页面导航跟随视口，应用窗口中的内容跟随容器。', group: 'design', keywords: ['useBreakpoint', 'breakpoints', '断点', '容器查询', '安全区'] },
+  { id: 'mobile-navigation', title: '移动端导航', subtitle: '同一组导航数据，宽屏常驻展示，窄屏在独立的玻璃抽屉中打开。', group: 'mobile', keywords: ['MySidebar', 'MyNavList', 'MyDrawer', '适配', '移动端'] },
   {
     id: 'quickstart',
     title: '快速开始',
@@ -64,7 +79,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'optical-system',
     title: '光学材质规范',
     subtitle: '从 MingYue 桌面沉淀的四层表面分工，确保 Chromium 下模糊与折射稳定生效。',
-    group: 'guide',
+    group: 'design',
     badge: '必读',
     keywords: ['glass', 'blur', 'refraction', 'chromium', 'backdrop-filter', '光学', '折射', '材质'],
   },
@@ -72,14 +87,14 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'typography-theme',
     title: '排版与主题系统',
     subtitle: '统一控件高度标尺（26/32/36/42px）、段落排版原子类（.my-prose / .my-lead / .my-code）与双主题变量。',
-    group: 'guide',
+    group: 'design',
     keywords: ['typography', 'prose', 'height', 'theme', 'token', '排版', '段落', '高度', '主题'],
   },
   {
     id: 'css-reference',
     title: 'CSS Class 速查',
     subtitle: '@mingyue-ui/core 全量原子类名、属性变体与常用布局原语速查表，支持筛选与一键复制 HTML。',
-    group: 'guide',
+    group: 'tools',
     badge: 'Core',
     keywords: ['css', 'class', 'token', 'html', 'core', '速查', '类名', '原子', 'stat', 'kv', 'grid', 'stack'],
   },
@@ -87,14 +102,14 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'icons',
     title: '图标（Lucide）',
     subtitle: 'MingYue 与本组件库统一采用 lucide-vue-next 线性图标体系，点击任意图标即可复制用法。',
-    group: 'guide',
+    group: 'basic',
     keywords: ['lucide', 'icon', 'svg', '图标', 'lucide-vue-next'],
   },
   {
     id: 'ai-toolkit',
     title: 'AI 工具链',
     subtitle: '浏览器端实时运行 @mingyue-ui/ai/checker 护栏校验器，并提供 llms.txt 与 manifest.json。',
-    group: 'guide',
+    group: 'tools',
     badge: 'AI',
     keywords: ['ai', 'checker', 'llms.txt', 'manifest', 'skill', '校验'],
   },
@@ -440,7 +455,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'window-header',
     title: '应用窗口与全屏壳',
     subtitle: '应用窗口与全屏页可共享搜索框和刷新操作。顶栏和模糊背景位于同一层级，避免嵌套模糊。',
-    group: 'navigation',
+    group: 'desktop',
     vueNames: ['MyWindowModal', 'MyAppShell', 'MyHeaderPortal', 'useAppHeader'],
     cssClasses: ['.my-window-shell', '.my-window-glass-bg', '.my-window-top-scrim'],
     legacyAlias: ['my-window-modal'],
@@ -496,15 +511,15 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'sidebar',
     title: '侧边栏与分栏',
-    subtitle: '支持左右双栏折叠、平滑动画过渡与移动端 Drawer 抽屉遮罩。',
-    group: 'navigation',
+    subtitle: '工作区内的常驻侧栏与紧凑导航。需要页面级悬浮面板时，请使用 MyDrawer。',
+    group: 'layout',
     vueNames: ['MySplitLayout', 'MySidebar'],
     cssClasses: ['.my-split-shell', '.my-split-main', '.my-sidebar'],
     legacyAlias: ['my-sidebar'],
     keywords: ['MySplitLayout', 'MySidebar', 'sidebar', 'drawer', '侧边栏', '折叠', '分栏'],
     vueCode: `<MySplitLayout style="min-height: 200px;">
   <template #left>
-    <MySidebar v-model:collapsed="collapsed" v-model:mobile-open="open" drawer-below="48rem" collapsed-width="60px" width="200px">…</MySidebar>
+    <MySidebar v-model:collapsed="collapsed" v-model:mobile-open="open" drawer-below="md" collapsed-width="60px" width="200px">…</MySidebar>
   </template>
   <main style="padding: 1rem;">主内容区</main>
 </MySplitLayout>`,
@@ -523,7 +538,7 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'collapsed', type: 'boolean', default: 'false', desc: '桌面端折叠状态' },
       { name: 'width', type: 'string', default: "'240px'", desc: '展开宽度 CSS 值' },
       { name: 'collapsedWidth', type: 'string', default: '0', desc: '设置折叠后的图标栏宽度，如 60px。透传属性给 aside。' },
-      { name: 'drawerBelow', type: 'string', default: '—', desc: '低于指定宽度改用抽屉模式。支持 Escape、焦点恢复、breakpoint 事件和 --my-sidebar-drawer-bg。' },
+      { name: 'drawerBelow', type: 'string', default: '—', desc: '可传 sm / md / lg / xl 或 CSS 长度。低于此宽度时在工作区内贴边展开，页面级浮层请使用 MyDrawer。' },
       { name: 'overflow / mainOverflow (SplitLayout)', type: 'CSS overflow', default: 'hidden', desc: '分别控制外层和主栏滚动，吸顶导航可使用 visible。' },
       { name: 'drawer / mobileOpen', type: 'boolean', default: 'false', desc: '移动端抽屉模式与开关' },
     ],
@@ -536,7 +551,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'dock',
     title: '底部程序坞（Dock）',
     subtitle: '悬浮液态玻璃程序坞，支持 Lucide 图标、角标、运行指示点、自动隐藏热区与溢出菜单。',
-    group: 'navigation',
+    group: 'desktop',
     vueNames: ['MyDock'],
     cssClasses: ['.my-dock', '.my-dock-item', '.my-dock-tile'],
     legacyAlias: ['my-dock'],
@@ -582,7 +597,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'command-palette',
     title: '命令面板',
     subtitle: '全局 ⌘K / Ctrl+K 快捷检索面板，支持模糊匹配与键盘导航。',
-    group: 'feedback',
+    group: 'overlay',
     vueNames: ['MyCommandPalette'],
     legacyAlias: ['my-command-palette'],
     keywords: ['MyCommandPalette', 'command', 'spotlight', 'ctrl+k', '命令面板', '搜索'],
@@ -907,7 +922,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     id: 'modal',
     title: '弹窗对话框',
     subtitle: 'Teleport 到 body 的毛玻璃弹窗，遮罩层严禁 blur 以保证对话框折射清晰。',
-    group: 'feedback',
+    group: 'overlay',
     vueNames: ['MyModal', 'MyImagePreview'],
     cssClasses: ['.my-modal-backdrop', '.my-glass-popover'],
     legacyAlias: ['my-modal'],
@@ -947,8 +962,8 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'drawer',
     title: '抽屉面板',
-    subtitle: '从屏幕左侧或右侧滑出的毛玻璃抽屉，复用零 blur 遮罩层并自动管理 ESC 关闭。',
-    group: 'feedback',
+    subtitle: '从屏幕边缘滑出的内容面板，可用于展示辅助信息、设置项或扩展操作。',
+    group: 'overlay',
     vueNames: ['MyDrawer'],
     cssClasses: ['.my-drawer', '.my-drawer-head', '.my-drawer-body', '.my-drawer-foot'],
     keywords: ['MyDrawer', 'drawer', 'panel', '抽屉', '侧滑'],
@@ -961,7 +976,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     <MyButton variant="primary" @click="drawerOpen = false">保存</MyButton>
   </template>
 </MyDrawer>`,
-    htmlCode: `<div class="my-modal-backdrop" style="justify-content: flex-end; padding: 0.75rem;">
+    htmlCode: `<div class="my-modal-backdrop my-drawer-layer" data-side="right" style="justify-content: flex-end;">
   <aside class="my-glass my-glass-popover my-drawer" data-my-glass style="width: 400px;">
     <div class="my-drawer-head">
       <strong>实例配置</strong>
@@ -981,16 +996,23 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '控制抽屉显隐' },
-      { name: 'side', type: "'left' | 'right'", default: "'right'", desc: '滑出方向' },
-      { name: 'width', type: 'string', default: "'400px'", desc: '抽屉宽度（移动端自动适配 100%）' },
-      { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
+      { name: 'title / ariaLabel', type: 'string', desc: '标题与无障碍名称。使用自定义标题时请传入 ariaLabel。' },
+      { name: 'side', type: "'left' | 'right' | 'top' | 'bottom'", default: "'right'", desc: '滑出方向' },
+      { name: 'width / height', type: 'string', default: '400px / auto', desc: '左右用宽度，上下用高度，最大为可用区域。' },
+      { name: 'surfaceOpacity', type: 'number', default: '主题值 ≥ 0.82', desc: '面板底色不透明度，限制在 0 到 1。' },
+      { name: 'showClose / closeLabel', type: 'boolean / string', default: 'true / Close', desc: '右上角关闭按钮及其无障碍名称' },
+      { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 Esc 关闭' },
+      { name: 'contained', type: 'boolean', default: 'false', desc: '在定位容器内演示，不锁定页面或捕获全局焦点。' },
+      { name: 'zIndex', type: 'number', default: '100 / 局部 1', desc: '遮罩与面板层级' },
     ],
+    events: [{ name: 'update:open', payload: 'boolean', desc: '请求开关状态变更' }],
+    slots: ['header', 'default', 'footer'].map((name, i) => ({ name, desc: ['自定义标题', '可滚动内容', '固定底部操作'][i]! })),
   },
   {
     id: 'confirm-dialog',
     title: '确认对话框',
     subtitle: '同时支持声明式 v-model:open 与全局 Promise 命令式调用 useConfirm().ask()、.danger() 和 .prompt()。',
-    group: 'feedback',
+    group: 'overlay',
     vueNames: ['MyConfirmDialog', 'useConfirm'],
     keywords: ['MyConfirmDialog', 'useConfirm', 'confirm', 'danger', '确认框', '删除确认'],
     vueCode: `// App.vue 根节点挂载一次
@@ -1029,7 +1051,7 @@ if (ok) {
     id: 'popover-menu',
     title: '气泡与下拉菜单',
     subtitle: '自动锚定并避让视口边缘的浮层（MyPopover）与操作菜单（MyMenu）。',
-    group: 'feedback',
+    group: 'overlay',
     vueNames: ['MyPopover', 'MyMenu', 'MySuggestionList'],
     cssClasses: ['.my-popover', '.my-menu'],
     legacyAlias: ['my-popover'],
@@ -1181,7 +1203,7 @@ toast.error('网络请求失败')`,
     id: 'tooltip',
     title: '文字提示',
     subtitle: '沉淀自 MingYue SidebarHoverPill 的毛玻璃浮层提示，自动 Teleport 至 body，支持富文本副标题与角标。',
-    group: 'feedback',
+    group: 'overlay',
     vueNames: ['MyTooltip'],
     cssClasses: ['.my-tooltip', '.my-popover'],
     keywords: ['MyTooltip', 'tooltip', 'hover', 'pill', '文字提示', '悬浮'],
@@ -1215,7 +1237,7 @@ toast.error('网络请求失败')`,
     id: 'card',
     title: '卡片与 Widget',
     subtitle: '内容完全自定义的通用卡片容器，支持 L3 低干扰面板与 L1 液态玻璃桌面 Widget 两种表面。',
-    group: 'basic',
+    group: 'layout',
     vueNames: ['MyCard'],
     cssClasses: ['.my-card', '.my-card-head', '.my-card-title', '.my-card-body', '.my-card-foot'],
     keywords: ['MyCard', 'card', 'widget', 'dashboard', '卡片', '小组件', '监控'],
@@ -1355,7 +1377,7 @@ toast.error('网络请求失败')`,
     id: 'ambient-bg',
     title: '环境壁纸背景',
     subtitle: '全局氛围背景层，内置 5 套渐变预设（Nebula / Aurora / Ocean / Sunset / Forest）。',
-    group: 'basic',
+    group: 'layout',
     vueNames: ['MyAmbientBackground'],
     legacyAlias: ['my-ambient-background'],
     keywords: ['MyAmbientBackground', 'wallpaper', 'background', '壁纸', '背景'],
@@ -1407,7 +1429,7 @@ toast.error('网络请求失败')`,
 
 export function resolvePageId(raw: string): string {
   const clean = raw.replace(/^#\/?/, '').trim()
-  if (!clean) return 'quickstart'
+  if (!clean) return 'drawer'
   const direct = DOC_PAGES.find((p) => p.id === clean)
   if (direct) return direct.id
   const aliased = DOC_PAGES.find((p) => p.legacyAlias?.includes(clean))
@@ -1418,57 +1440,19 @@ export function getDocPage(id: string): DocPageMeta {
   return DOC_PAGES.find((p) => p.id === id) ?? DOC_PAGES[0]!
 }
 
-const PAGE_ORDER: string[] = [
-  // 开始使用
-  'quickstart',
-  'optical-system',
-  'typography-theme',
-  'css-reference',
-  'icons',
-  'ai-toolkit',
-  // 材质与基础
-  'glass-capsule',
-  'card',
-  'button',
-  'icon-tile',
-  'ambient-bg',
-  // 布局与导航
-  'navbar',
-  'window-header',
-  'sidebar',
-  'nav-list',
-  'dock',
-  'segmented',
-  'breadcrumb',
-  'pagination',
-  // 表单录入
-  'input-select',
-  'search',
-  'path-input',
-  'icon-picker',
-  'toggle',
-  'slider',
-  'form-radio',
-  // 浮层与反馈
-  'modal',
-  'drawer',
-  'confirm-dialog',
-  'command-palette',
-  'popover-menu',
-  'tooltip',
-  'toast',
-  'notification-bell',
-  'alert-progress',
-  // 数据展示
-  'table-empty',
-  'avatar',
-  'badge-chip',
-  'sparkline',
-  'code-block',
+// Group order drives navigation, search and next/previous links.
+const PAGE_ORDER = [
+  'quickstart', 'overview',
+  'foundations', 'optical-system', 'typography-theme', 'responsive',
+  'button', 'glass-capsule', 'icon-tile', 'icons',
+  'card', 'sidebar', 'ambient-bg',
+  'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
+  'input-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
+  'table-empty', 'avatar', 'badge-chip', 'sparkline', 'code-block',
+  'modal', 'drawer', 'confirm-dialog', 'command-palette', 'popover-menu', 'tooltip',
+  'toast', 'notification-bell', 'alert-progress',
+  'mobile-navigation',
+  'window-header', 'dock',
+  'css-reference', 'ai-toolkit',
 ]
-
-DOC_PAGES.sort((a, b) => {
-  const ia = PAGE_ORDER.indexOf(a.id)
-  const ib = PAGE_ORDER.indexOf(b.id)
-  return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib)
-})
+DOC_PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id))

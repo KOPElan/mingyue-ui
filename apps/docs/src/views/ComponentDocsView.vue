@@ -1,8 +1,7 @@
 <template>
   <div style="display: flex; flex-direction: column; gap: 1.5rem;">
     <DocDemoCard
-      :title="`${meta.title} 交互预览`"
-      :description="meta.subtitle"
+      title="交互预览"
       :vue-code="meta.vueCode"
       :html-code="meta.htmlCode"
     >
@@ -151,7 +150,7 @@
               <div class="my-row" style="flex-wrap: nowrap;">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong style="font-size: 0.875rem;">MingYue UI</strong>
-                <MyBadge tone="accent">v0.2.5</MyBadge>
+                <MyBadge tone="accent">v0.3.0</MyBadge>
               </div>
             </template>
             <button type="button" class="my-navbar-link" data-active="true">文档</button>
@@ -531,27 +530,6 @@
         </MyModal>
       </template>
 
-      <!-- 抽屉面板 -->
-      <template v-else-if="meta.id === 'drawer'">
-        <div class="my-row">
-          <MyButton variant="primary" @click="openDrawer('right')">打开右侧抽屉</MyButton>
-          <MyButton variant="secondary" @click="openDrawer('left')">打开左侧抽屉</MyButton>
-        </div>
-        <MyDrawer v-model:open="drawerOpen" :title="drawerSide === 'left' ? '左侧导航抽屉' : '实例配置抽屉'" :side="drawerSide" width="380px">
-          <div class="my-stack">
-            <MyFormField label="服务端口" required hint="默认使用 7071。">
-              <MyInput v-model="drawerPort" />
-            </MyFormField>
-            <MyFormField label="运行模式">
-              <MyRadioGroup v-model="demoRadioEnv" direction="column" :options="radioEnvOptions" />
-            </MyFormField>
-          </div>
-          <template #footer>
-            <MyButton variant="ghost" @click="drawerOpen = false">取消</MyButton>
-            <MyButton variant="primary" @click="saveDrawer">保存配置</MyButton>
-          </template>
-        </MyDrawer>
-      </template>
 
       <!-- 确认对话框 -->
       <template v-else-if="meta.id === 'confirm-dialog'">
@@ -803,7 +781,6 @@ import {
   MyChipGroup,
   MyCodeBlock,
   MyDataTable,
-  MyDrawer,
   MyEmptyState,
   MyFormField,
   MyGlass,
@@ -837,7 +814,6 @@ import {
   useToast,
   type MyAvatarGroupItem,
   type MyBreadcrumbItem,
-  type MyDrawerSide,
   type MyIconPickerItem,
   type MyIconSurface,
   type MyIconTone,
@@ -951,9 +927,6 @@ const modalOpen = ref(false)
 const modalShowClose = ref(true)
 const modalAlpha = ref(86)
 const viewMode = ref('list')
-const drawerOpen = ref(false)
-const drawerSide = ref<MyDrawerSide>('right')
-const drawerPort = ref('7071')
 const demoServiceName = ref('mingyue-ui-docs')
 const demoFieldInvalid = ref(false)
 const demoRadioEnv = ref('staging')
@@ -965,15 +938,6 @@ const radioEnvOptions: MyRadioOption[] = [
 ]
 const popoverOpen = ref(false)
 
-function openDrawer(side: MyDrawerSide) {
-  drawerSide.value = side
-  drawerOpen.value = true
-}
-
-function saveDrawer() {
-  drawerOpen.value = false
-  toast.success(`已保存抽屉配置（端口 ${drawerPort.value}）`)
-}
 
 async function triggerConfirmPrimary() {
   const ok = await confirmApi.ask({

@@ -1,298 +1,63 @@
 <template>
-  <div style="min-height: 100dvh; position: relative; color: var(--my-fg);">
-    <!-- Built-in Ambient Background + Soft Refraction Orbs -->
-    <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="true" :orbs="true" />
-
-    <!-- Signature Sticky Floating Liquid Glass Pill Navbar (dogfooding MyNavbar) -->
-    <MyNavbar variant="unified">
-      <template #brand>
-        <MyButton
-          variant="ghost"
-          size="icon-sm"
-          class="my-show-mobile"
-          aria-label="打开导航"
-          @click="mobileNavOpen = true"
-        >
-          <Menu :size="17" />
-        </MyButton>
-        <MyButton
-          v-if="leftCollapsed"
-          variant="ghost"
-          size="icon-sm"
-          class="my-hide-mobile"
-          title="展开导航栏"
-          aria-label="展开导航栏"
-          @click="leftCollapsed = false"
-        >
-          <PanelLeftOpen :size="16" />
-        </MyButton>
-        <button
-          type="button"
-          class="my-row"
-          style="flex-wrap: nowrap; border: 0; background: transparent; padding: 0; color: var(--my-fg); font-family: inherit; cursor: pointer; flex-shrink: 0;"
-          @click="navigate('quickstart')"
-        >
-          <MySquircleIcon surface="blue" size="xs">
-            <Sparkles :size="14" />
-          </MySquircleIcon>
-          <span style="font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">
-            MingYue UI
-          </span>
-          <MyBadge tone="accent" class="my-hide-mobile">v0.2.5</MyBadge>
+  <div class="docs">
+    <MyAmbientBackground v-if="wallpaper || activePageId === 'ambient-bg'" :theme="resolvedTheme" :wallpaper="wallpaper" />
+    <header class="topbar">
+      <button v-if="isMobile" aria-label="打开导航" @click="mobileNavOpen = true"><Menu /></button>
+      <a class="brand" href="#/drawer">
+        <Moon fill="currentColor" :stroke-width="0" :size="37" />MingYue UI
+        <small>v{{ version }}</small>
+      </a>
+      <nav v-if="!isMobile" aria-label="主导航">
+        <a v-for="item in sections" :key="item.id" :href="'#/' + item.id" :aria-current="section === item.label ? 'true' : undefined">{{ item.label }}</a>
+      </nav>
+      <div class="actions">
+        <button class="lookup" aria-label="搜索文档" @click="cmdOpen = true"><Search /><span>搜索文档、组件或 API…</span><kbd>Ctrl K</kbd></button>
+        <a class="git" href="https://github.com/KOPElan/mingyue-ui" aria-label="GitHub" target="_blank" rel="noopener"><Github /></a>
+        <button :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'" @click="toggleTheme">
+          <Sun v-if="resolvedTheme === 'dark'" /><Moon v-else />
         </button>
-      </template>
-
-      <div class="my-row my-hide-mobile" style="gap: 0.1875rem;">
-        <button
-          type="button"
-          class="my-navbar-link"
-          :data-active="activePageId !== 'css-reference' ? 'true' : 'false'"
-          @click="navigate('quickstart')"
-        >
-          <BookOpen :size="14" />
-          <span>文档</span>
-        </button>
-        <button
-          type="button"
-          class="my-navbar-link"
-          :data-active="activePageId === 'css-reference' ? 'true' : 'false'"
-          @click="navigate('css-reference')"
-        >
-          <Code2 :size="14" />
-          <span>Class 速查</span>
-        </button>
-        <a class="my-navbar-link" href="./playground/" target="_blank" rel="noopener">
-          <Play :size="14" />
-          <span>Playground</span>
-        </a>
-        <a class="my-navbar-link" href="./html/" target="_blank" rel="noopener">
-          <FileCode2 :size="14" />
-          <span>HTML Demo</span>
-        </a>
+        <button aria-label="主题与光学检查器" @click="mobileInspectorOpen = true"><SlidersHorizontal /></button>
       </div>
-
-      <template #actions>
-        <div class="my-segmented my-hide-mobile" data-size="sm" role="group" aria-label="代码示例模式">
-          <button
-            type="button"
-            class="my-tab"
-            :data-active="codeMode === 'vue' ? 'true' : 'false'"
-            @click="setCodeMode('vue')"
-          >
-            Vue
-          </button>
-          <button
-            type="button"
-            class="my-tab"
-            :data-active="codeMode === 'html' ? 'true' : 'false'"
-            @click="setCodeMode('html')"
-          >
-            HTML
-          </button>
+    </header>
+    <div class="docs-layout">
+      <aside v-if="!isMobile" class="rail"><Catalog :current="currentPage" @select="navigate" /></aside>
+      <main class="article">
+        <header class="article-title">
+          <div class="crumbs">
+            <a href="#/overview">文档</a><span>/</span>
+            <a :href="'#/' + DOC_PAGES.find(p => p.group === currentPage.group)?.id">{{ currentGroupLabel }}</a>
+            <span>/</span>{{ currentPage.title }}
+          </div>
+          <h1>{{ currentPage.title }} <small>{{ currentPage.vueNames?.[0]?.replace(/^My/, '') }}</small></h1>
+          <p>{{ currentPage.subtitle }}</p>
+        </header>
+        <div ref="content" :key="activePageId" class="doc-content">
+          <DrawerGuide v-if="activePageId === 'drawer'" :meta="currentPage" />
+          <DesignGuide v-else-if="['overview', 'foundations', 'responsive', 'mobile-navigation'].includes(activePageId)" :page="activePageId" />
+          <GuidePages v-else-if="['quickstart','optical-system','typography-theme','icons','css-reference','ai-toolkit'].includes(activePageId)"
+            :page-id="activePageId" @navigate="navigate" />
+          <ComponentDocsView v-else :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
+            @update-wallpaper="wallpaper = $event" @update-dock-auto-hide="dockAutoHide = $event" @open-command="cmdOpen = true" />
         </div>
-        <button type="button" class="my-search-btn my-hide-mobile" style="min-width: 132px;" @click="cmdOpen = true">
-          <span class="my-row" style="gap: 0.4rem; flex-wrap: nowrap;">
-            <Search :size="13" />
-            <span>搜索…</span>
-          </span>
-          <kbd class="my-kbd">⌘K</kbd>
-        </button>
-        <MyButton variant="ghost" size="icon-sm" class="my-show-mobile" aria-label="搜索" @click="cmdOpen = true">
-          <Search :size="16" />
-        </MyButton>
-        <span class="my-divider my-hide-mobile" />
-        <MyTooltip :content="resolvedTheme === 'dark' ? '切换为浅色主题' : '切换为深色主题'" placement="bottom">
-          <MyButton
-            variant="ghost"
-            size="icon-sm"
-            :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'"
-            @click="toggleTheme"
-          >
-            <Sun v-if="resolvedTheme === 'dark'" :size="16" />
-            <Moon v-else :size="16" />
-          </MyButton>
-        </MyTooltip>
-        <MyTooltip :content="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'" placement="bottom">
-          <MyButton
-            variant="soft"
-            size="icon-sm"
-            :aria-label="inspectorOpenState ? '隐藏主题与光学检查器' : '展开主题与光学检查器'"
-            @click="toggleInspector"
-          >
-            <SlidersHorizontal :size="15" />
-          </MyButton>
-        </MyTooltip>
-      </template>
-    </MyNavbar>
-
-    <!-- Pure MingYue UI Unified Workspace Shell -->
-    <div class="my-container" style="position: relative; z-index: 10; margin-top: 1.125rem; margin-bottom: 5.5rem;">
-      <div class="my-window-shell my-workspace">
-        <div class="my-window-glass-bg" aria-hidden="true" />
-        <!-- Desktop Integrated Left Sidebar Rail (dogfooding MyNavList) -->
-        <aside class="my-workspace-rail" :data-collapsed="leftCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 236px;">
-          <div class="my-workspace-sticky">
-            <MyNavList
-              :model-value="activePageId"
-              :groups="sidebarNavGroups"
-              :accent="false"
-              @select="(item) => navigate(item.id)"
-            >
-              <template #header>
-                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--my-fg-muted);">组件目录</span>
-                <MyButton variant="ghost" size="icon-xs" title="收起导航栏" aria-label="收起导航栏" @click="leftCollapsed = true">
-                  <PanelLeftClose :size="14" />
-                </MyButton>
-              </template>
-              <template #footer>
-                <MyBadge :tone="refractionSupported ? 'success' : 'warning'">
-                  {{ refractionSupported ? 'SVG 折射已启用' : 'CSS Blur 回退' }}
-                </MyBadge>
-              </template>
-            </MyNavList>
-          </div>
-        </aside>
-
-        <!-- Continuous Flat Content Stream -->
-        <main class="my-workspace-main">
-          <div class="my-stack" data-gap="lg" style="max-width: 820px; margin: 0 auto; gap: 1.75rem;">
-            <header class="my-stack" data-gap="sm" style="padding-bottom: 1.125rem; border-bottom: 1px solid var(--my-canvas-border);">
-              <div class="my-eyebrow">{{ currentGroupLabel }}</div>
-              <div class="my-row">
-                <h1 class="my-heading" style="font-size: 1.75rem;">{{ currentPage.title }}</h1>
-                <MyBadge v-if="currentPage.badge" tone="accent">{{ currentPage.badge }}</MyBadge>
-              </div>
-              <p class="my-lead">{{ currentPage.subtitle }}</p>
-              <div v-if="currentPage.vueNames?.length || currentPage.cssClasses?.length" class="my-row" style="margin-top: 0.25rem;">
-                <button
-                  v-for="name in currentPage.vueNames"
-                  :key="name"
-                  type="button"
-                  class="my-btn"
-                  data-variant="ghost"
-                  data-size="xs"
-                  style="font-family: var(--my-font-mono); border: 1px solid var(--my-canvas-border); background: var(--my-canvas-sub);"
-                  title="点击复制组件名"
-                  @click="copyIdentifier(name)"
-                >
-                  &lt;{{ name }} /&gt;
-                </button>
-                <button
-                  v-for="cls in currentPage.cssClasses"
-                  :key="cls"
-                  type="button"
-                  class="my-btn"
-                  data-variant="ghost"
-                  data-size="xs"
-                  style="font-family: var(--my-font-mono); border: 1px solid var(--my-canvas-border); background: var(--my-canvas-sub);"
-                  title="点击复制类名"
-                  @click="copyIdentifier(cls)"
-                >
-                  {{ cls }}
-                </button>
-              </div>
-            </header>
-
-            <GuidePages
-              v-if="currentPage.group === 'guide'"
-              :page-id="activePageId"
-              @navigate="navigate"
-            />
-
-            <ComponentDocsView
-              v-else
-              :meta="currentPage"
-              :current-wallpaper="wallpaper"
-              :dock-auto-hide="dockAutoHide"
-              @update-wallpaper="(id) => (wallpaper = id)"
-              @update-dock-auto-hide="(val) => (dockAutoHide = val)"
-              @open-command="cmdOpen = true"
-            />
-
-            <nav class="my-grid-2" style="padding-top: 1.25rem; border-top: 1px solid var(--my-canvas-border);" aria-label="翻页">
-              <button
-                v-if="prevPage"
-                type="button"
-                class="my-card-link"
-                style="text-align: left;"
-                @click="navigate(prevPage.id)"
-              >
-                <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">← 上一篇</span>
-                <span style="font-size: 0.875rem; font-weight: 600;">{{ prevPage.title }}</span>
-              </button>
-              <div v-else />
-              <button
-                v-if="nextPage"
-                type="button"
-                class="my-card-link"
-                style="text-align: right; align-items: flex-end;"
-                @click="navigate(nextPage.id)"
-              >
-                <span style="font-size: 0.72rem; color: var(--my-fg-subtle);">下一篇 →</span>
-                <span style="font-size: 0.875rem; font-weight: 600;">{{ nextPage.title }}</span>
-              </button>
-            </nav>
-          </div>
-        </main>
-
-        <!-- Desktop Integrated Right Inspector Rail -->
-        <aside class="my-workspace-rail" data-side="right" :data-collapsed="inspectorCollapsed ? 'true' : 'false'" style="--my-sidebar-w: 268px;">
-          <div class="my-workspace-sticky" style="padding: 1.125rem;">
-            <InspectorPanel
-              :resolved-theme="resolvedTheme"
-              :accent="accent"
-              :wallpaper="wallpaper"
-              :glass="glass"
-              :dock-pinned="dockPinned"
-              :dock-auto-hide="dockAutoHide"
-              @reset="resetOptical"
-              @update:theme="setThemeMode"
-              @update:accent="setAccent"
-              @update:wallpaper="(id) => (wallpaper = id)"
-              @update:glass="updateGlass"
-              @update:dock-pinned="(val) => (dockPinned = val)"
-              @update:dock-auto-hide="(val) => (dockAutoHide = val)"
-            />
-          </div>
-        </aside>
-      </div>
+        <div v-if="currentPage.vueNames" class="identifiers">
+          <button v-for="name in [...currentPage.vueNames, ...(currentPage.cssClasses || [])]" :key="name"
+            class="my-code" :title="'复制 ' + name" @click="copyIdentifier(name)">{{ name }}</button>
+        </div>
+        <nav class="turn" aria-label="翻页">
+          <a v-if="prevPage" :href="'#/' + prevPage.id">← {{ prevPage.title }}</a>
+          <a v-if="nextPage" :href="'#/' + nextPage.id">{{ nextPage.title }} →</a>
+        </nav>
+      </main>
+      <aside class="toc">
+        <strong>本页目录</strong>
+        <button v-for="(entry, i) in headings" :key="i" :class="{ selected: i === cursor }"
+          @click="jump(i)">{{ entry }}</button>
+      </aside>
     </div>
-
-    <!-- Mobile Navigation Drawer (built with MyDrawer + MyNavList) -->
-    <MyDrawer v-model:open="mobileNavOpen" title="组件目录" side="left" width="280px">
-      <div style="margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--my-canvas-border);">
-        <div class="my-nav-group-label">代码示例模式</div>
-        <div class="my-segmented" data-size="sm" style="width: 100%; display: flex;" role="group" aria-label="代码示例模式">
-          <button
-            type="button"
-            class="my-tab"
-            style="flex: 1;"
-            :data-active="codeMode === 'vue' ? 'true' : 'false'"
-            @click="setCodeMode('vue')"
-          >
-            Vue 3
-          </button>
-          <button
-            type="button"
-            class="my-tab"
-            style="flex: 1;"
-            :data-active="codeMode === 'html' ? 'true' : 'false'"
-            @click="setCodeMode('html')"
-          >
-            纯 HTML
-          </button>
-        </div>
-      </div>
-      <MyNavList
-        :model-value="activePageId"
-        :groups="sidebarNavGroups"
-        :accent="false"
-        @select="(item) => navigate(item.id)"
-      />
+    <MyDrawer v-if="isMobile" v-model:open="mobileNavOpen" title="文档目录" :surface-opacity="0.93" side="left" width="304px" close-label="关闭导航">
+      <Catalog :current="currentPage" @select="navigate" />
     </MyDrawer>
-
-    <!-- Mobile Inspector Drawer (built with MyDrawer — zero custom CSS) -->
-    <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" side="right" width="300px">
+    <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" :surface-opacity="0.93" side="right" width="340px" close-label="关闭检查器">
       <InspectorPanel
         :show-header="false"
         :resolved-theme="resolvedTheme"
@@ -309,6 +74,10 @@
         @update:dock-pinned="(val) => (dockPinned = val)"
         @update:dock-auto-hide="(val) => (dockAutoHide = val)"
       />
+      <template #footer>
+        <MyButton variant="ghost" @click="resetOptical">重置光学参数</MyButton>
+        <MyButton variant="primary" @click="mobileInspectorOpen = false">完成</MyButton>
+      </template>
     </MyDrawer>
 
     <!-- Live Dock with crisp Lucide icons -->
@@ -338,58 +107,38 @@
     <MyToastContainer />
   </div>
 </template>
-
 <script setup lang="ts">
-import {
-  Activity,
-  AppWindow,
-  BookOpen,
-  Bot,
-  Code2,
-  FileCode2,
-  Folder,
-  Home,
-  Layers,
-  Menu,
-  Moon,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Play,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  Sun,
-} from 'lucide-vue-next'
+import { Activity, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
+import { nextTick, watch } from 'vue'
+import { useBreakpoint } from '@mingyue-ui/vue'
+import { version } from '../package.json'
+import DrawerGuide from './views/DrawerGuide.vue'
+import DesignGuide from './views/DesignGuide.vue'
+import Catalog from './components/Catalog.vue'
+import './docs.css'
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
 import {
   DEFAULT_LIQUID_GLASS,
   MyAmbientBackground,
-  MyBadge,
   MyButton,
   MyCommandPalette,
   MyConfirmDialog,
   MyDock,
   MyDrawer,
-  MyNavList,
-  MyNavbar,
-  MySquircleIcon,
   MyToastContainer,
-  MyTooltip,
   applyAccent,
   applyGlassVars,
   applyTheme,
   initTheme,
-  isChromiumRefractionSupported,
   useToast,
   type AccentColor,
   type MyCommandItem,
   type MyDockItem,
-  type MyNavListGroup,
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
 import InspectorPanel from './components/InspectorPanel.vue'
 import { useDocMode } from './composables/useDocMode'
-import { DOC_GROUPS, DOC_PAGES, getDocPage, resolvePageId, type DocGroupId } from './data/docPages'
+import { DOC_GROUPS, DOC_PAGES, getDocPage, resolvePageId } from './data/docPages'
 import ComponentDocsView from './views/ComponentDocsView.vue'
 import GuidePages from './views/GuidePages.vue'
 
@@ -405,15 +154,8 @@ const resolvedTheme = ref<ResolvedTheme>(initial.resolved)
 const accent = ref<AccentColor>(initial.accent)
 const wallpaper = ref('')
 const glass = ref({ ...initial.glass })
-const refractionSupported = isChromiumRefractionSupported()
-
-const isMobile = ref(typeof window !== 'undefined' ? window.innerWidth <= 900 : false)
-const leftCollapsed = ref(false)
 const mobileNavOpen = ref(false)
 const mobileInspectorOpen = ref(false)
-const inspectorCollapsed = ref(typeof window !== 'undefined' ? window.innerWidth < 1340 : false)
-const inspectorOpenState = computed(() => (isMobile.value ? mobileInspectorOpen.value : !inspectorCollapsed.value))
-
 const dockPinned = ref(false)
 const dockAutoHide = ref(false)
 
@@ -431,42 +173,17 @@ const nextPage = computed(() =>
 )
 const showDock = computed(() => dockPinned.value || activePageId.value === 'dock')
 
-function pagesByGroup(group: DocGroupId) {
-  return DOC_PAGES.filter((p) => p.group === group)
-}
-
-const sidebarNavGroups = computed<MyNavListGroup[]>(() =>
-  DOC_GROUPS.map((group) => ({
-    id: group.id,
-    label: group.label,
-    items: pagesByGroup(group.id).map((page) => ({
-      id: page.id,
-      label: page.title,
-      badge: page.badge,
-      badgeTone: page.badge === '特色' ? 'accent' : page.badge === 'AI' ? 'info' : 'neutral',
-    })),
-  })),
-)
-
 function navigate(id: string) {
   activePageId.value = id
   mobileNavOpen.value = false
   if (typeof window !== 'undefined') {
     window.location.hash = `#/${id}`
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: "instant" })
   }
 }
 
 function onHashChange() {
   activePageId.value = resolvePageId(window.location.hash)
-}
-
-function onResize() {
-  isMobile.value = window.innerWidth <= 900
-  if (!isMobile.value) {
-    mobileNavOpen.value = false
-    mobileInspectorOpen.value = false
-  }
 }
 
 function setThemeMode(mode: string) {
@@ -477,14 +194,6 @@ function setThemeMode(mode: string) {
 
 function toggleTheme() {
   setThemeMode(resolvedTheme.value === 'dark' ? 'light' : 'dark')
-}
-
-function toggleInspector() {
-  if (isMobile.value) {
-    mobileInspectorOpen.value = !mobileInspectorOpen.value
-  } else {
-    inspectorCollapsed.value = !inspectorCollapsed.value
-  }
 }
 
 function setAccent(next: AccentColor) {
@@ -594,13 +303,44 @@ function onDockSelect(item: MyDockItem) {
   navigate(item.id)
 }
 
+const sections = [{ id: 'foundations', label: '设计规范' }, { id: 'overview', label: '组件' }, { id: 'css-reference', label: '工具' }]
+const section = computed(() => currentPage.value.group === 'design' ? '设计规范' : currentPage.value.group === 'tools' ? '工具' : '组件')
+const isMobile = useBreakpoint('lg')
+watch(isMobile, () => { mobileNavOpen.value = false })
+const content = ref<HTMLElement>()
+const headings = ref<string[]>([])
+const cursor = ref(0)
+let nodes: HTMLElement[] = []
+function syncCursor() {
+  cursor.value = 0
+  nodes.forEach((node, i) => {
+    if (node.getBoundingClientRect().top < 115) cursor.value = i
+  })
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
+    cursor.value = Math.max(0, nodes.length - 1)
+}
+function jump(i: number) {
+  nodes[i]?.scrollIntoView({ block: 'start' })
+  cursor.value = i
+}
+watch(activePageId, async () => {
+  mobileNavOpen.value = false
+  mobileInspectorOpen.value = false
+  await nextTick()
+  window.scrollTo(0, 0)
+  nodes = Array.from(content.value?.querySelectorAll<HTMLElement>('h2, h3, [data-heading]') ?? [])
+  if (!nodes.length && content.value) nodes = [content.value]
+  headings.value = nodes.map(node => node.dataset.heading || (node === content.value ? currentPage.value.title : node.innerText))
+  syncCursor()
+  const link = document.querySelector('.rail [aria-current]')
+  if (link && link.getBoundingClientRect().bottom > window.innerHeight) link.scrollIntoView({ block: 'nearest' })
+}, { immediate: true })
 onMounted(() => {
   window.addEventListener('hashchange', onHashChange)
-  window.addEventListener('resize', onResize)
+  window.addEventListener('scroll', syncCursor, { passive: true })
 })
-
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', onHashChange)
-  window.removeEventListener('resize', onResize)
+  window.removeEventListener('scroll', syncCursor)
 })
 </script>

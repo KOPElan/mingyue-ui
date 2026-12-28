@@ -1,19 +1,12 @@
 <template>
   <section class="my-stage">
-    <div class="my-stage-head">
-      <div style="min-width: 0; flex: 1;">
-        <h3 class="my-section-title" style="font-size: 0.9375rem;">{{ title }}</h3>
-        <p v-if="description" style="margin: 0.2rem 0 0; font-size: 0.8125rem; color: var(--my-fg-muted); line-height: 1.5;">
-          {{ description }}
-        </p>
-      </div>
-      <div v-if="hasBoth && !activeCode" class="my-segmented" data-size="sm">
-        <button type="button" class="my-tab" :data-active="tab === 'vue' ? 'true' : 'false'" @click="tab = 'vue'">Vue</button>
-        <button type="button" class="my-tab" :data-active="tab === 'html' ? 'true' : 'false'" @click="tab = 'html'">HTML</button>
-      </div>
+    <div class="my-stage-head demo-bar">
+      <h3 class="my-section-title" style="font-size: 1rem; margin: 0;">{{ title }}</h3>
+      <p v-if="description" style="order: 3; flex-basis: 100%; margin: 0; color: var(--doc-muted); font-size: 14px;">{{ description }}</p>
+      <DevicePicker v-model="size" />
     </div>
 
-    <div class="my-stage-canvas">
+    <div class="my-stage-canvas" :style="{ maxWidth: size }">
       <slot />
     </div>
 
@@ -49,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import DevicePicker from './DevicePicker.vue'
 import { computed, ref, watch } from 'vue'
 import { MyCodeBlock, useToast } from '@mingyue-ui/vue'
 import { useDocMode } from '../composables/useDocMode'
@@ -67,6 +61,7 @@ const props = withDefaults(
   },
 )
 
+const size = ref('100%')
 const toast = useToast()
 const { codeMode } = useDocMode()
 

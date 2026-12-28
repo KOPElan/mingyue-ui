@@ -26,6 +26,19 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 ]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
+  {
+    selector: '.my-responsive', category: 'layout', attrs: '.my-auto-grid · --my-column-min',
+    summary: '以容器为基准，宽度低于 40rem 时自动切换为单列。',
+    snippet: '<div class="my-responsive"><div class="my-auto-grid">…</div></div>', docPageId: 'responsive',
+  },
+  {
+    selector: '.my-safe-area', category: 'layout', attrs: '--my-safe-top / right / bottom / left',
+    summary: '根据设备安全区调整内边距。', snippet: '<main class="my-safe-area">…</main>', docPageId: 'responsive',
+  },
+  {
+    selector: '.my-touch-target', category: 'controls', attrs: '--my-touch-size',
+    summary: '窄屏或粗指针时扩大点击目标。', snippet: '<button class="my-btn my-touch-target">菜单</button>', docPageId: 'responsive',
+  },
   // ─── 表面与材质 ───
   {
     selector: '.my-glass',
@@ -427,7 +440,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     selector: '.my-drawer',
     category: 'feedback',
     attrs: '.my-drawer-head / .my-drawer-body / .my-drawer-foot',
-    summary: '侧滑毛玻璃抽屉结构（搭配 .my-modal-backdrop）。',
+    summary: '四向悬浮抽屉，搭配 .my-modal-backdrop.my-drawer-layer 和 data-side 使用。',
     snippet: '<div class="my-glass my-glass-popover my-drawer" data-my-glass style="width: 360px;">\n  <div class="my-drawer-head"><strong>配置</strong></div>\n  <div class="my-drawer-body">内容区</div>\n  <div class="my-drawer-foot"><button class="my-btn" data-variant="primary">保存</button></div>\n</div>',
     docPageId: 'drawer',
   },
@@ -478,7 +491,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.5</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.3.0</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {

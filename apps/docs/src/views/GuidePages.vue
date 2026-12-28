@@ -36,8 +36,8 @@
       </button>
     </div>
 
-    <MyAlert tone="success" title="本文档站由 100% 纯 MingYue UI 构建">
-      已彻底移除 <code>docs.css</code>（0 行站点自定义样式表），全部布局、导航栏、抽屉、代码块、表格、检查器与提示框均直接消费 <code>@mingyue-ui/core</code> 与 <code>@mingyue-ui/vue</code>。
+    <MyAlert tone="success" title="0.3.0 响应式基础">
+      在「设计规范」查看断点与容器查询，在「移动端导航」比较常驻侧栏与悬浮抽屉。按 Ctrl K 或 ⌘ K 搜索组件。
     </MyAlert>
 
     <div class="my-prose">
@@ -46,8 +46,8 @@
         <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
       </p>
       <ul>
-        <li><strong>@mingyue-ui/core</strong>（v0.2.5）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.2.5）：51 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/core</strong>（v0.3.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.3.0）：51 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
