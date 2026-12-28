@@ -7,5 +7,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    // Keep the framework cacheable across updates to the interactive examples.
+    rollupOptions: {
+      output: { manualChunks: { 'vue-runtime': ['vue'] } },
+    },
   },
 })
