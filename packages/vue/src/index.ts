@@ -28,6 +28,8 @@ import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
 import MyNavbar from './components/MyNavbar.vue'
+import MyPageLayout from './components/MyPageLayout.vue'
+import MyPreview from './components/MyPreview.vue'
 import MyNavList from './components/MyNavList.vue'
 import MyNotificationBell from './components/MyNotificationBell.vue'
 import MyPagination from './components/MyPagination.vue'
@@ -92,6 +94,8 @@ export {
   MyMenu,
   MyModal,
   MyNavbar,
+  MyPageLayout,
+  MyPreview,
   MyNavList,
   MyNotificationBell,
   MyPagination,
@@ -188,6 +192,8 @@ export const MingYueUIPlugin: Plugin = {
       MyMenu,
       MyModal,
       MyNavbar,
+      MyPageLayout,
+      MyPreview,
       MyNavList,
       MyNotificationBell,
       MyPagination,

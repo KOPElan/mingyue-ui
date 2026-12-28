@@ -20,3 +20,13 @@ const sheet: InstanceType<typeof MyDrawer>['$props'] = { open: true, side, heigh
 useScrollLock(useBreakpoint('lg'))
 // @ts-expect-error unsupported direction
 const badSide: MyDrawerSide = 'center'
+
+import { MyNavList, MyPageLayout, MyPreview } from '@mingyue-ui/vue'
+const layout: InstanceType<typeof MyPageLayout>['$props'] = { title: 'Guide' }
+const preview: InstanceType<typeof MyPreview>['$props'] = { maxWidth: '375px', image: 'wallpaper.webp' }
+const links: InstanceType<typeof MyNavList>['$props'] = {
+  variant: 'solid', collapsible: true,
+  groups: [{ label: 'Guide', items: [{ id: 'home', label: 'Home', href: '#/home' }] }],
+}
+// @ts-expect-error unsupported navigation variant
+const badVariant: InstanceType<typeof MyNavList>['$props']['variant'] = 'large'

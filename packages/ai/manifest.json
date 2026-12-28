@@ -78,11 +78,13 @@
     }
   ],
   "components": [
+    { "name": "MyPageLayout", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "subtitle", "description"], "emits": [], "slots": ["rail", "aside", "header", "breadcrumb", "actions", "default"] },
+    { "name": "MyPreview", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "description", "image", "height", "maxWidth"], "emits": [], "slots": ["icon", "actions", "header", "default", "footer", "extra"] },
     { "name": "MyGlass", "category": "surface", "teleported": false, "surfaceLayer": "floating-glass", "props": ["as", "pill", "popover", "hover"], "emits": [], "slots": ["default"] },
     { "name": "MyCapsule", "category": "surface", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["as", "glass", "size", "hover", "label"], "emits": [], "slots": ["default"] },
     { "name": "MyCard", "category": "surface", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "subtitle", "glass", "hover", "padding", "as", "bodyClass"], "emits": [], "slots": ["header", "icon", "extra", "default", "footer"] },
-    { "name": "MyNavbar", "category": "navigation", "teleported": false, "surfaceLayer": "floating-glass", "props": ["variant", "sticky", "container", "title", "showBack", "backLabel", "wrapCenter", "centerId"], "emits": ["back"], "slots": ["brand", "left", "icon", "center", "default", "actions"] },
-    { "name": "MyNavList", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "groups", "items", "accent", "ariaLabel", "compact", "horizontal"], "emits": ["update:modelValue", "select", "item-enter", "item-leave"], "slots": ["header", "item-icon", "item-extra", "footer", "item-action"] },
+    { "name": "MyNavbar", "category": "navigation", "teleported": false, "surfaceLayer": "floating-glass", "props": ["variant", "size", "sticky", "container", "title", "showBack", "backLabel", "wrapCenter", "centerId"], "emits": ["back"], "slots": ["brand", "left", "icon", "center", "default", "actions"] },
+    { "name": "MyNavList", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "groups", "items", "accent", "collapsible", "variant", "ariaLabel", "compact", "horizontal"], "emits": ["update:modelValue", "select", "item-enter", "item-leave"], "slots": ["header", "group-icon", "item-icon", "item-extra", "footer", "item-action"] },
     { "name": "MyPanel", "category": "surface", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "sub"], "emits": [], "slots": ["default"] },
     { "name": "MySplitLayout", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["overflow", "mainOverflow"], "emits": [], "slots": ["left", "default", "right"] },
     { "name": "MySidebar", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["side", "collapsed", "width", "drawer", "mobileOpen", "collapsedWidth", "drawerBelow"], "emits": ["update:collapsed", "update:mobileOpen", "breakpoint"], "slots": ["default"] },
@@ -131,6 +133,9 @@
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
+    ".my-page", ".my-page-layout", ".my-page-rail", ".my-page-main", ".my-page-aside", ".my-brand",
+    ".my-preview", ".my-preview-head", ".my-preview-viewport", ".my-preview-wallpaper", ".my-preview-foot", ".my-preview-label",
+    ".my-nav-toggle", ".my-raised", ".my-article", ".my-tile-grid", ".my-form-row",
     ".my-glass", ".my-glass-popover", ".my-pill", ".my-capsule", ".my-capsule-glass", ".my-panel", ".my-subpanel",
     ".my-card", ".my-card-head", ".my-card-body", ".my-card-foot",
     ".my-window-shell", ".my-window-glass-bg", ".my-window-top-scrim", ".my-header-scrim", ".my-sticky-bar",

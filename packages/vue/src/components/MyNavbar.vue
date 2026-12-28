@@ -1,6 +1,6 @@
 <template>
   <header :class="[container && 'my-container', sticky && 'my-navbar']">
-    <div v-if="variant === 'unified'" v-my-glass class="my-glass my-pill my-navbar-pill">
+    <div v-if="variant === 'unified'" v-my-glass class="my-glass my-pill my-navbar-pill" :data-size="size">
       <div class="my-row" style="flex-wrap: nowrap; min-width: 0;">
         <slot name="brand" />
       </div>
@@ -70,6 +70,7 @@ export type MyNavbarVariant = 'unified' | 'split'
 withDefaults(
   defineProps<{
     variant?: MyNavbarVariant
+    size?: 'md' | 'lg'
     centerId?: string
     wrapCenter?: boolean
     sticky?: boolean
