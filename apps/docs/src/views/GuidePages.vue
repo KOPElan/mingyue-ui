@@ -46,8 +46,8 @@
         <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
       </p>
       <ul>
-        <li><strong>@mingyue-ui/core</strong>（v0.2.2）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.2.2）：50 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/core</strong>（v0.2.3）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.2.3）：51 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
@@ -255,7 +255,7 @@
         <div class="my-grid-3">
           <div class="my-stat-card">
             <span class="my-stat-label">Vue 组件总数</span>
-            <span class="my-stat-value">50</span>
+            <span class="my-stat-value">51</span>
             <span class="my-stat-sub">含 P0–P3 完整组件集</span>
           </div>
           <div class="my-stat-card">

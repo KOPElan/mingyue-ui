@@ -38,7 +38,7 @@
           <span style="font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">
             MingYue UI
           </span>
-          <MyBadge tone="accent" class="my-hide-mobile">v0.2.2</MyBadge>
+          <MyBadge tone="accent" class="my-hide-mobile">v0.2.3</MyBadge>
         </button>
       </template>
 

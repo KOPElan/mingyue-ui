@@ -192,16 +192,21 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: '徽章与筛选标签',
     subtitle: '状态语义徽章（MyBadge）与等高 32px 可切换筛选标签（MyChip）。',
     group: 'data',
-    vueNames: ['MyBadge', 'MyChip'],
-    cssClasses: ['.my-badge', '.my-chip'],
-    keywords: ['MyBadge', 'MyChip', 'badge', 'chip', 'filter', '徽章', '标签', '筛选'],
+    vueNames: ['MyBadge', 'MyChip', 'MyChipGroup'],
+    cssClasses: ['.my-badge', '.my-chip', '.my-chip-group'],
+    keywords: ['MyBadge', 'MyChip', 'MyChipGroup', 'badge', 'chip', 'filter', '徽章', '标签', '筛选'],
     vueCode: `<MyBadge tone="success">运行中</MyBadge>
 <MyBadge tone="warning">待处理</MyBadge>
-<MyChip :active="cat === 'all'" @click="cat = 'all'">全部</MyChip>`,
+<MyChipGroup label="应用分类">
+  <MyChip v-for="c in categories" :key="c" :active="cat === c" @click="cat = c">{{ c }}</MyChip>
+</MyChipGroup>`,
     htmlCode: `<span class="my-badge" data-tone="success">运行中</span>
-<button class="my-chip" data-active="true">全部</button>`,
+<div class="my-chip-group" role="group" aria-label="应用分类">
+  <button class="my-chip" data-active="true" aria-pressed="true">全部</button>
+</div>`,
     props: [
       { name: 'tone (Badge)', type: "'neutral' | 'info' | 'accent' | 'success' | 'warning' | 'danger'", default: "'neutral'", desc: '徽章语义色调' },
+      { name: 'label (ChipGroup)', type: 'string', default: '—', desc: '横向滚动筛选组的无障碍名称。组内按钮采用内描边，支持 --my-chip-gap。' },
       { name: 'active (Chip)', type: 'boolean', default: 'false', desc: '标签选中状态' },
       { name: 'disabled (Chip)', type: 'boolean', default: 'false', desc: '禁用标签' },
     ],
@@ -250,6 +255,7 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前选中项 value' },
+      { name: 'iconOnly', type: 'boolean', default: 'false', desc: '配合 item-icon 插槽隐藏文字。保留选项 label 作为提示，可用 ariaLabel 指定读屏名称。方向键和 Home / End 切换。' },
       { name: 'options', type: 'MySegmentedOption[]', default: '—', desc: '包含 value、label、可选 badge 与 count' },
       { name: 'variant', type: "'capsule' | 'glass'", default: "'capsule'", desc: '水晶态（滚动区安全）或悬浮液态玻璃态' },
       { name: 'size', type: "'sm' | 'md'", default: "'md'", desc: '对应高度 32 / 36px' },
@@ -301,6 +307,7 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'pill (Glass)', type: 'boolean', default: 'false', desc: '应用全圆角胶囊形态' },
       { name: 'popover (Glass)', type: 'boolean', default: 'false', desc: '应用浮层高透 tint' },
       { name: 'hover (Glass)', type: 'boolean', default: 'false', desc: '悬浮高亮反馈' },
+      { name: 'label (Capsule)', type: 'string', default: '—', desc: '为按钮组提供名称和 group 语义。' },
       { name: 'glass / size / hover (Capsule)', type: "boolean / 'sm'|'md'|'lg' / boolean", default: "false / 'md' / false", desc: '开启 L1 悬浮玻璃动作组胶囊及尺寸控制' },
       { name: 'sub (Panel)', type: 'boolean', default: 'false', desc: '切换为更轻量的 .my-subpanel' },
     ],
@@ -465,6 +472,8 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'open / maximized', type: 'boolean', default: 'false', desc: '窗口显隐与最大化状态（双向绑定）' },
       { name: 'title', type: 'string', default: "''", desc: '标题栏名称' },
       { name: 'showFullscreen / showMaximize', type: 'boolean', default: 'true', desc: '是否显示全屏页与最大化按钮' },
+      { name: 'mobileFlex / mobileBottom (AppShell)', type: 'boolean / string', default: 'false / 1rem', desc: '在 48rem 以下锁定动态视口高度，底部预留指定空间。' },
+      { name: 'refreshLabel (AppShell)', type: 'string', default: 'Refresh', desc: '未提供自定义操作标题时的刷新按钮文案。' },
       { name: 'flexContent', type: 'boolean', default: 'false', desc: '内容区启用固定高度 flex 布局' },
       { name: 'position (HeaderPortal)', type: "'center' | 'extra'", default: "'extra'", desc: '投射位置：中央或右侧操作组' },
     ],
@@ -484,7 +493,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['MySplitLayout', 'MySidebar', 'sidebar', 'drawer', '侧边栏', '折叠', '分栏'],
     vueCode: `<MySplitLayout style="min-height: 200px;">
   <template #left>
-    <MySidebar v-model:collapsed="collapsed" side="left" width="200px">…</MySidebar>
+    <MySidebar v-model:collapsed="collapsed" v-model:mobile-open="open" drawer-below="48rem" collapsed-width="60px" width="200px">…</MySidebar>
   </template>
   <main style="padding: 1rem;">主内容区</main>
 </MySplitLayout>`,
@@ -502,6 +511,9 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'side', type: "'left' | 'right'", default: "'left'", desc: '停靠方向' },
       { name: 'collapsed', type: 'boolean', default: 'false', desc: '桌面端折叠状态' },
       { name: 'width', type: 'string', default: "'240px'", desc: '展开宽度 CSS 值' },
+      { name: 'collapsedWidth', type: 'string', default: '0', desc: '设置折叠后的图标栏宽度，如 60px。透传属性给 aside。' },
+      { name: 'drawerBelow', type: 'string', default: '—', desc: '低于指定宽度改用抽屉模式。支持 Escape、焦点恢复、breakpoint 事件和 --my-sidebar-drawer-bg。' },
+      { name: 'overflow / mainOverflow (SplitLayout)', type: 'CSS overflow', default: 'hidden', desc: '分别控制外层和主栏滚动，吸顶导航可使用 visible。' },
       { name: 'drawer / mobileOpen', type: 'boolean', default: 'false', desc: '移动端抽屉模式与开关' },
     ],
     events: [
@@ -876,7 +888,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-modal-backdrop', '.my-glass-popover'],
     legacyAlias: ['my-modal'],
     keywords: ['MyModal', 'MyImagePreview', '图片预览', 'modal', 'dialog', '弹窗', '对话框'],
-    vueCode: `<MyModal ref="modal" v-model:open="open" title="编辑">
+    vueCode: `<MyModal ref="modal" v-model:open="open" :surface-opacity="0.94" title="编辑">
   <form :id="formId" @submit.prevent="save"><MyInput v-model="name" required /></form>
   <template #footer>
     <MyButton type="submit" :form="formId">保存</MyButton>
@@ -887,7 +899,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   :index="index" show-original @step="delta => index = (index + delta + images.length) % images.length" />`,
     htmlCode: `<!-- 遮罩层严禁添加 blur，以免破坏子弹窗毛玻璃 -->
 <div class="my-modal-backdrop" role="dialog" aria-modal="true">
-  <div class="my-glass my-glass-popover" data-my-glass style="width: 100%; max-width: 460px; padding: 1.25rem; border-radius: 1.25rem;">
+  <div class="my-glass my-glass-popover my-modal-panel" data-my-glass style="--my-modal-opacity: 0.94; width: 100%; max-width: 460px; padding: 1.25rem; border-radius: 1.25rem;">
     <h3 class="my-section-title" style="margin-bottom: 0.5rem;">确认发布</h3>
     <p class="my-lead">遮罩层仅做半透明暗化，确保玻璃对话框保持清晰模糊。</p>
     <div class="my-row" style="justify-content: flex-end; margin-top: 1.25rem;">
@@ -900,6 +912,7 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'title', type: 'string', default: "''", desc: '标题文案' },
       { name: 'width', type: 'string', default: "'460px'", desc: '弹窗最大宽度。长正文独立滚动，标题和页脚固定可见。' },
+      { name: 'surfaceOpacity', type: 'number', default: '0.86', desc: '0 到 1，只调整底色。密集列表推荐 0.94。CSS 使用 --my-modal-opacity，减少透明效果模式下使用实底。' },
       { name: 'body / @keydown', type: 'HTMLElement | null / KeyboardEvent', default: '—', desc: '通过组件 ref 访问可滚动正文，关闭后为 null。只有顶层对话框处理按键。' },
       { name: 'MyImagePreview', type: 'src / index / count', default: '— / 0 / 1', desc: '图片地址、从零开始的序号和总数。方向键发出 step(-1 或 1)。showOriginal 显示原图链接，按钮文案可通过 prevLabel、nextLabel、originalLabel、closeLabel 传入。' },
       { name: 'closeLabel / closeDisabled / zIndex', type: 'string / boolean / number', default: 'Close / false / —', desc: '关闭按钮文案、锁定关闭及遮罩层级。用 data-my-autofocus 指定初始焦点。' },
@@ -1222,6 +1235,7 @@ toast.error('网络请求失败')`,
   <div class="my-card-body">任意自定义内容…</div>
 </section>`,
     props: [
+      { name: 'bodyClass', type: 'string', default: '—', desc: '正文容器类名，也可通过 --my-card-body-gap 指定间距。' },
       { name: 'title / subtitle', type: 'string', default: "''", desc: '可选标题与副标题' },
       { name: 'glass', type: 'boolean', default: 'false', desc: '切换为 L1 液态玻璃 Widget 表面（否则为 L3 .my-panel）' },
       { name: 'hover', type: 'boolean', default: 'false', desc: '启用悬浮上浮反馈' },

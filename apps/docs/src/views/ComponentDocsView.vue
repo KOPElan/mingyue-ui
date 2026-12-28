@@ -85,11 +85,11 @@
           <MyBadge tone="warning">待审批</MyBadge>
           <MyBadge tone="danger">异常</MyBadge>
         </div>
-        <div class="my-row">
+        <MyChipGroup label="应用分类">
           <MyChip v-for="c in chipItems" :key="c" :active="activeChip === c" @click="activeChip = c">
             {{ c }}
           </MyChip>
-        </div>
+        </MyChipGroup>
       </template>
 
       <!-- 分段切换 -->
@@ -97,6 +97,11 @@
         <div class="my-stack" data-gap="md">
           <div class="my-row">
             <MySegmented v-model="segVal" :options="segOptions" />
+            <MySegmented v-model="viewMode" icon-only aria-label="显示方式" :options="[{value: 'list', label: '列表'}, {value: 'grid', label: '网格'}]">
+              <template #item-icon="{ option }">
+                <component :is="option.value === 'list' ? LayoutList : LayoutGrid" :size="15" />
+              </template>
+            </MySegmented>
             <MySegmented v-model="segVal" size="sm" :options="[{ value: 'overview', label: '紧凑' }, { value: 'tasks', label: '模式' }]" />
           </div>
           <div class="my-row">
@@ -122,8 +127,8 @@
             <MyButton variant="ghost"><LayoutGrid :size="14" /><span>网格</span></MyButton>
             <MyButton variant="primary"><Plus :size="14" /><span>新建</span></MyButton>
           </MyCapsule>
-          <MyCapsule glass>
-            <MyButton variant="ghost" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
+          <MyCapsule glass label="窗口操作">
+            <MyButton variant="secondary" size="icon-sm" aria-label="刷新" @click="toast.info('刷新')"><RefreshCw :size="15" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="新窗口"><ExternalLink :size="14" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="全屏"><Maximize2 :size="14" /></MyButton>
             <MyButton variant="ghost" size="icon-sm" aria-label="关闭"><X :size="15" /></MyButton>
@@ -146,7 +151,7 @@
               <div class="my-row" style="flex-wrap: nowrap;">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong style="font-size: 0.875rem;">MingYue UI</strong>
-                <MyBadge tone="accent">v0.2.2</MyBadge>
+                <MyBadge tone="accent">v0.2.3</MyBadge>
               </div>
             </template>
             <button type="button" class="my-navbar-link" data-active="true">文档</button>
@@ -310,8 +315,8 @@
         </div>
         <MySplitLayout style="min-height: 164px; border-radius: 0.75rem; border: 1px solid var(--my-canvas-border); overflow: hidden; background: var(--my-canvas-bg);">
           <template #left>
-            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px">
-              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">左侧导航区</div>
+            <MySidebar v-model:collapsed="demoLeftCollapsed" side="left" width="160px" collapsed-width="48px">
+              <div style="padding: 0.875rem; font-size: 0.78rem; color: var(--my-fg-muted);">{{ demoLeftCollapsed ? '⚙' : '左侧导航区' }}</div>
             </MySidebar>
           </template>
           <div style="padding: 1rem; font-size: 0.8125rem;">
@@ -480,7 +485,11 @@
       <!-- 弹窗对话框 -->
       <template v-else-if="meta.id === 'modal'">
         <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
-        <MyModal v-model:open="modalOpen" title="确认发布文档站">
+        <MyModal v-model:open="modalOpen" :surface-opacity="modalAlpha / 100" title="确认发布文档站">
+          <label class="my-stack">
+            <span>背景不透明度 {{ modalAlpha }}%</span>
+            <MyRange v-model="modalAlpha" :min="0" :max="100" />
+          </label>
           <p class="my-lead" style="font-size: 0.875rem;">
             遮罩层仅使用半透明暗底（零 blur），对话框主体保持清晰的折射模糊。
           </p>
@@ -760,6 +769,7 @@ import {
   MyCard,
   MyCheckbox,
   MyChip,
+  MyChipGroup,
   MyCodeBlock,
   MyDataTable,
   MyDrawer,
@@ -902,6 +912,8 @@ const demoSearch = ref('')
 const demoPath = ref('/home/elan/')
 
 const modalOpen = ref(false)
+const modalAlpha = ref(86)
+const viewMode = ref('list')
 const drawerOpen = ref(false)
 const drawerSide = ref<MyDrawerSide>('right')
 const drawerPort = ref('7071')

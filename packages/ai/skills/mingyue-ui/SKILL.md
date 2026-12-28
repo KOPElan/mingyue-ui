@@ -43,3 +43,10 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Keep fixed footer submits associated with the body form via matching `form` and `id`. Scroll the exposed `MyModal.body` for logs. Use `MyImagePreview` for galleries and update the zero-based index on `step`.
 - Use `MyMenu` with icon, item and separate action slots. Mark custom action buttons with `role="menuitem"`. For autocomplete keep focus in the editor, forward its keydown to `MySuggestionList.handleKeydown`, and set aria-activedescendant to the list id plus a hyphen and active index. Anchor to an element or virtual rectangle.
 - Supply stable row keys and column classes to `MyDataTable`. Opt in to `rangeSelection` and `preserveSelection` when selection spans filtered rows.
+
+## Grouped controls and workspaces
+
+- Place horizontally scrolling MyChip filters in MyChipGroup. Use a named MyCapsule for related actions. For icon-only MySegmented, supply labels and an item-icon slot.
+- MyModal surfaceOpacity accepts 0 to 1 and changes only the tint. Use 0.94 for dense content. Keep the backdrop unblurred.
+- MySidebar collapsedWidth keeps a compact rail. drawerBelow accepts a CSS length and switches to a focus-managed drawer within MySplitLayout. Bind mobileOpen and reset transient hover state on breakpoint.
+- MyAppShell mobileFlex and mobileBottom keep the composer above a mobile dock. Set refreshLabel for localization. Use MyCard bodyClass or --my-card-body-gap for spacing.

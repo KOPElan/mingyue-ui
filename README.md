@@ -1,6 +1,6 @@
 # MingYue UI
 
-> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **50 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
+> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **51 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 
 Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/mingyue`)](https://github.com/KOPElan/mingyue).
 
@@ -14,12 +14,12 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 
 | Package / App | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.2.2** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.2.2** | **50 Vue 3 thin wrapper components** (`MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.2.2** | `llms.txt`, `manifest.json` (50 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.2.2** | Official documentation site built with 100% pure MingYue UI (`0` custom CSS files), featuring global `Vue 3 / HTML` mode toggle, complete HTML examples on all 34 component pages, searchable CSS Class & Token reference (`CSS Class 速查`), `lucide-vue-next` icon gallery, and live browser-side AI checker |
-| [`@mingyue-ui/playground`](apps/playground) | **v0.2.2** | Interactive Vue 3 Playground preview (`/playground/`) |
-| [`apps/demo-html`](apps/demo-html) | **v0.2.2** | Zero-framework Pure HTML Demo preview (`/html/`) |
+| [`@mingyue-ui/core`](packages/core) | **v0.2.3** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.2.3** | **51 Vue 3 thin wrapper components** (`MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.2.3** | `llms.txt`, `manifest.json` (51 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.2.3** | Official documentation site built with 100% pure MingYue UI (`0` custom CSS files), featuring global `Vue 3 / HTML` mode toggle, complete HTML examples on all 34 component pages, searchable CSS Class & Token reference (`CSS Class 速查`), `lucide-vue-next` icon gallery, and live browser-side AI checker |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.2.3** | Interactive Vue 3 Playground preview (`/playground/`) |
+| [`apps/demo-html`](apps/demo-html) | **v0.2.3** | Zero-framework Pure HTML Demo preview (`/html/`) |
 | `@mingyue-ui/react` | Roadmap | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) |
 
 ## Quick Start

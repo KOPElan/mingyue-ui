@@ -71,8 +71,8 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     selector: '.my-modal-backdrop / .my-modal-panel',
     category: 'surfaces',
     attrs: '—',
-    summary: 'L4 模态暗色遮罩（严格零 blur，保证子弹窗模糊生效）。',
-    snippet: '<div class="my-modal-backdrop">\n  <div class="my-glass my-glass-popover" data-my-glass style="padding: 1.25rem; border-radius: 1rem;">对话框</div>\n</div>',
+    summary: '遮罩不做模糊，使用 --my-modal-opacity 调节面板底色。',
+    snippet: '<div class="my-modal-backdrop">\n  <div class="my-glass my-glass-popover my-modal-panel" data-my-glass style="--my-modal-opacity: 0.94; padding: 1.25rem; border-radius: 1rem;">对话框</div>\n</div>',
     docPageId: 'modal',
   },
   {
@@ -229,10 +229,10 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'segmented',
   },
   {
-    selector: '.my-chip',
+    selector: '.my-chip / .my-chip-group',
     category: 'controls',
     attrs: 'data-active="true|false"',
-    summary: '32px 等高筛选标签按钮，常用于分类与过滤条件。',
+    summary: '筛选标签。横向滚动容器使用 .my-chip-group，组内采用内描边。',
     snippet: '<button class="my-chip" data-active="true">全部</button>\n<button class="my-chip" data-active="false">运行中</button>',
     docPageId: 'badge-chip',
   },
@@ -478,7 +478,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.2</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.3</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {
