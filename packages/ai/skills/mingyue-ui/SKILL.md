@@ -56,6 +56,7 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - useBreakpoint('lg') is true below 64rem. Thresholds sm, md, lg, xl use 40, 48, 64, 80rem. Use .my-responsive > .my-auto-grid for container-based layout inside resizable windows.
 - Use MyPageLayout for content pages. The rail appears at 64rem and the aside at 75rem. Use MyNavList with collapsible groups and href links for navigation, and variant="outline" for in-page links.
 - Use MyPreview to constrain a live example with maxWidth. Keep actions and footer outside the viewport. Set image for a wallpaper behind a contained drawer.
-- Keep MySidebar for workspace rails. For page-level navigation on narrow screens, share MyNavList items with a left MyDrawer. Close on selection and when switching to desktop.
+- Keep MySidebar for workspace rails. Use MyResponsiveNav for page navigation. Its default lg breakpoint checks the viewport. Put a separate trigger outside a hidden rail and use externalTrigger with v-model:open. Selection closes the drawer.
+- Put MyGrid in MyContainer to size columns by container width. Pass minColumnWidth for auto-fit, or columns as a positive integer or a map with base, sm, md, lg and xl. Use MyFlex for actions and MyScrollArea with label and maxHeight for long lists.
 - MyDrawer supports left/right (width) and top/bottom (height), surfaceOpacity in [0,1], showClose, closeLabel and ariaLabel. Give every dialog a title or an accessible label. A normal drawer teleports to body, locks scrolling and restores focus. Only use contained in a positioned non-modal region.
 - For custom overlays use useScrollLock(open). Apply .my-safe-area and .my-touch-target where appropriate. Respect reduced motion.

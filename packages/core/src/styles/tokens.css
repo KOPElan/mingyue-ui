@@ -245,11 +245,21 @@
   --my-page-gap: 1rem;
   --my-drawer-gap: .75rem;
   --my-motion-panel: 220ms;
+  --my-motion-control: 160ms;
+  --my-ease-panel: cubic-bezier(.2, .8, .2, 1);
+  --my-type-caption: .75rem;
+  --my-type-label: .875rem;
+  --my-type-body: 1rem;
+  --my-type-section: 1.5rem;
+  --my-type-title: clamp(2rem, 2.85vw, 2.875rem);
+  --my-nav-opacity: .52;
+  --my-drawer-opacity-min: .82;
+  --my-modal-opacity-min: .86;
   --my-z-overlay: 100;
 }
 @media (min-width: 48rem) {
   :root { --my-page-gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --my-motion-panel: 0ms; }
+  :root { --my-motion-panel: 0ms; --my-motion-control: 0ms; }
 }

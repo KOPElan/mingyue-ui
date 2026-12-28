@@ -13,7 +13,7 @@
     "breakpoints": { "sm": "40rem", "md": "48rem", "lg": "64rem", "xl": "80rem" },
     "composables": ["useBreakpoint", "useScrollLock"],
     "classes": [".my-responsive", ".my-auto-grid", ".my-touch-target", ".my-safe-area"],
-    "navigation": "MySidebar for workspace rails. MyDrawer with MyNavList for floating page navigation. Only use contained in a positioned, non-modal region."
+    "navigation": "MySidebar for workspace rails. MyResponsiveNav switches from inline MyNavList to a teleported MyDrawer below lg by default. Only use contained in a positioned, non-modal region."
   },
   "surfaces": [
     {
@@ -78,6 +78,11 @@
     }
   ],
   "components": [
+    { "name": "MyContainer", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "flush", "maxWidth"], "emits": [], "slots": ["default"] },
+    { "name": "MyGrid", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "columns", "minColumnWidth", "gap"], "emits": [], "slots": ["default"] },
+    { "name": "MyFlex", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "direction", "wrap", "align", "justify", "gap"], "emits": [], "slots": ["default"] },
+    { "name": "MyScrollArea", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["axis", "maxHeight", "label"], "emits": [], "slots": ["default"] },
+    { "name": "MyResponsiveNav", "category": "navigation", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "open", "items", "groups", "title", "triggerLabel", "closeLabel", "drawerBelow", "mode", "externalTrigger", "side", "width", "surfaceOpacity", "collapsible", "variant"], "emits": ["update:modelValue", "update:open", "select"], "slots": ["trigger", "header", "group-icon", "item-icon", "item-extra", "item-action", "footer"] },
     { "name": "MyPageLayout", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "subtitle", "description"], "emits": [], "slots": ["rail", "aside", "header", "breadcrumb", "actions", "default"] },
     { "name": "MyPreview", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "description", "image", "height", "maxWidth"], "emits": [], "slots": ["icon", "actions", "header", "default", "footer", "extra"] },
     { "name": "MyGlass", "category": "surface", "teleported": false, "surfaceLayer": "floating-glass", "props": ["as", "pill", "popover", "hover"], "emits": [], "slots": ["default"] },
@@ -133,6 +138,7 @@
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
+    ".my-grid", ".my-flex", ".my-flexible", ".my-scroll-area", ".my-canvas",
     ".my-page", ".my-page-layout", ".my-page-rail", ".my-page-main", ".my-page-aside", ".my-brand",
     ".my-preview", ".my-preview-head", ".my-preview-viewport", ".my-preview-wallpaper", ".my-preview-foot", ".my-preview-label",
     ".my-nav-toggle", ".my-raised", ".my-article", ".my-tile-grid", ".my-form-row",

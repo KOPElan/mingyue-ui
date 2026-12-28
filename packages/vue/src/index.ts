@@ -28,6 +28,11 @@ import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
 import MyNavbar from './components/MyNavbar.vue'
+import MyContainer from './components/MyContainer.vue'
+import MyGrid from './components/MyGrid.vue'
+import MyFlex from './components/MyFlex.vue'
+import MyScrollArea from './components/MyScrollArea.vue'
+import MyResponsiveNav from './components/MyResponsiveNav.vue'
 import MyPageLayout from './components/MyPageLayout.vue'
 import MyPreview from './components/MyPreview.vue'
 import MyNavList from './components/MyNavList.vue'
@@ -94,6 +99,11 @@ export {
   MyMenu,
   MyModal,
   MyNavbar,
+  MyContainer,
+  MyGrid,
+  MyFlex,
+  MyScrollArea,
+  MyResponsiveNav,
   MyPageLayout,
   MyPreview,
   MyNavList,
@@ -129,6 +139,8 @@ export {
   getAppHeaderCenterTargetId,
 }
 
+export type { MyLayoutGap } from './components/MyFlex.vue'
+export type { MyGridColumns } from './components/MyGrid.vue'
 export type { MyAlertTone } from './components/MyAlert.vue'
 export type { MyAvatarSize, MyAvatarStatus, MyAvatarTone } from './components/MyAvatar.vue'
 export type { MyAvatarGroupItem } from './components/MyAvatarGroup.vue'
@@ -192,6 +204,11 @@ export const MingYueUIPlugin: Plugin = {
       MyMenu,
       MyModal,
       MyNavbar,
+      MyContainer,
+      MyGrid,
+      MyFlex,
+      MyScrollArea,
+      MyResponsiveNav,
       MyPageLayout,
       MyPreview,
       MyNavList,

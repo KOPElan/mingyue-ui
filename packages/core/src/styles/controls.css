@@ -2277,13 +2277,13 @@
   min-width: 0;
   outline: none;
   overflow-wrap: anywhere;
-  background-color: rgba(var(--my-lg-tint-rgb), var(--my-drawer-opacity, max(.82, var(--my-lg-popover-alpha))));
+  background-color: rgba(var(--my-lg-tint-rgb), var(--my-drawer-opacity, max(var(--my-drawer-opacity-min), var(--my-lg-popover-alpha))));
 }
 .my-drawer-head > .my-btn { margin-inline-start: auto; flex: none; }
 .my-drawer-body { overscroll-behavior: contain; }
 .my-drawer-slide-enter-active, .my-drawer-slide-leave-active { transition: opacity var(--my-motion-panel); }
 .my-drawer-slide-enter-active .my-drawer, .my-drawer-slide-leave-active .my-drawer {
-  transition: transform var(--my-motion-panel) cubic-bezier(.2,.8,.2,1);
+  transition: transform var(--my-motion-panel) var(--my-ease-panel);
 }
 .my-drawer-slide-enter-from, .my-drawer-slide-leave-to { opacity: 0; }
 .my-drawer-slide-enter-from .my-drawer, .my-drawer-slide-leave-to .my-drawer { transform: var(--my-slide); }
@@ -2314,7 +2314,7 @@
   min-height: 42px; padding: .5rem 1rem; cursor: pointer;
 }
 .my-nav-toggle:hover { background: var(--my-canvas-row-hover); }
-.my-nav-toggle > svg:last-child { margin-inline-start: auto; transition: transform var(--my-motion-panel); }
+.my-nav-toggle > svg:last-child { margin-inline-start: auto; transition: transform var(--my-motion-control); }
 .my-nav-toggle[aria-expanded=true] > svg:last-child { transform: rotate(90deg); }
 .my-nav-toggle[data-active=true] { background: var(--my-accent-soft-bg); color: var(--my-accent-soft-text); }
 .my-nav-list[data-collapsible] .my-nav-row { margin-inline-start: 1rem; }
@@ -2347,7 +2347,7 @@
 .my-mono { font-family: var(--my-font-mono); overflow-wrap: anywhere; }
 .my-numeric { font-variant-numeric: tabular-nums; }
 .my-semibold { font-weight: 600; }
-.my-xs { font-size: .75rem; line-height: 1.5; }
+.my-xs { font-size: var(--my-type-caption); line-height: 1.5; }
 .my-sm { font-size: .8125rem; line-height: 1.55; }
 .my-align-start { text-align: start; }
 .my-flush { margin: 0; }
@@ -2377,7 +2377,7 @@
 .my-icon-grid-labelled .my-icon-option { padding: .875rem .5rem; gap: .5rem; }
 .my-split-frame { min-height: 10rem; border-radius: var(--my-radius-md); overflow: hidden; }
 .my-scrim { display: grid; place-items: center; min-height: var(--my-h-md); border-radius: var(--my-radius-sm); background: rgb(0 0 0 / .56); color: white; font-size: .8125rem; }
-.my-article > h2 { font-size: 1.5rem; letter-spacing: -.025em; margin: 2rem 0 .625rem; }
+.my-article > h2 { font-size: var(--my-type-section); letter-spacing: -.025em; margin: 2rem 0 .625rem; }
 .my-article > h2:first-child { margin-top: 0; }
 .my-article > p { margin: 0 0 1rem; line-height: 1.8; color: var(--my-fg-muted); font-size: .9375rem; }
 .my-article > :is(.my-stack,.my-code-block,.my-responsive) { margin-block: var(--my-space-4); }

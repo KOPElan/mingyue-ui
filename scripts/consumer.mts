@@ -30,3 +30,14 @@ const links: InstanceType<typeof MyNavList>['$props'] = {
 }
 // @ts-expect-error unsupported navigation variant
 const badVariant: InstanceType<typeof MyNavList>['$props']['variant'] = 'large'
+
+import { MyContainer, MyGrid, MyFlex, MyScrollArea, MyResponsiveNav, type MyGridColumns, type MyLayoutGap } from '@mingyue-ui/vue'
+const gridTracks: MyGridColumns = { base: 1, sm: 2, lg: 4 }
+const gap: MyLayoutGap = 'lg'
+const container: InstanceType<typeof MyContainer>['$props'] = { maxWidth: '72rem', flush: true }
+const grid: InstanceType<typeof MyGrid>['$props'] = { columns: gridTracks, gap }
+const flex: InstanceType<typeof MyFlex>['$props'] = { justify: 'space-between', gap }
+const scroll: InstanceType<typeof MyScrollArea>['$props'] = { axis: 'both', label: 'Results' }
+const nav: InstanceType<typeof MyResponsiveNav>['$props'] = { drawerBelow: 'lg', groups: links.groups }
+// @ts-expect-error grid breakpoint keys are shared with useBreakpoint
+const invalidTracks: MyGridColumns = { tablet: 2 }

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkDirectory, checkSource } from './index'
@@ -66,10 +66,12 @@ describe('@mingyue-ui/ai guardrail checker', () => {
     expect(suppressed).toHaveLength(0)
   })
 
-  it('ships a valid manifest.json covering all 53 Vue components', () => {
+  it('ships a valid manifest.json covering every Vue component', () => {
     const raw = readFileSync(resolve('packages/ai/manifest.json'), 'utf8')
     const manifest = JSON.parse(raw) as { components: Array<{ name: string }> }
-    expect(manifest.components.length).toBe(53)
+    const vueNames = readdirSync(resolve('packages/vue/src/components'))
+      .filter(name => name.endsWith('.vue')).map(name => name.slice(0, -4))
+    expect(manifest.components.map(c => c.name).sort()).toEqual(vueNames.sort())
     expect(manifest.components.map(c => c.name)).toEqual(expect.arrayContaining(['MyImagePreview', 'MySuggestionList', 'MyChipGroup']))
     expect(manifest.components.some((c) => c.name === 'MyNavbar')).toBe(true)
     expect(manifest.components.some((c) => c.name === 'MyNavList')).toBe(true)
