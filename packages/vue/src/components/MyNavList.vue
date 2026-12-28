@@ -1,5 +1,10 @@
 <template>
-  <nav class="my-nav-list" :aria-label="ariaLabel">
+  <nav
+    class="my-nav-list"
+    :aria-label="ariaLabel"
+    :data-compact="compact || undefined"
+    :data-horizontal="horizontal || undefined"
+  >
     <div v-if="$slots.header" class="my-nav-list-header">
       <slot name="header" />
     </div>
@@ -12,34 +17,37 @@
       <div v-if="group.label" class="my-nav-group-label">
         {{ group.label }}
       </div>
-      <button
-        v-for="item in group.items"
-        :key="item.id"
-        type="button"
-        class="my-nav-item"
-        :data-active="item.id === modelValue ? 'true' : 'false'"
-        :data-accent="accent ? 'true' : undefined"
-        :aria-current="item.id === modelValue ? 'page' : undefined"
-        :disabled="item.disabled"
-        @click="onSelect(item)"
-      >
-        <span style="display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1;">
+      <div v-for="item in group.items" :key="item.id" class="my-nav-row">
+        <button
+          type="button"
+          class="my-nav-item"
+          :data-active="item.id === modelValue ? 'true' : 'false'"
+          :data-accent="accent ? 'true' : undefined"
+          :aria-current="item.id === modelValue ? 'page' : undefined"
+          :aria-label="compact ? item.label : undefined"
+          :disabled="item.disabled"
+          @mouseenter="emit('item-enter', $event, item)"
+          @focus="emit('item-enter', $event, item)"
+          @mouseleave="emit('item-leave', $event, item)"
+          @blur="emit('item-leave', $event, item)"
+          @click="onSelect(item)"
+        >
           <slot name="item-icon" :item="item" :active="item.id === modelValue" />
-          <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-            {{ item.label }}
+          <span class="my-nav-copy">
+            <span class="my-nav-title">{{ item.label }}</span>
+            <span v-if="item.subtitle" class="my-nav-subtitle" :title="item.subtitle">{{ item.subtitle }}</span>
           </span>
-        </span>
-        <slot name="item-extra" :item="item" :active="item.id === modelValue">
-          <span
-            v-if="item.badge !== undefined"
-            class="my-badge"
-            :data-tone="item.badgeTone || 'neutral'"
-            style="font-size: 0.625rem; padding: 0.1rem 0.35rem; flex-shrink: 0;"
-          >
-            {{ item.badge }}
-          </span>
-        </slot>
-      </button>
+          <slot name="item-extra" :item="item" :active="item.id === modelValue">
+            <span v-if="item.meta" class="my-nav-meta">{{ item.meta }}</span>
+            <span v-if="item.badge !== undefined" class="my-badge my-nav-badge" :data-tone="item.badgeTone || 'neutral'">
+              {{ item.badge }}
+            </span>
+          </slot>
+        </button>
+        <div v-if="$slots['item-action']" class="my-nav-actions">
+          <slot name="item-action" :item="item" :active="item.id === modelValue" />
+        </div>
+      </div>
     </div>
 
     <div v-if="$slots.footer" class="my-nav-list-footer">
@@ -55,6 +63,8 @@ import type { MyBadgeTone } from './MyBadge.vue'
 export interface MyNavListItem {
   id: string
   label: string
+  subtitle?: string
+  meta?: string
   badge?: string | number
   badgeTone?: MyBadgeTone
   disabled?: boolean
@@ -72,6 +82,8 @@ const props = withDefaults(
     groups?: MyNavListGroup[]
     items?: MyNavListItem[]
     accent?: boolean
+    compact?: boolean
+    horizontal?: boolean
     ariaLabel?: string
   }>(),
   {
@@ -86,6 +98,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [id: string]
   select: [item: MyNavListItem]
+  'item-enter': [event: MouseEvent | FocusEvent, item: MyNavListItem]
+  'item-leave': [event: MouseEvent | FocusEvent, item: MyNavListItem]
 }>()
 
 const resolvedGroups = computed<MyNavListGroup[]>(() => {
