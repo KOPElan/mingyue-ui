@@ -26,15 +26,17 @@
         }"
       >
         <div
-          v-if="title || $slots.header"
+          v-if="title || $slots.header || showClose"
           style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.875rem;"
         >
           <slot name="header">
-            <span style="font-size: 0.9375rem; font-weight: 600;">{{ title }}</span>
+            <span v-if="title" style="font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere;">{{ title }}</span>
           </slot>
           <button
+            v-if="showClose"
             type="button"
-            class="my-btn"
+            class="my-btn my-modal-close"
+            style="align-self: flex-start; flex: none; margin-inline-start: auto;"
             data-variant="ghost"
             data-size="icon-xs"
             :aria-label="closeLabel"
@@ -74,6 +76,7 @@ const props = withDefaults(
     title?: string
     width?: string
     surfaceOpacity?: number
+    showClose?: boolean
     closeLabel?: string
     closeDisabled?: boolean
     zIndex?: number
@@ -83,6 +86,7 @@ const props = withDefaults(
   {
     title: '',
     width: '460px',
+    showClose: true,
     closeLabel: 'Close',
     closeDisabled: false,
     closeOnBackdrop: true,

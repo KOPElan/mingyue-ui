@@ -81,6 +81,7 @@ npx @mingyue-ui/ai init --target agents
 ## Grouped controls and workspaces
 
 - Place horizontally scrolling MyChip filters in MyChipGroup. Use a named MyCapsule for related actions. For icon-only MySegmented, supply labels and an item-icon slot.
+- MyModal includes a top-right close button even with a custom header. Set :show-close="false" to hide just the button. Use closeDisabled to lock dismissal.
 - MyModal surfaceOpacity accepts 0 to 1 and changes only the tint. Use 0.94 for dense content. Keep the backdrop unblurred.
 - MySidebar collapsedWidth keeps a compact rail. drawerBelow accepts a CSS length and switches to a focus-managed drawer within MySplitLayout. Bind mobileOpen and reset transient hover state on breakpoint.
 - MyAppShell mobileFlex and mobileBottom keep the composer above a mobile dock. Set refreshLabel for localization. Use MyCard bodyClass or --my-card-body-gap for spacing.

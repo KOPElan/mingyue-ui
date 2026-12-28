@@ -888,7 +888,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     cssClasses: ['.my-modal-backdrop', '.my-glass-popover'],
     legacyAlias: ['my-modal'],
     keywords: ['MyModal', 'MyImagePreview', '图片预览', 'modal', 'dialog', '弹窗', '对话框'],
-    vueCode: `<MyModal ref="modal" v-model:open="open" :surface-opacity="0.94" title="编辑">
+    vueCode: `<MyModal ref="modal" v-model:open="open" :show-close="showClose" :surface-opacity="0.94" title="编辑">
   <form :id="formId" @submit.prevent="save"><MyInput v-model="name" required /></form>
   <template #footer>
     <MyButton type="submit" :form="formId">保存</MyButton>
@@ -915,6 +915,7 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'surfaceOpacity', type: 'number', default: '0.86', desc: '0 到 1，只调整底色。密集列表推荐 0.94。CSS 使用 --my-modal-opacity，减少透明效果模式下使用实底。' },
       { name: 'body / @keydown', type: 'HTMLElement | null / KeyboardEvent', default: '—', desc: '通过组件 ref 访问可滚动正文，关闭后为 null。只有顶层对话框处理按键。' },
       { name: 'MyImagePreview', type: 'src / index / count', default: '— / 0 / 1', desc: '图片地址、从零开始的序号和总数。方向键发出 step(-1 或 1)。showOriginal 显示原图链接，按钮文案可通过 prevLabel、nextLabel、originalLabel、closeLabel 传入。' },
+      { name: 'showClose', type: 'boolean', default: 'true', desc: '显示右上角的关闭按钮。自定义 header 时位置不变。隐藏按钮不影响 Esc、遮罩和页脚操作。' },
       { name: 'closeLabel / closeDisabled / zIndex', type: 'string / boolean / number', default: 'Close / false / —', desc: '关闭按钮文案、锁定关闭及遮罩层级。用 data-my-autofocus 指定初始焦点。' },
       { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
     ],

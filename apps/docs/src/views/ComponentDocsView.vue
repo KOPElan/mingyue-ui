@@ -484,8 +484,11 @@
 
       <!-- 弹窗对话框 -->
       <template v-else-if="meta.id === 'modal'">
-        <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
-        <MyModal v-model:open="modalOpen" :surface-opacity="modalAlpha / 100" title="确认发布文档站">
+        <div class="my-row" data-gap="md">
+          <MyButton variant="primary" @click="modalOpen = true">打开毛玻璃弹窗</MyButton>
+          <MySwitch v-model="modalShowClose" label="显示右上角关闭按钮" />
+        </div>
+        <MyModal v-model:open="modalOpen" :show-close="modalShowClose" close-label="关闭" :surface-opacity="modalAlpha / 100" title="确认发布文档站">
           <label class="my-stack">
             <span>背景不透明度 {{ modalAlpha }}%</span>
             <MyRange v-model="modalAlpha" :min="0" :max="100" />
@@ -912,6 +915,7 @@ const demoSearch = ref('')
 const demoPath = ref('/home/elan/')
 
 const modalOpen = ref(false)
+const modalShowClose = ref(true)
 const modalAlpha = ref(86)
 const viewMode = ref('list')
 const drawerOpen = ref(false)

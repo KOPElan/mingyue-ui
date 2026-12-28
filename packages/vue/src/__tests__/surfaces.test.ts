@@ -14,6 +14,38 @@ import MyAppShell from '../components/MyAppShell.vue'
 enableAutoUnmount(afterEach)
 afterEach(() => vi.unstubAllGlobals())
 
+it('keeps one built-in close button outside custom header content and the scrolling body', async () => {
+  const modal = mount(MyModal, {
+    props: { open: true, title: 'Apps', closeLabel: 'Dismiss' },
+    slots: { header: '<div><h3>Apps</h3><input type="search"></div>' },
+  })
+  const panel = document.querySelector('.my-modal-panel')!
+  const close = panel.querySelector<HTMLButtonElement>('.my-modal-close')!
+  expect(panel.querySelectorAll('button')).toHaveLength(1)
+  expect(close.getAttribute('aria-label')).toBe('Dismiss')
+  expect(close.parentElement).toBe(panel.querySelector('h3')!.parentElement!.parentElement)
+  expect(modal.vm.body?.contains(close)).toBe(false)
+  await modal.setProps({ closeDisabled: true })
+  close.click()
+  expect(modal.emitted('update:open')).toBeUndefined()
+  await modal.setProps({ closeDisabled: false })
+  close.click()
+  expect(modal.emitted('update:open')).toEqual([[false]])
+})
+
+it('hides only the close control, without an empty header or disabling Escape', async () => {
+  const modal = mount(MyModal, { props: { open: true, showClose: false } })
+  const panel = document.querySelector('.my-modal-panel')!
+  expect(panel.firstElementChild).toBe(modal.vm.body)
+  await modal.setProps({ showClose: true })
+  expect(panel.querySelector('.my-modal-close')).not.toBeNull()
+  await modal.setProps({ title: 'Options', showClose: false })
+  expect(panel.textContent).toContain('Options')
+  expect(panel.querySelector('button')).toBeNull()
+  panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  expect(modal.emitted('update:open')).toEqual([[false]])
+})
+
 it('limits per-dialog opacity to its own tint and falls back on invalid input', async () => {
   const dialog = mount(MyModal, { props: { open: true } })
   const panel = document.querySelector<HTMLElement>('.my-modal-panel')!
