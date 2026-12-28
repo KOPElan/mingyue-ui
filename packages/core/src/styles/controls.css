@@ -1396,10 +1396,13 @@
 .my-range {
   -webkit-appearance: none;
   appearance: none;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   height: 1.25rem;
   margin: 0;
-  padding: 0;
+  /* Keep the enlarged thumb and focus ring inside scroll containers at both ends. */
+  padding: 0 8px;
   background: transparent;
   cursor: pointer;
 }
