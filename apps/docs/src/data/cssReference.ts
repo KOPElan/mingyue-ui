@@ -237,6 +237,14 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'input-select',
   },
   {
+    selector: '.my-input-group',
+    category: 'controls',
+    attrs: '直接子元素 .my-input 或 .my-textarea',
+    summary: '组合输入框共用外层背景和焦点环。多行框由 rows 控制起始高度，适用于消息编辑器。',
+    snippet: '<div class="my-capsule my-input-group">\n  <input class="my-input" aria-label="镜像名" />\n  <button class="my-btn" type="button">拉取</button>\n</div>',
+    docPageId: 'input-select',
+  },
+  {
     selector: '.my-search',
     category: 'controls',
     attrs: 'data-size="sm|md|lg" · .my-glass',

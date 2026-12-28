@@ -378,6 +378,16 @@
           <MyInput model-value="禁用状态" disabled />
         </div>
         <MyTextarea v-model="demoTextarea" :rows="2" placeholder="输入多行描述…" />
+        <div class="my-grid-2">
+          <div class="my-capsule my-input-group" style="padding-left: 14px">
+            <MyInput v-model="demoImage" size="sm" aria-label="镜像名" placeholder="nginx:alpine" />
+            <MyButton size="sm" :disabled="!demoImage" @click="demoImage = ''">清空</MyButton>
+          </div>
+          <div class="my-capsule my-input-group" style="padding-left: 14px">
+            <MyTextarea v-model="demoMessage" :rows="1" aria-label="消息" placeholder="输入消息…" />
+            <MyButton size="sm" :disabled="!demoMessage" @click="demoMessage = ''">清空</MyButton>
+          </div>
+        </div>
       </template>
 
       <!-- 搜索框 -->
@@ -881,6 +891,8 @@ const selectOptions = [
   { value: 'prod', label: '生产环境' },
 ]
 const demoTextarea = ref('')
+const demoImage = ref('')
+const demoMessage = ref('')
 const demoRange = ref(64)
 const demoCheck = ref(true)
 const demoSwitch = ref(true)

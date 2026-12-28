@@ -127,7 +127,7 @@
     ".my-app-shell", ".my-app-shell-main", ".my-modal-body",
     ".my-split-shell", ".my-split-main", ".my-sidebar", ".my-sidebar-backdrop", ".my-modal-backdrop",
     ".my-btn", ".my-segmented", ".my-tab", ".my-chip", ".my-nav-list", ".my-nav-item",
-    ".my-input", ".my-textarea", ".my-select", ".my-search", ".my-range", ".my-checkbox", ".my-switch",
+    ".my-input", ".my-input-group", ".my-textarea", ".my-select", ".my-search", ".my-range", ".my-checkbox", ".my-switch",
     ".my-menu", ".my-menu-item", ".my-table-wrap", ".my-table", ".my-prose",
     ".my-badge", ".my-alert", ".my-progress", ".my-spinner", ".my-skeleton", ".my-empty",
     ".my-dock", ".my-dock-item", ".my-dock-tile", ".my-icon-tile", ".my-bare-icon", ".keep-light-text",

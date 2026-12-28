@@ -657,17 +657,25 @@ export const DOC_PAGES: DocPageMeta[] = [
     subtitle: '与按钮共享 32/36/42px 等高标尺，内置 invalid 错误校验态与自适应深浅主题。',
     group: 'form',
     vueNames: ['MyInput', 'MySelect', 'MyTextarea'],
-    cssClasses: ['.my-input', '.my-select', '.my-textarea'],
+    cssClasses: ['.my-input', '.my-select', '.my-textarea', '.my-input-group'],
     legacyAlias: ['my-input'],
     keywords: ['MyInput', 'MySelect', 'MyTextarea', 'input', 'select', 'textarea', '输入框', '下拉', '文本框'],
     vueCode: `<MyInput v-model="name" placeholder="请输入名称…" />
 <MyInput v-model.number="port" type="number" min="1" />
 <MySelect v-model="env" :options="options" />
 <MyInput v-model="bad" :invalid="true" placeholder="错误状态" />
-<MyTextarea v-model="note" :rows="3" placeholder="多行备注…" />`,
+<MyTextarea v-model="note" :rows="3" placeholder="多行备注…" />
+<div class="my-capsule my-input-group">
+  <MyInput v-model="image" aria-label="镜像名" />
+  <MyButton @click="pull">拉取</MyButton>
+</div>`,
     htmlCode: `<input class="my-input" placeholder="请输入名称…" />
 <select class="my-select"><option>开发环境</option></select>
-<textarea class="my-textarea" rows="3"></textarea>`,
+<textarea class="my-textarea" rows="3"></textarea>
+<div class="my-capsule my-input-group">
+  <textarea class="my-textarea" rows="1" aria-label="消息"></textarea>
+  <button class="my-btn" type="button">发送</button>
+</div>`,
     props: [
       { name: 'modelValue', type: 'string | number', default: '—', desc: '双向绑定值' },
       { name: 'v-model.number (Input)', type: 'number | string', default: '—', desc: '数字输入清空时返回空字符串。Input 和 Textarea 会在中文选字结束后更新模型。' },
