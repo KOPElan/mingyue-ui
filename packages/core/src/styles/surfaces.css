@@ -883,3 +883,34 @@
     display: none;
   }
 }
+
+@media (max-width: 30rem) {
+  .my-modal-panel { --my-modal-padding: 1rem; }
+}
+
+.my-preview-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.my-preview-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.my-preview-image {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+  border-radius: var(--my-radius-lg);
+  cursor: zoom-out;
+}

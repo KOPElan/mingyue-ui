@@ -1,6 +1,6 @@
 import { watch, type Ref } from 'vue'
+import { registerOverlay } from './overlayStack'
 
-const stack: HTMLElement[] = []
 const focusable = 'button, a[href], input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]'
 
 function controls(dialog: HTMLElement) {
@@ -11,18 +11,18 @@ function controls(dialog: HTMLElement) {
 }
 
 // Track the actual teleported nodes. A closed or unmounted host must release its shortcuts.
-export function useModalFocus(dialog: Ref<HTMLElement | null>, onEscape: () => void) {
+export function useModalFocus(dialog: Ref<HTMLElement | null>, onEscape: () => void, onKey?: (event: KeyboardEvent) => void) {
   watch(dialog, (element, _, onCleanup) => {
     if (!element) return
     const panel = element
     const previous = document.activeElement
-    stack.push(panel)
-    const isTop = () => stack.at(-1) === panel
+    const { isTop, remove } = registerOverlay(panel)
 
     function onKeydown(event: KeyboardEvent) {
       if (!isTop()) return
       // Keep global app shortcuts (for example Ctrl+K) out of a focused form.
       event.stopPropagation()
+      onKey?.(event)
       if (event.defaultPrevented) return
       if (event.key === 'Escape') {
         if (!event.isComposing) {
@@ -59,7 +59,7 @@ export function useModalFocus(dialog: Ref<HTMLElement | null>, onEscape: () => v
       panel.removeEventListener('keydown', onKeydown)
       window.removeEventListener('keydown', onOutsideKey, true)
       const restore = isTop()
-      stack.splice(stack.indexOf(panel), 1)
+      remove()
       if (restore && previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
     })
   }, { flush: 'sync' })

@@ -11,12 +11,12 @@
         v-my-glass
         tabindex="-1"
         :aria-label="title || undefined"
-        class="my-glass my-glass-popover"
+        class="my-glass my-glass-popover my-modal-panel"
         role="dialog"
         aria-modal="true"
         :style="{
           width: `min(${width}, 100%)`,
-          padding: '1.5rem',
+          padding: 'var(--my-modal-padding, 1.5rem)',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
@@ -46,7 +46,7 @@
           </button>
         </div>
 
-        <div class="my-modal-body" style="min-height: 0; overflow-y: auto; overflow-wrap: anywhere;">
+        <div ref="body" class="my-modal-body" style="min-height: 0; overflow-y: auto; overflow-wrap: anywhere;">
           <slot />
         </div>
 
@@ -89,6 +89,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
+  keydown: [event: KeyboardEvent]
   'update:open': [value: boolean]
 }>()
 
@@ -98,10 +99,12 @@ function onBackdropClick() {
   }
 }
 
+const body = ref<HTMLElement | null>(null)
+defineExpose({ body })
 const dialog = ref<HTMLElement | null>(null)
 useModalFocus(dialog, () => {
   if (!props.closeDisabled && props.closeOnEsc) emit('update:open', false)
-})
+}, event => emit('keydown', event))
 watch(dialog, (el) => {
   if (el) refreshAllLiquidGlass()
 }, { flush: 'post' })

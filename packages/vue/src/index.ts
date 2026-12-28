@@ -22,6 +22,7 @@ import MyFormField from './components/MyFormField.vue'
 import MyGlass from './components/MyGlass.vue'
 import MyHeaderPortal from './components/MyHeaderPortal.vue'
 import MyIconPicker from './components/MyIconPicker.vue'
+import MyImagePreview from './components/MyImagePreview.vue'
 import MyInput from './components/MyInput.vue'
 import MyMenu from './components/MyMenu.vue'
 import MyModal from './components/MyModal.vue'
@@ -83,6 +84,7 @@ export {
   MyGlass,
   MyHeaderPortal,
   MyIconPicker,
+  MyImagePreview,
   MyInput,
   MyMenu,
   MyModal,
@@ -176,6 +178,7 @@ export const MingYueUIPlugin: Plugin = {
       MyGlass,
       MyHeaderPortal,
       MyIconPicker,
+      MyImagePreview,
       MyInput,
       MyMenu,
       MyModal,
