@@ -2655,7 +2655,12 @@
 }
 
 /* Keep long native date formats legible inside sidebars and compact previews. */
-.my-date-picker { container: my-date-field / inline-size; }
+.my-date-picker {
+  container: my-date-field / inline-size;
+  /* Supply an intrinsic size in auto-sized flex/grid tracks without forcing block width. */
+  contain-intrinsic-inline-size: 13rem;
+  max-inline-size: 100%;
+}
 @container my-date-field (width < 16rem) {
   .my-date-picker > input[type="datetime-local"] ~ .my-date-clear { display: none; }
   .my-date-picker > input[type="datetime-local"] { font-size: .8125rem; }
@@ -2722,6 +2727,46 @@
   .my-table-responsive tbody td.my-table-check { position: absolute; inset: .5rem auto auto .75rem; }
   .my-table-responsive .my-table-check input { margin: 0; }
   .my-table-responsive tbody td.my-table-check + td { padding-inline-start: 1.625rem; }
+}
+
+/* Compact records reuse the same cells, selection and event handlers as the table. */
+@container my-table (width < 40rem) {
+  .my-table-list tbody { gap: .5rem; padding: .5rem; }
+  .my-table-list tbody tr:has([data-part]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .75rem;
+    padding: .625rem .75rem;
+  }
+  .my-table-list tbody tr > td { padding: 0; max-width: 100%; }
+  .my-table-list tbody td.my-table-check { position: static; }
+  .my-table-list tbody td.my-table-check + td { padding-inline-start: 0; }
+  .my-table-list tbody td[data-part="title"] {
+    flex: 1;
+    justify-content: flex-start;
+    min-height: 2rem;
+    font-weight: 600;
+  }
+  .my-table-list tbody td[data-part] > :not(.my-table-caption) { min-width: 0; }
+  .my-table-list tbody tr:has([data-part])::after {
+    content: "";
+    flex-basis: 100%;
+    order: 1;
+    height: .25rem;
+  }
+  .my-table-list tbody td[data-part="detail"] {
+    order: 2;
+    gap: .375rem;
+    font-size: var(--my-type-caption);
+    line-height: 1.65;
+  }
+  .my-table-list tbody td[data-part="detail"] .my-table-caption { max-width: none; }
+  .my-table-list tbody td:not([data-part="detail"]) .my-table-caption { display: none; }
+  .my-table-list tbody td[data-part="actions"] { margin-inline-start: auto; }
+}
+@container my-table (width < 26rem) {
+  .my-table-list tbody td[data-part="actions"] { order: 3; }
 }
 
 /* Local file selection and per-file transfers. */

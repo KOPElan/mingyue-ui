@@ -29,7 +29,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { localeDefault, useMingYueLocale } from '../composables/locale'
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import MyProgress from './MyProgress.vue'
 import MyButton from './MyButton.vue'
@@ -63,7 +63,8 @@ const props = withDefaults(defineProps<{
   action?: string
   request?: MyUploadRequest
   autoUpload?: boolean
-}>(), { label: localeDefault('uploadPrompt'), name: 'file' })
+}>(), { name: 'file' })
+const label = useLocaleText(() => props.label, 'uploadPrompt')
 const files = defineModel<File[]>({ default: () => [] })
 const emit = defineEmits<{
   reject: [file: File, reason: MyUploadRejection]

@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import MyButton from './MyButton.vue'
 import MyModal from './MyModal.vue'
 
@@ -49,9 +49,14 @@ const props = withDefaults(defineProps<{
   closeLabel?: string
   zIndex?: number
 }>(), {
-  title: localeDefault('image', 'Image'), index: 0, count: 1, prevLabel: localeDefault('prevImage', 'Previous image'), nextLabel: localeDefault('nextImage', 'Next image'),
-  originalLabel: localeDefault('original', 'Original'), closeLabel: localeDefault('close', 'Close'), zIndex: 120,
+  index: 0, count: 1,
+  zIndex: 120,
 })
+const title = useLocaleText(() => props.title, 'image', 'Image')
+const prevLabel = useLocaleText(() => props.prevLabel, 'prevImage', 'Previous image')
+const nextLabel = useLocaleText(() => props.nextLabel, 'nextImage', 'Next image')
+const originalLabel = useLocaleText(() => props.originalLabel, 'original', 'Original')
+const closeLabel = useLocaleText(() => props.closeLabel, 'close', 'Close')
 const emit = defineEmits<{ step: [delta: -1 | 1] }>()
 
 function navigate(event: KeyboardEvent) {

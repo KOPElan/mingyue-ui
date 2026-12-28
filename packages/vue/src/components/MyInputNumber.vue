@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, ref } from 'vue'
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{
@@ -30,7 +30,9 @@ const props = withDefaults(defineProps<{
   invalid?: boolean
   increaseLabel?: string
   decreaseLabel?: string
-}>(), { step: 1, size: 'md', controls: true, increaseLabel: localeDefault('increase'), decreaseLabel: localeDefault('decrease') })
+}>(), { step: 1, size: 'md', controls: true })
+const increaseLabel = useLocaleText(() => props.increaseLabel, 'increase')
+const decreaseLabel = useLocaleText(() => props.decreaseLabel, 'decrease')
 const emit = defineEmits<{ 'update:modelValue': [value: number | null] }>()
 const el = ref<HTMLInputElement>()
 const locked = computed(() => props.disabled || props.readonly)

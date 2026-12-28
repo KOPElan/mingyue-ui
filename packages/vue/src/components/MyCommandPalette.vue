@@ -81,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
@@ -104,10 +104,10 @@ const props = withDefaults(
   }>(),
   {
     placeholder: 'Search commands or apps…',
-    emptyText: localeDefault('noMatches', 'No matching results'),
     hotkey: true,
   },
 )
+const emptyText = useLocaleText(() => props.emptyText, 'noMatches', 'No matching results')
 
 const emit = defineEmits<{
   'update:open': [value: boolean]

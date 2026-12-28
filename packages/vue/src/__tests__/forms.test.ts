@@ -156,3 +156,15 @@ it('forwards field bindings to checkbox, switch and radio inputs for native subm
     enabled: 'on', terms: 'yes', period: '1',
   })
 })
+
+it('opts in to native constraints while retaining the default field validation mode', async () => {
+  const form = mount(MyForm, { slots: { default: '<input required name="name">' } })
+  expect(form.attributes('novalidate')).toBeDefined()
+  await form.setProps({ nativeValidation: true })
+  expect(form.attributes('novalidate')).toBeUndefined()
+  await form.trigger('submit')
+  expect(form.emitted('submit')).toBeUndefined()
+  await form.get('input').setValue('example')
+  await form.trigger('submit')
+  expect(form.emitted('submit')).toHaveLength(1)
+})

@@ -17,10 +17,11 @@
 
 <script setup lang="ts">
 import { computed, ref, useId, watchPostEffect } from 'vue'
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 
 export interface MyTabItem { id: string; label: string; disabled?: boolean }
-const props = withDefaults(defineProps<{ items: MyTabItem[]; label?: string }>(), { label: localeDefault('tabs') })
+const props = defineProps<{ items: MyTabItem[]; label?: string }>()
+const label = useLocaleText(() => props.label, 'tabs')
 const value = defineModel<string>()
 const uid = useId()
 const strip = ref<HTMLElement | null>(null)

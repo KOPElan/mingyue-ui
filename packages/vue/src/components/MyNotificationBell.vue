@@ -129,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
@@ -160,15 +160,15 @@ const props = withDefaults(
   }>(),
   {
     unreadCount: undefined,
-    title: localeDefault('notifications'),
-    emptyText: localeDefault('noNotifications'),
-    markAllLabel: localeDefault('read'),
-    clearLabel: localeDefault('clear'),
     variant: 'ghost',
     compact: false,
     width: '360px',
   },
 )
+const title = useLocaleText(() => props.title, 'notifications')
+const emptyText = useLocaleText(() => props.emptyText, 'noNotifications')
+const markAllLabel = useLocaleText(() => props.markAllLabel, 'read')
+const clearLabel = useLocaleText(() => props.clearLabel, 'clear')
 
 const emit = defineEmits<{
   select: [item: MyNotificationItem]

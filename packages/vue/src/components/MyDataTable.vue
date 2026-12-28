@@ -1,7 +1,7 @@
 <template>
   <div
     class="my-table-wrap"
-    :class="{ 'my-table-responsive': responsive }"
+    :class="{ 'my-table-responsive': responsive, 'my-table-list': responsive === 'list' }"
     :style="maxHeight ? { maxHeight, overflowY: 'auto' } : undefined"
   >
     <table class="my-table" :aria-label="label" :aria-busy="loading || undefined" :style="minWidth ? { minWidth } : undefined">
@@ -72,7 +72,8 @@
               />
             </td>
             <td
-              v-for="col in columns"
+              v-for="(col, i) in columns"
+              :data-part="responsive === 'list' ? (i === 0 ? 'title' : col.key === actionColumn ? 'actions' : 'detail') : undefined"
               :key="col.key"
               :class="col.class"
               :style="{
@@ -93,7 +94,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault, useMingYueLocale } from '../composables/locale'
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
 import MyEmptyState from './MyEmptyState.vue'
 
@@ -119,7 +120,8 @@ export type MyTableSelectionChange = {
 
 const props = withDefaults(
   defineProps<{
-    responsive?: boolean
+    responsive?: boolean | 'list'
+    actionColumn?: string
     label?: string
     columns: MyTableColumn[]
     rows: Record<string, any>[]
@@ -138,16 +140,16 @@ const props = withDefaults(
   }>(),
   {
     rowKey: 'id',
-    selectAllLabel: localeDefault('selectAll'),
     selectable: false,
     selectedKeys: () => [],
     loading: false,
-    emptyTitle: localeDefault('empty'),
     emptyDescription: '',
     maxHeight: '',
     minWidth: '',
   },
 )
+const selectAllLabel = useLocaleText(() => props.selectAllLabel, 'selectAll')
+const emptyTitle = useLocaleText(() => props.emptyTitle, 'empty')
 
 const emit = defineEmits<{
   'update:selectedKeys': [keys: Array<string | number>]

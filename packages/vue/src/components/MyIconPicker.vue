@@ -84,7 +84,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault, useMingYueLocale } from '../composables/locale'
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import MySearchInput from './MySearchInput.vue'
 import MySquircleIcon from './MySquircleIcon.vue'
@@ -112,12 +112,12 @@ const props = withDefaults(
   {
     options: () => [],
     fetchOptions: undefined,
-    placeholder: localeDefault('iconSearch'),
-    emptyText: localeDefault('noIcons'),
     compact: false,
     debounceMs: 150,
   },
 )
+const placeholder = useLocaleText(() => props.placeholder, 'iconSearch')
+const emptyText = useLocaleText(() => props.emptyText, 'noIcons')
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]

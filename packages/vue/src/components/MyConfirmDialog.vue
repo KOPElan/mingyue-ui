@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, onBeforeUnmount } from 'vue'
 import { useConfirm, type MyConfirmTone } from '../composables/useConfirm'
 import MyButton from './MyButton.vue'
@@ -70,13 +70,13 @@ const props = withDefaults(
     open: undefined,
     title: '',
     message: '',
-    confirmText: localeDefault('confirm'),
-    cancelText: localeDefault('cancel'),
     tone: 'primary',
     width: '420px',
     loading: false,
   },
 )
+const confirmText = useLocaleText(() => props.confirmText, 'confirm')
+const cancelText = useLocaleText(() => props.cancelText, 'cancel')
 
 const emit = defineEmits<{
   'update:open': [value: boolean]
@@ -90,8 +90,8 @@ const isControlled = computed(() => props.open !== undefined)
 const effectiveOpen = computed(() => (isControlled.value ? Boolean(props.open) : confirmApi.state.open))
 const effectiveTitle = computed(() => (isControlled.value ? props.title : confirmApi.state.title))
 const effectiveMessage = computed(() => (isControlled.value ? props.message : confirmApi.state.message))
-const effectiveConfirmText = computed(() => (isControlled.value ? props.confirmText : confirmApi.state.confirmText))
-const effectiveCancelText = computed(() => (isControlled.value ? props.cancelText : confirmApi.state.cancelText))
+const effectiveConfirmText = computed(() => (isControlled.value ? confirmText.value : confirmApi.state.confirmText))
+const effectiveCancelText = computed(() => (isControlled.value ? cancelText.value : confirmApi.state.cancelText))
 const effectiveTone = computed(() => (isControlled.value ? props.tone : confirmApi.state.tone))
 const effectiveWidth = computed(() => (isControlled.value ? props.width : confirmApi.state.width))
 

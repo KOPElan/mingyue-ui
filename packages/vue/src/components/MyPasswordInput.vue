@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import MyButton from './MyButton.vue'
 import MyInputGroup from './MyInputGroup.vue'
 
@@ -29,9 +29,11 @@ const props = withDefaults(defineProps<{
   hideLabel?: string
   strengthLabel?: string
 }>(), {
-  showLabel: localeDefault('show'), hideLabel: localeDefault('hide'),
-  strengthLabel: localeDefault('strength'), autocomplete: 'current-password',
+  autocomplete: 'current-password',
 })
+const showLabel = useLocaleText(() => props.showLabel, 'show')
+const hideLabel = useLocaleText(() => props.hideLabel, 'hide')
+const strengthLabel = useLocaleText(() => props.strengthLabel, 'strength')
 const value = defineModel<string>({ required: true })
 const input = ref<HTMLInputElement | null>(null)
 const revealed = ref(false)

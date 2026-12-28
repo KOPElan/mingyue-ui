@@ -33,7 +33,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import MyPopover from './MyPopover.vue'
 
@@ -56,7 +56,11 @@ const props = withDefaults(defineProps<{
   clearLabel?: string
   backLabel?: string
   separator?: string
-}>(), { placeholder: localeDefault('select'), emptyText: localeDefault('noOptions'), clearLabel: localeDefault('clearSelection'), backLabel: localeDefault('back'), separator: ' / ' })
+}>(), { separator: ' / ' })
+const placeholder = useLocaleText(() => props.placeholder, 'select')
+const emptyText = useLocaleText(() => props.emptyText, 'noOptions')
+const clearLabel = useLocaleText(() => props.clearLabel, 'clearSelection')
+const backLabel = useLocaleText(() => props.backLabel, 'back')
 const modelValue = defineModel<(string | number)[]>({ default: () => [] })
 const emit = defineEmits<{ select: [path: MyCascaderOption[]] }>()
 const trigger = ref<HTMLButtonElement>()

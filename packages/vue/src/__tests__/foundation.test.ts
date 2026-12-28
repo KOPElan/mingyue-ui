@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { h, nextTick } from 'vue'
+import { h, nextTick, ref } from 'vue'
 import MyTabs from '../components/MyTabs.vue'
 import MyToolbar from '../components/MyToolbar.vue'
 import MyList from '../components/MyList.vue'
@@ -149,4 +149,39 @@ it('aligns weekday names and the first date when overriding the calendar week st
   await picker.setProps({ firstDayOfWeek: 1 })
   expect(document.querySelector('.my-calendar')?.textContent).toContain('MonTue')
   expect(day()).toBe('2024-08-26')
+})
+
+it('reacts to app language changes in an open calendar and keeps component overrides', async () => {
+  const language = ref<'en' | 'zh-CN'>('en')
+  const global = { plugins: [createMingYueLocale({ locale: language })] }
+  const picker = mount(MyDatePicker, { attachTo: document.body, global,
+    props: { modelValue: '2024-09-15', width: '14rem' } })
+  const pager = mount(MyPagination, { global, props: { page: 2, total: 80, nextLabel: 'Custom' } })
+  expect((picker.element as HTMLElement).style.width).toBe('14rem')
+  await picker.get('button').trigger('click')
+  await nextTick()
+  const calendar = () => document.querySelector('.my-calendar')!
+  expect(calendar().textContent).toContain('SunMon')
+  language.value = 'zh-CN'
+  await nextTick()
+  expect(calendar().textContent).toContain('一二三')
+  expect(calendar().querySelector('[aria-label^="20"]')?.getAttribute('aria-label')).toBe('2024-08-26')
+  expect(pager.text()).toContain('共 80 条')
+  expect(pager.find('[aria-label="上一页"]').exists()).toBe(true)
+  expect(pager.find('[aria-label="Custom"]').exists()).toBe(true)
+})
+
+it('uses priority to choose visible buttons and shares the icon slot with the menu', async () => {
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    return { width: this.classList.contains('my-toolbar-area') ? 100 : 48 } as DOMRect
+  })
+  const actions = [{ id: 'a', label: 'Archive' }, { id: 'm', label: 'Move', priority: 10 }, { id: 'c', label: 'Copy' }]
+  const bar = mount(MyToolbar, { attachTo: document.body, props: { actions },
+    slots: { icon: ({ item }) => h('i', { 'data-icon': item.id }) } })
+  await nextTick()
+  expect(bar.get('.my-toolbar-row > button:not([data-overflow])').text()).toBe('Move')
+  await bar.get('[aria-haspopup="menu"]').trigger('click')
+  await nextTick()
+  expect(document.querySelector('[role="menuitem"] i')?.getAttribute('data-icon')).toBe('a')
 })

@@ -1,4 +1,4 @@
-import { hasInjectionContext, inject, type InjectionKey, type Plugin } from 'vue'
+import { computed, toValue, type MaybeRefOrGetter, hasInjectionContext, inject, type InjectionKey, type Plugin } from 'vue'
 
 const zhCN = {
   loading: '加载中',
@@ -238,16 +238,25 @@ const en: MyMessages = {
 
 const dictionaries = { 'zh-CN': zhCN, 'zh-TW': zhTW, en }
 export interface MyLocaleOptions {
-  locale?: keyof typeof dictionaries
+  locale?: MaybeRefOrGetter<keyof typeof dictionaries>
   messages?: Partial<MyMessages>
   firstDayOfWeek?: 0 | 1
 }
 
-function resolveLocale({ locale = 'zh-CN', messages, firstDayOfWeek }: MyLocaleOptions) {
+function resolveLocale(options: MyLocaleOptions) {
+  // Keep the dictionary identity stable for components that retain messages in setup.
+  const locale = computed(() => toValue(options.locale) ?? 'zh-CN')
+  const messages = {} as MyMessages
+  for (const key of Object.keys(zhCN) as (keyof MyMessages)[]) {
+    Object.defineProperty(messages, key, {
+      enumerable: true,
+      get: () => options.messages?.[key] ?? dictionaries[locale.value][key],
+    })
+  }
   return {
-    locale,
-    messages: { ...dictionaries[locale], ...messages },
-    firstDayOfWeek: firstDayOfWeek ?? (locale === 'en' ? 0 : 1),
+    get locale() { return locale.value },
+    messages,
+    get firstDayOfWeek() { return options.firstDayOfWeek ?? (locale.value === 'en' ? 0 : 1) },
   }
 }
 const localeKey: InjectionKey<ReturnType<typeof resolveLocale>> = Symbol('MingYueLocale')
@@ -262,10 +271,11 @@ export function useMingYueLocale() {
   return hasInjectionContext() ? inject(localeKey, defaults) : defaults
 }
 
-// Vue runs prop factories in the component's injection context. Preserve legacy
-// English accessible names for existing apps until a locale is explicitly set.
-export function localeDefault(key: keyof MyMessages, legacy = zhCN[key]) {
-  return () => inject(localeKey, null)?.messages[key] ?? legacy
+// Prop factories run only once. Resolve default text reactively while respecting
+// explicit overrides (including empty strings) and apps without the plugin.
+export function useLocaleText(prop: () => string | undefined, key: keyof MyMessages, legacy = zhCN[key]) {
+  const settings = inject(localeKey, null)
+  return computed(() => prop() ?? settings?.messages[key] ?? legacy)
 }
 
 export function useWindowLabels() {

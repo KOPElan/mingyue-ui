@@ -40,7 +40,7 @@
 let sequence = 0
 </script>
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, ref, watch } from 'vue'
 import MyPopover from './MyPopover.vue'
 import type { MySelectOption } from './MySelect.vue'
@@ -49,7 +49,7 @@ export interface MySearchOption extends MySelectOption {
   keywords?: string[]
 }
 defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   options: MySearchOption[]
   placeholder?: string
   emptyText?: string
@@ -59,7 +59,10 @@ const props = withDefaults(defineProps<{
   required?: boolean
   invalid?: boolean
   name?: string
-}>(), { placeholder: localeDefault('searchSelect'), emptyText: localeDefault('noMatches'), clearLabel: localeDefault('clearSelection') })
+}>()
+const placeholder = useLocaleText(() => props.placeholder, 'searchSelect')
+const emptyText = useLocaleText(() => props.emptyText, 'noMatches')
+const clearLabel = useLocaleText(() => props.clearLabel, 'clearSelection')
 const modelValue = defineModel<string | number | null>({ required: true })
 const emit = defineEmits<{ select: [option: MySearchOption | null] }>()
 const listId = 'my-search-options-' + ++sequence

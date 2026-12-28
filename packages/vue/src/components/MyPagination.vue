@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault, useMingYueLocale } from '../composables/locale'
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
 
 const { messages } = useMingYueLocale()
@@ -63,15 +63,15 @@ const props = withDefaults(
     disabled?: boolean
   }>(),
   {
-    ariaLabel: localeDefault('pagination', 'Pagination'),
-    prevLabel: localeDefault('previous'),
-    nextLabel: localeDefault('next'),
     pageSize: 20,
     siblingCount: 1,
     showTotal: true,
     disabled: false,
   },
 )
+const ariaLabel = useLocaleText(() => props.ariaLabel, 'pagination', 'Pagination')
+const prevLabel = useLocaleText(() => props.prevLabel, 'previous')
+const nextLabel = useLocaleText(() => props.nextLabel, 'next')
 
 const emit = defineEmits<{
   'update:page': [page: number]

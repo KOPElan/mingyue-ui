@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, ref, watch } from 'vue'
 import { useModalFocus } from '../composables/useModalFocus'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
@@ -88,12 +88,12 @@ const props = withDefaults(
     title: '',
     width: '460px',
     showClose: true,
-    closeLabel: localeDefault('close', 'Close'),
     closeDisabled: false,
     closeOnBackdrop: true,
     closeOnEsc: true,
   },
 )
+const closeLabel = useLocaleText(() => props.closeLabel, 'close', 'Close')
 
 const surfaceOpacity = computed(() => {
   const alpha = props.surfaceOpacity

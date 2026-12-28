@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { onBeforeUnmount, ref } from 'vue'
 
 const props = withDefaults(
@@ -59,11 +59,11 @@ const props = withDefaults(
     title: '',
     copyable: true,
     showHeader: true,
-    copyLabel: localeDefault('copy'),
-    copiedLabel: localeDefault('copied'),
     maxHeight: '',
   },
 )
+const copyLabel = useLocaleText(() => props.copyLabel, 'copy')
+const copiedLabel = useLocaleText(() => props.copiedLabel, 'copied')
 
 const emit = defineEmits<{
   copy: [code: string]

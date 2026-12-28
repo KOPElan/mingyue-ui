@@ -82,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, ref } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 
@@ -104,11 +104,11 @@ const props = withDefaults(
     size: 'md',
     shortcut: '',
     clearable: true,
-    clearLabel: localeDefault('clear', 'Clear'),
     inputClass: '',
     autofocus: false,
   },
 )
+const clearLabel = useLocaleText(() => props.clearLabel, 'clear', 'Clear')
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]

@@ -63,12 +63,12 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { vMyGlass } from '../directives/vMyGlass'
 
 export type MyNavbarVariant = 'unified' | 'split'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     variant?: MyNavbarVariant
     size?: 'md' | 'lg'
@@ -86,9 +86,9 @@ withDefaults(
     container: true,
     title: '',
     showBack: false,
-    backLabel: localeDefault('back'),
   },
 )
+const backLabel = useLocaleText(() => props.backLabel, 'back')
 
 const emit = defineEmits<{
   back: []

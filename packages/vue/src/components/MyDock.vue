@@ -148,7 +148,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 import MyMenu from './MyMenu.vue'
@@ -183,11 +183,11 @@ const props = withDefaults(
     maxVisible: 0,
     tooltip: true,
     visible: undefined,
-    ariaLabel: localeDefault('dock', 'Dock'),
-    moreLabel: localeDefault('moreApps', 'More apps'),
-    expandLabel: localeDefault('expandDock', 'Expand Dock'),
   },
 )
+const ariaLabel = useLocaleText(() => props.ariaLabel, 'dock', 'Dock')
+const moreLabel = useLocaleText(() => props.moreLabel, 'moreApps', 'More apps')
+const expandLabel = useLocaleText(() => props.expandLabel, 'expandDock', 'Expand Dock')
 
 const emit = defineEmits<{
   select: [item: MyDockItem]

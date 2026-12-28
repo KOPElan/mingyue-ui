@@ -22,7 +22,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, ref } from 'vue'
 
 export type MyTreeKey = string | number
@@ -43,12 +43,14 @@ interface Entry {
   disabled: boolean
   leaves: MyTreeKey[]
 }
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   nodes: MyTreeNode[]
   label?: string
   emptyText?: string
   checkable?: boolean
-}>(), { label: localeDefault('tree'), emptyText: localeDefault('empty') })
+}>()
+const label = useLocaleText(() => props.label, 'tree')
+const emptyText = useLocaleText(() => props.emptyText, 'empty')
 const modelValue = defineModel<MyTreeKey | null>({ default: null })
 const expanded = defineModel<MyTreeKey[]>('expandedKeys', { default: () => [] })
 const checked = defineModel<MyTreeKey[]>('checkedKeys', { default: () => [] })

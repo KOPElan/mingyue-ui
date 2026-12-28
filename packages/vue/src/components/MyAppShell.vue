@@ -90,11 +90,11 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { registerAppHeaderTarget, useAppHeaderSlot } from '../composables/useAppHeader'
 import { vMyGlass } from '../directives/vMyGlass'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title?: string
     showBack?: boolean
@@ -108,11 +108,11 @@ withDefaults(
   {
     title: '',
     showBack: true,
-    backLabel: localeDefault('back', 'Back'),
     flexContent: false,
-    refreshLabel: localeDefault('refresh', 'Refresh'),
   },
 )
+const backLabel = useLocaleText(() => props.backLabel, 'back', 'Back')
+const refreshLabel = useLocaleText(() => props.refreshLabel, 'refresh', 'Refresh')
 
 const emit = defineEmits<{
   back: []

@@ -29,14 +29,14 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 export interface MyBreadcrumbItem {
   label: string
   value?: string
   disabled?: boolean
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     items: MyBreadcrumbItem[]
     capsule?: boolean
@@ -46,9 +46,9 @@ withDefaults(
   {
     capsule: false,
     separator: '/',
-    ariaLabel: localeDefault('breadcrumb', 'Breadcrumb'),
   },
 )
+const ariaLabel = useLocaleText(() => props.ariaLabel, 'breadcrumb', 'Breadcrumb')
 
 const emit = defineEmits<{
   select: [item: MyBreadcrumbItem, index: number]

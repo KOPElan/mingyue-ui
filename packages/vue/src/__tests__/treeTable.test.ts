@@ -74,3 +74,17 @@ it('opts into card labels without duplicating slots, selections, empty or loadin
   await table.setProps({ rows: [], loading: false })
   expect(table.findAll('.my-empty')).toHaveLength(1)
 })
+
+it('marks compact list cells without duplicating controls or changing the card default', async () => {
+  const table = mount(MyDataTable, { props: {
+    responsive: 'list', actionColumn: 'tools', selectable: true,
+    columns: ['name', 'size', 'tools'].map(key => ({ key, label: key })),
+    rows: [{ id: 1, name: 'Report', size: 42 }],
+  } })
+  expect(table.classes()).toContain('my-table-list')
+  expect(table.findAll('tbody [data-part]').map(cell => cell.attributes('data-part')))
+    .toEqual(['title', 'detail', 'actions'])
+  expect(table.findAll('tbody input')).toHaveLength(1)
+  await table.setProps({ responsive: true })
+  expect(table.find('[data-part]').exists()).toBe(false)
+})

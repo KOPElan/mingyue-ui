@@ -1,5 +1,5 @@
 <template>
-  <div ref="anchor" class="my-picker my-date-picker" :data-disabled="disabled || undefined" :data-invalid="invalid || undefined">
+  <div ref="anchor" class="my-picker my-date-picker" :style="{ width }" :data-disabled="disabled || undefined" :data-invalid="invalid || undefined">
     <input ref="input" v-bind="$attrs" class="my-input" :type="type" :value="modelValue"
       :disabled="disabled" :readonly="readonly" :min="min" :max="max" :aria-invalid="invalid || undefined"
       @input="modelValue = ($event.target as HTMLInputElement).value" @keydown.alt.down.prevent="show" />
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault, useMingYueLocale } from '../composables/locale'
+import { useLocaleText, useMingYueLocale } from '../composables/locale'
 import { computed, ref, watch, nextTick } from 'vue'
 import MyButton from './MyButton.vue'
 import MyPopover from './MyPopover.vue'
@@ -62,6 +62,7 @@ const { messages } = settings
 defineOptions({ inheritAttrs: false })
 export type MyDatePickerType = 'date' | 'time' | 'datetime-local'
 const props = withDefaults(defineProps<{
+  width?: string
   type?: MyDatePickerType
   min?: string
   max?: string
@@ -72,7 +73,9 @@ const props = withDefaults(defineProps<{
   firstDayOfWeek?: 0 | 1
   pickerLabel?: string
   clearLabel?: string
-}>(), { type: 'date', pickerLabel: localeDefault('picker'), clearLabel: localeDefault('clear') })
+}>(), { type: 'date' })
+const pickerLabel = useLocaleText(() => props.pickerLabel, 'picker')
+const clearLabel = useLocaleText(() => props.clearLabel, 'clear')
 const modelValue = defineModel<string>({ required: true })
 const open = ref(false)
 const locked = computed(() => props.disabled || props.readonly)
@@ -123,11 +126,11 @@ function clamp(day: string) {
   return day
 }
 const firstDay = computed(() => props.firstDayOfWeek ?? settings.firstDayOfWeek)
-const weekday = new Intl.DateTimeFormat(settings.locale, {
+const weekday = computed(() => new Intl.DateTimeFormat(settings.locale, {
   weekday: settings.locale === 'en' ? 'short' : 'narrow', timeZone: 'UTC',
-})
+}))
 const weekdays = computed(() => Array.from({ length: 7 }, (_, i) =>
-  weekday.format(civil(2024, 0, 7 + firstDay.value + i))))
+  weekday.value.format(civil(2024, 0, 7 + firstDay.value + i))))
 const monthTitle = computed(() => settings.locale === 'en'
   ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
       .format(civil(year.value, month.value, 1))

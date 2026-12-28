@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { localeDefault } from '../composables/locale'
+import { useLocaleText } from '../composables/locale'
 import { computed, h, useAttrs, watch } from 'vue'
 import MyButton from './MyButton.vue'
 import MyDrawer from './MyDrawer.vue'
@@ -40,9 +40,11 @@ const props = withDefaults(defineProps<{
   collapsible?: boolean
   variant?: 'soft' | 'solid' | 'outline'
 }>(), {
-  title: localeDefault('navigation'), triggerLabel: localeDefault('openNav'), closeLabel: localeDefault('closeNav'),
   drawerBelow: 'lg', mode: 'auto', side: 'left', width: '304px', surfaceOpacity: .93,
 })
+const title = useLocaleText(() => props.title, 'navigation')
+const triggerLabel = useLocaleText(() => props.triggerLabel, 'openNav')
+const closeLabel = useLocaleText(() => props.closeLabel, 'closeNav')
 const selected = defineModel<string>({ default: '' })
 const open = defineModel<boolean>('open', { default: false })
 const emit = defineEmits<{ select: [item: MyNavListItem] }>()
@@ -62,7 +64,7 @@ const slots = defineSlots<InstanceType<typeof MyNavList>['$slots'] & {
   trigger?: (props: { show: () => void; open: boolean }) => unknown
 }>()
 const NavContent = () => h(MyNavList, {
-  ariaLabel: props.title, ...attrs,
+  ariaLabel: title.value, ...attrs,
   modelValue: selected.value, groups: props.groups, items: props.items,
   variant: props.variant, collapsible: props.collapsible, onSelect: select,
 }, slots)
