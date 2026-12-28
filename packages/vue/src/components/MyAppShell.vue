@@ -1,5 +1,5 @@
 <template>
-  <div class="my-canvas-page my-app-shell" style="min-height: 100vh; position: relative;">
+  <div class="my-canvas-page my-app-shell" style="min-height: 100dvh; position: relative;">
     <div class="my-window-glass-bg" style="position: fixed; z-index: 0;" aria-hidden="true" />
     <div
       class="my-window-top-scrim"
@@ -59,8 +59,8 @@
             class="my-btn"
             data-variant="ghost"
             data-size="icon-sm"
-            :title="headerSlot.title.value || 'Refresh'"
-            :aria-label="headerSlot.title.value || 'Refresh'"
+            :title="headerSlot.title.value || refreshLabel"
+            :aria-label="headerSlot.title.value || refreshLabel"
             :disabled="headerSlot.disabled.value"
             @click="headerSlot.triggerRefresh()"
           >
@@ -80,6 +80,8 @@
 
     <main
       class="my-app-shell-main"
+      :data-mobile-flex="mobileFlex || undefined"
+      :style="{ '--my-mobile-bottom': mobileBottom }"
       :data-flex="flexContent ? 'true' : undefined"
     >
       <slot />
@@ -98,12 +100,16 @@ withDefaults(
     backLabel?: string
     wrapCenter?: boolean
     flexContent?: boolean
+    mobileFlex?: boolean
+    mobileBottom?: string
+    refreshLabel?: string
   }>(),
   {
     title: '',
     showBack: true,
     backLabel: 'Back',
     flexContent: false,
+    refreshLabel: 'Refresh',
   },
 )
 

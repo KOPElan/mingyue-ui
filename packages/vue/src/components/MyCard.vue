@@ -19,7 +19,7 @@
       </div>
     </slot>
 
-    <div v-if="$slots.default" class="my-card-body">
+    <div v-if="$slots.default" class="my-card-body" :class="bodyClass">
       <slot />
     </div>
 
@@ -36,6 +36,7 @@ export type MyCardPadding = 'none' | 'sm' | 'md' | 'lg'
 
 withDefaults(
   defineProps<{
+    bodyClass?: string
     title?: string
     subtitle?: string
     glass?: boolean

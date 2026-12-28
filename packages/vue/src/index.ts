@@ -11,6 +11,7 @@ import MyCapsule from './components/MyCapsule.vue'
 import MyCard from './components/MyCard.vue'
 import MyCheckbox from './components/MyCheckbox.vue'
 import MyChip from './components/MyChip.vue'
+import MyChipGroup from './components/MyChipGroup.vue'
 import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
 import MyConfirmDialog from './components/MyConfirmDialog.vue'
@@ -74,6 +75,7 @@ export {
   MyCard,
   MyCheckbox,
   MyChip,
+  MyChipGroup,
   MyCodeBlock,
   MyCommandPalette,
   MyConfirmDialog,
@@ -169,6 +171,7 @@ export const MingYueUIPlugin: Plugin = {
       MyCard,
       MyCheckbox,
       MyChip,
+      MyChipGroup,
       MyCodeBlock,
       MyCommandPalette,
       MyConfirmDialog,

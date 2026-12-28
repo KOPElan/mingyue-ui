@@ -54,6 +54,14 @@
   background: rgba(var(--my-lg-tint-rgb), var(--my-lg-popover-alpha));
 }
 
+/* Tint only the dialog surface. Text and interactive children stay fully opaque. */
+.my-modal-panel {
+  background-color: rgba(var(--my-lg-tint-rgb), var(--my-modal-opacity, max(0.86, var(--my-lg-popover-alpha))));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .my-modal-panel { background-color: rgb(var(--my-lg-tint-rgb)); }
+}
+
 .my-pill {
   border-radius: var(--my-radius-pill);
 }
@@ -477,7 +485,7 @@
 .my-sidebar[data-side="right"] {
   border-left: 1px solid var(--my-canvas-border);
 }
-.my-sidebar[data-collapsed="true"]:not([data-drawer="true"]) {
+.my-sidebar[data-collapsed="true"]:not([data-compact], [data-drawer="true"]) {
   width: 0;
   border-width: 0;
   opacity: 0;
@@ -488,6 +496,8 @@
   top: 0;
   bottom: 0;
   z-index: 40;
+  max-width: 90%;
+  background: var(--my-sidebar-drawer-bg, var(--my-canvas-bg));
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 .my-sidebar[data-drawer="true"][data-side="left"] {
@@ -613,6 +623,21 @@
 .my-app-shell-main[data-flex="true"] {
   padding-bottom: 1rem;
 }
+@media (max-width: 639px) {
+  .my-app-shell-main {
+    padding-top: calc(76px + var(--my-header-extra, 0px));
+    padding-inline: 0.75rem;
+  }
+}
+@media (width < 48rem) {
+  .my-app-shell-main[data-mobile-flex="true"] {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: var(--my-mobile-bottom, 1rem);
+  }
+}
 @media (min-width: 768px) {
   .my-app-shell-main[data-flex="true"] {
     height: 100dvh;
@@ -663,7 +688,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: var(--my-card-body-gap, 0.625rem);
 }
 .my-card-foot {
   display: flex;

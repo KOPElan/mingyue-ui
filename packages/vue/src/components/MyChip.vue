@@ -3,6 +3,7 @@
     type="button"
     class="my-chip"
     :data-active="active ? 'true' : 'false'"
+    :aria-pressed="active"
     :disabled="disabled"
     @click="$emit('click', $event)"
   >

@@ -234,16 +234,17 @@
 }
 
 /* Borderless controls inside .my-pill / .my-capsule (zero double-framing) */
-:is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost) {
+:is(html.light, [data-my-theme="light"]) :is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn:not([data-variant]), .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost),
+:is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn:not([data-variant]), .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost) {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
-:is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost):hover:not(:disabled) {
+:is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn:not([data-variant]), .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost):hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
-:is(html.light, [data-my-theme="light"]) :is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost):hover:not(:disabled) {
+:is(html.light, [data-my-theme="light"]) :is(.my-pill, .my-capsule) :is(.my-btn[data-variant="secondary"], .my-btn:not([data-variant]), .my-btn[data-variant="ghost"], .my-btn-secondary, .my-btn-ghost):hover:not(:disabled) {
   background: rgba(15, 23, 42, 0.08);
   color: #0f172a;
 }
@@ -384,7 +385,7 @@
     rgba(255, 255, 255, 0.095) 100%
   );
 }
-:is(html.light, [data-my-theme="light"]) .my-chip:not([data-active="true"]):not(.is-active) {
+:where(html.light, [data-my-theme="light"]) .my-chip:where(:not([data-active="true"]):not(.is-active)) {
   background: linear-gradient(
     155deg,
     rgba(255, 255, 255, 0.58) 0%,
@@ -401,6 +402,35 @@
   color: #ffffff;
   box-shadow: 0 3px 12px var(--my-accent-shadow), inset 0 1.2px 0.6px rgba(255, 255, 255, 0.42);
 }
+
+/* Scrollable filters use inset rims. Outset shadows get cut off at the scrollport. */
+.my-chip-group {
+  display: flex;
+  align-items: center;
+  gap: var(--my-chip-gap, 0.5rem);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.25rem;
+  scroll-padding-inline: 0.25rem;
+}
+.my-chip-group::-webkit-scrollbar { display: none; }
+.my-chip-group > .my-chip {
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--my-ctrl-border);
+}
+.my-chip-group > .my-chip:is([data-active="true"], .is-active) {
+  box-shadow: inset 0 1px 0 var(--my-lg-rim-hi);
+}
+.my-chip-group > .my-chip:focus-visible,
+:is(.my-pill, .my-capsule) :is(.my-btn, .my-btn-secondary, .my-btn-ghost):focus-visible,
+.my-segmented > .my-tab:focus-visible {
+  outline: 2px solid var(--my-accent-top);
+  outline-offset: 1px;
+}
+.my-segmented[data-icon-only] > .my-tab { padding-inline: 0.625rem; }
 
 /* ── Sidebar Navigation Item ── */
 .my-nav-item {

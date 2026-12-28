@@ -15,6 +15,7 @@
         role="dialog"
         aria-modal="true"
         :style="{
+          '--my-modal-opacity': surfaceOpacity,
           width: `min(${width}, 100%)`,
           padding: 'var(--my-modal-padding, 1.5rem)',
           boxSizing: 'border-box',
@@ -62,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useModalFocus } from '../composables/useModalFocus'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
@@ -72,6 +73,7 @@ const props = withDefaults(
     open: boolean
     title?: string
     width?: string
+    surfaceOpacity?: number
     closeLabel?: string
     closeDisabled?: boolean
     zIndex?: number
@@ -87,6 +89,11 @@ const props = withDefaults(
     closeOnEsc: true,
   },
 )
+
+const surfaceOpacity = computed(() => {
+  const alpha = props.surfaceOpacity
+  return alpha !== undefined && Number.isFinite(alpha) ? Math.min(1, Math.max(0, alpha)) : undefined
+})
 
 const emit = defineEmits<{
   keydown: [event: KeyboardEvent]

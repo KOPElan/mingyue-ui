@@ -1,4 +1,4 @@
-import { watch, type Ref } from 'vue'
+import { nextTick, watch, type Ref } from 'vue'
 import { registerOverlay } from './overlayStack'
 
 const focusable = 'button, a[href], input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]'
@@ -60,7 +60,16 @@ export function useModalFocus(dialog: Ref<HTMLElement | null>, onEscape: () => v
       window.removeEventListener('keydown', onOutsideKey, true)
       const restore = isTop()
       remove()
-      if (restore && previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
+      if (restore && previous instanceof HTMLElement && previous.isConnected) {
+        // The split main releases inert on its next render after a drawer closes.
+        if (previous.closest('[inert]')) {
+          void nextTick(() => {
+            if (document.activeElement === document.body || panel.contains(document.activeElement)) {
+              previous.focus({ preventScroll: true })
+            }
+          })
+        } else previous.focus({ preventScroll: true })
+      }
     })
   }, { flush: 'sync' })
 
