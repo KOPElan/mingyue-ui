@@ -66,3 +66,7 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - MyForm validates enabled native controls and accepts a synchronous validator from FormData to MyFormErrors keyed by control name. Handle submit with FormData and reset the model in @reset. Use busy to block duplicate submissions.
 - Give MyFormField a name and a unique for-id. Pass v-bind="control" from its default slot to MyInput, MyInputNumber, MySelect, MyTextarea, MyCheckbox, MySwitch or MyRadioGroup to associate labels, hints and errors. Use a number or null for MyInputNumber.
 - Use MyText for theme-aware typography, MyIcon for inline SVG and MyDivider for separators. Give meaningful icons a label. Use MyDescriptions for one record with key, label and value per item. The list stacks below 24rem of available width.
+- MyDatePicker uses date, time or datetime-local. Bind local strings at minute precision and use the same format for min and max. The empty value is an empty string.
+- MySearchSelect commits one option value or null. Provide unique nonempty values, labels and optional keywords. Both pickers accept MyFormField control bindings.
+- MyTree separates the active key from expandedKeys and checkedKeys. Give each node a unique key. In checkable mode, bind checkedKeys to leaf keys. Disabled branches are skipped.
+- Opt into MyDataTable responsive mode for cards below 40rem of container width. Supply a label for every column. Keep existing cell slots and selection bindings.

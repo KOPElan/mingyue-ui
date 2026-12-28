@@ -414,6 +414,10 @@
       </template>
 
       <!-- 输入框与选择器 -->
+      <DatePickerExample v-else-if="meta.id === 'date-picker'" />
+      <SearchSelectExample v-else-if="meta.id === 'search-select'" />
+      <TreeExample v-else-if="meta.id === 'tree'" />
+      <ResponsiveTableExample v-else-if="meta.id === 'responsive-table'" />
       <TextExample v-else-if="meta.id === 'text'" />
       <FormExample v-else-if="meta.id === 'form'" />
       <NumberExample v-else-if="meta.id === 'input-number'" />
@@ -681,7 +685,7 @@
             v-model:selected-keys="tableSelected"
             :columns="tableColumns"
             :rows="tableEmptyMode ? [] : tableRows"
-            selectable range-selection preserve-selection
+            responsive selectable range-selection preserve-selection
             empty-title="没有匹配的服务"
             empty-description="切换上方开关即可恢复示例数据。"
           >
@@ -844,6 +848,10 @@ import {
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
+import DatePickerExample from '../examples/DatePickerExample.vue'
+import SearchSelectExample from '../examples/SearchSelectExample.vue'
+import TreeExample from '../examples/TreeExample.vue'
+import ResponsiveTableExample from '../examples/ResponsiveTableExample.vue'
 import TextExample from '../examples/TextExample.vue'
 import FormExample from '../examples/FormExample.vue'
 import NumberExample from '../examples/NumberExample.vue'

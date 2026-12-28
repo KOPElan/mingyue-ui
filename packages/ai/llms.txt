@@ -46,12 +46,12 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 - Base Layout & Fields: `.my-container`, `.my-navbar` + `.my-navbar-pill` + `.my-navbar-split` + `.my-navbar-segment` + `.my-navbar-center` + `.my-navbar-link`, `.my-search-btn`, `.my-workspace` + `.my-workspace-rail[data-side="right"][data-collapsed="true"]` + `.my-workspace-sticky` + `.my-workspace-main`, `.my-nav-group-label`, `.my-stage` + `.my-stage-head` + `.my-stage-canvas`, `.my-card-link`, `.my-swatch-grid` + `.my-swatch`, `.my-stack[data-gap="sm|lg"]`, `.my-row[data-gap="md|lg"]`, `.my-grid-2`, `.my-grid-3`, `.my-eyebrow`, `.my-section-head`, `.my-section-title`, `.my-hr`, `.my-field`, `.my-field-label`, `.my-field-hint`, `.my-field-error`, `.my-hide-mobile`, `.my-show-mobile`
 - Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
 
-## 4. All 64 `@mingyue-ui/vue` Components
+## 4. All 67 `@mingyue-ui/vue` Components
 
 - Surfaces: `MyGlass`, `MyCapsule`, `MyPanel`, `MyCard`
 - Layout: `MyPageLayout`, `MyPreview`, `MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyBreadcrumb`, `MyPagination`
-- Controls: `MyForm`, `MyInputNumber`, `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MyChipGroup`, `MySegmented`, `MyChip`
-- Feedback & Data: `MyText`, `MyIcon`, `MyDivider`, `MyDescriptions`, `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
+- Controls: `MyDatePicker`, `MySearchSelect`, `MyForm`, `MyInputNumber`, `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MyChipGroup`, `MySegmented`, `MyChip`
+- Feedback & Data: `MyTree`, `MyText`, `MyIcon`, `MyDivider`, `MyDescriptions`, `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
 - Overlays (auto `<Teleport to="body">`): `MyModal`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
 - Directive: `v-my-glass`
 - Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `prompt`, `resolve`, `state`), `useAppHeader({ refresh })`
@@ -100,3 +100,7 @@ npx @mingyue-ui/ai init --target agents
 - MyForm validates enabled native controls and accepts a synchronous validator from FormData to MyFormErrors keyed by control name. Handle submit with FormData and reset the model in @reset. Use busy to block duplicate submissions.
 - Give MyFormField a name and a unique for-id. Pass v-bind="control" from its default slot to MyInput, MyInputNumber, MySelect, MyTextarea, MyCheckbox, MySwitch or MyRadioGroup to associate labels, hints and errors. Use a number or null for MyInputNumber.
 - Use MyText for theme-aware typography, MyIcon for inline SVG and MyDivider for separators. Give meaningful icons a label. Use MyDescriptions for one record with key, label and value per item. The list stacks below 24rem of available width.
+- MyDatePicker uses date, time or datetime-local. Bind local strings at minute precision and use the same format for min and max. The empty value is an empty string.
+- MySearchSelect commits one option value or null. Provide unique nonempty values, labels and optional keywords. Both pickers accept MyFormField control bindings.
+- MyTree separates the active key from expandedKeys and checkedKeys. Give each node a unique key. In checkable mode, bind checkedKeys to leaf keys. Disabled branches are skipped.
+- Opt into MyDataTable responsive mode for cards below 40rem of container width. Supply a label for every column. Keep existing cell slots and selection bindings.

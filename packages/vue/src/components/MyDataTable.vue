@@ -1,12 +1,13 @@
 <template>
   <div
     class="my-table-wrap"
+    :class="{ 'my-table-responsive': responsive }"
     :style="maxHeight ? { maxHeight, overflowY: 'auto' } : undefined"
   >
-    <table class="my-table" :style="minWidth ? { minWidth } : undefined">
+    <table class="my-table" :aria-label="label" :aria-busy="loading || undefined" :style="minWidth ? { minWidth } : undefined">
       <thead>
         <tr>
-          <th v-if="selectable" style="width: 40px;">
+          <th v-if="selectable" scope="col" class="my-table-check" style="width: 40px;">
             <input
               type="checkbox"
               class="my-checkbox"
@@ -17,8 +18,9 @@
               @click="rememberClick"
               @change="toggleAll"
             />
+            <span v-if="responsive" class="my-table-caption">{{ selectAllLabel }}</span>
           </th>
-          <th
+          <th scope="col"
             v-for="col in columns"
             :key="col.key"
             :class="col.class"
@@ -59,7 +61,7 @@
             :data-selected="isSelected(row, rowIdx) ? 'true' : undefined"
             @click="emit('row-click', row, rowIdx)"
           >
-            <td v-if="selectable" @click.stop>
+            <td v-if="selectable" class="my-table-check" @click.stop>
               <input
                 type="checkbox"
                 class="my-checkbox"
@@ -78,6 +80,7 @@
                 textAlign: col.align || 'left',
               }"
             >
+              <span v-if="responsive" class="my-table-caption" aria-hidden="true">{{ col.label }}</span>
               <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]" :index="rowIdx">
                 {{ row[col.key] ?? '—' }}
               </slot>
@@ -113,6 +116,8 @@ export type MyTableSelectionChange = {
 
 const props = withDefaults(
   defineProps<{
+    responsive?: boolean
+    label?: string
     columns: MyTableColumn[]
     rows: Record<string, any>[]
     rowKey?: string | ((row: Row, index: number) => Key)

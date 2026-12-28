@@ -78,6 +78,9 @@
     }
   ],
   "components": [
+    { "name": "MyDatePicker", "category": "form", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "type", "min", "max", "clearable", "disabled", "readonly", "invalid", "pickerLabel", "clearLabel"], "emits": ["update:modelValue"], "slots": [] },
+    { "name": "MySearchSelect", "category": "form", "teleported": true, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "placeholder", "emptyText", "clearLabel", "clearable", "disabled", "invalid", "required", "name"], "emits": ["update:modelValue", "select"], "slots": ["option", "empty"] },
+    { "name": "MyTree", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "nodes", "label", "emptyText", "checkable", "checkedKeys", "expandedKeys"], "emits": ["update:modelValue", "update:expandedKeys", "update:checkedKeys", "select"], "slots": ["default", "icon", "empty"] },
     { "name": "MyText", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "size", "tone", "strong", "truncate"], "emits": [], "slots": ["default"] },
     { "name": "MyIcon", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["icon", "label", "size"], "emits": [], "slots": ["default"] },
     { "name": "MyDivider", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "vertical", "align"], "emits": [], "slots": ["default"] },
@@ -139,11 +142,12 @@
     { "name": "MyAvatar", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["src", "name", "alt", "size", "shape", "tone", "status"], "emits": [], "slots": ["default"] },
     { "name": "MyAvatarGroup", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "max", "size", "shape"], "emits": [], "slots": ["default"] },
     { "name": "MyEmptyState", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["title", "description", "compact"], "emits": [], "slots": ["icon", "default", "actions"] },
-    { "name": "MyDataTable", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["columns", "rows", "rowKey", "selectable", "selectedKeys", "loading", "emptyTitle", "emptyDescription", "maxHeight", "minWidth", "preserveSelection", "rangeSelection", "selectionAnchor", "selectAllLabel", "rowSelectLabel"], "emits": ["update:selectedKeys", "update:selectionAnchor", "row-click", "selection-change"], "slots": ["empty", "header-{key}", "cell-{key}"] },
+    { "name": "MyDataTable", "category": "data", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["columns", "rows", "responsive", "label", "rowKey", "selectable", "selectedKeys", "loading", "emptyTitle", "emptyDescription", "maxHeight", "minWidth", "preserveSelection", "rangeSelection", "selectionAnchor", "selectAllLabel", "rowSelectLabel"], "emits": ["update:selectedKeys", "update:selectionAnchor", "row-click", "selection-change"], "slots": ["empty", "header-{key}", "cell-{key}"] },
     { "name": "MyNotificationBell", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["items", "unreadCount", "title", "emptyText", "markAllLabel", "clearLabel", "variant", "compact", "width"], "emits": ["select", "mark-all-read", "clear", "open-change"], "slots": ["icon", "footer"] },
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
+    ".my-picker", ".my-date-picker", ".my-calendar", ".my-search-select", ".my-search-options", ".my-tree", ".my-tree-item", ".my-table-responsive", ".my-table-caption",
     ".my-form", ".my-form-actions", ".my-text", ".my-icon", ".my-divider", ".my-separator", ".my-input-number", ".my-descriptions",
     ".my-grid", ".my-flex", ".my-flexible", ".my-scroll-area", ".my-canvas",
     ".my-page", ".my-page-layout", ".my-page-rail", ".my-page-main", ".my-page-aside", ".my-brand",

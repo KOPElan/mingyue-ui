@@ -722,7 +722,7 @@
   margin: 0;
   transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
-:is(html.light, [data-my-theme="light"]) .my-checkbox:not(:checked) {
+:is(html.light, [data-my-theme="light"]) .my-checkbox:not(:checked, :indeterminate) {
   border-color: rgba(15, 23, 42, 0.24);
   background-color: rgba(255, 255, 255, 0.92);
 }
@@ -734,6 +734,10 @@
   background-position: center;
   background-size: 0.7rem 0.7rem;
   box-shadow: 0 1px 4px var(--my-accent-shadow);
+}
+.my-checkbox:indeterminate {
+  background: linear-gradient(white, white) center / .55rem 2px no-repeat var(--my-accent-top);
+  border-color: transparent;
 }
 .my-checkbox:focus-visible {
   outline: none;
@@ -2526,4 +2530,196 @@
 @container (width < 24rem) {
   .my-descriptions > .my-kv-row { flex-direction: column; align-items: stretch; gap: var(--my-space-1); }
   .my-descriptions dd { text-align: start; }
+}
+
+/* Date and search pickers share a focus ring and a native form control. */
+.my-picker {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--my-h-md);
+  box-sizing: border-box;
+  padding-inline: .625rem .125rem;
+  background: var(--my-input-bg);
+  border: 1px solid var(--my-input-border);
+  border-radius: var(--my-radius-md);
+}
+.my-picker:focus-within {
+  border-color: var(--my-accent-top);
+  box-shadow: 0 0 0 3px var(--my-accent-ring);
+}
+.my-picker[data-disabled] { opacity: .55; }
+.my-picker[data-invalid] { border-color: var(--my-danger-text); }
+.my-picker > .my-input {
+  min-width: 0;
+  flex: 1 1 0%;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.my-picker > .my-btn { flex: none; }
+.my-picker-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.my-date-picker > .my-input::-webkit-calendar-picker-indicator { display: none; }
+.my-date-picker > .my-input::-webkit-datetime-edit { padding: 0; }
+.my-search-options, .my-calendar {
+  box-sizing: border-box;
+  border-radius: var(--my-radius-lg);
+  color: var(--my-fg);
+  background: var(--my-canvas-surface-hover);
+  overscroll-behavior: contain;
+}
+.my-search-options {
+  max-height: min(18rem, 48dvh);
+  min-width: min(11rem, calc(100vw - 1rem));
+}
+.my-search-options .my-menu-item { flex-shrink: 0; overflow-wrap: anywhere; }
+.my-search-options .my-menu-item[data-active] {
+  color: var(--my-accent-soft-text);
+  background: var(--my-accent-soft-bg);
+}
+.my-calendar {
+  width: min(20rem, calc(100vw - 1rem));
+  overflow: auto;
+  max-height: calc(100dvh - 1rem);
+  padding: .75rem;
+  display: grid;
+  gap: .625rem;
+  font-size: var(--my-type-label);
+}
+.my-calendar > .my-row:first-child button { font-size: 1.375rem; }
+.my-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  font-size: var(--my-type-caption);
+  font-variant-numeric: tabular-nums;
+}
+.my-calendar-grid span { padding-block: .375rem; color: var(--my-fg-muted); }
+.my-calendar-grid button {
+  min-width: 0;
+  min-height: 2.125rem;
+  border-radius: var(--my-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--my-fg);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.my-calendar-grid button[data-muted] { color: var(--my-fg-subtle); }
+.my-calendar-grid button[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--my-accent-dot); }
+.my-calendar-grid button:enabled:hover { background: var(--my-accent-soft-bg-hover); }
+.my-calendar-grid button[aria-pressed="true"]:enabled {
+  background: linear-gradient(var(--my-accent-top), var(--my-accent-bottom));
+  color: #fff;
+}
+.my-calendar-grid button:disabled { opacity: .32; cursor: default; }
+.my-calendar-time { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.my-calendar-time > input { width: 10rem; max-width: 72%; }
+
+/* Roving tree focus is separate from the selected item and checked leaves. */
+.my-tree { container: my-tree / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.my-tree-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: min(calc(var(--my-depth, 0) * 1.25rem), 35%) .5rem;
+  min-height: var(--my-h-md);
+  border-radius: var(--my-radius-sm);
+  font-size: var(--my-type-label);
+  color: var(--my-fg);
+  cursor: pointer;
+}
+.my-tree-item:hover { background: var(--my-canvas-row-hover); }
+.my-tree-item[aria-selected="true"] { color: var(--my-accent-soft-text); background: var(--my-accent-soft-bg); }
+.my-tree-item[aria-disabled="true"] { opacity: .5; cursor: default; }
+.my-tree-item:focus-visible, .my-calendar-grid button:focus-visible { outline: 2px solid var(--my-accent-top); outline-offset: -2px; }
+.my-tree-arrow { display: grid; place-items: center; width: 1.625rem; align-self: stretch; flex: none; }
+.my-tree-item[aria-expanded="true"] .my-tree-arrow svg { transform: rotate(90deg); }
+.my-tree-label { overflow-wrap: anywhere; min-width: 0; }
+.my-tree-item .my-checkbox { margin: 0; }
+@media (pointer: coarse) {
+  .my-tree-item, .my-search-options .my-menu-item, .my-picker { min-height: var(--my-touch-size); }
+  .my-calendar-grid button { min-height: 2.5rem; }
+  .my-picker > .my-input { font-size: 1rem; }
+}
+
+/* Keep long native date formats legible inside sidebars and compact previews. */
+.my-date-picker { container: my-date-field / inline-size; }
+@container my-date-field (width < 16rem) {
+  .my-date-picker > input[type="datetime-local"] ~ .my-date-clear { display: none; }
+  .my-date-picker > input[type="datetime-local"] { font-size: .8125rem; }
+}
+@container my-tree (width < 18rem) {
+  .my-tree-item { gap: .3rem; padding-inline: min(calc(var(--my-depth, 0) * .75rem), 24%) .25rem; }
+  .my-tree-arrow { width: 1.25rem; }
+}
+
+/* One set of cells and selection controls, even when the container changes size. */
+.my-table-responsive { container: my-table / inline-size; box-sizing: border-box; }
+.my-table-caption { display: none; }
+@container my-table (width < 40rem) {
+  .my-table-responsive > .my-table {
+    display: block;
+    /* Override caller-provided column and table widths only in card mode. */
+    min-width: 0 !important;
+  }
+  .my-table-responsive :is(thead, tbody, tr) { display: block; }
+  .my-table-responsive thead { position: sticky; top: 0; z-index: 1; }
+  .my-table-responsive thead th:not(.my-table-check) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px !important;
+    min-width: 0 !important;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .my-table-responsive th.my-table-check {
+    display: flex;
+    width: auto !important;
+    align-items: center;
+    gap: .625rem;
+    padding-block: .75rem;
+  }
+  .my-table-responsive .my-table-caption { display: block; color: var(--my-fg-muted); font-weight: 400; }
+  .my-table-responsive tbody { display: grid; gap: .625rem; padding: .625rem; grid-template-columns: minmax(0, 1fr); }
+  .my-table-responsive tbody tr {
+    position: relative;
+    border: 1px solid var(--my-canvas-border);
+    border-radius: var(--my-radius-md);
+    background: var(--my-canvas-surface);
+    padding: .5rem .75rem;
+  }
+  .my-table-responsive tbody tr[data-selected] {
+    background: var(--my-accent-soft-bg);
+    border-color: var(--my-accent-soft-border);
+  }
+  .my-table-responsive tbody tr > td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .375rem 0;
+    border: none;
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .my-table-responsive tbody tr > td[colspan] { display: block; }
+  .my-table-responsive tbody tr:is(:hover, [data-selected]) > td { background: transparent; }
+  .my-table-responsive tbody .my-table-caption { flex: none; max-width: 40%; font-size: var(--my-type-caption); }
+  .my-table-responsive tbody td.my-table-check { position: absolute; inset: .5rem auto auto .75rem; }
+  .my-table-responsive .my-table-check input { margin: 0; }
+  .my-table-responsive tbody td.my-table-check + td { padding-inline-start: 1.625rem; }
 }

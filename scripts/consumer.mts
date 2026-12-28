@@ -57,3 +57,16 @@ const divider: InstanceType<typeof MyDivider>['$props'] = { vertical: true }
 const icon: InstanceType<typeof MyIcon>['$props'] = { label: 'Home', size: 16 }
 // @ts-expect-error numeric models exclude strings
 const invalidCount: InstanceType<typeof MyInputNumber>['$props'] = { modelValue: '1' }
+
+import { MyDatePicker, MySearchSelect, MyTree, MyDataTable, type MyDatePickerType, type MySearchOption,
+  type MyTreeKey, type MyTreeNode } from '@mingyue-ui/vue'
+const dateMode: MyDatePickerType = 'datetime-local'
+const picker: InstanceType<typeof MyDatePicker>['$props'] = { type: dateMode, modelValue: '2028-02-29T12:00' }
+const option: MySearchOption = { value: 0, label: 'Home', keywords: ['nas'] }
+const search: InstanceType<typeof MySearchSelect>['$props'] = { options: [option], modelValue: null }
+const leafKey: MyTreeKey = 0
+const leaf: MyTreeNode = { key: leafKey, label: 'Home' }
+const tree: InstanceType<typeof MyTree>['$props'] = { nodes: [leaf], checkedKeys: [leafKey] }
+const responsive: InstanceType<typeof MyDataTable>['$props'] = { responsive: true, columns: [], rows: [] }
+// @ts-expect-error picker accepts local date, time and datetime-local only
+const unsupportedDate: MyDatePickerType = 'utc'

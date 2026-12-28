@@ -15,6 +15,9 @@ import MyChipGroup from './components/MyChipGroup.vue'
 import MyCodeBlock from './components/MyCodeBlock.vue'
 import MyCommandPalette from './components/MyCommandPalette.vue'
 import MyConfirmDialog from './components/MyConfirmDialog.vue'
+import MySearchSelect from './components/MySearchSelect.vue'
+import MyDatePicker from './components/MyDatePicker.vue'
+import MyTree from './components/MyTree.vue'
 import MyDataTable from './components/MyDataTable.vue'
 import MyDock from './components/MyDock.vue'
 import MyDrawer from './components/MyDrawer.vue'
@@ -92,6 +95,9 @@ export {
   MyCodeBlock,
   MyCommandPalette,
   MyConfirmDialog,
+  MySearchSelect,
+  MyDatePicker,
+  MyTree,
   MyDataTable,
   MyDock,
   MyDrawer,
@@ -163,6 +169,9 @@ export type { MyCapsuleSize } from './components/MyCapsule.vue'
 export type { MyCardPadding } from './components/MyCard.vue'
 export type { MyCommandItem } from './components/MyCommandPalette.vue'
 export type { MyConfirmOptions, MyConfirmTone, MyPromptOptions } from './composables/useConfirm'
+export type { MyTreeNode, MyTreeKey } from './components/MyTree.vue'
+export type { MyDatePickerType } from './components/MyDatePicker.vue'
+export type { MySearchOption } from './components/MySearchSelect.vue'
 export type { MyTableColumn, MyTableSelectionChange } from './components/MyDataTable.vue'
 export type { MyDockItem } from './components/MyDock.vue'
 export type { MyDrawerSide } from './components/MyDrawer.vue'
@@ -206,6 +215,9 @@ export const MingYueUIPlugin: Plugin = {
       MyCodeBlock,
       MyCommandPalette,
       MyConfirmDialog,
+      MySearchSelect,
+      MyDatePicker,
+      MyTree,
       MyDataTable,
       MyDock,
       MyDrawer,

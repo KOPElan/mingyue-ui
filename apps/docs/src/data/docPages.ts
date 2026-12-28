@@ -1,3 +1,7 @@
+import datePickerExample from '../examples/DatePickerExample.vue?raw'
+import searchSelectExample from '../examples/SearchSelectExample.vue?raw'
+import treeExample from '../examples/TreeExample.vue?raw'
+import responsiveTableExample from '../examples/ResponsiveTableExample.vue?raw'
 import textExample from '../examples/TextExample.vue?raw'
 import formExample from '../examples/FormExample.vue?raw'
 import numberExample from '../examples/NumberExample.vue?raw'
@@ -68,6 +72,70 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  {
+    id: 'date-picker', title: '日期时间选择器', group: 'form',
+    subtitle: '支持日期、时间和本地日期时间。打开日历后用方向键移动，PageUp 和 PageDown 切换月份，Esc 取消。',
+    vueNames: ['MyDatePicker'], cssClasses: ['.my-picker', '.my-date-picker', '.my-calendar'],
+    keywords: ['日历', '日期', '时间', 'datetime', 'time', 'calendar', 'date'], vueCode: datePickerExample,
+    props: [
+      { name: 'type', type: 'MyDatePickerType', default: 'date', desc: 'date、time 或 datetime-local。输入区使用浏览器本地格式，也可按 Alt + ↓ 打开面板。' },
+      { name: 'modelValue', type: 'string', desc: '按模式传入 YYYY-MM-DD、HH:mm 或 YYYY-MM-DDTHH:mm。本地时间不含时区，空值传空字符串。' },
+      { name: 'min / max', type: 'string', desc: '与当前模式同格式的起止边界。手动输入可通过 MyForm 校验。' },
+      { name: 'disabled / readonly / invalid', type: 'boolean', default: 'false', desc: '禁用、只读或错误状态。' },
+      { name: 'clearable', type: 'boolean', default: 'false', desc: '显示清空按钮。' },
+      { name: 'pickerLabel / clearLabel', type: 'string', desc: '选择面板、触发按钮和清空按钮的无障碍名称。' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', desc: '手动输入或确认时更新，纯日期模式点选日期即生效。' }],
+  },
+  {
+    id: 'search-select', title: '可搜索下拉选择器', group: 'form',
+    subtitle: '按名称或关键词过滤选项。用上下键移动，回车确认，Esc 放弃搜索并保留原值。',
+    vueNames: ['MySearchSelect'], cssClasses: ['.my-picker', '.my-search-options'],
+    keywords: ['下拉', '搜索', '筛选', '选择', 'combobox', 'search', 'select'], vueCode: searchSelectExample,
+    props: [
+      { name: 'options', type: 'MySearchOption[]', desc: '每项包含 label 和唯一的非空 value，可选 keywords 字符串数组和 disabled。' },
+      { name: 'modelValue', type: 'string | number | null', desc: '选中的原始值，未选择传 null。' },
+      { name: 'name / required', type: 'string / boolean', desc: '提交选项值，必填时只输入关键词无法通过校验。' },
+      { name: 'disabled / invalid / clearable', type: 'boolean', default: 'false', desc: '禁用、错误状态与清空操作。' },
+      { name: 'placeholder / emptyText / clearLabel', type: 'string', desc: '搜索占位、空结果和清空按钮文案。' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string | number | null', desc: '选中或清空后更新。' },
+      { name: 'select', payload: 'MySearchOption | null', desc: '当前选项或清空。' },
+    ],
+    slots: [{ name: 'option / empty', desc: '通过 option 自定义选项内容，或提供无匹配时的提示。' }],
+  },
+  {
+    id: 'tree', title: '树形组件', group: 'data',
+    subtitle: '分层浏览和批量勾选。方向键移动或展开，回车选中节点，空格切换勾选。',
+    vueNames: ['MyTree'], cssClasses: ['.my-tree', '.my-tree-item'],
+    keywords: ['树', '层级', '目录', '半选', '联动', 'tree'], vueCode: treeExample,
+    props: [
+      { name: 'nodes', type: 'MyTreeNode[]', desc: '节点包含全树唯一的 key、label，可选 children 与 disabled。禁用将作用于整个分支。' },
+      { name: 'modelValue', type: 'MyTreeKey | null', desc: '当前节点键值，支持字符串和数字。独立于复选状态。' },
+      { name: 'expandedKeys', type: 'MyTreeKey[]', default: '[]', desc: '已展开的分支。折叠后仍记住子分支状态。' },
+      { name: 'checkable / checkedKeys', type: 'boolean / MyTreeKey[]', default: 'false / []', desc: '启用勾选后，数组保存叶子节点键。父级自动显示全选或半选，批量勾选跳过禁用项。' },
+      { name: 'label / emptyText', type: 'string', desc: '树的无障碍名称与空状态提示。' },
+    ],
+    events: [
+      { name: 'select', payload: 'MyTreeNode', desc: '点击或回车选中的节点。' },
+      { name: 'update:modelValue', payload: 'MyTreeKey', desc: '当前节点变化。' },
+      { name: 'update:expandedKeys / update:checkedKeys', payload: 'MyTreeKey[]', desc: '通过 v-model:expanded-keys 与 v-model:checked-keys 控制。' },
+    ],
+    slots: [{ name: 'icon / default', desc: '读取 node 和 expanded 自定义图标和节点文案。' }, { name: 'empty', desc: '无节点时的内容。' }],
+  },
+  {
+    id: 'responsive-table', title: '响应式表格', group: 'data',
+    subtitle: '用预览区右上角的设备按钮切换宽度。表格容器窄于 40rem 时，每行会变成一张卡片，勾选状态和操作保持不变。',
+    vueNames: ['MyDataTable'], cssClasses: ['.my-table-responsive', '.my-table-caption'],
+    keywords: ['响应式', '表格', '卡片', '手机', 'table', 'responsive'], vueCode: responsiveTableExample,
+    props: [
+      { name: 'responsive', type: 'boolean', default: 'false', desc: '启用容器查询。卡片模式忽略表格和列的最小宽度，关闭时沿用横向滚动。' },
+      { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', desc: '卡片以列的 label 作为字段名，请为操作列也提供名称。' },
+      { name: 'label', type: 'string', desc: '表格的无障碍名称。其余属性与数据表格相同。' },
+    ],
+    slots: [{ name: 'cell-{key}', desc: '两种布局共用同一组单元格，可通过 row、value、index 自定义内容。' }],
+  },
   {
     id: 'text', title: '文字、图标与分隔线', group: 'basic',
     subtitle: '文字使用主题字号与语义色，行内图标随字号缩放。用分隔线区分同一面板中的内容。',
@@ -1423,7 +1491,7 @@ toast.error('网络请求失败')`,
   v-model:selected-keys="selected"
   :columns="columns"
   :rows="rows"
-  selectable range-selection preserve-selection
+  responsive selectable range-selection preserve-selection
 >
   <template #cell-status="{ value }">
     <MyBadge tone="success">{{ value }}</MyBadge>
@@ -1444,6 +1512,7 @@ toast.error('网络请求失败')`,
 </div>
 <div class="my-empty">暂无匹配的记录</div>`,
     props: [
+      { name: 'responsive / label', type: 'boolean / string', desc: '启用窄屏卡片展示并为表格提供无障碍名称。参见响应式表格。' },
       { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', default: '—', desc: '列定义与行数据' },
       { name: 'rowKey / columns[].class', type: 'string | function / string', default: 'id / —', desc: '使用稳定键或 (row, index) 函数。列样式同时作用于表头和数据单元格，支持 header-{key} 和 cell-{key} 插槽。' },
       { name: 'rangeSelection / preserveSelection', type: 'boolean', default: 'false', desc: 'Shift 跨行选择、全选时保留隐藏项。用 v-model:selection-anchor 跨视图共享选择起点。' },
@@ -1562,8 +1631,8 @@ const PAGE_ORDER = [
   'button', 'text', 'glass-capsule', 'icon-tile', 'icons',
   'layout', 'page-layout', 'card', 'sidebar', 'ambient-bg',
   'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
-  'form', 'input-select', 'input-number', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
-  'table-empty', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
+  'form', 'input-select', 'input-number', 'date-picker', 'search-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
+  'table-empty', 'responsive-table', 'tree', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
   'modal', 'drawer', 'confirm-dialog', 'command-palette', 'popover-menu', 'tooltip',
   'toast', 'notification-bell', 'alert-progress',
   'mobile-navigation',

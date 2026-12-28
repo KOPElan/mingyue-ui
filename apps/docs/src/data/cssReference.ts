@@ -27,6 +27,26 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
   {
+    selector: '.my-picker / .my-date-picker / .my-calendar', category: 'controls', docPageId: 'date-picker',
+    summary: '本地日期输入与日历面板，使用 MyDatePicker 提供完整键盘交互。',
+    snippet: '<div class="my-picker"><input type="date" aria-label="开始日期" class="my-input"></div>',
+  },
+  {
+    selector: '.my-search-select / .my-search-options', category: 'controls', docPageId: 'search-select',
+    summary: '关键词输入与候选项面板，使用 MySearchSelect 管理选项与焦点。',
+    snippet: '<div class="my-picker my-search-select"><input class="my-input" aria-label="搜索磁盘"></div>',
+  },
+  {
+    selector: '.my-tree / .my-tree-item', category: 'data', docPageId: 'tree', attrs: 'aria-expanded / aria-selected / --my-depth',
+    summary: '以层级缩进显示目录，选中和勾选相互独立。',
+    snippet: '<div class="my-tree" role="tree" aria-label="文件"><div role="treeitem" tabindex="0" class="my-tree-item">文档</div></div>',
+  },
+  {
+    selector: '.my-table-responsive / .my-table-caption', category: 'data', docPageId: 'responsive-table',
+    summary: '小于 40rem 的表格容器内，以卡片形式展示字段名与值。',
+    snippet: '<div class="my-table-wrap my-table-responsive"><table class="my-table"><thead><tr><th>任务</th></tr></thead><tbody><tr><td><span class="my-table-caption" aria-hidden="true">任务</span>家庭相册</td></tr></tbody></table></div>',
+  },
+  {
     selector: '.my-text / .my-icon', category: 'layout', attrs: 'data-size / data-tone / data-strong / data-truncate',
     summary: '主题文字与随字号缩放的行内图标。', docPageId: 'text',
     snippet: '<span class="my-text" data-size="label" data-tone="success" data-strong>已完成</span>',
