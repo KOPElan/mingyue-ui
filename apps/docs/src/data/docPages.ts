@@ -1864,13 +1864,15 @@ toast.error('网络请求失败')`,
   },
 ]
 
+export const DOC_HOME_ID = 'quickstart'
+
 export function resolvePageId(raw: string): string {
   const clean = raw.replace(/^#\/?/, '').trim()
-  if (!clean) return 'drawer'
+  if (!clean) return DOC_HOME_ID
   const direct = DOC_PAGES.find((p) => p.id === clean)
   if (direct) return direct.id
   const aliased = DOC_PAGES.find((p) => p.legacyAlias?.includes(clean))
-  return aliased ? aliased.id : 'quickstart'
+  return aliased?.id ?? DOC_HOME_ID
 }
 
 export function getDocPage(id: string): DocPageMeta {

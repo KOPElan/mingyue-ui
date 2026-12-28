@@ -3,7 +3,7 @@
   <MyNavbar size="lg" :container="false">
     <template #brand>
       <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" aria-haspopup="dialog" :aria-expanded="mobileNavOpen" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
-      <a href="#/drawer" class="my-brand">
+      <a :href="'#/' + DOC_HOME_ID" class="my-brand">
         <MySquircleIcon surface="blue" :size="phone ? 'xs' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : 28" /></MySquircleIcon>
         MingYue UI
       </a>
@@ -142,7 +142,7 @@ import {
 } from '@mingyue-ui/vue'
 import InspectorPanel from './components/InspectorPanel.vue'
 import { useDocMode } from './composables/useDocMode'
-import { DOC_GROUPS, DOC_PAGES, getDocPage, resolvePageId } from './data/docPages'
+import { DOC_GROUPS, DOC_HOME_ID, DOC_PAGES, getDocPage, resolvePageId } from './data/docPages'
 import ComponentDocsView from './views/ComponentDocsView.vue'
 import GuidePages from './views/GuidePages.vue'
 
@@ -165,7 +165,7 @@ const dockAutoHide = ref(false)
 
 const cmdOpen = ref(false)
 
-const activePageId = ref(typeof window !== 'undefined' ? resolvePageId(window.location.hash) : 'quickstart')
+const activePageId = ref(typeof window !== 'undefined' ? resolvePageId(window.location.hash) : DOC_HOME_ID)
 const currentPage = computed(() => getDocPage(activePageId.value))
 const currentGroupLabel = computed(() => DOC_GROUPS.find((g) => g.id === currentPage.value.group)?.label ?? '')
 const currentIndex = computed(() => DOC_PAGES.findIndex((p) => p.id === activePageId.value))
