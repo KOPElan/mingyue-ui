@@ -73,7 +73,7 @@
       <p>文档站使用 MyPageLayout 放置目录、正文和页内导航。宽度低于 75rem 时隐藏右栏，低于 64rem 时隐藏左栏。窄屏下可从顶栏打开 MyResponsiveNav。外部触发按钮要放在侧栏之外，避免随侧栏一起隐藏。</p>
       <MyCodeBlock language="vue" :code="layoutCode" />
       <h2>预览面板</h2>
-      <MyPreview title="容器宽度" :max-width="width + 'px'">
+      <MyPreview content-density="default" title="容器宽度" :max-width="width + 'px'">
         <template #actions><MyBadge>{{ width }}px</MyBadge></template>
         <MyRange v-model="width" :min="240" :max="1080" aria-label="预览宽度" />
         <template #footer>拖动滑块，限制内容的最大宽度。<MyButton size="sm" @click="width = 800">重置</MyButton></template>
@@ -84,7 +84,7 @@
       <p>MyPreview 支持 title、description、maxWidth、height 与 image。用 icon、actions 或 header 自定义标题区，footer 放操作，extra 放示例代码。图片模式允许在定位容器中挂载局部浮层。</p>
     </template>
     <template v-else>
-      <MyPreview title="系统设置">
+      <MyPreview content-density="default" title="系统设置">
         <template #icon><MySquircleIcon size="sm" surface="blue"><Settings :size="17" /></MySquircleIcon></template>
         <template #actions>
           <MySegmented v-model="navMode" :options="navModes" aria-label="导航模式" />

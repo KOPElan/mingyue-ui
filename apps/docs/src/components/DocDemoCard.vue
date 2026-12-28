@@ -1,5 +1,5 @@
 <template>
-  <MyPreview :title="title" :description="description" :max-width="size">
+  <MyPreview content-density="default" :title="title" :description="description" :max-width="size">
     <template #icon><MySquircleIcon surface="blue" size="sm"><Play :size="14" fill="currentColor" /></MySquircleIcon></template>
     <template #actions><DevicePicker v-model="size" /></template>
     <slot />

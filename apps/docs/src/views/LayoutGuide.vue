@@ -1,6 +1,6 @@
 <template>
   <div class="my-article">
-    <MyPreview title="容器与网格">
+    <MyPreview content-density="default" title="容器与网格">
       <template #icon><MySquircleIcon size="sm" surface="blue"><LayoutGrid :size="16" /></MySquircleIcon></template>
       <template #actions>
         <MySegmented v-model="mode" aria-label="列宽策略" :options="modes" />
@@ -31,7 +31,7 @@
     <MyCodeBlock language="vue" :code="gridCode" />
     <h2>弹性布局</h2>
     <p>MyFlex 默认按行排列并允许换行。用 justify 分配主轴空间，用 align 设置交叉轴对齐。选择一项查看按钮位置。</p>
-    <MyPreview title="操作栏">
+    <MyPreview content-density="default" title="操作栏">
       <template #actions><MySegmented v-model="alignment" aria-label="操作对齐" :options="positions" /></template>
       <MyFlex :justify="alignment" align="center">
         <MyButton @click="alignment = 'end'">重置</MyButton>

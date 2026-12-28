@@ -18,6 +18,21 @@
     </div>
 
     <div class="my-field">
+      <span class="my-field-label my-muted my-xs">文档布局密度</span>
+      <MySegmented
+        aria-label="文档布局密度"
+        :model-value="density"
+        :options="[
+          { value: 'compact', label: '紧凑' },
+          { value: 'default', label: '标准' },
+          { value: 'comfortable', label: '宽松' },
+        ]"
+        @update:model-value="$emit('update:density', $event)"
+      />
+      <small class="my-xs my-muted">示例保持原始尺寸。窄屏和触屏会保留更大的点击区域。</small>
+    </div>
+
+    <div class="my-field">
       <span class="my-field-label my-muted my-xs">强调色（8 套）</span>
       <div class="my-swatch-grid">
         <button
@@ -99,12 +114,14 @@ import {
   MySwitch,
   WALLPAPER_PRESETS,
   type AccentColor,
+  type MyDensity,
   type LiquidGlassParams,
   type ResolvedTheme,
 } from '@mingyue-ui/vue'
 
 withDefaults(
   defineProps<{
+    density: MyDensity
     resolvedTheme: ResolvedTheme
     accent: AccentColor
     wallpaper: string
@@ -120,6 +137,7 @@ withDefaults(
 
 defineEmits<{
   reset: []
+  'update:density': [density: string]
   'update:theme': [mode: string]
   'update:accent': [accent: AccentColor]
   'update:wallpaper': [id: string]

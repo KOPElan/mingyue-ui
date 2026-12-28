@@ -1,10 +1,10 @@
 <template>
   <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="false" :orbs="false" />
-  <MyNavbar size="lg" :container="false">
+  <MyNavbar :data-my-density="layoutDensity" size="lg" :container="false">
     <template #brand>
       <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" aria-haspopup="dialog" :aria-expanded="mobileNavOpen" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
       <a :href="'#/' + DOC_HOME_ID" class="my-brand">
-        <MySquircleIcon surface="blue" :size="phone ? 'xs' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : 28" /></MySquircleIcon>
+        <MySquircleIcon surface="blue" :size="phone ? 'xs' : compact ? 'sm' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : compact ? 22 : 28" /></MySquircleIcon>
         MingYue UI
       </a>
       <MyBadge v-if="!phone" tone="accent">v{{ version }}</MyBadge>
@@ -29,7 +29,7 @@
     </template>
   </MyNavbar>
 
-  <MyPageLayout :title="currentPage.title" :subtitle="currentPage.vueNames?.[0]?.replace(/^My/, '')" :description="currentPage.subtitle">
+  <MyPageLayout :data-my-density="layoutDensity" :title="currentPage.title" :subtitle="currentPage.vueNames?.[0]?.replace(/^My/, '')" :description="currentPage.subtitle">
     <template #rail><Catalog v-model:open="mobileNavOpen" :current="currentPage" @select="navigate" /></template>
     <template #breadcrumb>
       <MyBreadcrumb :items="breadcrumbs" aria-label="文档路径" @select="item => item.value && navigate(item.value)" />
@@ -67,6 +67,8 @@
   <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" :surface-opacity="0.93" side="right" width="340px" close-label="关闭检查器">
     <InspectorPanel
       :show-header="false"
+      :density="density"
+      @update:density="setDensity"
       :resolved-theme="resolvedTheme"
       :accent="accent"
       :wallpaper="wallpaper"
@@ -114,6 +116,7 @@
 <script setup lang="ts">
 import { Activity, Copy, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
 import { nextTick, watch } from 'vue'
+import { useDocDensity } from './composables/useDocDensity'
 import { useBreakpoint } from '@mingyue-ui/vue'
 import { version } from '../package.json'
 import DrawerGuide from './views/DrawerGuide.vue'
@@ -311,6 +314,8 @@ const sections = [{ id: 'foundations', label: '设计规范' }, { id: 'overview'
 const section = computed(() => currentPage.value.group === 'design' ? '设计规范' : currentPage.value.group === 'tools' ? '工具' : '组件')
 const isMobile = useBreakpoint('lg')
 const phone = useBreakpoint('md')
+const { density, setDensity, layoutDensity } = useDocDensity(isMobile)
+const compact = computed(() => layoutDensity.value === 'compact')
 const content = ref<HTMLElement>()
 const headings = ref<string[]>([])
 const outline = computed(() => headings.value.map((label, i) => ({ label, id: String(i) })))
@@ -320,10 +325,17 @@ const breadcrumbs = computed(() => section.value === currentGroupLabel.value ? [
 ])
 const cursor = ref(0)
 let nodes: HTMLElement[] = []
+let threshold = 0
+function measureOutline() {
+  const margin = nodes[0] && parseFloat(getComputedStyle(nodes[0]).scrollMarginTop)
+  threshold = (margin || document.querySelector('.my-navbar')?.getBoundingClientRect().height || 0) + 6
+  syncCursor()
+}
+watch(layoutDensity, measureOutline, { flush: 'post' })
 function syncCursor() {
   cursor.value = 0
   nodes.forEach((node, i) => {
-    if (node.getBoundingClientRect().top < 115) cursor.value = i
+    if (node.getBoundingClientRect().top <= threshold) cursor.value = i
   })
   if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
     cursor.value = Math.max(0, nodes.length - 1)
@@ -341,15 +353,17 @@ watch(activePageId, async () => {
   nodes = Array.from(content.value?.querySelectorAll<HTMLElement>('h2, h3, [data-heading]') ?? [])
   if (!nodes.length && content.value) nodes = [content.value]
   headings.value = nodes.map(node => node.dataset.heading || (node === content.value ? currentPage.value.title : node.innerText))
-  syncCursor()
+  measureOutline()
   const link = document.querySelector('.my-page-rail [aria-current]')
   if (link && link.getBoundingClientRect().bottom > window.innerHeight) link.scrollIntoView({ block: 'nearest' })
 }, { immediate: true })
 onMounted(() => {
+  window.addEventListener('resize', measureOutline)
   window.addEventListener('hashchange', onHashChange)
   window.addEventListener('scroll', syncCursor, { passive: true })
 })
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', measureOutline)
   window.removeEventListener('hashchange', onHashChange)
   window.removeEventListener('scroll', syncCursor)
 })
