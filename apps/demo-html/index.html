@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../brand/favicon.svg" />
+  <link rel="stylesheet" href="../brand/mark.css" />
   <title>MingYue UI — Zero-Framework Liquid Glass Demo</title>
   <link rel="stylesheet" href="../../packages/core/dist/mingyue-ui.css" />
   <style>
@@ -66,16 +68,6 @@
       font-weight: 700;
       font-size: 0.9375rem;
       letter-spacing: -0.01em;
-    }
-    .demo-brand-icon {
-      width: 1.875rem;
-      height: 1.875rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      background: linear-gradient(145deg, var(--my-accent-top), var(--my-accent-bottom));
-      box-shadow: 0 4px 12px var(--my-accent-shadow);
     }
 
     .demo-main {
@@ -232,9 +224,7 @@
   <header class="demo-header">
     <div class="my-glass my-pill demo-header-inner" data-my-glass>
       <div class="demo-brand">
-        <span class="demo-brand-icon my-squircle" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </span>
+        <span class="mingyue-mark" aria-hidden="true"></span>
         <span>@mingyue-ui/core</span>
         <span class="my-badge" data-tone="accent">Pure HTML<!-- core-version --></span>
       </div>

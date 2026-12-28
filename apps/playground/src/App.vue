@@ -14,9 +14,7 @@
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
         </MyButton>
-        <MySquircleIcon surface="blue" size="xs">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-        </MySquircleIcon>
+        <span class="mingyue-mark" style="--mark-size: 26px" aria-hidden="true"></span>
         <span class="pg-brand-name">MingYue UI</span>
         <MyBadge tone="accent">Vue 3 · v{{ version }}</MyBadge>
       </MyGlass>

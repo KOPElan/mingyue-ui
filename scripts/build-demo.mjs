@@ -14,6 +14,7 @@ const htmlOutDir = resolve(outDir, 'html')
 
 rmSync(outDir, { recursive: true, force: true })
 mkdirSync(htmlOutDir, { recursive: true })
+cpSync(resolve(rootDir, 'apps/brand'), resolve(outDir, 'brand'), { recursive: true })
 
 // Root `/` serves the official MingYue UI Docs & Component Showcase site when built
 if (existsSync(docsDist)) {
