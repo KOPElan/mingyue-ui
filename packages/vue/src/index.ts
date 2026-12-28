@@ -19,6 +19,12 @@ import MyDataTable from './components/MyDataTable.vue'
 import MyDock from './components/MyDock.vue'
 import MyDrawer from './components/MyDrawer.vue'
 import MyEmptyState from './components/MyEmptyState.vue'
+import MyDescriptions from './components/MyDescriptions.vue'
+import MyDivider from './components/MyDivider.vue'
+import MyForm from './components/MyForm.vue'
+import MyIcon from './components/MyIcon.vue'
+import MyInputNumber from './components/MyInputNumber.vue'
+import MyText from './components/MyText.vue'
 import MyFormField from './components/MyFormField.vue'
 import MyGlass from './components/MyGlass.vue'
 import MyHeaderPortal from './components/MyHeaderPortal.vue'
@@ -90,6 +96,12 @@ export {
   MyDock,
   MyDrawer,
   MyEmptyState,
+  MyDescriptions,
+  MyDivider,
+  MyForm,
+  MyIcon,
+  MyInputNumber,
+  MyText,
   MyFormField,
   MyGlass,
   MyHeaderPortal,
@@ -156,6 +168,9 @@ export type { MyDockItem } from './components/MyDock.vue'
 export type { MyDrawerSide } from './components/MyDrawer.vue'
 export type { MyIconPickerItem } from './components/MyIconPicker.vue'
 export type { MyMenuItem } from './components/MyMenu.vue'
+export type { MyTextTone, MyTextSize } from './components/MyText.vue'
+export type { MyDescriptionItem } from './components/MyDescriptions.vue'
+export type { MyFormErrors } from './composables/formContext'
 export type { MyNavbarVariant } from './components/MyNavbar.vue'
 export type { MyNavListGroup, MyNavListItem } from './components/MyNavList.vue'
 export type { MyNotificationItem, MyNotificationLevel } from './components/MyNotificationBell.vue'
@@ -195,6 +210,12 @@ export const MingYueUIPlugin: Plugin = {
       MyDock,
       MyDrawer,
       MyEmptyState,
+      MyDescriptions,
+      MyDivider,
+      MyForm,
+      MyIcon,
+      MyInputNumber,
+      MyText,
       MyFormField,
       MyGlass,
       MyHeaderPortal,

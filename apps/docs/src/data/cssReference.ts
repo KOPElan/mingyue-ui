@@ -27,6 +27,29 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
   {
+    selector: '.my-text / .my-icon', category: 'layout', attrs: 'data-size / data-tone / data-strong / data-truncate',
+    summary: '主题文字与随字号缩放的行内图标。', docPageId: 'text',
+    snippet: '<span class="my-text" data-size="label" data-tone="success" data-strong>已完成</span>',
+  },
+  {
+    selector: '.my-separator', category: 'layout', attrs: 'data-align',
+    summary: '水平分隔线，可内嵌标签。', docPageId: 'text',
+    snippet: '<div class="my-separator" role="separator" data-align="start"><span>同步记录</span></div>',
+  },
+  {
+    selector: '.my-form / .my-form-actions', category: 'controls', summary: '单列表单与可换行的操作区。', docPageId: 'form',
+    snippet: '<form class="my-form"><input class="my-input" aria-label="名称" name="plan" required><div class="my-form-actions"><button class="my-btn">提交</button></div></form>',
+  },
+  {
+    selector: '.my-input-number', category: 'controls', attrs: 'data-size / data-invalid / data-disabled',
+    summary: '数字输入框外层，步进交互由 MyInputNumber 提供。', docPageId: 'input-number',
+    snippet: '<div class="my-input-number"><input class="my-input" type="number" min="0" step="0.1" aria-label="时长"></div>',
+  },
+  {
+    selector: '.my-descriptions', category: 'data', summary: '随容器宽度切换排版的描述列表。', docPageId: 'descriptions',
+    snippet: '<dl class="my-kv-list my-descriptions"><div class="my-kv-row"><dt class="my-kv-key">节点</dt><dd class="my-kv-val">Moon NAS</dd></div></dl>',
+  },
+  {
     selector: '.my-responsive', category: 'layout', attrs: '.my-auto-grid · --my-column-min',
     summary: '以容器为基准，宽度低于 40rem 时自动切换为单列。',
     snippet: '<div class="my-responsive"><div class="my-auto-grid">…</div></div>', docPageId: 'responsive',

@@ -32,7 +32,7 @@
       <MyPanel class="my-inset">
         <MyFlex direction="column" gap="md">
           <MyFlex v-for="type in types" :key="type.token" justify="space-between" align="baseline">
-            <span :style="{ fontSize: 'var(--my-type-' + type.token + ')' }">{{ type.label }}</span>
+            <MyText :size="type.token">{{ type.label }}</MyText>
             <code class="my-code">--my-type-{{ type.token }}</code>
           </MyFlex>
         </MyFlex>
@@ -123,11 +123,11 @@
 import { ref, computed, nextTick } from 'vue'
 import { Settings, ShieldCheck, LayoutGrid, User, Boxes, Bot, Image, Store, History } from 'lucide-vue-next'
 import SurfacePreview from '../components/SurfacePreview.vue'
-import { MyBadge, MyPreview, breakpoints, useBreakpoint, MyButton, MyCodeBlock, MyRange, MyCard, MyFlex, MyResponsiveNav, MySegmented, MyPanel, MySquircleIcon } from '@mingyue-ui/vue'
+import { MyText, MyBadge, MyPreview, breakpoints, useBreakpoint, MyButton, MyCodeBlock, MyRange, MyCard, MyFlex, MyResponsiveNav, MySegmented, MyPanel, MySquircleIcon } from '@mingyue-ui/vue'
 import { DOC_GROUPS, DOC_PAGES } from '../data/docPages'
 defineProps<{ page: string; theme: string }>()
 const types = [{ label: '页面标题', token: 'title' }, { label: '章节标题', token: 'section' },
-  { label: '正文内容', token: 'body' }, { label: '控件标签', token: 'label' }, { label: '辅助说明', token: 'caption' }]
+  { label: '正文内容', token: 'body' }, { label: '控件标签', token: 'label' }, { label: '辅助说明', token: 'caption' }] as const
 const catalog = DOC_GROUPS.slice(2, -1).map(group => ({ ...group, docs: DOC_PAGES.filter(doc => doc.group === group.id) }))
 const colors = { bg: '页面', 'canvas-bg': '画布', fg: '正文', 'fg-muted': '次要文字', 'accent-top': '强调', 'success-text': '成功', 'warning-text': '警告', 'danger-text': '危险' }
 const states = { sm: useBreakpoint('sm'), md: useBreakpoint('md'), lg: useBreakpoint('lg'), xl: useBreakpoint('xl') }

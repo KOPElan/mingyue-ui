@@ -414,6 +414,10 @@
       </template>
 
       <!-- 输入框与选择器 -->
+      <TextExample v-else-if="meta.id === 'text'" />
+      <FormExample v-else-if="meta.id === 'form'" />
+      <NumberExample v-else-if="meta.id === 'input-number'" />
+      <DescriptionsExample v-else-if="meta.id === 'descriptions'" />
       <template v-else-if="meta.id === 'input-select'">
         <div class="my-grid-2">
           <MyInput v-model="demoText" placeholder="默认 36px 输入框…" />
@@ -840,6 +844,10 @@ import {
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
+import TextExample from '../examples/TextExample.vue'
+import FormExample from '../examples/FormExample.vue'
+import NumberExample from '../examples/NumberExample.vue'
+import DescriptionsExample from '../examples/DescriptionsExample.vue'
 import WindowPortalDemo from '../components/WindowPortalDemo.vue'
 
 const props = defineProps<{

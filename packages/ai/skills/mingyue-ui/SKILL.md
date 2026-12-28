@@ -61,3 +61,8 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Put MyGrid in MyContainer to size columns by container width. Pass minColumnWidth for auto-fit, or columns as a positive integer or a map with base, sm, md, lg and xl. Use MyFlex for actions and MyScrollArea with label and maxHeight for long lists.
 - MyDrawer supports left/right (width) and top/bottom (height), surfaceOpacity in [0,1], showClose, closeLabel and ariaLabel. Give every dialog a title or an accessible label. A normal drawer teleports to body, locks scrolling and restores focus. Only use contained in a positioned non-modal region.
 - For custom overlays use useScrollLock(open). Apply .my-safe-area and .my-touch-target where appropriate. Respect reduced motion.
+
+## Forms and display
+- MyForm validates enabled native controls and accepts a synchronous validator from FormData to MyFormErrors keyed by control name. Handle submit with FormData and reset the model in @reset. Use busy to block duplicate submissions.
+- Give MyFormField a name and a unique for-id. Pass v-bind="control" from its default slot to MyInput, MyInputNumber, MySelect, MyTextarea, MyCheckbox, MySwitch or MyRadioGroup to associate labels, hints and errors. Use a number or null for MyInputNumber.
+- Use MyText for theme-aware typography, MyIcon for inline SVG and MyDivider for separators. Give meaningful icons a label. Use MyDescriptions for one record with key, label and value per item. The list stacks below 24rem of available width.

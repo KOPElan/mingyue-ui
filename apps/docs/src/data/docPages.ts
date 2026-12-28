@@ -1,3 +1,8 @@
+import textExample from '../examples/TextExample.vue?raw'
+import formExample from '../examples/FormExample.vue?raw'
+import numberExample from '../examples/NumberExample.vue?raw'
+import descriptionsExample from '../examples/DescriptionsExample.vue?raw'
+
 export type DocGroupId =
   | 'guide'
   | 'design'
@@ -63,6 +68,79 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  {
+    id: 'text', title: '文字、图标与分隔线', group: 'basic',
+    subtitle: '文字使用主题字号与语义色，行内图标随字号缩放。用分隔线区分同一面板中的内容。',
+    vueNames: ['MyText', 'MyIcon', 'MyDivider'], cssClasses: ['.my-text', '.my-icon', '.my-separator', '.my-divider'],
+    keywords: ['排版', '文字', '图标', '语义色', '分隔线', 'text', 'icon', 'divider'],
+    vueCode: textExample,
+    htmlCode: '<span class="my-text" data-tone="success" data-size="label">已同步</span>\n<div class="my-separator" role="separator"><span>同步记录</span></div>',
+    props: [
+      { name: 'MyText.as', type: 'string', default: 'span', desc: '根标签，可用 p 或 h3 等语义标签。' },
+      { name: 'size', type: 'MyTextSize', default: 'body', desc: 'caption、label、body、section 或 title。' },
+      { name: 'tone', type: 'MyTextTone', default: 'default', desc: 'default、muted、accent、info、success、warning 或 danger。' },
+      { name: 'strong / truncate', type: 'boolean', default: 'false', desc: '加粗或限制为单行省略。' },
+      { name: 'MyIcon.icon', type: 'Component', desc: 'SVG 图标组件，默认插槽优先。' },
+      { name: 'MyIcon.size', type: 'number | string', default: '继承', desc: '像素数或 CSS 字号。' },
+      { name: 'MyIcon.label', type: 'string', desc: '有独立含义时提供名称。装饰图标默认对读屏隐藏。' },
+      { name: 'MyDivider.vertical', type: 'boolean', default: 'false', desc: '使用无文字的竖向分隔线。' },
+      { name: 'MyDivider.label / align', type: 'string', desc: '水平分隔线文字，支持 start、center（默认）和 end。' },
+    ],
+    slots: [{ name: 'default', desc: '文字内容、SVG 图标或水平分隔线的自定义标签。' }],
+  },
+  {
+    id: 'form', title: '表单与校验', group: 'form',
+    subtitle: '试试留空提交。首个错误字段会获得焦点，修正后恢复提示。重置会清除错误并通知页面还原数据。',
+    vueNames: ['MyForm', 'MyFormField'], cssClasses: ['.my-form', '.my-form-actions', '.my-field'],
+    keywords: ['校验', '提交', '表单', '重置', 'form', 'validate', '错误'],
+    vueCode: formExample,
+    props: [
+      { name: 'validator', type: '(data: FormData) => MyFormErrors', desc: '同步返回按 name 索引的错误信息。仅处理可校验的原生输入、选择和多行文本控件，自定义消息优先于原生约束提示。' },
+      { name: 'busy', type: 'boolean', default: 'false', desc: '阻止重复提交及重置。操作按钮可单独绑定 loading 或 disabled。' },
+      { name: 'MyFormField.name', type: 'string', desc: '字段名，同时用于 FormData 和错误匹配。' },
+      { name: 'forId', type: 'string', desc: '传入页面唯一的控件 ID，关联标签和提示文字。' },
+      { name: 'label / required', type: 'string / boolean', desc: '字段标签与必填标记。绑定 control 后会启用原生必填校验。' },
+      { name: 'hint / error', type: 'string', desc: '手动 error 只控制展示，优先于表单错误和提示。阻止提交请使用 validator。' },
+    ],
+    events: [
+      { name: 'submit', payload: 'FormData, SubmitEvent', desc: '校验通过，浏览器默认提交已阻止。' },
+      { name: 'invalid', payload: 'MyFormErrors', desc: '提交未通过。也可通过模板引用调用 validate() 或 clearErrors()。' },
+      { name: 'reset', payload: 'Event', desc: '清空校验状态，父组件负责重置 v-model。' },
+    ],
+    slots: [
+      { name: 'default / actions', desc: '表单内容与操作区，均可读取 errors 和 busy。' },
+      { name: 'MyFormField.default', desc: '提供 control 和 error。将 v-bind="control" 传给 MyInput、MyTextarea、MySelect、MyInputNumber、MyCheckbox、MySwitch 或 MyRadioGroup。' },
+    ],
+  },
+  {
+    id: 'input-number', title: '数字输入框', group: 'form',
+    subtitle: '使用加减按钮或键盘方向键按步长调整。手动输入保留原值，越界或步长不匹配时可由表单提示。',
+    vueNames: ['MyInputNumber'], cssClasses: ['.my-input-number'], keywords: ['数字', '步进', '加减', 'number', 'step'],
+    vueCode: numberExample,
+    props: [
+      { name: 'modelValue', type: 'number | null', desc: '当前数值，清空为 null。' },
+      { name: 'min / max', type: 'number', desc: '原生数值上下限。' },
+      { name: 'step', type: 'number', default: '1', desc: '正数步长，支持小数。' },
+      { name: 'size', type: 'sm | md | lg', default: 'md', desc: '控件高度，触屏下放大点击区域。' },
+      { name: 'controls', type: 'boolean', default: 'true', desc: '显示两侧步进按钮。' },
+      { name: 'readonly / disabled / invalid', type: 'boolean', default: 'false', desc: '只读、禁用或错误状态。' },
+      { name: 'decreaseLabel / increaseLabel', type: 'string', default: '减少 / 增加', desc: '步进按钮的无障碍名称。' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'number | null', desc: '输入或步进时同步数值。' }],
+  },
+  {
+    id: 'descriptions', title: '描述列表', group: 'data',
+    subtitle: '展示一条记录的多个属性。容器窄于 24rem 时改为上下排列，长路径自动换行。',
+    vueNames: ['MyDescriptions'], cssClasses: ['.my-descriptions', '.my-kv-list'],
+    keywords: ['详情', '属性', '键值', '描述', 'descriptions', 'dl'],
+    vueCode: descriptionsExample,
+    props: [
+      { name: 'items', type: 'MyDescriptionItem[]', desc: '每项需要唯一的 key 和标签 label，value 可为字符串、数字或 null。' },
+      { name: 'label', type: 'string', desc: '描述列表的无障碍名称。' },
+      { name: 'emptyText', type: 'string', default: '—', desc: '缺失或为 null 时的占位符，保留数字 0。' },
+    ],
+    slots: [{ name: 'label / value', desc: '通过 item 读取当前项，自定义标签或值。使用 value 插槽时由插槽处理空值。' }],
+  },
   {
     id: 'layout', title: '基础布局', group: 'layout',
     subtitle: '让卡片随可用空间换列，让工具栏和长列表在窄屏下保持可用。',
@@ -878,6 +956,8 @@ export const DOC_PAGES: DocPageMeta[] = [
 </label>`,
     props: [
       { name: 'modelValue', type: 'boolean', default: 'false', desc: '开关或勾选状态' },
+      { name: 'id / name / value', type: 'string / number', desc: '传给内部控件。勾选后按 name 提交 value，默认为 on。' },
+      { name: 'required / invalid', type: 'boolean', default: 'false', desc: '必选约束与错误状态，支持 MyFormField 的 control 绑定。' },
       { name: 'aria-label / aria-labelledby', type: 'string', default: '—', desc: '直接为内部复选框命名，已有可见标题时可引用标题 ID。' },
       { name: 'label', type: 'string', default: "''", desc: '文字标签' },
       { name: 'disabled', type: 'boolean', default: 'false', desc: '禁用状态' },
@@ -942,8 +1022,10 @@ export const DOC_PAGES: DocPageMeta[] = [
   <span class="my-field-hint">默认部署至测试服。</span>
 </div>`,
     props: [
+      { name: 'name', type: 'string', desc: '关联表单校验。默认插槽提供 control 绑定和 error 文案。' },
       { name: 'label / forId / required', type: 'string / boolean', default: "'' / false", desc: '表单标签、关联 id 与必填星号' },
       { name: 'hint / error', type: 'string', default: "''", desc: '说明与错误文案（error 优先显示）' },
+      { name: 'id / name / required (RadioGroup)', type: 'string / boolean', desc: 'id 指向首个可选项，name 用于整组提交，required 要求选中一项。' },
       { name: 'options (RadioGroup)', type: 'MyRadioOption[]', default: '—', desc: 'value、label、可选 description / disabled' },
       { name: 'direction (RadioGroup)', type: "'row' | 'column'", default: "'row'", desc: '选项排列方向' },
     ],
@@ -1477,11 +1559,11 @@ export function getDocPage(id: string): DocPageMeta {
 const PAGE_ORDER = [
   'quickstart', 'overview',
   'foundations', 'optical-system', 'typography-theme', 'responsive',
-  'button', 'glass-capsule', 'icon-tile', 'icons',
+  'button', 'text', 'glass-capsule', 'icon-tile', 'icons',
   'layout', 'page-layout', 'card', 'sidebar', 'ambient-bg',
   'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
-  'input-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
-  'table-empty', 'avatar', 'badge-chip', 'sparkline', 'code-block',
+  'form', 'input-select', 'input-number', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
+  'table-empty', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
   'modal', 'drawer', 'confirm-dialog', 'command-palette', 'popover-menu', 'tooltip',
   'toast', 'notification-bell', 'alert-progress',
   'mobile-navigation',

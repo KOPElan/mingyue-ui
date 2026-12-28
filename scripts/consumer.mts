@@ -41,3 +41,19 @@ const scroll: InstanceType<typeof MyScrollArea>['$props'] = { axis: 'both', labe
 const nav: InstanceType<typeof MyResponsiveNav>['$props'] = { drawerBelow: 'lg', groups: links.groups }
 // @ts-expect-error grid breakpoint keys are shared with useBreakpoint
 const invalidTracks: MyGridColumns = { tablet: 2 }
+
+import { MyForm, MyInputNumber, MyDescriptions, MyText, MyDivider, MyIcon,
+  type MyFormErrors, type MyDescriptionItem, type MyTextTone, type MyTextSize } from '@mingyue-ui/vue'
+const form: InstanceType<typeof MyForm>['$props'] = {
+  validator: (data: FormData): MyFormErrors => data.has('name') ? {} : { name: 'Required' },
+}
+const count: InstanceType<typeof MyInputNumber>['$props'] = { modelValue: null, step: 0.25 }
+const items: MyDescriptionItem[] = [{ key: 'id', label: 'ID', value: 0 }]
+const list: InstanceType<typeof MyDescriptions>['$props'] = { items }
+const tone: MyTextTone = 'muted'
+const size: MyTextSize = 'caption'
+const label: InstanceType<typeof MyText>['$props'] = { tone, size }
+const divider: InstanceType<typeof MyDivider>['$props'] = { vertical: true }
+const icon: InstanceType<typeof MyIcon>['$props'] = { label: 'Home', size: 16 }
+// @ts-expect-error numeric models exclude strings
+const invalidCount: InstanceType<typeof MyInputNumber>['$props'] = { modelValue: '1' }

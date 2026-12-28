@@ -1,5 +1,5 @@
 <template>
-  <div class="my-radio-group" role="radiogroup" :data-direction="direction">
+  <div class="my-radio-group" role="radiogroup" :aria-required="required || undefined" :aria-invalid="invalid || undefined" :data-direction="direction">
     <label
       v-for="opt in options"
       :key="String(opt.value)"
@@ -9,6 +9,8 @@
       <input
         type="radio"
         class="my-radio"
+        :id="opt === firstEnabled ? id : undefined"
+        :required="required"
         :name="groupName"
         :value="opt.value"
         :checked="opt.value === modelValue"
@@ -28,6 +30,10 @@
   </div>
 </template>
 
+<script lang="ts">
+let seq = 0
+</script>
+
 <script setup lang="ts">
 import { computed } from 'vue'
 
@@ -38,7 +44,6 @@ export interface MyRadioOption {
   disabled?: boolean
 }
 
-let seq = 0
 const fallbackName = `my-radio-${++seq}`
 
 const props = withDefaults(
@@ -46,6 +51,9 @@ const props = withDefaults(
     modelValue: string | number
     options: MyRadioOption[]
     direction?: 'row' | 'column'
+    id?: string
+    required?: boolean
+    invalid?: boolean
     name?: string
     disabled?: boolean
   }>(),
@@ -60,6 +68,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: string | number]
 }>()
 
+const firstEnabled = computed(() => props.options.find(option => !option.disabled))
 const groupName = computed(() => props.name || fallbackName)
 
 function onChange(value: string | number) {

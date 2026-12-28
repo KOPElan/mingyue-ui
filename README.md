@@ -1,6 +1,6 @@
 # MingYue UI
 
-> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **58 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
+> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **64 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 
 Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/mingyue`)](https://github.com/KOPElan/mingyue).
 
@@ -15,8 +15,8 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 | Package / App | Status | Purpose |
 | --- | --- | --- |
 | [`@mingyue-ui/core`](packages/core) | **v0.3.0** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.3.0** | **58 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.3.0** | `llms.txt`, `manifest.json` (58 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.0** | **64 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.0** | `llms.txt`, `manifest.json` (64 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
 | [`@mingyue-ui/docs`](apps/docs) | **v0.3.0** | 12 documentation sections built with Core CSS, MyPageLayout, MyNavList and MyPreview. Run `npm run check:docs` to check templates and types. Includes responsive design guidelines, interactive drawer and component previews, searchable CSS and API references |
 | [`@mingyue-ui/playground`](apps/playground) | **v0.3.0** | Interactive Vue 3 Playground preview (`/playground/`) |
 | [`apps/demo-html`](apps/demo-html) | **v0.3.0** | Zero-framework Pure HTML Demo preview (`/html/`) |

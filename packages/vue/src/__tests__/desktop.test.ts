@@ -151,7 +151,7 @@ it('shares one rich hint for compact items and cancels hover when leaving or exp
 it('shows compact labels on focus and honors Escape, selection and custom hint opt-out', async () => {
   const item = { id: 'a', label: '设置' }
   const nav = mount(MyNavList, { attachTo: document.body, props: { items: [item], compact: true } })
-  const button = nav.get('.my-nav-item')
+  const button = nav.get<HTMLButtonElement>('.my-nav-item')
   const hint = () => document.querySelector('[role=tooltip]')
   button.element.focus()
   await nextTick()
@@ -176,7 +176,7 @@ it('flips hints beside a right rail, clamps to the viewport and removes stale an
   const nav = mount(MyNavList, {
     attachTo: document.body, props: { items: [{ id: 'a', label: '侧栏' }], compact: true, tooltipDelay: 0 },
   })
-  const button = nav.get('.my-nav-item')
+  const button = nav.get<HTMLButtonElement>('.my-nav-item')
   const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     return this === button.element ? new DOMRect(window.innerWidth - 44, 0, 40, 40) : new DOMRect(0, 0, 120, 70)
   })

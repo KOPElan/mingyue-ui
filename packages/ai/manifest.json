@@ -78,6 +78,12 @@
     }
   ],
   "components": [
+    { "name": "MyText", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "size", "tone", "strong", "truncate"], "emits": [], "slots": ["default"] },
+    { "name": "MyIcon", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["icon", "label", "size"], "emits": [], "slots": ["default"] },
+    { "name": "MyDivider", "category": "basic", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "vertical", "align"], "emits": [], "slots": ["default"] },
+    { "name": "MyForm", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["validator", "busy"], "emits": ["submit", "invalid", "reset"], "slots": ["default", "actions"] },
+    { "name": "MyInputNumber", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "min", "max", "step", "size", "controls", "disabled", "readonly", "invalid", "increaseLabel", "decreaseLabel"], "emits": ["update:modelValue"], "slots": [] },
+    { "name": "MyDescriptions", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "items", "emptyText"], "emits": [], "slots": ["label", "value"] },
     { "name": "MyContainer", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "flush", "maxWidth"], "emits": [], "slots": ["default"] },
     { "name": "MyGrid", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "columns", "minColumnWidth", "gap"], "emits": [], "slots": ["default"] },
     { "name": "MyFlex", "category": "layout", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["as", "direction", "wrap", "align", "justify", "gap"], "emits": [], "slots": ["default"] },
@@ -101,8 +107,8 @@
     { "name": "MyTextarea", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "rows", "placeholder", "invalid", "disabled"], "emits": ["update:modelValue", "focus", "blur", "keydown"], "slots": [] },
     { "name": "MySelect", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "invalid", "disabled"], "emits": ["update:modelValue"], "slots": ["default"] },
     { "name": "MyRange", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "min", "max", "step", "disabled"], "emits": ["update:modelValue"], "slots": [] },
-    { "name": "MyCheckbox", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "label", "disabled", "ariaLabel", "ariaLabelledby"], "emits": ["update:modelValue"], "slots": ["default"] },
-    { "name": "MySwitch", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "label", "disabled", "ariaLabel", "ariaLabelledby"], "emits": ["update:modelValue"], "slots": ["default"] },
+    { "name": "MyCheckbox", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "label", "disabled", "ariaLabel", "ariaLabelledby", "id", "name", "value", "required", "invalid", "ariaInvalid", "ariaDescribedby"], "emits": ["update:modelValue"], "slots": ["default"] },
+    { "name": "MySwitch", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "label", "disabled", "ariaLabel", "ariaLabelledby", "id", "name", "value", "required", "invalid", "ariaInvalid", "ariaDescribedby"], "emits": ["update:modelValue"], "slots": ["default"] },
     { "name": "MySearchInput", "category": "form", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "placeholder", "variant", "size", "shortcut", "clearable", "clearLabel", "inputClass", "autofocus"], "emits": ["update:modelValue", "clear", "input", "focus", "blur", "keydown"], "slots": ["suffix"] },
     { "name": "MyPathInput", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "placeholder", "required", "disabled", "inputClass", "invalid", "debounceMs", "fetchSuggestions", "size"], "emits": ["update:modelValue", "select"], "slots": [] },
     { "name": "MySegmented", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "options", "variant", "size", "iconOnly"], "emits": ["update:modelValue"], "slots": ["item-icon"] },
@@ -126,8 +132,8 @@
     { "name": "MyBreadcrumb", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "capsule", "separator", "ariaLabel"], "emits": ["select"], "slots": ["prefix", "item", "suffix"] },
     { "name": "MyCodeBlock", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["code", "language", "title", "copyable", "showHeader", "copyLabel", "copiedLabel", "maxHeight"], "emits": ["copy"], "slots": ["actions"] },
     { "name": "MyDrawer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "ariaLabel", "side", "width", "height", "surfaceOpacity", "showClose", "closeLabel", "closeOnBackdrop", "closeOnEsc", "contained", "zIndex"], "emits": ["update:open"], "slots": ["header", "default", "footer"] },
-    { "name": "MyFormField", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "forId", "required", "hint", "error"], "emits": [], "slots": ["label", "extra", "default"] },
-    { "name": "MyRadioGroup", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "direction", "name", "disabled"], "emits": ["update:modelValue"], "slots": [] },
+    { "name": "MyFormField", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "name", "forId", "required", "hint", "error"], "emits": [], "slots": ["label", "extra", "default"] },
+    { "name": "MyRadioGroup", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "direction", "name", "disabled", "id", "required", "invalid"], "emits": ["update:modelValue"], "slots": [] },
     { "name": "MyConfirmDialog", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "message", "confirmText", "cancelText", "tone", "width", "loading", "closeLabel", "zIndex"], "emits": ["update:open", "confirm", "cancel"], "slots": ["default"] },
     { "name": "MyPagination", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["page", "total", "pageSize", "siblingCount", "showTotal", "disabled", "ariaLabel", "prevLabel", "nextLabel"], "emits": ["update:page", "change"], "slots": ["total", "prev", "next"] },
     { "name": "MyAvatar", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["src", "name", "alt", "size", "shape", "tone", "status"], "emits": [], "slots": ["default"] },
@@ -138,6 +144,7 @@
     { "name": "MyIconPicker", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "options", "fetchOptions", "placeholder", "emptyText", "compact", "debounceMs"], "emits": ["update:modelValue", "select"], "slots": ["preview", "option-icon"] }
   ],
   "cssPrimitives": [
+    ".my-form", ".my-form-actions", ".my-text", ".my-icon", ".my-divider", ".my-separator", ".my-input-number", ".my-descriptions",
     ".my-grid", ".my-flex", ".my-flexible", ".my-scroll-area", ".my-canvas",
     ".my-page", ".my-page-layout", ".my-page-rail", ".my-page-main", ".my-page-aside", ".my-brand",
     ".my-preview", ".my-preview-head", ".my-preview-viewport", ".my-preview-wallpaper", ".my-preview-foot", ".my-preview-label",
