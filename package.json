@@ -13,6 +13,7 @@
     "build:docs": "npm run build && npm --workspace=@mingyue-ui/docs run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
     "typecheck": "npm --workspace=@mingyue-ui/core run typecheck && npm --workspace=@mingyue-ui/vue run typecheck && npm --workspace=@mingyue-ui/ai run typecheck",
     "test": "vitest run",
+    "test:packages": "node scripts/test-package-types.mjs",
     "ai:check": "node packages/ai/bin/mingyue-ui.mjs check packages/core/src packages/vue/src apps/docs/src apps/playground/src",
     "dev:demo": "vite apps/demo-html --port 5178",
     "dev:docs": "npm --workspace=@mingyue-ui/docs run dev",

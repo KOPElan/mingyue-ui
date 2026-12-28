@@ -85,6 +85,7 @@ npm run typecheck
 npm test
 npm run ai:check
 npm run build
+npm run test:packages  # Check packed declarations with NodeNext and Bundler
 npm run dev:docs       # Preview apps/docs at http://localhost:5179
 npm run dev:playground # Preview apps/playground at http://localhost:5180
 npm run build:docs     # Build combined site: Docs (/), Vue Playground (/playground/), Pure HTML (/html/), llms.txt & manifest.json

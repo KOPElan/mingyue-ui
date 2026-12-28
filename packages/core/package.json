@@ -45,6 +45,6 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly"
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node ../../scripts/normalize-declarations.mjs"
   }
 }
