@@ -18,7 +18,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
         </MySquircleIcon>
         <span class="pg-brand-name">MingYue UI</span>
-        <MyBadge tone="accent">Vue 3 · v0.2</MyBadge>
+        <MyBadge tone="accent">Vue 3 · v{{ version }}</MyBadge>
       </MyGlass>
 
       <div class="pg-topbar-center">
@@ -34,7 +34,7 @@
 
       <MyGlass pill class="pg-topbar-right">
         <MyButton variant="ghost" size="sm" @click="paletteOpen = true">⌘K</MyButton>
-        <a href="./html/" class="my-btn" data-variant="ghost" data-size="sm" title="对比纯 HTML 零框架 Demo">
+        <a href="../html/" class="my-btn" data-variant="ghost" data-size="sm" title="对比纯 HTML 零框架 Demo">
           HTML
         </a>
         <span class="my-divider" />
@@ -249,8 +249,8 @@
               <div class="pg-main-header">
                 <div class="pg-card-title">Phase 3 · AI 友好套件（@mingyue-ui/ai）</div>
                 <div class="pg-row">
-                  <a href="./llms.txt" target="_blank" class="my-btn" data-variant="soft" data-size="sm">llms.txt</a>
-                  <a href="./manifest.json" target="_blank" class="my-btn" data-variant="secondary" data-size="sm">manifest.json</a>
+                  <a href="../llms.txt" target="_blank" class="my-btn" data-variant="soft" data-size="sm">llms.txt</a>
+                  <a href="../manifest.json" target="_blank" class="my-btn" data-variant="secondary" data-size="sm">manifest.json</a>
                 </div>
               </div>
               <pre class="keep-light-text" style="margin: 0; padding: 0.75rem 1rem; border-radius: var(--my-radius-md); font-family: var(--my-font-mono); font-size: 0.75rem; overflow-x: auto;">npx @mingyue-ui/ai init --target agents
@@ -437,6 +437,7 @@ npx @mingyue-ui/ai check src/</pre>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { version } from '../package.json'
 import { checkSource } from '@mingyue-ui/ai/checker'
 import {
   ACCENT_PALETTES,
@@ -837,6 +838,13 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 720px) {
   .pg-topbar-center { display: none; }
+  .pg-topbar { flex-wrap: wrap; row-gap: 0.5rem; }
+  .pg-topbar-right { margin-inline-start: auto; }
+}
+@media (max-width: 560px) {
+  .pg-topbar-left .my-badge { display: none; }
+  .pg-topbar { gap: 0.5rem; }
+  .pg-topbar-left, .pg-topbar-right { gap: 0.125rem; padding-inline: 0.25rem; }
 }
 .pg-brand-name {
   font-size: 0.875rem;

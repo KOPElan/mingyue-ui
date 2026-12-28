@@ -33,7 +33,10 @@ copyFileSync(resolve(aiRoot, 'manifest.json'), resolve(outDir, 'manifest.json'))
 // `/html/` preserves the self-contained zero-framework Pure HTML Demo
 copyFileSync(resolve(coreDist, 'mingyue-ui.css'), resolve(htmlOutDir, 'mingyue-ui.css'))
 copyFileSync(resolve(coreDist, 'index.global.js'), resolve(htmlOutDir, 'index.global.js'))
-const html = readFileSync(demoSrc, 'utf8').replaceAll('../../packages/core/dist/', './')
+const { version } = JSON.parse(readFileSync(resolve(coreDist, '../package.json'), 'utf8'))
+const html = readFileSync(demoSrc, 'utf8')
+  .replaceAll('../../packages/core/dist/', './')
+  .replace('<!-- core-version -->', ` · v${version}`)
 writeFileSync(resolve(htmlOutDir, 'index.html'), html, 'utf8')
 
 console.log('Built combined site: Docs (/), Vue Playground (/playground/), Pure HTML Demo (/html/), llms.txt & manifest.json')
