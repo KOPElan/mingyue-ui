@@ -65,8 +65,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              :title="headerSlot.title.value || labels.refresh || 'Refresh'"
-              :aria-label="headerSlot.title.value || labels.refresh || 'Refresh'"
+              :title="headerSlot.title.value || labels.refresh || windowLabels.refresh"
+              :aria-label="headerSlot.title.value || labels.refresh || windowLabels.refresh"
               :disabled="headerSlot.disabled.value"
               @click="headerSlot.triggerRefresh()"
             >
@@ -86,8 +86,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              :title="labels.fullscreen || 'Open fullscreen'"
-              :aria-label="labels.fullscreen || 'Open fullscreen'"
+              :title="labels.fullscreen || windowLabels.fullscreen"
+              :aria-label="labels.fullscreen || windowLabels.fullscreen"
               @click="emit('fullscreen')"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -116,8 +116,8 @@
               class="my-btn"
               data-variant="ghost"
               data-size="icon-sm"
-              :title="labels.close || 'Close'"
-              :aria-label="labels.close || 'Close'"
+              :title="labels.close || windowLabels.close"
+              :aria-label="labels.close || windowLabels.close"
               @click="close"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -159,10 +159,13 @@
 </template>
 
 <script setup lang="ts">
+import { useWindowLabels } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, provide, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { registerAppHeaderTarget, useAppHeaderSlot } from '../composables/useAppHeader'
 import { vMyGlass } from '../directives/vMyGlass'
+
+const windowLabels = useWindowLabels()
 
 provide('myInAppModal', true)
 registerAppHeaderTarget('modal')
@@ -204,8 +207,8 @@ const emit = defineEmits<{
 }>()
 
 const maximizeLabel = computed(() => props.maximized
-  ? props.labels.restore || 'Restore'
-  : props.labels.maximize || 'Maximize')
+  ? props.labels.restore || windowLabels.restore
+  : props.labels.maximize || windowLabels.maximize)
 
 function close() {
   emit('update:open', false)

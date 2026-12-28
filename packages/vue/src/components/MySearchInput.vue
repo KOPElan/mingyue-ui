@@ -82,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, ref } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 
@@ -103,7 +104,7 @@ const props = withDefaults(
     size: 'md',
     shortcut: '',
     clearable: true,
-    clearLabel: 'Clear',
+    clearLabel: localeDefault('clear', 'Clear'),
     inputClass: '',
     autofocus: false,
   },

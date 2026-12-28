@@ -29,6 +29,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 export interface MyBreadcrumbItem {
   label: string
   value?: string
@@ -45,7 +46,7 @@ withDefaults(
   {
     capsule: false,
     separator: '/',
-    ariaLabel: 'Breadcrumb',
+    ariaLabel: localeDefault('breadcrumb', 'Breadcrumb'),
   },
 )
 

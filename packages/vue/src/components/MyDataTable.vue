@@ -65,7 +65,7 @@
               <input
                 type="checkbox"
                 class="my-checkbox"
-                :aria-label="rowSelectLabel(row, rowIdx)"
+                :aria-label="rowSelectLabel?.(row, rowIdx) ?? messages.row.replace('{n}', String(rowIdx + 1))"
                 :checked="isSelected(row, rowIdx)"
                 @click="rememberClick"
                 @change="toggleRow(row, rowIdx, $event)"
@@ -93,8 +93,11 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault, useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
 import MyEmptyState from './MyEmptyState.vue'
+
+const { messages } = useMingYueLocale()
 
 export interface MyTableColumn {
   key: string
@@ -135,12 +138,11 @@ const props = withDefaults(
   }>(),
   {
     rowKey: 'id',
-    selectAllLabel: '全选',
-    rowSelectLabel: (_row: Row, index: number) => `选择第 ${index + 1} 行`,
+    selectAllLabel: localeDefault('selectAll'),
     selectable: false,
     selectedKeys: () => [],
     loading: false,
-    emptyTitle: '暂无数据',
+    emptyTitle: localeDefault('empty'),
     emptyDescription: '',
     maxHeight: '',
     minWidth: '',

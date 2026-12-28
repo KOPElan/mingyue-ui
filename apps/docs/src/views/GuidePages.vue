@@ -41,13 +41,20 @@
     </MyAlert>
 
     <div class="my-prose">
-      <h2>体系组成与当前阶段</h2>
+      <h2>安装与升级</h2>
       <p>
-        <strong>MingYue UI</strong> 从 MingYue 桌面沉淀而来，现阶段聚焦打磨 <strong>Core CSS</strong>、<strong>Vue 3 薄封装组件</strong> 与 <strong>AI 规范工具链</strong>；<code class="my-code">@mingyue-ui/react</code> 已规划为未来 Roadmap。
+        从 0.2.5 升级时，请先将 Vue 更新至 3.5.13 或更高的 3.x 版本，再一起升级 Core、Vue 组件包和 AI 工具。纯 HTML 项目只需 Core。
       </p>
+      <pre><code>npm install vue@^3.5.13 @mingyue-ui/core@0.3.0 @mingyue-ui/vue@0.3.0
+npm install -D @mingyue-ui/ai@0.3.0</code></pre>
+      <p>紧凑导航已内置标题提示，保留业务提示时请将 tooltip 设为 false。移动端推荐 <a href="#/mobile-navigation">抽屉导航</a>。表格需要显式开启 responsive 才会切换为卡片。</p>
+      <h2>语言与密度</h2>
+      <p>在应用启动时调用 createMingYueLocale。支持 zh-CN、zh-TW 和 en。组件属性优先于 messages，未安装插件时保留旧版默认文案。日历的 firstDayOfWeek 可传 0（周日）或 1（周一）。浏览器原生输入提示由系统控制。</p>
+      <p>在 html 上设置 data-my-density 可同时影响内容与传送到 body 的浮层。试一试<a href="#/density">三种密度</a>，或查看<a href="#/toolbar">窄屏工具栏</a>如何收起次要操作。</p>
+      <h2>依赖说明</h2>
       <ul>
         <li><strong>@mingyue-ui/core</strong>（v0.3.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.3.0）：72 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.3.0）：82 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
@@ -253,8 +260,8 @@
         <div class="my-grid-3">
           <div class="my-stat-card">
             <span class="my-stat-label">Vue 组件总数</span>
-            <span class="my-stat-value">72</span>
-            <span class="my-stat-sub">含 P0–P3 完整组件集</span>
+            <span class="my-stat-value">82</span>
+            <span class="my-stat-sub">含桌面与移动端组件</span>
           </div>
           <div class="my-stat-card">
             <span class="my-stat-label">光学规范检查</span>
@@ -501,14 +508,17 @@ const vueInstallCode = `// main.ts
 import '@mingyue-ui/core/css'
 import '@mingyue-ui/vue/css'
 import { createApp } from 'vue'
-import { MingYueUIPlugin, ensureLiquidDefsRoot } from '@mingyue-ui/vue'
+import { createMingYueLocale, MingYueUIPlugin, ensureLiquidDefsRoot } from '@mingyue-ui/vue'
 import App from './App.vue'
 
 ensureLiquidDefsRoot()
-createApp(App).use(MingYueUIPlugin).mount('#app')`
+createApp(App)
+  .use(createMingYueLocale({ locale: 'zh-CN', firstDayOfWeek: 1, messages: { close: '关闭' } }))
+  .use(MingYueUIPlugin)
+  .mount('#app')`
 
-const htmlInstallCode = `<link rel="stylesheet" href="@mingyue-ui/core/css" />
-<script src="@mingyue-ui/core/global"><\/script>
+const htmlInstallCode = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.0/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.0/dist/index.global.js"><\/script>
 <script>
   MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 <\/script>
@@ -531,7 +541,7 @@ const proseHtml = `<article class="my-prose">
 const basePrimitivesHtml = `<div class="my-grid-3">
   <div class="my-stat-card">
     <span class="my-stat-label">Vue 组件总数</span>
-    <span class="my-stat-value">72</span>
+    <span class="my-stat-value">82</span>
   </div>
 </div>
 <div class="my-kv-list">

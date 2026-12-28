@@ -1,0 +1,73 @@
+"""After build:docs, serve apps/demo-html/dist and run with Python Playwright."""
+import os
+from playwright.sync_api import sync_playwright
+
+base = os.getenv('DOCS_URL', 'http://127.0.0.1:7071/').rstrip('/') + '/#/'
+errors = []
+with sync_playwright() as playwright:
+    engine = getattr(playwright, os.getenv('BROWSER', 'chromium'))
+    browser = engine.launch(executable_path=os.getenv('BROWSER_PATH'))
+    page = browser.new_page(viewport={'width': 1440, 'height': 940}, reduced_motion='reduce')
+    page.set_default_timeout(6000)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+    page.goto(base + 'drawer')
+    page.wait_for_selector('.my-page-rail')
+    page.locator('.my-page-rail button[aria-expanded=false]').evaluate_all('els => els.forEach(e => e.click())')
+    page.wait_for_timeout(150)
+    links = set(page.locator('.my-page-rail a').evaluate_all('els => els.map(e => e.hash.slice(2))'))
+    assert {'drawer', 'toolbar', 'password', 'density', 'list', 'tabs', 'statistic', 'result', 'loading'} <= links
+
+    def visit(slug):
+        page.goto(base + slug)
+        page.wait_for_function("""slug => location.hash === '#/' + slug &&
+            document.querySelector('main > .my-stack')?.innerText.length > 0""", arg=slug)
+        page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (slug, page.viewport_size)
+        if os.getenv('CAPTURE') and slug in ('tabs', 'toolbar', 'density', 'password', 'list', 'statistic', 'result', 'loading'):
+            page.locator('main .my-preview-viewport').first.screenshot(
+                path=os.path.join(os.environ['CAPTURE'], f"{slug}-{page.viewport_size['width']}.png"))
+
+    for width in (320, 375, 839, 1280):
+        page.set_viewport_size({'width': width, 'height': 860})
+        theme = '浅色' if width in (375, 1280) else '深色'
+        switch = page.get_by_label('切换' + theme, exact=True)
+        if switch.count():
+            switch.first.click()
+        for link in sorted(links):
+            visit(link)
+        print(width, theme, len(links), 'pages')
+
+    visit('toolbar')
+    toolbar = page.locator('.my-toolbar')
+    more = toolbar.get_by_role('button', name='更多操作')
+    assert not more.is_visible()
+    page.get_by_text('模拟窄窗口', exact=True).click()
+    more.click()
+    page.get_by_role('menuitem', name='删除').click()
+    page.get_by_text('已选择「删除」，仅作演示。', exact=True).wait_for()
+    visit('tabs')
+    tabs = page.locator('.my-tabs')
+    tabs.get_by_role('tab', name='进行中').press('ArrowRight')
+    assert tabs.get_by_role('tabpanel').inner_text().startswith('山间徒步')
+    visit('password')
+    password = page.locator('#sample-pass')
+    password.fill('sample')
+    page.get_by_role('button', name='显示密码').click()
+    assert password.get_attribute('type') == 'text'
+    page.get_by_role('button', name='隐藏密码').click()
+    assert password.get_attribute('type') == 'password'
+    visit('density')
+    sizes = []
+    for label in ('紧凑', '标准', '宽松'):
+        page.get_by_role('tab', name=label, exact=True).click()
+        sizes.append(page.locator('.my-list button').first.bounding_box()['height'])
+    assert sizes == [32, 36, 44], sizes
+    page.set_viewport_size({'width': 375, 'height': 800})
+    page.get_by_role('button', name='打开导航').click()
+    page.get_by_role('dialog').wait_for()
+    page.keyboard.press('Escape')
+    page.get_by_role('dialog').wait_for(state='hidden')
+    assert not errors, errors[:5]
+    print('Interactions passed')
+    browser.close()

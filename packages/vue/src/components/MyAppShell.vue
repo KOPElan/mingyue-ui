@@ -90,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { registerAppHeaderTarget, useAppHeaderSlot } from '../composables/useAppHeader'
 import { vMyGlass } from '../directives/vMyGlass'
 
@@ -107,9 +108,9 @@ withDefaults(
   {
     title: '',
     showBack: true,
-    backLabel: 'Back',
+    backLabel: localeDefault('back', 'Back'),
     flexContent: false,
-    refreshLabel: 'Refresh',
+    refreshLabel: localeDefault('refresh', 'Refresh'),
   },
 )
 

@@ -84,9 +84,12 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault, useMingYueLocale } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import MySearchInput from './MySearchInput.vue'
 import MySquircleIcon from './MySquircleIcon.vue'
+
+const { messages } = useMingYueLocale()
 
 export interface MyIconPickerItem {
   value: string
@@ -109,8 +112,8 @@ const props = withDefaults(
   {
     options: () => [],
     fetchOptions: undefined,
-    placeholder: '搜索图标名称…',
-    emptyText: '未找到匹配的图标',
+    placeholder: localeDefault('iconSearch'),
+    emptyText: localeDefault('noIcons'),
     compact: false,
     debounceMs: 150,
   },
@@ -158,7 +161,7 @@ const groupedOptions = computed(() => {
     if (!merged.some((m) => m.value === r.value)) merged.push(r)
   }
   for (const item of merged) {
-    const key = item.group || '图标'
+    const key = item.group || messages.icons
     const list = map.get(key)
     if (list) list.push(item)
     else map.set(key, [item])

@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { vMyGlass } from '../directives/vMyGlass'
 
 export type MyNavbarVariant = 'unified' | 'split'
@@ -85,7 +86,7 @@ withDefaults(
     container: true,
     title: '',
     showBack: false,
-    backLabel: '返回',
+    backLabel: localeDefault('back'),
   },
 )
 

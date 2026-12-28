@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import MyButton from './MyButton.vue'
 import MyModal from './MyModal.vue'
 
@@ -48,8 +49,8 @@ const props = withDefaults(defineProps<{
   closeLabel?: string
   zIndex?: number
 }>(), {
-  title: 'Image', index: 0, count: 1, prevLabel: 'Previous image', nextLabel: 'Next image',
-  originalLabel: 'Original', closeLabel: 'Close', zIndex: 120,
+  title: localeDefault('image', 'Image'), index: 0, count: 1, prevLabel: localeDefault('prevImage', 'Previous image'), nextLabel: localeDefault('nextImage', 'Next image'),
+  originalLabel: localeDefault('original', 'Original'), closeLabel: localeDefault('close', 'Close'), zIndex: 120,
 })
 const emit = defineEmits<{ step: [delta: -1 | 1] }>()
 

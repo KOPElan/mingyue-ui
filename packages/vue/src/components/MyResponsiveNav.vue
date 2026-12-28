@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, h, useAttrs, watch } from 'vue'
 import MyButton from './MyButton.vue'
 import MyDrawer from './MyDrawer.vue'
@@ -39,7 +40,7 @@ const props = withDefaults(defineProps<{
   collapsible?: boolean
   variant?: 'soft' | 'solid' | 'outline'
 }>(), {
-  title: '导航', triggerLabel: '打开导航', closeLabel: '关闭导航',
+  title: localeDefault('navigation'), triggerLabel: localeDefault('openNav'), closeLabel: localeDefault('closeNav'),
   drawerBelow: 'lg', mode: 'auto', side: 'left', width: '304px', surfaceOpacity: .93,
 })
 const selected = defineModel<string>({ default: '' })

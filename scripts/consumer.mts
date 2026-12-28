@@ -88,3 +88,26 @@ const action: MySheetAction = { key: 0, label: 'Copy' }
 const sheetActions: InstanceType<typeof MyActionSheet>['$props'] = { open: false, actions: [action] }
 // @ts-expect-error unsupported direction
 const unsupportedSteps: InstanceType<typeof MySteps>['$props']['direction'] = 'grid'
+
+import { MyTabs, MyToolbar, MyList, MyListItem, MyLoading, MySkeleton, MyResult, MyStatistic,
+  MyInputGroup, MyPasswordInput, createMingYueLocale, type MyTabItem, type MyToolbarAction,
+  type MyResultStatus, type MyLocaleOptions } from '@mingyue-ui/vue'
+const language: MyLocaleOptions = { locale: 'en', messages: { close: 'Dismiss' }, firstDayOfWeek: 1 }
+createMingYueLocale(language)
+const tab: MyTabItem = { id: 'overview', label: 'Overview' }
+const buttonAction: MyToolbarAction = { id: 'save', label: 'Save' }
+const tabProps: InstanceType<typeof MyTabs>['$props'] = { items: [tab], modelValue: tab.id }
+const toolbarProps: InstanceType<typeof MyToolbar>['$props'] = { actions: [buttonAction], sticky: true }
+const listProps: InstanceType<typeof MyList>['$props'] = { divided: true }
+const itemProps: InstanceType<typeof MyListItem>['$props'] = { title: 'Storage', clickable: true }
+const busyProps: InstanceType<typeof MyLoading>['$props'] = { fullscreen: true }
+const skeletonProps: InstanceType<typeof MySkeleton>['$props'] = { kind: 'table', columns: 4 }
+const resultStatus: MyResultStatus = 'success'
+const resultProps: InstanceType<typeof MyResult>['$props'] = { status: resultStatus, title: 'Done' }
+const statProps: InstanceType<typeof MyStatistic>['$props'] = { label: 'Storage', value: 123, unit: 'GB' }
+const groupProps: InstanceType<typeof MyInputGroup>['$props'] = { invalid: false }
+const passwordProps: InstanceType<typeof MyPasswordInput>['$props'] = { modelValue: '', strength: 0 }
+// @ts-expect-error unsupported locale
+createMingYueLocale({ locale: 'unknown' })
+// @ts-expect-error password input is a string
+const badPassword: InstanceType<typeof MyPasswordInput>['$props'] = { modelValue: 23 }

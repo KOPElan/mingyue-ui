@@ -27,6 +27,38 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 
 export const CSS_REF_ITEMS: CssRefItem[] = [
   {
+    selector: '[data-my-density]', category: 'layout', docPageId: 'density',
+    summary: '在 html 或局部容器设置 data-my-density，统一按钮、输入框、列表与表格行距。', snippet: '<div data-my-density="compact"><button class="my-btn">保存</button></div>',
+  },
+  {
+    selector: '.my-toolbar', category: 'layout', docPageId: 'toolbar',
+    summary: '首尾插槽保留常用操作。中间按钮按顺序排列，放不下的操作自动收入更多菜单。', snippet: '<div class="my-toolbar"><strong>已选 3 项</strong><button class="my-btn">分享</button></div>',
+  },
+  {
+    selector: '.my-tabs', category: 'navigation', docPageId: 'tabs',
+    summary: '用方向键、Home 或 End 切换内容。禁用项会被跳过，隐藏面板保留输入状态。', snippet: '<div class="my-tab-strip" role="tablist"><button role="tab" aria-selected="true" class="my-tab-trigger">文件</button></div>',
+  },
+  {
+    selector: '.my-field-group', category: 'controls', docPageId: 'password',
+    summary: '组合输入共用一个焦点环。密码框支持显示切换，将名称、校验和自动填充属性传给原生输入框。', snippet: '<div class="my-input-group my-field-group"><input class="my-input" aria-label="容量" /><span>GB</span></div>',
+  },
+  {
+    selector: '.my-list', category: 'data', docPageId: 'list',
+    summary: '主操作和尾部控件分开响应。适合账号偏好、设备管理与设置项。', snippet: '<ul class="my-list"><li class="my-list-row">自动备份</li></ul>',
+  },
+  {
+    selector: '.my-statistic', category: 'data', docPageId: 'statistic',
+    summary: '按语言环境格式化数值与百分比。可在底部补充对比周期或趋势图。', snippet: '<div class="my-stat-card my-statistic"><span class="my-stat-label">可用空间</span><strong class="my-stat-value">1.84 TB</strong></div>',
+  },
+  {
+    selector: '.my-loading', category: 'feedback', docPageId: 'loading',
+    summary: '首屏用骨架预留位置，刷新时保留内容并暂时禁止交互。全屏模式请在任务结束时解除。', snippet: '<div class="my-loading-status" role="status"><span class="my-spinner"></span>加载中</div>',
+  },
+  {
+    selector: '.my-result', category: 'feedback', docPageId: 'result',
+    summary: '在流程结束或访问受限时说明结果，提供明确的后续操作。', snippet: '<section class="my-empty my-result" data-status="success"><strong>备份完成</strong></section>',
+  },
+  {
     selector: '.my-upload / .my-upload-zone', category: 'controls', docPageId: 'upload',
     summary: '文件选择区与拖放状态，使用 MyUpload 管理队列。',
     snippet: '<div class="my-upload"><label class="my-upload-zone"><input type="file" multiple>选择文件</label></div>',

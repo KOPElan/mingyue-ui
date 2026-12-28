@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, reactive, shallowRef, watch } from 'vue'
 import MyTooltip, { type MyTooltipPlacement } from './MyTooltip.vue'
 import type { MyBadgeTone } from './MyBadge.vue'
@@ -123,7 +124,7 @@ const props = withDefaults(
     accent: true,
     tooltip: true,
     tooltipDelay: 60,
-    ariaLabel: '侧边导航',
+    ariaLabel: localeDefault('sidebar'),
   },
 )
 

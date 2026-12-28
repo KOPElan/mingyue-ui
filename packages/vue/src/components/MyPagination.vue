@@ -4,7 +4,7 @@
       v-if="showTotal"
       style="margin-right: 0.5rem; font-size: 0.78rem; color: var(--my-fg-muted); font-variant-numeric: tabular-nums;"
     >
-      <slot name="total" :total="total" :page="safePage" :total-pages="totalPages">共 {{ total }} 条</slot>
+      <slot name="total" :total="total" :page="safePage" :total-pages="totalPages">{{ messages.total.replace('{n}', String(total)) }}</slot>
     </span>
 
     <button
@@ -45,7 +45,10 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault, useMingYueLocale } from '../composables/locale'
 import { computed } from 'vue'
+
+const { messages } = useMingYueLocale()
 
 const props = withDefaults(
   defineProps<{
@@ -60,9 +63,9 @@ const props = withDefaults(
     disabled?: boolean
   }>(),
   {
-    ariaLabel: 'Pagination',
-    prevLabel: '上一页',
-    nextLabel: '下一页',
+    ariaLabel: localeDefault('pagination', 'Pagination'),
+    prevLabel: localeDefault('previous'),
+    nextLabel: localeDefault('next'),
     pageSize: 20,
     siblingCount: 1,
     showTotal: true,

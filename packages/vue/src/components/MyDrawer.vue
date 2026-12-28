@@ -42,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, ref } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 import { useModalFocus } from '../composables/useModalFocus'
@@ -69,7 +70,7 @@ const props = withDefaults(defineProps<{
   width: '400px',
   height: 'auto',
   showClose: true,
-  closeLabel: 'Close',
+  closeLabel: localeDefault('close', 'Close'),
   closeOnBackdrop: true,
   closeOnEsc: true,
 })

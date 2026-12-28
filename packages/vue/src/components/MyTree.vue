@@ -22,6 +22,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, ref } from 'vue'
 
 export type MyTreeKey = string | number
@@ -47,7 +48,7 @@ const props = withDefaults(defineProps<{
   label?: string
   emptyText?: string
   checkable?: boolean
-}>(), { label: '树形列表', emptyText: '暂无数据' })
+}>(), { label: localeDefault('tree'), emptyText: localeDefault('empty') })
 const modelValue = defineModel<MyTreeKey | null>({ default: null })
 const expanded = defineModel<MyTreeKey[]>('expandedKeys', { default: () => [] })
 const checked = defineModel<MyTreeKey[]>('checkedKeys', { default: () => [] })

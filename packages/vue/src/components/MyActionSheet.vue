@@ -19,6 +19,7 @@
   </MyDrawer>
 </template>
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import MyDrawer from './MyDrawer.vue'
 import MyButton from './MyButton.vue'
 
@@ -39,7 +40,7 @@ const props = withDefaults(defineProps<{
   closeOnEsc?: boolean
   closeOnBackdrop?: boolean
   surfaceOpacity?: number
-}>(), { label: '选择操作', cancelLabel: '取消', surfaceOpacity: 0.95, closeOnSelect: true, closeOnEsc: true, closeOnBackdrop: true })
+}>(), { label: localeDefault('action'), cancelLabel: localeDefault('cancel'), surfaceOpacity: 0.95, closeOnSelect: true, closeOnEsc: true, closeOnBackdrop: true })
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ select: [action: MySheetAction]; cancel: [] }>()
 function choose(action: MySheetAction) {

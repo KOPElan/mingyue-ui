@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, onBeforeUnmount } from 'vue'
 import { useConfirm, type MyConfirmTone } from '../composables/useConfirm'
 import MyButton from './MyButton.vue'
@@ -69,8 +70,8 @@ const props = withDefaults(
     open: undefined,
     title: '',
     message: '',
-    confirmText: '确认',
-    cancelText: '取消',
+    confirmText: localeDefault('confirm'),
+    cancelText: localeDefault('cancel'),
     tone: 'primary',
     width: '420px',
     loading: false,

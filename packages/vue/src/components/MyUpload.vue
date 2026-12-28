@@ -21,17 +21,20 @@
         <small aria-live="polite">{{ sizeText(file.size) }} · {{ statusText(file) }}</small>
         <MyProgress v-if="jobs.get(file)?.status === 'uploading'" :value="jobs.get(file)?.progress ?? 0" :aria-label="file.name" />
       </div>
-      <MyButton v-if="jobs.get(file)?.status === 'uploading'" size="xs" @click="cancel(file)">取消</MyButton>
+      <MyButton v-if="jobs.get(file)?.status === 'uploading'" size="xs" @click="cancel(file)">{{ messages.cancel }}</MyButton>
       <MyButton v-else-if="(request || action) && jobs.get(file)?.status !== 'success'" size="xs" variant="soft"
-        :disabled="disabled" @click="upload(file)">{{ jobs.get(file) ? '重试' : '上传' }}</MyButton>
-      <MyButton variant="ghost" size="icon-sm" :disabled="disabled" :aria-label="'移除 ' + file.name" @click="remove(file)">×</MyButton>
+        :disabled="disabled" @click="upload(file)">{{ jobs.get(file) ? messages.retry : messages.upload }}</MyButton>
+      <MyButton variant="ghost" size="icon-sm" :disabled="disabled" :aria-label="messages.remove + ' ' + file.name" @click="remove(file)">×</MyButton>
     </div>
   </div>
 </template>
 <script setup lang="ts">
+import { localeDefault, useMingYueLocale } from '../composables/locale'
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import MyProgress from './MyProgress.vue'
 import MyButton from './MyButton.vue'
+
+const { messages } = useMingYueLocale()
 
 export interface MyUploadContext {
   signal: AbortSignal
@@ -60,7 +63,7 @@ const props = withDefaults(defineProps<{
   action?: string
   request?: MyUploadRequest
   autoUpload?: boolean
-}>(), { label: '点击选择或拖入文件', name: 'file' })
+}>(), { label: localeDefault('uploadPrompt'), name: 'file' })
 const files = defineModel<File[]>({ default: () => [] })
 const emit = defineEmits<{
   reject: [file: File, reason: MyUploadRejection]
@@ -73,7 +76,7 @@ const input = ref<HTMLInputElement>()
 const dragging = ref(false)
 const message = ref('')
 const jobs = reactive(new Map<File, Job>())
-const reasons = { type: '文件类型不支持', size: '文件超过大小限制', limit: '超出文件数量限制', duplicate: '已选择此文件' }
+const reasons = { type: messages.fileType, size: messages.fileSize, limit: messages.fileLimit, duplicate: messages.duplicate }
 function sizeText(bytes: number) {
   if (bytes < 1024) return bytes + ' B'
   if (bytes < 1024 ** 2) return (bytes / 1024).toFixed(1) + ' KB'
@@ -81,9 +84,9 @@ function sizeText(bytes: number) {
 }
 function statusText(file: File) {
   const job = jobs.get(file)
-  if (!job) return '已选择'
-  if (job.status === 'uploading') return '上传中 ' + Math.round(job.progress) + '%'
-  return { failed: '上传失败', success: '上传完成', cancelled: '已取消' }[job.status]
+  if (!job) return messages.selected
+  if (job.status === 'uploading') return messages.uploading + ' ' + Math.round(job.progress) + '%'
+  return { failed: messages.failed, success: messages.success, cancelled: messages.cancelled }[job.status]
 }
 function accepts(file: File) {
   const types = props.accept?.toLowerCase().split(',').map(t => t.trim()).filter(Boolean)
@@ -165,8 +168,8 @@ function post(file: File, context: MyUploadContext) {
       if (event.lengthComputable && event.total) context.onProgress(100 * event.loaded / event.total)
     }
     xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve(xhr.response) : reject(new Error('HTTP ' + xhr.status))
-    xhr.onerror = () => reject(new Error('上传失败'))
-    xhr.onabort = () => reject(new DOMException('上传已取消', 'AbortError'))
+    xhr.onerror = () => reject(new Error(messages.failed))
+    xhr.onabort = () => reject(new DOMException(messages.aborted, 'AbortError'))
     const abort = () => xhr.abort()
     context.signal.addEventListener('abort', abort, { once: true })
     xhr.onloadend = () => context.signal.removeEventListener('abort', abort)

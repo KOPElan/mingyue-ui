@@ -40,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { onBeforeUnmount, ref } from 'vue'
 
 const props = withDefaults(
@@ -58,8 +59,8 @@ const props = withDefaults(
     title: '',
     copyable: true,
     showHeader: true,
-    copyLabel: '复制',
-    copiedLabel: '已复制',
+    copyLabel: localeDefault('copy'),
+    copiedLabel: localeDefault('copied'),
     maxHeight: '',
   },
 )

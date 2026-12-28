@@ -7,10 +7,12 @@ export default defineConfig({
     lib: {
       entry: 'src/index.ts',
       formats: ['es'],
-      fileName: () => 'index.js',
+      fileName: (_, name) => name + '.js',
     },
     rollupOptions: {
       external: ['vue', '@mingyue-ui/core'],
+      // Keep components independently removable by consumer bundlers.
+      output: { preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js' },
     },
     emptyOutDir: true,
     sourcemap: true,

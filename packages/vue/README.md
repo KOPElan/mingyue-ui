@@ -32,3 +32,20 @@ const emit = defineEmits<{ save: [data: FormData] }>()
   </MyForm>
 </template>
 ```
+
+## Upgrading from 0.2.5
+
+Version 0.3.0 requires Vue ^3.5.13 for the published TypeScript declarations and Vue 3.5 composition APIs. Upgrade Core and Vue together. Compact MyNavList includes a tooltip by default. Set :tooltip="false" if your app already provides one. MyDataTable card layout is opt-in via responsive.
+
+Configure language once at startup. Component labels override the dictionary. Supported locales are zh-CN, zh-TW and en. Existing defaults are preserved when the plugin is omitted.
+
+```ts
+import { createMingYueLocale } from '@mingyue-ui/vue'
+app.use(createMingYueLocale({
+  locale: 'en',
+  firstDayOfWeek: 1,
+  messages: { close: 'Dismiss', total: '{n} results' },
+}))
+```
+
+Apply data-my-density="comfortable" on html to include teleported content. Use "compact" in dense desktop views or "default" to restore the original scale.

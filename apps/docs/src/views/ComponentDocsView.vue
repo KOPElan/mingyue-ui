@@ -414,6 +414,14 @@
       </template>
 
       <!-- 输入框与选择器 -->
+      <DensityExample v-else-if="meta.id === 'density'" />
+      <ToolbarExample v-else-if="meta.id === 'toolbar'" />
+      <TabsExample v-else-if="meta.id === 'tabs'" />
+      <PasswordExample v-else-if="meta.id === 'password'" />
+      <ListExample v-else-if="meta.id === 'list'" />
+      <StatisticExample v-else-if="meta.id === 'statistic'" />
+      <LoadingExample v-else-if="meta.id === 'loading'" />
+      <ResultExample v-else-if="meta.id === 'result'" />
       <UploadExample v-else-if="meta.id === 'upload'" />
       <CascaderExample v-else-if="meta.id === 'cascader'" />
       <CollapseExample v-else-if="meta.id === 'collapse'" />
@@ -853,6 +861,14 @@ import {
 import type { DocPageMeta } from '../data/docPages'
 import DocApiTable from '../components/DocApiTable.vue'
 import DocDemoCard from '../components/DocDemoCard.vue'
+import DensityExample from '../examples/DensityExample.vue'
+import ToolbarExample from '../examples/ToolbarExample.vue'
+import TabsExample from '../examples/TabsExample.vue'
+import PasswordExample from '../examples/PasswordExample.vue'
+import ListExample from '../examples/ListExample.vue'
+import StatisticExample from '../examples/StatisticExample.vue'
+import LoadingExample from '../examples/LoadingExample.vue'
+import ResultExample from '../examples/ResultExample.vue'
 import UploadExample from '../examples/UploadExample.vue'
 import CascaderExample from '../examples/CascaderExample.vue'
 import CollapseExample from '../examples/CollapseExample.vue'

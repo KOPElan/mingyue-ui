@@ -21,6 +21,16 @@ import MyCascader from './components/MyCascader.vue'
 import MyCollapse from './components/MyCollapse.vue'
 import MySteps from './components/MySteps.vue'
 import MyUpload from './components/MyUpload.vue'
+import MyLoading from './components/MyLoading.vue'
+import MySkeleton from './components/MySkeleton.vue'
+import MyResult from './components/MyResult.vue'
+import MyTabs from './components/MyTabs.vue'
+import MyToolbar from './components/MyToolbar.vue'
+import MyList from './components/MyList.vue'
+import MyListItem from './components/MyListItem.vue'
+import MyInputGroup from './components/MyInputGroup.vue'
+import MyPasswordInput from './components/MyPasswordInput.vue'
+import MyStatistic from './components/MyStatistic.vue'
 import MyDatePicker from './components/MyDatePicker.vue'
 import MyTree from './components/MyTree.vue'
 import MyDataTable from './components/MyDataTable.vue'
@@ -106,6 +116,16 @@ export {
   MyCollapse,
   MySteps,
   MyUpload,
+  MyLoading,
+  MySkeleton,
+  MyResult,
+  MyTabs,
+  MyToolbar,
+  MyList,
+  MyListItem,
+  MyInputGroup,
+  MyPasswordInput,
+  MyStatistic,
   MyDatePicker,
   MyTree,
   MyDataTable,
@@ -208,7 +228,17 @@ export type { MyTooltipPlacement } from './components/MyTooltip.vue'
 export type { MyToastItem, MyToastTone } from './composables/useToast'
 export type { AppHeaderRefreshConfig, AppHeaderTarget, UseAppHeaderReturn } from './composables/useAppHeader'
 
-export * from '@mingyue-ui/core'
+// A runtime export-star forces esbuild to retain the entire plugin when Core
+// is external. Keep the value exports explicit and check parity in the packed test.
+export type * from '@mingyue-ui/core'
+export {
+  ACCENT_PALETTES, DEFAULT_LIQUID_GLASS, WALLPAPER_PRESETS,
+  applyAccent, applyGlassVars, applyLiquidGlassParams, applyTheme, attachLiquidGlass,
+  computeDisplacementMapPixels, ensureLiquidDefsRoot, getLiquidGlassParams, getWallpaperPreset,
+  initMingYueUI, initTheme, isChromiumRefractionSupported, isImageWallpaper, normalizeAccentColor,
+  normalizeThemeMode, observeLiquidGlass, populateLiquidFilter, refreshAllLiquidGlass,
+  registerLiquidDefsRoot, resolveTheme,
+} from '@mingyue-ui/core'
 
 export const MingYueUIPlugin: Plugin = {
   install(app: App) {
@@ -236,6 +266,16 @@ export const MingYueUIPlugin: Plugin = {
       MyCollapse,
       MySteps,
       MyUpload,
+      MyLoading,
+      MySkeleton,
+      MyResult,
+      MyTabs,
+      MyToolbar,
+      MyList,
+      MyListItem,
+      MyInputGroup,
+      MyPasswordInput,
+      MyStatistic,
       MyDatePicker,
       MyTree,
       MyDataTable,
@@ -295,3 +335,7 @@ export const MingYueUIPlugin: Plugin = {
 
 export { useBreakpoint, breakpoints, type Breakpoint } from './composables/useBreakpoint'
 export { useScrollLock } from './composables/useScrollLock'
+export { createMingYueLocale, useMingYueLocale, type MyLocaleOptions, type MyMessages } from './composables/locale'
+export type { MyTabItem } from './components/MyTabs.vue'
+export type { MyToolbarAction } from './components/MyToolbar.vue'
+export type { MyResultStatus } from './components/MyResult.vue'

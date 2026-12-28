@@ -1,6 +1,6 @@
 # MingYue UI
 
-> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **72 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
+> Zero-framework **Liquid Glass** core CSS & optical refraction engine, **82 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 
 Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/mingyue`)](https://github.com/KOPElan/mingyue).
 
@@ -15,8 +15,8 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 | Package / App | Status | Purpose |
 | --- | --- | --- |
 | [`@mingyue-ui/core`](packages/core) | **v0.3.0** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.3.0** | **72 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.3.0** | `llms.txt`, `manifest.json` (72 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.0** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.0** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
 | [`@mingyue-ui/docs`](apps/docs) | **v0.3.0** | 12 documentation sections built with Core CSS, MyPageLayout, MyNavList and MyPreview. Run `npm run check:docs` to check templates and types. Includes responsive design guidelines, interactive drawer and component previews, searchable CSS and API references |
 | [`@mingyue-ui/playground`](apps/playground) | **v0.3.0** | Interactive Vue 3 Playground preview (`/playground/`) |
 | [`apps/demo-html`](apps/demo-html) | **v0.3.0** | Zero-framework Pure HTML Demo preview (`/html/`) |
@@ -27,8 +27,8 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 ### Pure HTML (Zero Frameworks, Zero Tailwind)
 
 ```html
-<link rel="stylesheet" href="@mingyue-ui/core/css" />
-<script src="@mingyue-ui/core/global"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.0/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.0/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -95,3 +95,11 @@ npm run dev:demo       # Preview apps/demo-html at http://localhost:5178
 ## License
 
 MIT © KOPElan
+
+## Upgrading and verifying 0.3.0
+
+See [the migration notes](CHANGELOG.md) for the Vue ^3.5.13 peer requirement, navigation, locale and density options.
+
+Run `npm ci` and `npm run test:release` to build the combined site, check public types against the locked and minimum Vue versions, run tests, and check the AI rules. The minimum-version check downloads Vue into a temporary directory.
+
+For browser regression tests, serve `apps/demo-html/dist` at port 7071 and run `python scripts/test-docs.py` with Python Playwright and its Chromium browser installed. Set DOCS_URL, BROWSER or BROWSER_PATH to change the address, engine or executable.

@@ -129,6 +129,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
@@ -159,10 +160,10 @@ const props = withDefaults(
   }>(),
   {
     unreadCount: undefined,
-    title: '通知中心',
-    emptyText: '暂无通知',
-    markAllLabel: '全部已读',
-    clearLabel: '清空',
+    title: localeDefault('notifications'),
+    emptyText: localeDefault('noNotifications'),
+    markAllLabel: localeDefault('read'),
+    clearLabel: localeDefault('clear'),
     variant: 'ghost',
     compact: false,
     width: '360px',

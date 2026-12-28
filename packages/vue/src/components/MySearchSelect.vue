@@ -40,6 +40,7 @@
 let sequence = 0
 </script>
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 import { computed, nextTick, ref, watch } from 'vue'
 import MyPopover from './MyPopover.vue'
 import type { MySelectOption } from './MySelect.vue'
@@ -58,7 +59,7 @@ const props = withDefaults(defineProps<{
   required?: boolean
   invalid?: boolean
   name?: string
-}>(), { placeholder: '搜索并选择', emptyText: '没有匹配项', clearLabel: '清空选择' })
+}>(), { placeholder: localeDefault('searchSelect'), emptyText: localeDefault('noMatches'), clearLabel: localeDefault('clearSelection') })
 const modelValue = defineModel<string | number | null>({ required: true })
 const emit = defineEmits<{ select: [option: MySearchOption | null] }>()
 const listId = 'my-search-options-' + ++sequence

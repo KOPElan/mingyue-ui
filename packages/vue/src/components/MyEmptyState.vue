@@ -28,6 +28,7 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 withDefaults(
   defineProps<{
     title?: string
@@ -35,7 +36,7 @@ withDefaults(
     compact?: boolean
   }>(),
   {
-    title: '暂无数据',
+    title: localeDefault('empty'),
     description: '',
     compact: false,
   },

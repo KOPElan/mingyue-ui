@@ -19,12 +19,12 @@
         @keydown.tab="leave" @focusout="onFocusOut">
         <template v-if="type !== 'time'">
           <div class="my-row my-between">
-            <MyButton size="icon-sm" variant="ghost" aria-label="上个月" :disabled="!canMove(-1)" @click="moveMonth(-1)">‹</MyButton>
-            <strong aria-live="polite">{{ year }} 年 {{ month + 1 }} 月</strong>
-            <MyButton size="icon-sm" variant="ghost" aria-label="下个月" :disabled="!canMove(1)" @click="moveMonth(1)">›</MyButton>
+            <MyButton size="icon-sm" variant="ghost" :aria-label="messages.prevMonth" :disabled="!canMove(-1)" @click="moveMonth(-1)">‹</MyButton>
+            <strong aria-live="polite">{{ monthTitle }}</strong>
+            <MyButton size="icon-sm" variant="ghost" :aria-label="messages.nextMonth" :disabled="!canMove(1)" @click="moveMonth(1)">›</MyButton>
           </div>
           <div class="my-calendar-grid" @keydown="navigate">
-            <span v-for="day in ['一','二','三','四','五','六','日']" :key="day" aria-hidden="true">{{ day }}</span>
+            <span v-for="day in weekdays" :key="day" aria-hidden="true">{{ day }}</span>
             <button v-for="day in days" :key="day" type="button" :aria-label="day"
               :disabled="!allowed(day)" :aria-current="day === today ? 'date' : undefined"
               :aria-pressed="day === draft" :data-muted="day.slice(0, 7) !== cursor.slice(0, 7) || undefined"
@@ -34,16 +34,16 @@
           </div>
         </template>
         <label v-if="type !== 'date'" class="my-calendar-time">
-          时间
+          {{ messages.time }}
           <input ref="clock" type="time" class="my-input" v-model="time" required :min="minTime" :max="maxTime" />
         </label>
         <div class="my-row my-between">
           <MyButton size="sm" variant="ghost" :disabled="!allowed(today) && type !== 'time'" @click="now">
-            {{ type === 'date' ? '今天' : '现在' }}
+            {{ type === 'date' ? messages.today : messages.now }}
           </MyButton>
           <MyButton v-if="clearable && modelValue" size="sm" variant="ghost" @click="commit('')">{{ clearLabel }}</MyButton>
-          <MyButton v-if="type === 'date'" size="sm" @click="open = false">取消</MyButton>
-          <MyButton v-else size="sm" variant="primary" :disabled="!valid" @click="commit(value)">确定</MyButton>
+          <MyButton v-if="type === 'date'" size="sm" @click="open = false">{{ messages.cancel }}</MyButton>
+          <MyButton v-else size="sm" variant="primary" :disabled="!valid" @click="commit(value)">{{ messages.ok }}</MyButton>
         </div>
       </div>
     </MyPopover>
@@ -51,9 +51,13 @@
 </template>
 
 <script setup lang="ts">
+import { localeDefault, useMingYueLocale } from '../composables/locale'
 import { computed, ref, watch, nextTick } from 'vue'
 import MyButton from './MyButton.vue'
 import MyPopover from './MyPopover.vue'
+
+const settings = useMingYueLocale()
+const { messages } = settings
 
 defineOptions({ inheritAttrs: false })
 export type MyDatePickerType = 'date' | 'time' | 'datetime-local'
@@ -65,9 +69,10 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   readonly?: boolean
   invalid?: boolean
+  firstDayOfWeek?: 0 | 1
   pickerLabel?: string
   clearLabel?: string
-}>(), { type: 'date', pickerLabel: '选择日期与时间', clearLabel: '清空' })
+}>(), { type: 'date', pickerLabel: localeDefault('picker'), clearLabel: localeDefault('clear') })
 const modelValue = defineModel<string>({ required: true })
 const open = ref(false)
 const locked = computed(() => props.disabled || props.readonly)
@@ -117,8 +122,18 @@ function clamp(day: string) {
   if (props.max && day > props.max.slice(0, 10)) return props.max.slice(0, 10)
   return day
 }
+const firstDay = computed(() => props.firstDayOfWeek ?? settings.firstDayOfWeek)
+const weekday = new Intl.DateTimeFormat(settings.locale, {
+  weekday: settings.locale === 'en' ? 'short' : 'narrow', timeZone: 'UTC',
+})
+const weekdays = computed(() => Array.from({ length: 7 }, (_, i) =>
+  weekday.format(civil(2024, 0, 7 + firstDay.value + i))))
+const monthTitle = computed(() => settings.locale === 'en'
+  ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(civil(year.value, month.value, 1))
+  : year.value + ' 年 ' + (month.value + 1) + ' 月')
 const days = computed(() => {
-  const offset = (civil(year.value, month.value, 1).getUTCDay() + 6) % 7
+  const offset = (civil(year.value, month.value, 1).getUTCDay() + 7 - firstDay.value) % 7
   return Array.from({ length: 42 }, (_, i) => iso(civil(year.value, month.value, 1 - offset + i)))
 })
 function canMove(step: number) {

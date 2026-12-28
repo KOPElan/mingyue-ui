@@ -1,3 +1,11 @@
+import densityExample from '../examples/DensityExample.vue?raw'
+import toolbarExample from '../examples/ToolbarExample.vue?raw'
+import tabsExample from '../examples/TabsExample.vue?raw'
+import passwordExample from '../examples/PasswordExample.vue?raw'
+import listExample from '../examples/ListExample.vue?raw'
+import statisticExample from '../examples/StatisticExample.vue?raw'
+import loadingExample from '../examples/LoadingExample.vue?raw'
+import resultExample from '../examples/ResultExample.vue?raw'
 import uploadExample from '../examples/UploadExample.vue?raw'
 import cascaderExample from '../examples/CascaderExample.vue?raw'
 import collapseExample from '../examples/CollapseExample.vue?raw'
@@ -77,6 +85,137 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  {
+    id: 'density', title: '界面密度', group: 'design',
+    subtitle: '在 html 或局部容器设置 data-my-density，统一按钮、输入框、列表与表格行距。',
+    vueNames: ['MyList', 'MyButton'], cssClasses: ['.my-list', '.my-btn'], keywords: ['MyList', 'MyButton', '界面密度', 'density'],
+    vueCode: densityExample,
+    props: [
+      { name: 'data-my-density', type: 'compact | default | comfortable', desc: '标准控件高度依次为 32、36、44px。嵌套 default 可恢复标准值。' },
+      { name: '--my-row-padding', type: 'length', desc: '单侧行内边距依次为 6、10、14px。触屏建议使用宽松密度。' },
+    ],
+  },
+  {
+    id: 'toolbar', title: '自适应工具栏', group: 'layout',
+    subtitle: '首尾插槽保留常用操作。中间按钮按顺序排列，放不下的操作自动收入更多菜单。',
+    vueNames: ['MyToolbar'], cssClasses: ['.my-toolbar', '.my-toolbar-row'], keywords: ['MyToolbar', '自适应工具栏', 'toolbar'],
+    vueCode: toolbarExample,
+    props: [
+      { name: 'actions', type: 'MyToolbarAction[]', desc: '每项包含唯一 id 和 label，可选 disabled 与 tone（default 或 danger）。' },
+      { name: 'label / moreLabel', type: 'string', desc: '工具栏与更多操作的无障碍名称。' },
+      { name: 'sticky', type: 'boolean', desc: '固定在滚动容器底部，留出移动端安全区。' },
+    ],
+    events: [
+      { name: 'select', payload: 'MyToolbarAction', desc: '按钮和菜单返回同一个操作对象。' },
+    ],
+    slots: [
+      { name: 'default', desc: '左侧标题或筛选条件。' },
+      { name: 'end', desc: '右侧主操作。' },
+    ],
+  },
+  {
+    id: 'tabs', title: '标签页', group: 'navigation',
+    subtitle: '用方向键、Home 或 End 切换内容。禁用项会被跳过，隐藏面板保留输入状态。',
+    vueNames: ['MyTabs'], cssClasses: ['.my-tabs', '.my-tab-strip', '.my-tab-trigger'], keywords: ['MyTabs', '标签页', 'tabs'],
+    vueCode: tabsExample,
+    props: [
+      { name: 'items', type: 'MyTabItem[]', desc: '每项包含唯一 id、label 和可选 disabled。' },
+      { name: 'modelValue', type: 'string', desc: '当前 id，缺省或不可用时展示第一个可用面板。' },
+      { name: 'label', type: 'string', desc: '标签栏的无障碍名称。' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', desc: '用户选中的 id。' },
+    ],
+    slots: [
+      { name: 'default', desc: '接收 item 和 active，可按需延迟渲染。' },
+      { name: 'label', desc: '自定义标题，接收 item。' },
+    ],
+  },
+  {
+    id: 'password', title: '密码与组合输入', group: 'form',
+    subtitle: '组合输入共用一个焦点环。密码框支持显示切换，将名称、校验和自动填充属性传给原生输入框。',
+    vueNames: ['MyPasswordInput', 'MyInputGroup'], cssClasses: ['.my-field-group', '.my-password', '.my-input-group'], keywords: ['MyPasswordInput', 'MyInputGroup', '密码与组合输入', 'password'],
+    vueCode: passwordExample,
+    props: [
+      { name: 'modelValue', type: 'string', desc: '密码值。' },
+      { name: 'strength', type: 'number', desc: '外部提供的 0 到 100 分值，省略时隐藏。' },
+      { name: 'disabled / invalid', type: 'boolean', desc: '禁用密码框或标记错误。组合输入也支持 invalid。' },
+      { name: 'autocomplete', type: 'string', desc: '默认 current-password，注册时可传 new-password。' },
+      { name: 'showLabel / hideLabel / strengthLabel', type: 'string', desc: '显示、隐藏和强度的本地化标签。' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', desc: '密码输入变化。' },
+    ],
+    slots: [
+      { name: 'prefix / suffix', desc: 'MyInputGroup 的前后缀，可放单位、图标或按钮。' },
+      { name: 'default', desc: 'MyInputGroup 中的 MyInput 或原生 input。' },
+    ],
+  },
+  {
+    id: 'list', title: '设置列表', group: 'data',
+    subtitle: '主操作和尾部控件分开响应。适合账号偏好、设备管理与设置项。',
+    vueNames: ['MyList', 'MyListItem'], cssClasses: ['.my-list', '.my-list-row', '.my-list-main'], keywords: ['MyList', 'MyListItem', '设置列表', 'list'],
+    vueCode: listExample,
+    props: [
+      { name: 'label / divided', type: 'string / boolean', desc: '列表名称和分隔线，默认显示分隔线。' },
+      { name: 'title / description', type: 'string', desc: '列表项主标题和说明。' },
+      { name: 'clickable / disabled / selected', type: 'boolean', desc: '主区域是否可点击、禁用或高亮。尾部控件独立管理禁用状态。' },
+    ],
+    events: [
+      { name: 'select', payload: 'MouseEvent', desc: '点击可交互列表项的主区域。' },
+    ],
+    slots: [
+      { name: 'default', desc: '列表中放列表项，列表项中放说明。' },
+      { name: 'icon / actions', desc: '起始图标和尾部控件。' },
+    ],
+  },
+  {
+    id: 'statistic', title: '统计数值', group: 'data',
+    subtitle: '按语言环境格式化数值与百分比。可在底部补充对比周期或趋势图。',
+    vueNames: ['MyStatistic'], cssClasses: ['.my-statistic', '.my-stat-card', '.my-stat-value'], keywords: ['MyStatistic', '统计数值', 'statistic'],
+    vueCode: statisticExample,
+    props: [
+      { name: 'label / value', type: 'string / number | string', desc: '指标标题与数值。字符串原样展示。' },
+      { name: 'unit / locale', type: 'string', desc: '数值单位和语言区域。' },
+      { name: 'format', type: 'Intl.NumberFormatOptions', desc: '设置精度、分组、货币等。' },
+      { name: 'trend', type: 'number', desc: '以百分数传入，12.6 表示增长 12.6%。' },
+    ],
+    slots: [
+      { name: 'default', desc: '自定义数值，接收 value 和 formatted。' },
+      { name: 'footer', desc: '趋势旁的辅助信息。' },
+    ],
+  },
+  {
+    id: 'loading', title: '加载与骨架屏', group: 'feedback',
+    subtitle: '首屏用骨架预留位置，刷新时保留内容并暂时禁止交互。全屏模式请在任务结束时解除。',
+    vueNames: ['MyLoading', 'MySkeleton'], cssClasses: ['.my-loading', '.my-skeleton-group', '.my-skeleton'], keywords: ['MyLoading', 'MySkeleton', '加载与骨架屏', 'loading'],
+    vueCode: loadingExample,
+    props: [
+      { name: 'active / fullscreen', type: 'boolean', desc: '加载默认开启，全屏默认关闭。全屏时传送至 body 并锁定滚动。' },
+      { name: 'label', type: 'string', desc: '加载状态提示。' },
+      { name: 'kind', type: 'text | avatar | image | card | table', desc: '骨架类型，默认文本。' },
+      { name: 'rows / columns', type: 'number', desc: '文本行数与表格列数，均默认为 3。' },
+      { name: 'animated', type: 'boolean', desc: '默认开启动画，遵循系统减少动态效果设置。' },
+    ],
+    slots: [
+      { name: 'default', desc: 'MyLoading 需暂时锁定的内容，留空显示行内提示。' },
+    ],
+  },
+  {
+    id: 'result', title: '结果页', group: 'feedback',
+    subtitle: '在流程结束或访问受限时说明结果，提供明确的后续操作。',
+    vueNames: ['MyResult'], cssClasses: ['.my-result', '.my-result-icon'], keywords: ['MyResult', '结果页', 'result'],
+    vueCode: resultExample,
+    props: [
+      { name: 'title / description', type: 'string', desc: '标题必填，说明可选。' },
+      { name: 'status', type: 'info | success | warning | error | forbidden | 404', desc: '结果类型，默认 info。' },
+    ],
+    slots: [
+      { name: 'icon', desc: '替换状态图标。' },
+      { name: 'default', desc: '自定义说明。' },
+      { name: 'actions', desc: '重试或返回等操作。' },
+    ],
+  },
   {
     id: 'upload', title: '文件上传', group: 'form',
     subtitle: '点击或拖入文件，逐项上传、取消和重试。示例使用本地计时器，不会发送文件。',
@@ -179,6 +318,7 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'min / max', type: 'string', desc: '与当前模式同格式的起止边界。手动输入可通过 MyForm 校验。' },
       { name: 'disabled / readonly / invalid', type: 'boolean', default: 'false', desc: '禁用、只读或错误状态。' },
       { name: 'clearable', type: 'boolean', default: 'false', desc: '显示清空按钮。' },
+      { name: 'firstDayOfWeek', type: '0 | 1', desc: '周日或周一开头，优先于全局设置。' },
       { name: 'pickerLabel / clearLabel', type: 'string', desc: '选择面板、触发按钮和清空按钮的无障碍名称。' },
     ],
     events: [{ name: 'update:modelValue', payload: 'string', desc: '手动输入或确认时更新，纯日期模式点选日期即生效。' }],
@@ -259,6 +399,8 @@ export const DOC_PAGES: DocPageMeta[] = [
     keywords: ['校验', '提交', '表单', '重置', 'form', 'validate', '错误'],
     vueCode: formExample,
     props: [
+      { name: 'layout', type: 'vertical | horizontal', desc: '默认纵向。横向表单在容器不足 32rem 时自动改为纵向。' },
+      { name: 'stickyActions', type: 'boolean', desc: '将操作栏吸附在滚动容器底部。' },
       { name: 'validator', type: '(data: FormData) => MyFormErrors', desc: '同步返回按 name 索引的错误信息。仅处理可校验的原生输入、选择和多行文本控件，自定义消息优先于原生约束提示。' },
       { name: 'busy', type: 'boolean', default: 'false', desc: '阻止重复提交及重置。操作按钮可单独绑定 loading 或 disabled。' },
       { name: 'MyFormField.name', type: 'string', desc: '字段名，同时用于 FormData 和错误匹配。' },
@@ -1723,14 +1865,14 @@ export function getDocPage(id: string): DocPageMeta {
 // Group order drives navigation, search and next/previous links.
 const PAGE_ORDER = [
   'quickstart', 'overview',
-  'foundations', 'optical-system', 'typography-theme', 'responsive',
+  'foundations', 'optical-system', 'typography-theme', 'density', 'responsive',
   'button', 'text', 'glass-capsule', 'icon-tile', 'icons',
-  'layout', 'page-layout', 'card', 'sidebar', 'ambient-bg',
-  'navbar', 'nav-list', 'segmented', 'breadcrumb', 'steps', 'pagination',
-  'form', 'input-select', 'input-number', 'date-picker', 'search-select', 'cascader', 'upload', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
-  'table-empty', 'responsive-table', 'tree', 'collapse', 'descriptions', 'avatar', 'badge-chip', 'sparkline', 'code-block',
+  'layout', 'page-layout', 'card', 'toolbar', 'sidebar', 'ambient-bg',
+  'navbar', 'nav-list', 'tabs', 'segmented', 'breadcrumb', 'steps', 'pagination',
+  'form', 'input-select', 'password', 'input-number', 'date-picker', 'search-select', 'cascader', 'upload', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
+  'table-empty', 'responsive-table', 'tree', 'collapse', 'list', 'descriptions', 'avatar', 'badge-chip', 'statistic', 'sparkline', 'code-block',
   'modal', 'drawer', 'confirm-dialog', 'command-palette', 'popover-menu', 'tooltip',
-  'toast', 'notification-bell', 'alert-progress',
+  'loading', 'result', 'toast', 'notification-bell', 'alert-progress',
   'mobile-navigation', 'action-sheet',
   'window-header', 'dock',
   'css-reference', 'ai-toolkit',

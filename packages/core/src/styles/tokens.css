@@ -82,10 +82,6 @@
   /* ── Typography, Control Heights & Radii ── */
   --my-font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --my-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --my-h-xs: 1.625rem;   /* 26px */
-  --my-h-sm: 2rem;       /* 32px */
-  --my-h-md: 2.25rem;    /* 36px */
-  --my-h-lg: 2.625rem;   /* 42px */
   --my-space-1: 0.25rem;
   --my-space-2: 0.5rem;
   --my-space-3: 0.75rem;
@@ -262,4 +258,27 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --my-motion-panel: 0ms; --my-motion-control: 0ms; }
+}
+
+/* Density is scoped. Reset size tokens explicitly when nesting a default area. */
+:root, [data-my-density="default"] {
+  --my-row-padding: .625rem;
+  --my-h-xs: 1.625rem;
+  --my-h-sm: 2rem;
+  --my-h-md: 2.25rem;
+  --my-h-lg: 2.625rem;
+}
+[data-my-density="compact"] {
+  --my-row-padding: .375rem;
+  --my-h-xs: 1.5rem;
+  --my-h-sm: 1.75rem;
+  --my-h-md: 2rem;
+  --my-h-lg: 2.375rem;
+}
+[data-my-density="comfortable"] {
+  --my-row-padding: .875rem;
+  --my-h-xs: 1.875rem;
+  --my-h-sm: 2.375rem;
+  --my-h-md: 2.75rem;
+  --my-h-lg: 3rem;
 }

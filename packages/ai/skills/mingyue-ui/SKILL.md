@@ -74,3 +74,12 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - MyCascader commits a value path only at a leaf. FormData stores the final value. Each level needs distinct nonempty values.
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
+
+## 0.3.0 application defaults
+
+- Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
+- Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
+- MyTabs pairs tab buttons with panels. MyToolbar keeps primary actions in #end and collapses the actions array into MyMenu by available width.
+- Pair MyList and MyListItem for settings. Put independent controls in #actions. MyStatistic accepts trend in percentage points.
+- Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
+- Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.

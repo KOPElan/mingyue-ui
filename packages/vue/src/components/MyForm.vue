@@ -1,8 +1,8 @@
 <template>
-  <form ref="el" class="my-form" novalidate :aria-busy="busy || undefined"
+  <form ref="el" class="my-form" :data-layout="layout" novalidate :aria-busy="busy || undefined"
     @submit.prevent="submit" @reset.prevent="reset" @input="revalidate" @change="revalidate">
     <slot :errors="errors" :busy="busy" />
-    <div v-if="$slots.actions" class="my-form-actions">
+    <div v-if="$slots.actions" class="my-form-actions" :data-sticky="stickyActions || undefined">
       <slot name="actions" :errors="errors" :busy="busy" />
     </div>
   </form>
@@ -12,6 +12,8 @@
 import { provide, ref, shallowRef } from 'vue'
 import { formErrors, type MyFormErrors } from '../composables/formContext'
 const props = defineProps<{
+  layout?: 'vertical' | 'horizontal'
+  stickyActions?: boolean
   validator?: (values: FormData) => MyFormErrors
   busy?: boolean
 }>()

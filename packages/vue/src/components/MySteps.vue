@@ -21,6 +21,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { localeDefault } from '../composables/locale'
 export type MyStepStatus = 'pending' | 'active' | 'done' | 'error'
 export interface MyStepItem {
   key: string | number
@@ -34,7 +35,7 @@ const props = withDefaults(defineProps<{
   label?: string
   direction?: 'auto' | 'horizontal' | 'vertical'
   clickable?: boolean
-}>(), { direction: 'auto', label: '步骤' })
+}>(), { direction: 'auto', label: localeDefault('steps') })
 const modelValue = defineModel<number>({ default: 0 })
 function state(step: MyStepItem, index: number): MyStepStatus {
   return step.status ?? (index < modelValue.value ? 'done' : index === modelValue.value ? 'active' : 'pending')

@@ -18,7 +18,8 @@
     "ai:check": "node packages/ai/bin/mingyue-ui.mjs check packages/core/src packages/vue/src apps/docs/src apps/playground/src",
     "dev:demo": "vite apps/demo-html --port 5178",
     "dev:docs": "npm --workspace=@mingyue-ui/docs run dev",
-    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev"
+    "dev:playground": "npm --workspace=@mingyue-ui/playground run dev",
+    "test:release": "npm run build:docs && npm run typecheck && npm test && npm run test:packages && npm run test:packages -- --minimum && npm run ai:check"
   },
   "devDependencies": {
     "@types/node": "^22.13.5",
