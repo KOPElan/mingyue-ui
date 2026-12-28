@@ -10,7 +10,7 @@
       </slot>
     </header>
     <p v-if="description" class="my-lead">{{ description }}</p>
-    <div class="my-preview-viewport" :data-scene="!!image || undefined" :style="{ maxWidth, height }">
+    <div class="my-preview-viewport" :data-my-density="contentDensity" :data-scene="!!image || undefined" :style="{ maxWidth, height }">
       <img v-if="image" :src="image" class="my-preview-wallpaper" alt="" draggable="false" />
       <slot />
     </div>
@@ -19,5 +19,15 @@
   </section>
 </template>
 <script setup lang="ts">
-defineProps<{ title?: string; description?: string; maxWidth?: string; height?: string; image?: string }>()
+import type { MyDensity } from '@mingyue-ui/core'
+
+defineProps<{
+  title?: string
+  description?: string
+  maxWidth?: string
+  height?: string
+  image?: string
+  /** Omit to inherit the enclosing layout. Applies only to the live example. */
+  contentDensity?: MyDensity
+}>()
 </script>

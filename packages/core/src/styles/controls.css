@@ -2351,30 +2351,30 @@
 
 /* Grouped resource navigation and a compact outline for in-page links. */
 .my-nav-list a.my-nav-item { box-sizing: border-box; text-decoration: none; }
-.my-nav-list[data-collapsible] { gap: .25rem; }
+.my-nav-list[data-collapsible] { gap: var(--my-layout-group-gap); }
 .my-nav-list[data-collapsible] .my-nav-list-group { border: 0; padding: 0; margin: 0; gap: .125rem; }
 .my-nav-toggle {
   display: flex; width: 100%; align-items: center; gap: .875rem;
   color: var(--my-fg); background: transparent;
   border: 0; border-radius: var(--my-radius-lg);
-  font: 550 .9375rem var(--my-font-sans);
-  min-height: 42px; padding: .5rem 1rem; cursor: pointer;
+  font: var(--my-layout-group-weight) var(--my-layout-group) var(--my-font-sans);
+  min-height: var(--my-layout-group-height); padding: var(--my-layout-group-pad); cursor: pointer;
 }
 .my-nav-toggle:hover { background: var(--my-canvas-row-hover); }
 .my-nav-toggle > svg:last-child { margin-inline-start: auto; transition: transform var(--my-motion-control); }
 .my-nav-toggle[aria-expanded=true] > svg:last-child { transform: rotate(90deg); }
 .my-nav-toggle[data-active=true] { background: var(--my-accent-soft-bg); color: var(--my-accent-soft-text); }
 .my-nav-list[data-collapsible] .my-nav-row { margin-inline-start: 1rem; }
-.my-nav-list[data-collapsible] .my-nav-item { gap: .75rem; font-size: .875rem; min-height: 37px; border-radius: var(--my-radius-lg); }
+.my-nav-list[data-collapsible] .my-nav-item { gap: .75rem; font-size: var(--my-layout-item); min-height: var(--my-layout-item-height); padding-block: var(--my-layout-item-pad); border-radius: var(--my-radius-lg); }
 .my-nav-list[data-variant=solid] .my-nav-item[data-accent=true][data-active=true] {
   color: white;
   background: linear-gradient(150deg,var(--my-accent-top),var(--my-accent-bottom));
   box-shadow: 0 5px 14px var(--my-accent-shadow);
 }
-.my-nav-list[data-variant=outline] .my-nav-list-header { border: 0; padding: 0; font-weight: 600; font-size: 1rem; }
+.my-nav-list[data-variant=outline] .my-nav-list-header { border: 0; padding: 0; font-weight: 600; font-size: var(--my-layout-link); }
 .my-nav-list[data-variant=outline] .my-nav-item {
-  font-size: .875rem; position: relative; box-shadow: none; background: transparent; border-radius: 0;
-  padding: .375rem 0 .375rem 1rem;
+  font-size: var(--my-layout-item); position: relative; box-shadow: none; background: transparent; border-radius: 0;
+  padding: var(--my-layout-outline-pad) 0 var(--my-layout-outline-pad) 1rem;
 }
 .my-nav-list[data-variant=outline] .my-nav-title { white-space: normal; }
 .my-nav-list[data-variant=outline] .my-nav-list-group { border-inline-start: 1px solid var(--my-canvas-border); }

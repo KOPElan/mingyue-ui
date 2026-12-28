@@ -63,3 +63,5 @@ Apply data-my-density="comfortable" on html to include teleported content. Use "
 - Opt into `MySegmented responsive` inside a width-constrained parent. Below 384px, decorative icons collapse and tab padding shrinks. Icon-only tabs retain their icons. Long labels scroll horizontally.
 - Use `MyAppShell compactTitle` to hide the icon and divider below 380px. Combine with `wrapCenter` for a second row of controls.
 - For a single choice with descriptions use `MyRadioGroup variant="card"` with an accessible group name. The optional `icon` slot receives `option`. Row cards wrap at `--my-radio-card-min` (9rem by default).
+
+The same density controls layout spacing in `MyNavbar`, `MyPageLayout`, `MyNavList` and `MyPreview`. To keep a live example at standard size while its toolbar follows the surrounding layout, use `<MyPreview content-density="default">`. Omit `content-density` to inherit the surrounding density.

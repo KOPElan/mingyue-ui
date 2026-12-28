@@ -988,7 +988,7 @@
 /* Page shell with independent sticky navigation and contextual rail. */
 .my-page {
   --my-page-width: 100rem;
-  --my-page-inset: calc(6.75rem + var(--my-safe-top));
+  --my-page-inset: calc(var(--my-layout-offset) + var(--my-safe-top));
   margin: 0;
   min-height: 100dvh;
   padding: var(--my-safe-top) max(var(--my-page-gap), var(--my-safe-right)) var(--my-safe-bottom) max(var(--my-page-gap), var(--my-safe-left));
@@ -998,22 +998,22 @@
   top: var(--my-safe-top);
   max-width: var(--my-page-width);
   margin: auto;
-  padding-block: 1rem;
+  padding-block: var(--my-layout-navbar-space);
 }
 .my-navbar-pill[data-size="lg"] {
-  min-height: 62px;
-  padding: .625rem 1.25rem .625rem 1.5rem;
+  min-height: var(--my-layout-navbar);
+  padding: var(--my-layout-navbar-pad);
   background-color: rgba(var(--my-lg-tint-rgb), var(--my-nav-opacity));
 }
-.my-navbar-pill[data-size="lg"] .my-navbar-link { min-height: 38px; padding-inline: 1.25rem; font-size: 1rem; font-weight: 600; }
-.my-navbar-pill[data-size="lg"] .my-search-btn { min-width: clamp(180px,18vw,320px); height: 36px; font-size: .875rem; }
-.my-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-size: 1.375rem; font-weight: 700; white-space: nowrap; letter-spacing: -.04em; color: var(--my-fg); }
+.my-navbar-pill[data-size="lg"] .my-navbar-link { min-height: var(--my-layout-link-height); padding-inline: var(--my-layout-link-pad); font-size: var(--my-layout-link); font-weight: 600; }
+.my-navbar-pill[data-size="lg"] .my-search-btn { min-width: clamp(180px,18vw,320px); height: var(--my-h-md); font-size: var(--my-layout-item); }
+.my-brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-size: var(--my-layout-brand); font-weight: 700; white-space: nowrap; letter-spacing: -.04em; color: var(--my-fg); }
 .my-page-layout {
   position: relative;
-  margin: 1rem auto 6rem;
+  margin: var(--my-layout-top) auto 6rem;
   display: grid;
   grid-template-columns: var(--my-page-left, ) minmax(0,1fr) var(--my-page-right, );
-  gap: clamp(1.5rem, 2.5vw, 3rem);
+  gap: var(--my-layout-gap);
   max-width: var(--my-page-width, 100rem);
   align-items: start;
 }
@@ -1023,30 +1023,40 @@
   position: sticky;
   top: var(--my-page-inset, 1rem);
   max-height: calc(100dvh - var(--my-page-inset, 1rem) - 1.25rem - var(--my-safe-bottom));
-  padding: .875rem;
+  padding: var(--my-layout-pad);
   overflow-y: auto;
   overscroll-behavior: contain;
   box-sizing: border-box;
   scrollbar-width: thin;
 }
 @media (min-width:64rem) {
-  .my-page-layout[data-rail] { --my-page-left: var(--my-rail-width, clamp(236px,17.5vw,280px)); }
+  :where(.my-page [data-my-density]) { --my-page-inset: calc(var(--my-layout-offset) + var(--my-safe-top)); }
+  .my-page-layout[data-rail] { --my-page-left: var(--my-rail-width, var(--my-layout-rail)); }
   .my-page-rail { display: block; }
 }
 @media (min-width:75rem) {
   .my-page-layout[data-aside] { --my-page-right: var(--my-aside-width, clamp(156px,12vw,220px)); }
   .my-page-aside { display: block; padding-inline: .25rem; }
 }
-.my-page-heading { display: grid; gap: .625rem; margin-bottom: 1.625rem; }
-.my-page-heading .my-heading { font-size: var(--my-type-title); }
-.my-page-heading .my-lead { font-size: var(--my-type-body); }
-.my-page-heading .my-breadcrumb-item { font-size: .9375rem; }
-.my-page-subtitle { color: var(--my-fg-subtle); font-size: clamp(1.25rem, 1.85vw, 1.875rem); font-weight: 500; }
+.my-page-heading { display: grid; gap: var(--my-layout-heading-gap); margin-bottom: var(--my-layout-heading-after); }
+.my-page-heading .my-heading { font-size: var(--my-layout-title, var(--my-type-title)); }
+.my-page-heading .my-lead { font-size: var(--my-layout-lead, var(--my-type-body)); }
+.my-page-heading .my-breadcrumb-item { font-size: var(--my-layout-group); }
+.my-page-subtitle { color: var(--my-fg-subtle); font-size: var(--my-layout-subtitle); font-weight: 500; }
 .my-page-main :is(h2,h3,[data-heading]) { scroll-margin-top: var(--my-page-inset, 1rem); }
 .my-page-main > .my-row { margin-top: 1.5rem; }
 
 /* Responsive stage. The scene stays unfiltered so the content can use actual glass. */
-.my-preview { min-width: 0; padding: .875rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; container-type: inline-size; }
+.my-preview {
+  /* The frame sets scene geometry even if the stage resets its content density. */
+  --my-preview-scene-height: var(--my-layout-scene);
+  min-width: 0;
+  padding: var(--my-layout-pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--my-layout-pad);
+  container-type: inline-size;
+}
 .my-preview-head, .my-preview-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1055,7 +1065,7 @@
   gap: .75rem;
   padding-inline: .5rem;
 }
-.my-preview-head .my-section-title { font-size: 1.0625rem; gap: .75rem; }
+.my-preview-head .my-section-title { font-size: var(--my-layout-preview-title); gap: .75rem; }
 .my-preview-viewport {
   position: relative;
   isolation: isolate;
@@ -1078,7 +1088,7 @@
   overflow: hidden;
 }
 .my-preview-viewport[data-scene] {
-  height: clamp(368px, 46cqi, 500px);
+  height: var(--my-preview-scene-height);
   overflow: hidden;
   display: grid;
   place-items: center;
