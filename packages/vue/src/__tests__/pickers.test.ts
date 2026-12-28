@@ -118,3 +118,27 @@ it('submits only committed values and redirects required focus to the combobox',
   await host.get('form').trigger('submit')
   expect(Object.fromEntries(host.getComponent(MyForm).emitted('submit')![0][0] as FormData)).toEqual({ disk: '0' })
 })
+
+it.each([
+  ['09:00', '09:00:00', '18:00', true],
+  ['18:00:00', '09:00', '18:00', true],
+  ['09:00:00.1', '09:00:00.100', '18:00', true],
+  ['09:00', '09:00:00.001', '18:00', false],
+  ['23:00', '23:00:00', '02:00', true],
+  ['02:00:00', '23:00', '02:00', true],
+  ['12:00', '23:00', '02:00:00', false],
+] as const)('compares %s against %s through %s by time of day', async (modelValue, min, max, valid) => {
+  const field = mount(MyDatePicker, { attachTo: document.body, props: { type: 'time', modelValue, min, max } })
+  await field.get('button').trigger('click')
+  expect(panel()!.querySelector<HTMLButtonElement>('[data-variant="primary"]')!.disabled).toBe(!valid)
+})
+
+it('keeps equivalent datetime bounds and clamps earlier times to the second', async () => {
+  const field = mount(MyDatePicker, { attachTo: document.body,
+    props: { type: 'datetime-local', modelValue: '2028-02-28T09:00', min: '2028-02-28T09:00:00' } })
+  await field.get('button').trigger('click')
+  expect(panel()!.querySelector('input')!.value).toBe('09:00')
+  await field.setProps({ min: '2028-02-28T09:00:15' })
+  await field.get('button').trigger('click')
+  expect(panel()!.querySelector('input')!.value).toBe('09:00:15')
+})

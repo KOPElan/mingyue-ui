@@ -98,14 +98,25 @@ function boundary(limit?: string) {
   if (props.type === 'time') return limit
   return limit?.startsWith(draft.value + 'T') ? limit.slice(11) : undefined
 }
-const valid = computed(() => {
-  if (props.type !== 'time' && !allowed(draft.value)) return false
-  if (props.type === 'date') return true
-  if (!time.value) return false
-  const lo = minTime.value, hi = maxTime.value
-  if (lo && hi && lo > hi) return time.value >= lo || time.value <= hi
-  return (!lo || time.value >= lo) && (!hi || time.value <= hi)
+// HTML time values may omit zero seconds and trailing fractional digits.
+function milliseconds(raw?: string) {
+  const parts = raw?.match(/^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.(\d{1,3}))?)?$/)
+  if (!parts) return undefined
+  return ((Number(parts[1]) * 60 + Number(parts[2])) * 60 + Number(parts[3] ?? 0)) * 1000
+    + Number((parts[4] ?? '').padEnd(3, '0'))
+}
+const clockRange = computed(() => {
+  const current = milliseconds(time.value)
+  const lo = milliseconds(minTime.value)
+  const hi = milliseconds(maxTime.value)
+  if (current == null) return { valid: false, fallback: minTime.value }
+  const early = lo != null && current < lo
+  const late = hi != null && current > hi
+  const overnight = lo != null && hi != null && lo > hi
+  return { valid: overnight ? !(early && late) : !(early || late), fallback: early ? minTime.value : maxTime.value }
 })
+const valid = computed(() =>
+  (props.type === 'time' || allowed(draft.value)) && (props.type === 'date' || clockRange.value.valid))
 
 // Calendar arithmetic uses civil dates. Only the clock shortcut reads the local timezone.
 function pad(n: number) { return String(n).padStart(2, '0') }
@@ -162,8 +173,8 @@ function navigate(event: KeyboardEvent) {
   void nextTick(focusDay)
 }
 function fitTime() {
-  if (minTime.value && time.value < minTime.value) time.value = minTime.value
-  if (maxTime.value && time.value > maxTime.value) time.value = maxTime.value
+  const { valid, fallback } = clockRange.value
+  if (!valid && fallback) time.value = fallback
 }
 function show() {
   if (locked.value || open.value) return
