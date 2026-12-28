@@ -10,23 +10,25 @@
             <input
               type="checkbox"
               class="my-checkbox"
-              aria-label="全选"
+              :aria-label="selectAllLabel"
               :checked="allSelected"
               :indeterminate.prop="someSelected"
               :disabled="rows.length === 0 || loading"
+              @click="rememberClick"
               @change="toggleAll"
             />
           </th>
           <th
             v-for="col in columns"
             :key="col.key"
+            :class="col.class"
             :style="{
               width: col.width || undefined,
               minWidth: col.minWidth || undefined,
               textAlign: col.align || 'left',
             }"
           >
-            {{ col.label }}
+            <slot :name="`header-${col.key}`" :column="col">{{ col.label }}</slot>
           </th>
         </tr>
       </thead>
@@ -61,14 +63,16 @@
               <input
                 type="checkbox"
                 class="my-checkbox"
-                :aria-label="`选择第 ${rowIdx + 1} 行`"
+                :aria-label="rowSelectLabel(row, rowIdx)"
                 :checked="isSelected(row, rowIdx)"
-                @change="toggleRow(getRowKey(row, rowIdx))"
+                @click="rememberClick"
+                @change="toggleRow(row, rowIdx, $event)"
               />
             </td>
             <td
               v-for="col in columns"
               :key="col.key"
+              :class="col.class"
               :style="{
                 minWidth: col.minWidth || undefined,
                 textAlign: col.align || 'left',
@@ -92,16 +96,30 @@ import MyEmptyState from './MyEmptyState.vue'
 export interface MyTableColumn {
   key: string
   label: string
+  class?: string
   width?: string
   minWidth?: string
   align?: 'left' | 'center' | 'right'
 }
 
+type Row = Record<string, any>
+type Key = string | number
+
+export type MyTableSelectionChange = {
+  selected: boolean
+  keys: Key[]
+  event: MouseEvent | null
+} & ({ scope: 'visible' } | { scope: 'row' | 'range'; row: Row; index: number; key: Key })
+
 const props = withDefaults(
   defineProps<{
     columns: MyTableColumn[]
     rows: Record<string, any>[]
-    rowKey?: string
+    rowKey?: string | ((row: Row, index: number) => Key)
+    selectAllLabel?: string
+    rowSelectLabel?: (row: Row, index: number) => string
+    preserveSelection?: boolean
+    rangeSelection?: boolean
     selectable?: boolean
     selectedKeys?: Array<string | number>
     loading?: boolean
@@ -112,6 +130,8 @@ const props = withDefaults(
   }>(),
   {
     rowKey: 'id',
+    selectAllLabel: '全选',
+    rowSelectLabel: (_row: Row, index: number) => `选择第 ${index + 1} 行`,
     selectable: false,
     selectedKeys: () => [],
     loading: false,
@@ -124,13 +144,14 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   'update:selectedKeys': [keys: Array<string | number>]
+  'selection-change': [change: MyTableSelectionChange]
   'row-click': [row: Record<string, any>, index: number]
 }>()
 
 const colSpan = computed(() => props.columns.length + (props.selectable ? 1 : 0))
 
 function getRowKey(row: Record<string, any>, idx: number): string | number {
-  const val = row[props.rowKey]
+  const val = typeof props.rowKey === 'function' ? props.rowKey(row, idx) : row[props.rowKey]
   return val !== undefined && val !== null ? (val as string | number) : idx
 }
 
@@ -147,14 +168,45 @@ function isSelected(row: Record<string, any>, idx: number): boolean {
   return selectedSet.value.has(getRowKey(row, idx))
 }
 
-function toggleAll() {
-  emit('update:selectedKeys', allSelected.value ? [] : [...allKeys.value])
+// Native change events do not carry the modifiers of the click that toggled the checkbox.
+let click: MouseEvent | null = null
+function rememberClick(event: MouseEvent) {
+  click = event
+}
+function takeClick(change: Event) {
+  const event = click?.target === change.target ? click : null
+  click = null
+  return event
 }
 
-function toggleRow(key: string | number) {
-  const next = new Set(props.selectedKeys)
-  if (next.has(key)) next.delete(key)
-  else next.add(key)
+const anchor = defineModel<Key | null>('selectionAnchor', { default: null })
+
+function toggleAll(change: Event) {
+  const selected = !allSelected.value
+  const keys = allKeys.value
+  const next = new Set(props.preserveSelection ? props.selectedKeys : [])
+  for (const key of keys) {
+    if (selected) next.add(key)
+    else next.delete(key)
+  }
   emit('update:selectedKeys', Array.from(next))
+  emit('selection-change', { scope: 'visible', selected, keys, event: takeClick(change) })
+}
+
+function toggleRow(row: Row, index: number, change: Event) {
+  const event = takeClick(change)
+  const key = getRowKey(row, index)
+  const selected = !selectedSet.value.has(key)
+  const start = props.rangeSelection && event?.shiftKey && anchor.value != null
+    ? allKeys.value.indexOf(anchor.value) : -1
+  const keys = start < 0 ? [key] : allKeys.value.slice(Math.min(start, index), Math.max(start, index) + 1)
+  const next = new Set(props.selectedKeys)
+  for (const id of keys) {
+    if (selected) next.add(id)
+    else next.delete(id)
+  }
+  if (props.rangeSelection) anchor.value = key
+  emit('update:selectedKeys', Array.from(next))
+  emit('selection-change', { scope: start < 0 ? 'row' : 'range', row, index, key, selected, keys, event })
 }
 </script>
