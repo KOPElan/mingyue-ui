@@ -232,7 +232,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     selector: '.my-chip / .my-chip-group',
     category: 'controls',
     attrs: 'data-active="true|false"',
-    summary: '筛选标签。横向滚动容器使用 .my-chip-group，组内采用内描边。',
+    summary: '筛选标签。横向滚动容器使用 .my-chip-group，组内为按钮阴影和焦点环预留空间。',
     snippet: '<button class="my-chip" data-active="true">全部</button>\n<button class="my-chip" data-active="false">运行中</button>',
     docPageId: 'badge-chip',
   },
