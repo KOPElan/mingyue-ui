@@ -1,12 +1,19 @@
 {
   "name": "mingyue-ui",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "prefix": "my-",
   "packages": {
-    "core": "@mingyue-ui/core@0.2.5",
-    "vue": "@mingyue-ui/vue@0.2.5",
-    "ai": "@mingyue-ui/ai@0.2.5",
+    "core": "@mingyue-ui/core@0.3.0",
+    "vue": "@mingyue-ui/vue@0.3.0",
+    "ai": "@mingyue-ui/ai@0.3.0",
     "react": "@mingyue-ui/react (planned)"
+  },
+  "docsGroups": ["guide", "design", "basic", "layout", "navigation", "form", "data", "overlay", "feedback", "mobile", "desktop", "tools"],
+  "responsive": {
+    "breakpoints": { "sm": "40rem", "md": "48rem", "lg": "64rem", "xl": "80rem" },
+    "composables": ["useBreakpoint", "useScrollLock"],
+    "classes": [".my-responsive", ".my-auto-grid", ".my-touch-target", ".my-safe-area"],
+    "navigation": "MySidebar for workspace rails. MyDrawer with MyNavList for floating page navigation. Only use contained in a positioned, non-modal region."
   },
   "surfaces": [
     {
@@ -111,7 +118,7 @@
     { "name": "MyTooltip", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["content", "subtitle", "badge", "placement", "delay", "offset", "disabled"], "emits": [], "slots": ["default", "content"] },
     { "name": "MyBreadcrumb", "category": "navigation", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["items", "capsule", "separator", "ariaLabel"], "emits": ["select"], "slots": ["prefix", "item", "suffix"] },
     { "name": "MyCodeBlock", "category": "display", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["code", "language", "title", "copyable", "showHeader", "copyLabel", "copiedLabel", "maxHeight"], "emits": ["copy"], "slots": ["actions"] },
-    { "name": "MyDrawer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "side", "width", "closeOnBackdrop", "closeOnEsc"], "emits": ["update:open"], "slots": ["header", "default", "footer"] },
+    { "name": "MyDrawer", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "ariaLabel", "side", "width", "height", "surfaceOpacity", "showClose", "closeLabel", "closeOnBackdrop", "closeOnEsc", "contained", "zIndex"], "emits": ["update:open"], "slots": ["header", "default", "footer"] },
     { "name": "MyFormField", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["label", "forId", "required", "hint", "error"], "emits": [], "slots": ["label", "extra", "default"] },
     { "name": "MyRadioGroup", "category": "form", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["modelValue", "options", "direction", "name", "disabled"], "emits": ["update:modelValue"], "slots": [] },
     { "name": "MyConfirmDialog", "category": "overlay", "teleported": true, "surfaceLayer": "floating-glass", "props": ["open", "title", "message", "confirmText", "cancelText", "tone", "width", "loading", "closeLabel", "zIndex"], "emits": ["update:open", "confirm", "cancel"], "slots": ["default"] },
@@ -140,6 +147,7 @@
     ".my-heading", ".my-lead", ".my-code", ".my-drawer", ".my-radio-group", ".my-radio",
     ".my-pagination", ".my-page-btn", ".my-avatar", ".my-avatar-group",
     ".my-notify-badge", ".my-notify-list", ".my-notify-item", ".my-icon-grid", ".my-icon-option",
+    ".my-drawer-layer", ".my-responsive", ".my-auto-grid", ".my-safe-area", ".my-touch-target",
     ".my-container", ".my-navbar", ".my-navbar-pill", ".my-navbar-split", ".my-navbar-segment", ".my-navbar-center", ".my-navbar-link", ".my-search-btn",
     ".my-workspace", ".my-workspace-rail", ".my-workspace-sticky", ".my-workspace-main",
     ".my-nav-group-label", ".my-stage", ".my-stage-head", ".my-stage-canvas",

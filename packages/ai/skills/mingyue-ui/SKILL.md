@@ -51,3 +51,9 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - MyModal surfaceOpacity accepts 0 to 1 and changes only the tint. Use 0.94 for dense content. Keep the backdrop unblurred.
 - MySidebar collapsedWidth keeps a compact rail. drawerBelow accepts a CSS length and switches to a focus-managed drawer within MySplitLayout. Bind mobileOpen and reset transient hover state on breakpoint.
 - MyAppShell mobileFlex and mobileBottom keep the composer above a mobile dock. Set refreshLabel for localization. Use MyCard bodyClass or --my-card-body-gap for spacing.
+
+## Responsive layout (0.3)
+- useBreakpoint('lg') is true below 64rem. Thresholds sm, md, lg, xl use 40, 48, 64, 80rem. Use .my-responsive > .my-auto-grid for container-based layout inside resizable windows.
+- Keep MySidebar for workspace rails. For page-level navigation on narrow screens, share MyNavList items with a left MyDrawer. Close on selection and when switching to desktop.
+- MyDrawer supports left/right (width) and top/bottom (height), surfaceOpacity in [0,1], showClose, closeLabel and ariaLabel. Give every dialog a title or an accessible label. A normal drawer teleports to body, locks scrolling and restores focus. Only use contained in a positioned non-modal region.
+- For custom overlays use useScrollLock(open). Apply .my-safe-area and .my-touch-target where appropriate. Respect reduced motion.
