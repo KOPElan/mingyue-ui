@@ -37,3 +37,9 @@ npx @mingyue-ui/ai check src/
 ```
 
 Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/* mingyue-ui-disable-next-line */` only for documented exceptions).
+
+## Interaction patterns
+
+- Keep fixed footer submits associated with the body form via matching `form` and `id`. Scroll the exposed `MyModal.body` for logs. Use `MyImagePreview` for galleries and update the zero-based index on `step`.
+- Use `MyMenu` with icon, item and separate action slots. Mark custom action buttons with `role="menuitem"`. For autocomplete keep focus in the editor, forward its keydown to `MySuggestionList.handleKeydown`, and set aria-activedescendant to the list id plus a hyphen and active index. Anchor to an element or virtual rectangle.
+- Supply stable row keys and column classes to `MyDataTable`. Opt in to `rangeSelection` and `preserveSelection` when selection spans filtered rows.

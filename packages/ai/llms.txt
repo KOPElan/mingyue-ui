@@ -46,13 +46,13 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 - Base Layout & Fields: `.my-container`, `.my-navbar` + `.my-navbar-pill` + `.my-navbar-split` + `.my-navbar-segment` + `.my-navbar-center` + `.my-navbar-link`, `.my-search-btn`, `.my-workspace` + `.my-workspace-rail[data-side="right"][data-collapsed="true"]` + `.my-workspace-sticky` + `.my-workspace-main`, `.my-nav-group-label`, `.my-stage` + `.my-stage-head` + `.my-stage-canvas`, `.my-card-link`, `.my-swatch-grid` + `.my-swatch`, `.my-stack[data-gap="sm|lg"]`, `.my-row[data-gap="md|lg"]`, `.my-grid-2`, `.my-grid-3`, `.my-eyebrow`, `.my-section-head`, `.my-section-title`, `.my-hr`, `.my-field`, `.my-field-label`, `.my-field-hint`, `.my-field-error`, `.my-hide-mobile`, `.my-show-mobile`
 - Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
 
-## 4. All 48 `@mingyue-ui/vue` Components
+## 4. All 50 `@mingyue-ui/vue` Components
 
 - Surfaces: `MyGlass`, `MyCapsule`, `MyPanel`, `MyCard`
 - Layout: `MyNavbar`, `MyNavList`, `MySplitLayout`, `MySidebar`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyBreadcrumb`, `MyPagination`
 - Controls: `MyButton`, `MyInput`, `MyTextarea`, `MySelect`, `MyRange`, `MyCheckbox`, `MyRadioGroup`, `MyFormField`, `MySwitch`, `MySearchInput`, `MyPathInput`, `MyIconPicker`, `MySegmented`, `MyChip`
 - Feedback & Data: `MyBadge`, `MyAlert`, `MyProgress`, `MyEmptyState`, `MyDataTable`, `MySparkline`, `MySquircleIcon`, `MyAvatar`, `MyAvatarGroup`, `MyAmbientBackground`, `MyCodeBlock`
-- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
+- Overlays (auto `<Teleport to="body">`): `MyModal`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyPopover`, `MyMenu`, `MyCommandPalette`, `MyNotificationBell`, `MyDock`, `MyToastContainer`, `MyTooltip`
 - Directive: `v-my-glass`
 - Composables: `useToast()` (`items`, `push`, `info`, `success`, `warning`, `error`, `remove`, `clear`), `useConfirm()` (`ask`, `danger`, `prompt`, `resolve`, `state`), `useAppHeader({ refresh })`
 

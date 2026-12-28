@@ -872,17 +872,19 @@ export const DOC_PAGES: DocPageMeta[] = [
     title: '弹窗对话框',
     subtitle: 'Teleport 到 body 的毛玻璃弹窗，遮罩层严禁 blur 以保证对话框折射清晰。',
     group: 'feedback',
-    vueNames: ['MyModal'],
+    vueNames: ['MyModal', 'MyImagePreview'],
     cssClasses: ['.my-modal-backdrop', '.my-glass-popover'],
     legacyAlias: ['my-modal'],
-    keywords: ['MyModal', 'modal', 'dialog', '弹窗', '对话框'],
-    vueCode: `<MyModal v-model:open="open" title="确认发布" width="460px">
-  <p class="my-lead">遮罩层仅做半透明暗化，确保玻璃对话框保持清晰模糊。</p>
+    keywords: ['MyModal', 'MyImagePreview', '图片预览', 'modal', 'dialog', '弹窗', '对话框'],
+    vueCode: `<MyModal ref="modal" v-model:open="open" title="编辑">
+  <form :id="formId" @submit.prevent="save"><MyInput v-model="name" required /></form>
   <template #footer>
-    <MyButton variant="ghost" @click="open = false">取消</MyButton>
-    <MyButton variant="primary" @click="open = false">确认</MyButton>
+    <MyButton type="submit" :form="formId">保存</MyButton>
   </template>
-</MyModal>`,
+</MyModal>
+
+<MyImagePreview v-model:open="preview" :src="images[index]" :count="images.length"
+  :index="index" show-original @step="delta => index = (index + delta + images.length) % images.length" />`,
     htmlCode: `<!-- 遮罩层严禁添加 blur，以免破坏子弹窗毛玻璃 -->
 <div class="my-modal-backdrop" role="dialog" aria-modal="true">
   <div class="my-glass my-glass-popover" data-my-glass style="width: 100%; max-width: 460px; padding: 1.25rem; border-radius: 1.25rem;">
@@ -898,6 +900,8 @@ export const DOC_PAGES: DocPageMeta[] = [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'title', type: 'string', default: "''", desc: '标题文案' },
       { name: 'width', type: 'string', default: "'460px'", desc: '弹窗最大宽度。长正文独立滚动，标题和页脚固定可见。' },
+      { name: 'body / @keydown', type: 'HTMLElement | null / KeyboardEvent', default: '—', desc: '通过组件 ref 访问可滚动正文，关闭后为 null。只有顶层对话框处理按键。' },
+      { name: 'MyImagePreview', type: 'src / index / count', default: '— / 0 / 1', desc: '图片地址、从零开始的序号和总数。方向键发出 step(-1 或 1)。showOriginal 显示原图链接，按钮文案可通过 prevLabel、nextLabel、originalLabel、closeLabel 传入。' },
       { name: 'closeLabel / closeDisabled / zIndex', type: 'string / boolean / number', default: 'Close / false / —', desc: '关闭按钮文案、锁定关闭及遮罩层级。用 data-my-autofocus 指定初始焦点。' },
       { name: 'closeOnBackdrop / closeOnEsc', type: 'boolean', default: 'true', desc: '点击遮罩或按 ESC 关闭' },
     ],
@@ -988,10 +992,10 @@ if (ok) {
     title: '气泡与下拉菜单',
     subtitle: '自动锚定并避让视口边缘的浮层（MyPopover）与操作菜单（MyMenu）。',
     group: 'feedback',
-    vueNames: ['MyPopover', 'MyMenu'],
+    vueNames: ['MyPopover', 'MyMenu', 'MySuggestionList'],
     cssClasses: ['.my-popover', '.my-menu'],
     legacyAlias: ['my-popover'],
-    keywords: ['MyPopover', 'MyMenu', 'popover', 'menu', 'dropdown', '气泡', '下拉菜单'],
+    keywords: ['MyPopover', 'MySuggestionList', '建议列表', 'MyMenu', 'popover', 'menu', 'dropdown', '气泡', '下拉菜单'],
     vueCode: `<MyPopover v-model:open="open" placement="bottom-start">
   <template #trigger><MyButton variant="secondary">打开气泡</MyButton></template>
   <div style="padding: 0.875rem;">浮层内容</div>
@@ -999,7 +1003,14 @@ if (ok) {
 
 <MyMenu v-model:open="menuOpen" :items="items" @select="onSelect">
   <template #trigger><MyButton variant="soft">操作菜单</MyButton></template>
-</MyMenu>`,
+  <template #item="{ item }"><strong>{{ item.label }}</strong></template>
+</MyMenu>
+
+<input ref="editor" aria-autocomplete="list" :aria-controls="show ? 'results' : undefined"
+  :aria-activedescendant="show ? 'results-' + active : undefined"
+  @keydown="suggestions?.handleKeydown($event)" @input="show = true" />
+<MySuggestionList id="results" ref="suggestions" label="搜索建议" :anchor="editor"
+  v-model:open="show" v-model:active-index="active" :items="results" @select="choose" />`,
     htmlCode: `<div class="my-popover" style="width: 220px; padding: 0.875rem;">
   气泡浮层内容
 </div>
@@ -1014,6 +1025,9 @@ if (ok) {
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '显隐状态' },
       { name: 'placement', type: "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'", default: "'bottom-start'", desc: '展开方向' },
+      { name: 'anchor / flip', type: 'MyPopoverAnchor / boolean', default: '— / true', desc: '接受元素或实现 getBoundingClientRect 的虚拟锚点。浮层尺寸变化会自动定位，虚拟锚点移动后可调用 updatePosition()。' },
+      { name: 'Menu 插槽', type: 'icon / item / action / default', default: '—', desc: '分别渲染图标、内容与独立次操作。完整自定义时为按钮设置 role="menuitem"。支持方向键、Home、End、Esc 和 Tab。' },
+      { name: 'MySuggestionList', type: 'activeIndex / selectOnTab', default: '0 / false', desc: '焦点留在编辑器，将键盘事件转给 handleKeydown。使用上下键选择、Enter 确认，可选 Tab 确认。' },
       { name: 'items (Menu)', type: 'MyMenuItem[]', default: '—', desc: '菜单项、分组标签、分割线与危险语义' },
     ],
   },
@@ -1233,7 +1247,7 @@ toast.error('网络请求失败')`,
   v-model:selected-keys="selected"
   :columns="columns"
   :rows="rows"
-  selectable
+  selectable range-selection preserve-selection
 >
   <template #cell-status="{ value }">
     <MyBadge tone="success">{{ value }}</MyBadge>
@@ -1255,11 +1269,15 @@ toast.error('网络请求失败')`,
 <div class="my-empty">暂无匹配的记录</div>`,
     props: [
       { name: 'columns / rows', type: 'MyTableColumn[] / Record[]', default: '—', desc: '列定义与行数据' },
+      { name: 'rowKey / columns[].class', type: 'string | function / string', default: 'id / —', desc: '使用稳定键或 (row, index) 函数。列样式同时作用于表头和数据单元格，支持 header-{key} 和 cell-{key} 插槽。' },
+      { name: 'rangeSelection / preserveSelection', type: 'boolean', default: 'false', desc: 'Shift 跨行选择、全选时保留隐藏项。用 v-model:selection-anchor 跨视图共享选择起点。' },
+      { name: 'selectAllLabel / rowSelectLabel', type: 'string / function', default: '—', desc: '全选和逐行复选框的无障碍名称，逐行使用 (row, index) 函数。' },
       { name: 'selectable / selectedKeys', type: 'boolean / (string|number)[]', default: 'false / []', desc: '多选支持（支持全选/半选）' },
       { name: 'loading / maxHeight', type: 'boolean / string', default: "false / ''", desc: '骨架加载与固定表头最大高度' },
       { name: 'title / description (Empty)', type: 'string', default: "'暂无数据' / ''", desc: '空状态主标题与说明' },
     ],
     events: [
+      { name: 'selection-change', payload: 'MyTableSelectionChange', desc: '提供作用范围、变更键、选中状态与原始点击事件，逐行操作包含行和索引。' },
       { name: 'update:selectedKeys', payload: '(keys: (string|number)[])', desc: '选中行变化时触发' },
       { name: 'row-click', payload: '(row, index)', desc: '点击表格行触发' },
     ],

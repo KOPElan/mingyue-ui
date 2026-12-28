@@ -146,7 +146,7 @@
               <div class="my-row" style="flex-wrap: nowrap;">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong style="font-size: 0.875rem;">MingYue UI</strong>
-                <MyBadge tone="accent">v0.2.1</MyBadge>
+                <MyBadge tone="accent">v0.2.2</MyBadge>
               </div>
             </template>
             <button type="button" class="my-navbar-link" data-active="true">文档</button>
@@ -536,12 +536,14 @@
           </MyPopover>
           <MyMenu
             v-model:open="menuOpen"
+            label="操作菜单"
             :items="demoMenuItems"
             @select="(item) => toast.info(`点击菜单：${item.label}`)"
           >
             <template #trigger>
               <MyButton variant="soft">操作菜单</MyButton>
             </template>
+            <template #item="{ item }"><strong>{{ item.label }}</strong></template>
           </MyMenu>
         </div>
       </template>
@@ -636,7 +638,7 @@
               </MyCapsule>
             </template>
             <template v-else>
-              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">勾选左侧多选框体验原地批量操作栏替换（零列表抖动）</span>
+              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">勾选一行，再按住 Shift 勾选另一行即可连续选择</span>
             </template>
             <MySwitch v-model="tableEmptyMode" label="预览空状态" />
           </div>
@@ -645,7 +647,7 @@
             v-model:selected-keys="tableSelected"
             :columns="tableColumns"
             :rows="tableEmptyMode ? [] : tableRows"
-            selectable
+            selectable range-selection preserve-selection
             empty-title="没有匹配的服务"
             empty-description="切换上方开关即可恢复示例数据。"
           >

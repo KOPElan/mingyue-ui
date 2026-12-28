@@ -68,11 +68,19 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'window-header',
   },
   {
-    selector: '.my-modal-backdrop',
+    selector: '.my-modal-backdrop / .my-modal-panel',
     category: 'surfaces',
     attrs: '—',
     summary: 'L4 模态暗色遮罩（严格零 blur，保证子弹窗模糊生效）。',
     snippet: '<div class="my-modal-backdrop">\n  <div class="my-glass my-glass-popover" data-my-glass style="padding: 1.25rem; border-radius: 1rem;">对话框</div>\n</div>',
+    docPageId: 'modal',
+  },
+  {
+    selector: '.my-preview-image / .my-preview-nav / .my-preview-title',
+    category: 'surfaces',
+    attrs: '—',
+    summary: '图片适应视口，标题自动截断，导航区保持可见。',
+    snippet: '<img class="my-preview-image" src="/example.png" alt="预览" />',
     docPageId: 'modal',
   },
   {
@@ -408,7 +416,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     docPageId: 'toast',
   },
   {
-    selector: '.my-menu / .my-menu-item',
+    selector: '.my-menu / .my-menu-item / .my-menu-panel / .my-menu-row / .my-suggestion-list',
     category: 'feedback',
     attrs: 'data-tone="danger" · .my-menu-label · .my-menu-divider',
     summary: '下拉操作菜单容器与单项（搭配 .my-popover）。',
@@ -470,7 +478,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.1</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.2.2</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {
