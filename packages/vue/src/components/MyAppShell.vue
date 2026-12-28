@@ -8,10 +8,12 @@
     />
 
     <header
+      :class="{ 'my-navbar-responsive': compactTitle }"
       style="position: fixed; top: 0.875rem; left: 0; right: 0; z-index: 30; pointer-events: none; user-select: none;"
     >
       <div
         class="my-navbar-split"
+        :data-compact-title="compactTitle || undefined"
         :data-wrap-center="wrapCenter || undefined"
         style="max-width: 80rem; margin: 0 auto; padding: 0 1rem;"
       >
@@ -35,7 +37,8 @@
             </svg>
           </button>
           <div v-if="showBack" class="my-divider" />
-          <slot name="icon" />
+          <span v-if="compactTitle && $slots.icon" class="my-navbar-icon"><slot name="icon" /></span>
+          <slot v-else name="icon" />
           <h1 style="margin: 0; font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
             {{ title }}
           </h1>
@@ -99,6 +102,7 @@ const props = withDefaults(
     title?: string
     showBack?: boolean
     backLabel?: string
+    compactTitle?: boolean
     wrapCenter?: boolean
     flexContent?: boolean
     mobileFlex?: boolean

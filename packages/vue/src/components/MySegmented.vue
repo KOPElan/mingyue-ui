@@ -1,5 +1,8 @@
 <template>
   <div
+    ref="root"
+    :data-responsive="responsive || undefined"
+    :data-compact="compact || undefined"
     v-my-glass="variant === 'glass'"
     :class="['my-segmented', variant === 'glass' && 'my-glass']"
     :data-size="size === 'sm' ? 'sm' : undefined"
@@ -20,7 +23,10 @@
       :aria-selected="opt.value === modelValue ? 'true' : 'false'"
       @click="$emit('update:modelValue', opt.value)"
     >
-      <slot name="item-icon" :option="opt" :active="opt.value === modelValue" />
+      <span v-if="responsive && !iconOnly && $slots['item-icon']" class="my-tab-icon" aria-hidden="true">
+        <slot name="item-icon" :option="opt" :active="opt.value === modelValue" />
+      </span>
+      <slot v-else name="item-icon" :option="opt" :active="opt.value === modelValue" />
       <span v-if="!iconOnly">{{ opt.label }}</span>
       <span v-if="opt.count !== undefined" style="opacity: 0.78; font-variant-numeric: tabular-nums;">
         ({{ opt.count }})
@@ -33,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watchPostEffect } from 'vue'
 import { vMyGlass } from '../directives/vMyGlass'
 
 export type MySegmentedVariant = 'capsule' | 'glass'
@@ -49,6 +55,7 @@ export interface MySegmentedOption {
 
 const props = withDefaults(
   defineProps<{
+    responsive?: boolean
     iconOnly?: boolean
     modelValue: string
     options: MySegmentedOption[]
@@ -64,6 +71,23 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
+
+const root = ref<HTMLElement>()
+const compact = ref(false)
+
+// Watch the available space, not the pill itself. Hiding icons changes the pill's intrinsic width.
+watchPostEffect((onCleanup) => {
+  const parent = root.value?.parentElement
+  if (!props.responsive || props.iconOnly || !parent || typeof ResizeObserver === 'undefined') return
+  const observer = new ResizeObserver(([entry]) => {
+    if (entry) compact.value = entry.contentRect.width < 384
+  })
+  observer.observe(parent)
+  onCleanup(() => {
+    observer.disconnect()
+    compact.value = false
+  })
+})
 
 const selectedIndex = computed(() => Math.max(0, props.options.findIndex(opt => opt.value === props.modelValue)))
 

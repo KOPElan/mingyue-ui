@@ -271,6 +271,16 @@
     0 0 0 0.75px var(--my-lg-rim-outer),
     0 6px 16px rgba(0, 0, 0, 0.22);
 }
+.my-segmented[data-responsive] {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.my-segmented[data-responsive] > .my-tab { flex: none; }
+.my-segmented[data-responsive] .my-tab-icon { display: inline-flex; }
+.my-segmented[data-compact] > .my-tab { padding-inline: 0.3125rem; }
+.my-segmented[data-compact] .my-tab-icon { display: none; }
 .my-segmented[data-size="sm"] {
   height: var(--my-h-sm);
   padding: 2px;
@@ -1911,6 +1921,37 @@
   color: var(--my-fg);
   cursor: pointer;
   user-select: none;
+}
+.my-radio-group[data-variant="card"] {
+  gap: 0.625rem;
+}
+.my-radio-group[data-variant="card"] .my-radio-item {
+  min-width: 0;
+  padding: 0.875rem;
+  border-radius: var(--my-radius-md);
+  border: 1px solid var(--my-canvas-border);
+  background: var(--my-canvas-sub);
+  overflow-wrap: anywhere;
+}
+.my-radio-group[data-variant="card"][data-direction="row"] .my-radio-item {
+  flex: 1 1 var(--my-radio-card-min, 9rem);
+}
+.my-radio-group[data-variant="card"] .my-radio-item:not([data-disabled]):hover {
+  background: var(--my-canvas-surface-hover);
+}
+.my-radio-group[data-variant="card"] .my-radio-item:has(:checked) {
+  background: var(--my-accent-soft-bg);
+  border-color: var(--my-accent-soft-border);
+}
+.my-radio-group[data-variant="card"] .my-radio-item:has(:focus-visible) {
+  outline: 2px solid var(--my-accent-top);
+  outline-offset: 2px;
+}
+.my-radio-group[data-variant="card"] .my-radio-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
 }
 .my-radio-item[data-disabled="true"] {
   opacity: 0.45;

@@ -590,6 +590,17 @@
   pointer-events: auto;
 }
 
+.my-navbar-icon { display: inline-flex; flex: none; }
+.my-navbar-responsive { container: my-navbar / inline-size; }
+@container my-navbar (width < 380px) {
+  .my-navbar-split[data-compact-title] > .my-navbar-segment:not([data-compact]) {
+    flex-shrink: 1;
+  }
+  .my-navbar-split[data-compact-title] > .my-navbar-segment:not([data-compact]) > :is(.my-navbar-icon, .my-divider) {
+    display: none;
+  }
+}
+
 /* A center portal can fill or empty after the shell has mounted. */
 @media (max-width: 639px) {
   .my-navbar-split[data-wrap-center] {
@@ -1060,6 +1071,12 @@
   overflow-x: auto;
 }
 .my-preview-viewport > * { min-width: 0; }
+/* Constrain fixed shell layers to the preview instead of the document. */
+.my-preview-viewport:has(> .my-app-shell) {
+  contain: layout paint;
+  padding: 0;
+  overflow: hidden;
+}
 .my-preview-viewport[data-scene] {
   height: clamp(368px, 46cqi, 500px);
   overflow: hidden;

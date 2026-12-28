@@ -1,5 +1,5 @@
 <template>
-  <div class="my-radio-group" role="radiogroup" :aria-required="required || undefined" :aria-invalid="invalid || undefined" :data-direction="direction">
+  <div class="my-radio-group" role="radiogroup" :data-variant="variant" :aria-required="required || undefined" :aria-invalid="invalid || undefined" :data-direction="direction">
     <label
       v-for="opt in options"
       :key="String(opt.value)"
@@ -18,7 +18,7 @@
         @change="onChange(opt.value)"
       />
       <span style="display: flex; flex-direction: column; gap: 0.125rem; min-width: 0;">
-        <span>{{ opt.label }}</span>
+        <span class="my-radio-title"><slot name="icon" :option="opt" />{{ opt.label }}</span>
         <span
           v-if="opt.description"
           style="font-size: 0.72rem; color: var(--my-fg-muted); line-height: 1.4;"
@@ -51,6 +51,7 @@ const props = withDefaults(
     modelValue: string | number
     options: MyRadioOption[]
     direction?: 'row' | 'column'
+    variant?: 'default' | 'card'
     id?: string
     required?: boolean
     invalid?: boolean
