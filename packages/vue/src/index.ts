@@ -216,3 +216,6 @@ export const MingYueUIPlugin: Plugin = {
     }
   },
 }
+
+export { useBreakpoint, breakpoints, type Breakpoint } from './composables/useBreakpoint'
+export { useScrollLock } from './composables/useScrollLock'

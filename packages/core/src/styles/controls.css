@@ -2255,3 +2255,49 @@
   background: var(--my-accent-soft-bg);
   color: var(--my-fg);
 }
+
+.my-drawer-layer {
+  box-sizing: border-box;
+  align-items: stretch;
+  overflow: hidden;
+  padding: max(var(--my-drawer-gap), var(--my-safe-top)) max(var(--my-drawer-gap), var(--my-safe-right))
+           max(var(--my-drawer-gap), var(--my-safe-bottom)) max(var(--my-drawer-gap), var(--my-safe-left));
+}
+.my-drawer-layer[data-contained] {
+  position: absolute;
+  z-index: 1;
+  padding: var(--my-drawer-gap);
+}
+.my-drawer-layer[data-side="top"] { align-items: flex-start; --my-slide: translateY(-105%); }
+.my-drawer-layer[data-side="bottom"] { align-items: flex-end; --my-slide: translateY(105%); }
+.my-drawer-layer[data-side="left"] { --my-slide: translateX(-105%); }
+.my-drawer-layer[data-side="right"] { --my-slide: translateX(105%); }
+.my-drawer-layer .my-drawer {
+  max-height: 100%;
+  min-width: 0;
+  outline: none;
+  overflow-wrap: anywhere;
+  background-color: rgba(var(--my-lg-tint-rgb), var(--my-drawer-opacity, max(.82, var(--my-lg-popover-alpha))));
+}
+.my-drawer-head > .my-btn { margin-inline-start: auto; flex: none; }
+.my-drawer-body { overscroll-behavior: contain; }
+.my-drawer-slide-enter-active, .my-drawer-slide-leave-active { transition: opacity var(--my-motion-panel); }
+.my-drawer-slide-enter-active .my-drawer, .my-drawer-slide-leave-active .my-drawer {
+  transition: transform var(--my-motion-panel) cubic-bezier(.2,.8,.2,1);
+}
+.my-drawer-slide-enter-from, .my-drawer-slide-leave-to { opacity: 0; }
+.my-drawer-slide-enter-from .my-drawer, .my-drawer-slide-leave-to .my-drawer { transform: var(--my-slide); }
+@media (pointer: coarse), (width < 48rem) {
+  .my-drawer-head > .my-btn, .my-drawer .my-nav-item, .my-touch-target {
+    min-width: var(--my-touch-size);
+    min-height: var(--my-touch-size);
+  }
+  .my-drawer-head, .my-drawer-foot { padding: .5rem 1rem; }
+  .my-drawer-body { padding: 1rem; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .my-drawer-layer .my-drawer { background-color: rgb(var(--my-lg-tint-rgb)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .my-drawer-layer .my-drawer { background-color: rgb(var(--my-lg-tint-rgb)); }
+}

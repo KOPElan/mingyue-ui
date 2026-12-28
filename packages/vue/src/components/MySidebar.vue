@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed, inject, ref, watch, type Ref } from 'vue'
+import { breakpoints, type Breakpoint } from '../composables/useBreakpoint'
 import { useModalFocus } from '../composables/useModalFocus'
 
 defineOptions({ inheritAttrs: false })
@@ -49,7 +50,8 @@ const emit = defineEmits<{
 
 const narrow = ref(false)
 watch(() => props.drawerBelow, (limit, _, onCleanup) => {
-  const media = limit && typeof window !== 'undefined' && window.matchMedia?.(`(width < ${limit})`)
+  const width = limit && Object.hasOwn(breakpoints, limit) ? breakpoints[limit as Breakpoint] : limit
+  const media = width && typeof window !== 'undefined' && window.matchMedia?.(`(width < ${width})`)
   narrow.value = media ? media.matches : false
   if (!media) return
   function change(event: MediaQueryListEvent) {

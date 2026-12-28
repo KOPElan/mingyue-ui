@@ -234,3 +234,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Responsive metrics. Media queries use the rem values exported by breakpoints. */
+:root {
+  --my-safe-top: env(safe-area-inset-top, 0px);
+  --my-safe-right: env(safe-area-inset-right, 0px);
+  --my-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --my-safe-left: env(safe-area-inset-left, 0px);
+  --my-touch-size: 2.75rem;
+  --my-page-gap: 1rem;
+  --my-drawer-gap: .75rem;
+  --my-motion-panel: 220ms;
+  --my-z-overlay: 100;
+}
+@media (min-width: 48rem) {
+  :root { --my-page-gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --my-motion-panel: 0ms; }
+}

@@ -216,7 +216,7 @@
 .my-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--my-z-overlay, 100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -940,4 +940,20 @@
   object-fit: contain;
   border-radius: var(--my-radius-lg);
   cursor: zoom-out;
+}
+
+.my-responsive {
+  container-type: inline-size;
+  min-width: 0;
+}
+.my-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--my-column-min, 16rem)), 1fr));
+  gap: var(--my-page-gap);
+}
+@container (width < 40rem) {
+  .my-auto-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.my-safe-area {
+  padding: var(--my-safe-top) var(--my-safe-right) var(--my-safe-bottom) var(--my-safe-left);
 }
