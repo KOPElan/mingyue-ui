@@ -93,7 +93,7 @@
     { "name": "MyPathInput", "category": "form", "teleported": true, "surfaceLayer": "floating-glass", "props": ["modelValue", "placeholder", "required", "disabled", "inputClass", "invalid", "debounceMs", "fetchSuggestions", "size"], "emits": ["update:modelValue", "select"], "slots": [] },
     { "name": "MySegmented", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["modelValue", "options", "variant", "size", "iconOnly"], "emits": ["update:modelValue"], "slots": ["item-icon"] },
     { "name": "MyChipGroup", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["label"], "emits": [], "slots": ["default"] },
-    { "name": "MyChip", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["active", "disabled"], "emits": ["click"], "slots": ["default"] },
+    { "name": "MyChip", "category": "control", "teleported": false, "surfaceLayer": "crystal-capsule", "props": ["active", "disabled"], "exposes": ["el"], "emits": ["click"], "slots": ["default"] },
     { "name": "MyBadge", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["tone"], "emits": [], "slots": ["default"] },
     { "name": "MyAlert", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["tone", "title"], "emits": [], "slots": ["icon", "default"] },
     { "name": "MyProgress", "category": "feedback", "teleported": false, "surfaceLayer": "calm-canvas", "props": ["value", "max", "tone", "height", "fill"], "emits": [], "slots": [] },

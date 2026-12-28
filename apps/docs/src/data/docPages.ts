@@ -207,6 +207,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     props: [
       { name: 'tone (Badge)', type: "'neutral' | 'info' | 'accent' | 'success' | 'warning' | 'danger'", default: "'neutral'", desc: '徽章语义色调' },
       { name: 'label (ChipGroup)', type: 'string', default: '—', desc: '横向滚动筛选组的无障碍名称。组内按钮使用短阴影，支持 --my-chip-gap。' },
+      { name: 'el (Chip)', type: 'HTMLButtonElement | null', default: '—', desc: '通过组件 ref 读取原生按钮，便于测量分类宽度或恢复焦点。' },
       { name: 'active (Chip)', type: 'boolean', default: 'false', desc: '标签选中状态' },
       { name: 'disabled (Chip)', type: 'boolean', default: 'false', desc: '禁用标签' },
     ],

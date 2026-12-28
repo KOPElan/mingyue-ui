@@ -1,5 +1,6 @@
 <template>
   <button
+    ref="el"
     type="button"
     class="my-chip"
     :data-active="active ? 'true' : 'false'"
@@ -12,6 +13,11 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
+
+const el = ref<HTMLButtonElement | null>(null)
+defineExpose({ el })
+
 withDefaults(
   defineProps<{
     active?: boolean

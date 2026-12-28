@@ -63,6 +63,7 @@ it('labels grouped filters and capsule controls without adding nested surfaces',
   const group = mount(MyChipGroup, { props: { label: 'Category' }, slots: { default: MyChip } })
   expect(group.get('[role=group]').attributes('aria-label')).toBe('Category')
   expect(group.get('button').attributes('aria-pressed')).toBe('false')
+  expect(group.getComponent(MyChip).vm.el).toBe(group.get('button').element)
   const capsule = mount(MyCapsule, { props: { label: 'Edit', glass: true } })
   expect(capsule.get('[role=group]').attributes('aria-label')).toBe('Edit')
   const card = mount(MyCard, { props: { bodyClass: 'list' }, slots: { default: 'items' } })
