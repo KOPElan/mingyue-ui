@@ -4,7 +4,7 @@
     <template #brand>
       <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" aria-haspopup="dialog" :aria-expanded="mobileNavOpen" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
       <a :href="'#/' + DOC_HOME_ID" class="my-brand">
-        <MySquircleIcon surface="blue" :size="phone ? 'xs' : compact ? 'sm' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : compact ? 22 : 28" /></MySquircleIcon>
+        <BrandMark :theme="resolvedTheme" :size="phone ? 24 : compact ? 32 : 40" />
         MingYue UI
       </a>
       <MyBadge v-if="!phone" tone="accent">v{{ version }}</MyBadge>
@@ -45,7 +45,7 @@
       <DesignGuide v-else-if="['overview','foundations','responsive','mobile-navigation','page-layout'].includes(activePageId)" :page="activePageId" :theme="resolvedTheme" />
       <GuidePages v-else-if="['quickstart','optical-system','typography-theme','icons','css-reference','ai-toolkit'].includes(activePageId)"
         :page-id="activePageId" @navigate="navigate" />
-      <ComponentDocsView v-else :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
+      <ComponentDocsView v-else :theme="resolvedTheme" :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
         @update-wallpaper="wallpaper = $event" @update-dock-auto-hide="dockAutoHide = $event" @open-command="cmdOpen = true"
         @open-inspector="mobileInspectorOpen = true" @toggle-theme="toggleTheme" />
       <div v-if="currentPage.vueNames" class="my-row">
@@ -114,6 +114,7 @@
   <MyToastContainer />
 </template>
 <script setup lang="ts">
+import BrandMark from './components/BrandMark.vue'
 import { Activity, Copy, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
 import { nextTick, watch } from 'vue'
 import { useDocDensity } from './composables/useDocDensity'
@@ -126,7 +127,7 @@ import Catalog from './components/Catalog.vue'
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
 import {
   DEFAULT_LIQUID_GLASS,
-  MyAmbientBackground, MyNavbar, MyPageLayout, MySquircleIcon, MyBadge, MyNavList, MyBreadcrumb,
+  MyAmbientBackground, MyNavbar, MyPageLayout, MyBadge, MyNavList, MyBreadcrumb,
   MyButton,
   MyCommandPalette,
   MyConfirmDialog,

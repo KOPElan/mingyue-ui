@@ -1,4 +1,13 @@
+<a href="https://mingyue.pidanlabs.com/ui/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/brand/mingyue.svg">
+    <img src="apps/brand/mingyue-light.svg" width="112" alt="MingYue">
+  </picture>
+</a>
+
 # MingYue UI
+
+[Documentation](https://mingyue.pidanlabs.com/ui/) · [MingYue](https://mingyue.pidanlabs.com/en/)
 
 > Zero-framework **Liquid Glass** core CSS & optical refraction engine, **82 thin Vue 3 wrapper components**, and an **AI-native** spec & static checker toolkit.
 

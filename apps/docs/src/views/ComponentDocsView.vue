@@ -151,7 +151,7 @@
           <MyNavbar variant="unified" :sticky="false" :container="false">
             <template #brand>
               <div class="my-row my-nowrap">
-                <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
+                <BrandMark :theme="theme" :size="26" />
                 <strong class="my-sm">MingYue UI</strong>
                 <MyBadge tone="accent">v0.3.3</MyBadge>
               </div>
@@ -781,6 +781,7 @@
 </template>
 
 <script setup lang="ts">
+import BrandMark from '../components/BrandMark.vue'
 import {
   Activity,
   AppWindow,
@@ -902,6 +903,7 @@ import DescriptionsExample from '../examples/DescriptionsExample.vue'
 import WindowPortalDemo from '../components/WindowPortalDemo.vue'
 
 const props = defineProps<{
+  theme: string
   meta: DocPageMeta
   currentWallpaper: string
   dockAutoHide: boolean

@@ -11,7 +11,7 @@
       <component :is="current.glass ? MyGlass : 'div'" :key="current.label" :class="current.classes" class="my-inset"
         :data-size="current.label === '导航' ? 'lg' : undefined">
         <MyFlex gap="md" align="center" :wrap="false">
-          <MySquircleIcon surface="blue" size="md"><Moon :size="22" fill="currentColor" /></MySquircleIcon>
+          <BrandMark :theme="theme" :size="32" />
           <MyFlex direction="column" gap="xs">
             <strong>{{ current.name }}</strong>
             <span class="my-sm">明月 · {{ current.use }}</span>
@@ -30,8 +30,9 @@
 </template>
 
 <script setup lang="ts">
+import BrandMark from './BrandMark.vue'
 import { shallowRef } from 'vue'
-import { Layers, Moon } from 'lucide-vue-next'
+import { Layers } from 'lucide-vue-next'
 import { MyChip, MyContainer, MyFlex, MyGlass, MyPreview, MySquircleIcon } from '@mingyue-ui/vue'
 import silk from '../silk.webp'
 import moonlake from '../moonlake.webp'
