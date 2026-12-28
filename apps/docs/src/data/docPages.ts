@@ -63,11 +63,33 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  {
+    id: 'layout', title: '基础布局', group: 'layout',
+    subtitle: '让卡片随可用空间换列，让工具栏和长列表在窄屏下保持可用。',
+    vueNames: ['MyContainer', 'MyGrid', 'MyFlex', 'MyScrollArea'],
+    cssClasses: ['.my-container', '.my-grid', '.my-flex', '.my-scroll-area'],
+    keywords: ['容器', '网格', '栅格', '滚动', '对齐', 'flex', 'grid', 'scroll', '换行'],
+    props: [
+      { name: 'as', type: 'string', default: 'div', desc: '容器、网格和弹性布局的根元素。' },
+      { name: 'MyContainer.maxWidth', type: 'string', default: '1320px', desc: '限制宽度，居中并建立容器查询上下文。' },
+      { name: 'MyContainer.flush', type: 'boolean', default: 'false', desc: '移除默认的 1rem 水平内边距。' },
+      { name: 'MyGrid.columns', type: 'number | { base?, sm?, md?, lg?, xl? }', desc: '正整数列数，按最近的查询容器宽度继承较小断点。对象默认从一列开始。' },
+      { name: 'MyGrid.minColumnWidth', type: 'string', default: '16rem', desc: '不传 columns 时自动填充的最小列宽。' },
+      { name: 'gap', type: 'none | xs | sm | md | lg | xl', default: 'Grid md / Flex sm', desc: '按默认字号分别为 0、4、8、16、20、24px。' },
+      { name: 'MyFlex.direction', type: 'row | column', default: 'row', desc: '主轴方向。' },
+      { name: 'MyFlex.wrap', type: 'boolean', default: 'true', desc: '允许换行。' },
+      { name: 'MyFlex.align', type: 'start | center | end | stretch | baseline', desc: '交叉轴对齐方式。' },
+      { name: 'MyFlex.justify', type: 'start | center | end | space-between | space-around | space-evenly', desc: '主轴对齐方式。' },
+      { name: 'MyScrollArea.axis', type: 'x | y | both', default: 'y', desc: '允许滚动的方向。' },
+      { name: 'MyScrollArea.maxHeight', type: 'string', desc: '滚动区最大高度，组件实例通过 viewport 暴露原生元素。' },
+      { name: 'MyScrollArea.label', type: 'string', desc: '提供名称时声明为 region 区域。' },
+    ],
+  },
   { id: 'page-layout', title: '页面与预览', subtitle: '在同一页面组合侧栏、正文、页内导航和可调宽度的交互区域。', group: 'layout', vueNames: ['MyPageLayout','MyPreview'], keywords: ['MyPageLayout','MyPreview','页面布局','预览面板'] },
   { id: 'overview', title: '组件总览', subtitle: '按用途浏览组件和组合示例，点击名称查看用法。', group: 'guide', keywords: ['overview', '组件', '目录'] },
   { id: 'foundations', title: '设计基础', subtitle: '用统一的色彩、间距、圆角与动效，组织明暗两套界面。', group: 'design', keywords: ['tokens', '颜色', '尺寸', '动效', '间距', '圆角'] },
   { id: 'responsive', title: '响应式布局', subtitle: '页面导航跟随视口，应用窗口中的内容跟随容器。', group: 'design', keywords: ['useBreakpoint', 'breakpoints', '断点', '容器查询', '安全区'] },
-  { id: 'mobile-navigation', title: '移动端导航', subtitle: '同一组导航数据，宽屏常驻展示，窄屏在独立的玻璃抽屉中打开。', group: 'mobile', keywords: ['MySidebar', 'MyNavList', 'MyDrawer', '适配', '移动端'] },
+  { id: 'mobile-navigation', title: '移动端导航', subtitle: '同一组导航数据，宽屏常驻展示，窄屏在独立的玻璃抽屉中打开。', group: 'mobile', vueNames: ['MyResponsiveNav'], keywords: ['MySidebar', 'MyNavList', 'MyDrawer', '适配', '移动端'] },
   {
     id: 'quickstart',
     title: '快速开始',
@@ -79,7 +101,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'optical-system',
     title: '光学材质规范',
-    subtitle: '从 MingYue 桌面沉淀的四层表面分工，确保 Chromium 下模糊与折射稳定生效。',
+    subtitle: '从五种界面用途选择合适的材质，控制高光、折射与内容对比度。',
     group: 'design',
     badge: '必读',
     keywords: ['glass', 'blur', 'refraction', 'chromium', 'backdrop-filter', '光学', '折射', '材质'],
@@ -1451,7 +1473,7 @@ const PAGE_ORDER = [
   'quickstart', 'overview',
   'foundations', 'optical-system', 'typography-theme', 'responsive',
   'button', 'glass-capsule', 'icon-tile', 'icons',
-  'page-layout', 'card', 'sidebar', 'ambient-bg',
+  'layout', 'page-layout', 'card', 'sidebar', 'ambient-bg',
   'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
   'input-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
   'table-empty', 'avatar', 'badge-chip', 'sparkline', 'code-block',

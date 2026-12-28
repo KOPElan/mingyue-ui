@@ -149,10 +149,28 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-container',
     category: 'layout',
-    attrs: '—',
-    summary: '居中页面容器（max-width: 1320px，左右 1rem 内边距）。',
-    snippet: '<div class="my-container">页面主体</div>',
-    docPageId: 'quickstart',
+    attrs: '.my-responsive / data-flush',
+    summary: '默认上限 1320px，左右留白 1rem。添加 .my-responsive 开启容器查询，data-flush 移除水平留白。',
+    snippet: '<div class="my-container my-responsive" data-flush>页面主体</div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-grid', category: 'layout', attrs: 'data-gap / --my-grid-min / --my-cols-base / --my-cols-sm / --my-cols-md / --my-cols-lg / --my-cols-xl',
+    summary: '按最小列宽自动填充。使用 data-fixed 和列数变量按最近查询容器的宽度换列。',
+    snippet: '<div class="my-responsive"><div class="my-grid" data-fixed style="--my-cols-base:1;--my-cols-sm:2"><div>存储</div><div>网络</div></div></div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-flex', category: 'layout', attrs: 'data-gap="none|xs|sm|md|lg|xl" / .my-flexible',
+    summary: '默认按行换行，.my-flexible 让内容在空间不足时换行伸展。',
+    snippet: '<div class="my-flex my-between my-center"><strong>系统</strong><button class="my-btn">设置</button></div>',
+    docPageId: 'layout',
+  },
+  {
+    selector: '.my-scroll-area', category: 'layout', attrs: 'data-axis="x|y|both"',
+    summary: '支持键盘焦点和滚动隔离。纵向滚动需要有限的容器高度。',
+    snippet: '<div class="my-scroll-area" data-axis="y" role="region" aria-label="日志" tabindex="0" style="max-height:16rem">…</div>',
+    docPageId: 'layout',
   },
   {
     selector: '.my-navbar',

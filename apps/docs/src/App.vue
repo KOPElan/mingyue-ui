@@ -2,7 +2,7 @@
   <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="false" :orbs="false" />
   <MyNavbar size="lg" :container="false">
     <template #brand>
-      <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
+      <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" aria-haspopup="dialog" :aria-expanded="mobileNavOpen" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
       <a href="#/drawer" class="my-brand">
         <MySquircleIcon surface="blue" :size="phone ? 'xs' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : 28" /></MySquircleIcon>
         MingYue UI
@@ -30,7 +30,7 @@
   </MyNavbar>
 
   <MyPageLayout :title="currentPage.title" :subtitle="currentPage.vueNames?.[0]?.replace(/^My/, '')" :description="currentPage.subtitle">
-    <template v-if="!isMobile" #rail><Catalog :current="currentPage" @select="navigate" /></template>
+    <template #rail><Catalog v-model:open="mobileNavOpen" :current="currentPage" @select="navigate" /></template>
     <template #breadcrumb>
       <MyBreadcrumb :items="breadcrumbs" aria-label="文档路径" @select="item => item.value && navigate(item.value)" />
     </template>
@@ -41,7 +41,8 @@
     </template>
     <div ref="content" :key="activePageId" class="my-stack" data-gap="lg">
       <DrawerGuide v-if="activePageId === 'drawer'" :meta="currentPage" :theme="resolvedTheme" />
-      <DesignGuide v-else-if="['overview','foundations','responsive','mobile-navigation','page-layout'].includes(activePageId)" :page="activePageId" />
+      <LayoutGuide v-else-if="activePageId === 'layout'" :meta="currentPage" />
+      <DesignGuide v-else-if="['overview','foundations','responsive','mobile-navigation','page-layout'].includes(activePageId)" :page="activePageId" :theme="resolvedTheme" />
       <GuidePages v-else-if="['quickstart','optical-system','typography-theme','icons','css-reference','ai-toolkit'].includes(activePageId)"
         :page-id="activePageId" @navigate="navigate" />
       <ComponentDocsView v-else :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
@@ -63,9 +64,6 @@
     </template>
   </MyPageLayout>
 
-  <MyDrawer v-if="isMobile" v-model:open="mobileNavOpen" title="文档目录" :surface-opacity="0.93" side="left" width="304px" close-label="关闭导航">
-    <Catalog :current="currentPage" @select="navigate" />
-  </MyDrawer>
   <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" :surface-opacity="0.93" side="right" width="340px" close-label="关闭检查器">
     <InspectorPanel
       :show-header="false"
@@ -119,6 +117,7 @@ import { nextTick, watch } from 'vue'
 import { useBreakpoint } from '@mingyue-ui/vue'
 import { version } from '../package.json'
 import DrawerGuide from './views/DrawerGuide.vue'
+import LayoutGuide from './views/LayoutGuide.vue'
 import DesignGuide from './views/DesignGuide.vue'
 import Catalog from './components/Catalog.vue'
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
@@ -312,11 +311,10 @@ const sections = [{ id: 'foundations', label: '设计规范' }, { id: 'overview'
 const section = computed(() => currentPage.value.group === 'design' ? '设计规范' : currentPage.value.group === 'tools' ? '工具' : '组件')
 const isMobile = useBreakpoint('lg')
 const phone = useBreakpoint('md')
-watch(isMobile, () => { mobileNavOpen.value = false })
 const content = ref<HTMLElement>()
 const headings = ref<string[]>([])
 const outline = computed(() => headings.value.map((label, i) => ({ label, id: String(i) })))
-const breadcrumbs = computed(() => [
+const breadcrumbs = computed(() => section.value === currentGroupLabel.value ? [{ label: section.value, value: "foundations" }] : [
   { label: section.value, value: sections.find(item => item.label === section.value)?.id },
   { label: currentGroupLabel.value, value: DOC_PAGES.find(page => page.group === currentPage.value.group)?.id },
 ])

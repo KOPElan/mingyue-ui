@@ -47,7 +47,7 @@
       </p>
       <ul>
         <li><strong>@mingyue-ui/core</strong>（v0.3.0）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>
-        <li><strong>@mingyue-ui/vue</strong>（v0.3.0）：53 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
+        <li><strong>@mingyue-ui/vue</strong>（v0.3.0）：58 个 Vue 3 组件、<code class="my-code">v-my-glass</code> 指令、<code class="my-code">useToast()</code>、<code class="my-code">useConfirm()</code> 与 <code class="my-code">useAppHeader()</code>。</li>
         <li><strong>lucide-vue-next</strong>：MingYue 与文档站统一选用的线性图标库，点击左侧「图标（Lucide）」即可检索复制。</li>
       </ul>
     </div>
@@ -76,8 +76,9 @@
 
   <!-- ─── 光学材质规范 ─── -->
   <div class="my-stack my-flow" v-else-if="pageId === 'optical-system'">
-    <MyAlert tone="warning" title="Chromium 合成器硬约束">
-      任何祖先元素一旦拥有 <code class="my-code">backdrop-filter</code> 或位于 <code class="my-code">overflow-y: auto</code> 滚动容器内，子元素的 <code class="my-code">backdrop-filter</code> 都会被静默丢弃。请严格按以下四层分工使用。
+    <MyAlert tone="info" title="材质组合">
+      页面和卡片适合画布，导航可用独立玻璃或胶囊，浮层与弹窗搭配独立玻璃和遮罩。避免在滚动区或已有模糊效果的容器内叠加折射，复杂浮层可挂载到 body。
+      <a class="my-navbar-link" href="#/foundations">比较五种用途 →</a>
     </MyAlert>
 
     <div class="my-grid-2">
@@ -252,7 +253,7 @@
         <div class="my-grid-3">
           <div class="my-stat-card">
             <span class="my-stat-label">Vue 组件总数</span>
-            <span class="my-stat-value">53</span>
+            <span class="my-stat-value">58</span>
             <span class="my-stat-sub">含 P0–P3 完整组件集</span>
           </div>
           <div class="my-stat-card">
@@ -530,7 +531,7 @@ const proseHtml = `<article class="my-prose">
 const basePrimitivesHtml = `<div class="my-grid-3">
   <div class="my-stat-card">
     <span class="my-stat-label">Vue 组件总数</span>
-    <span class="my-stat-value">53</span>
+    <span class="my-stat-value">58</span>
   </div>
 </div>
 <div class="my-kv-list">
