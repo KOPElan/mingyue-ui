@@ -146,7 +146,7 @@
               <div class="my-row" style="flex-wrap: nowrap;">
                 <MySquircleIcon surface="blue" size="xs"><Sparkles :size="14" /></MySquircleIcon>
                 <strong style="font-size: 0.875rem;">MingYue UI</strong>
-                <MyBadge tone="accent">v0.2.0</MyBadge>
+                <MyBadge tone="accent">v0.2.1</MyBadge>
               </div>
             </template>
             <button type="button" class="my-navbar-link" data-active="true">文档</button>
