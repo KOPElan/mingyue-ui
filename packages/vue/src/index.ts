@@ -43,6 +43,7 @@ import MySidebar from './components/MySidebar.vue'
 import MySparkline from './components/MySparkline.vue'
 import MySplitLayout from './components/MySplitLayout.vue'
 import MySquircleIcon from './components/MySquircleIcon.vue'
+import MySuggestionList from './components/MySuggestionList.vue'
 import MySwitch from './components/MySwitch.vue'
 import MyTextarea from './components/MyTextarea.vue'
 import MyToastContainer from './components/MyToastContainer.vue'
@@ -105,6 +106,7 @@ export {
   MySparkline,
   MySplitLayout,
   MySquircleIcon,
+  MySuggestionList,
   MySwitch,
   MyTextarea,
   MyToastContainer,
@@ -140,7 +142,7 @@ export type { MyNavbarVariant } from './components/MyNavbar.vue'
 export type { MyNavListGroup, MyNavListItem } from './components/MyNavList.vue'
 export type { MyNotificationItem, MyNotificationLevel } from './components/MyNotificationBell.vue'
 export type { MyPathSuggestion } from './components/MyPathInput.vue'
-export type { MyPopoverPlacement } from './components/MyPopover.vue'
+export type { MyPopoverPlacement, MyPopoverAnchor } from './components/MyPopover.vue'
 export type { MyRadioOption } from './components/MyRadioGroup.vue'
 export type { MySegmentedOption, MySegmentedSize, MySegmentedVariant } from './components/MySegmented.vue'
 export type { MySelectOption } from './components/MySelect.vue'
@@ -199,6 +201,7 @@ export const MingYueUIPlugin: Plugin = {
       MySparkline,
       MySplitLayout,
       MySquircleIcon,
+      MySuggestionList,
       MySwitch,
       MyTextarea,
       MyToastContainer,

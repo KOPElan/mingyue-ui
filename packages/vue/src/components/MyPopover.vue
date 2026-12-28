@@ -1,5 +1,5 @@
 <template>
-  <span ref="triggerEl" style="display: inline-flex;" @click="toggle">
+  <span v-if="$slots.trigger" ref="triggerEl" style="display: inline-flex;" @click="open = !open">
     <slot name="trigger" :open="open" />
   </span>
   <Teleport to="body">
@@ -7,7 +7,7 @@
       v-if="open"
       ref="panelEl"
       class="my-popover"
-      :style="panelStyle"
+      :style="{ position: 'fixed', top: coords.top + 'px', left: coords.left + 'px', zIndex }"
       @click.stop
     >
       <slot :close="close" />
@@ -16,103 +16,94 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
+import { registerOverlay } from '../composables/overlayStack'
 
 export type MyPopoverPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
+export interface MyPopoverAnchor {
+  getBoundingClientRect(): Pick<DOMRect, 'top' | 'bottom' | 'left' | 'right'>
+  contextElement?: Element
+}
 
-const props = withDefaults(
-  defineProps<{
-    open: boolean
-    placement?: MyPopoverPlacement
-    offset?: number
-  }>(),
-  {
-    placement: 'bottom-start',
-    offset: 8,
-  },
-)
+const props = withDefaults(defineProps<{
+  placement?: MyPopoverPlacement
+  offset?: number
+  anchor?: MyPopoverAnchor | null
+  flip?: boolean
+  zIndex?: number
+}>(), { placement: 'bottom-start', offset: 8, flip: true, zIndex: 140 })
 
-const emit = defineEmits<{
-  'update:open': [value: boolean]
-}>()
-
+const open = defineModel<boolean>('open', { required: true })
 const triggerEl = ref<HTMLElement | null>(null)
 const panelEl = ref<HTMLElement | null>(null)
 const coords = ref({ top: 0, left: 0 })
 
-const panelStyle = computed(() => ({
-  position: 'fixed' as const,
-  top: `${coords.value.top}px`,
-  left: `${coords.value.left}px`,
-  zIndex: 140,
-}))
-
 function updatePosition() {
-  const trigger = triggerEl.value
+  const anchor = props.anchor ?? triggerEl.value
   const panel = panelEl.value
-  if (!trigger || !panel) return
-  const tr = trigger.getBoundingClientRect()
-  const pr = panel.getBoundingClientRect()
-  const vw = window.innerWidth
-  const vh = window.innerHeight
-
-  let top = props.placement.startsWith('top') ? tr.top - pr.height - props.offset : tr.bottom + props.offset
-  let left = props.placement.endsWith('end') ? tr.right - pr.width : tr.left
-
-  top = Math.max(8, Math.min(vh - pr.height - 8, top))
-  left = Math.max(8, Math.min(vw - pr.width - 8, left))
-  coords.value = { top, left }
+  if (!anchor || !panel) return
+  const rect = anchor.getBoundingClientRect()
+  const { width, height } = panel.getBoundingClientRect()
+  const margin = 8
+  const above = rect.top - props.offset - margin
+  const below = window.innerHeight - rect.bottom - props.offset - margin
+  let up = props.placement.startsWith('top')
+  if (props.flip && height > (up ? above : below)) up = above > below
+  const top = up ? rect.top - props.offset - height : rect.bottom + props.offset
+  const left = props.placement.endsWith('end') ? rect.right - width : rect.left
+  coords.value = {
+    top: Math.max(margin, Math.min(window.innerHeight - height - margin, top)),
+    left: Math.max(margin, Math.min(window.innerWidth - width - margin, left)),
+  }
 }
-
-function toggle() {
-  emit('update:open', !props.open)
-}
+defineExpose({ updatePosition })
 
 function close() {
-  emit('update:open', false)
+  open.value = false
 }
 
-function onPointerDown(e: MouseEvent) {
-  if (!props.open) return
-  const target = e.target as Node
-  if (triggerEl.value?.contains(target) || panelEl.value?.contains(target)) return
-  close()
-}
-
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && props.open) close()
-}
-
-function onViewportChange() {
-  if (props.open) updatePosition()
-}
-
-watch(
-  () => props.open,
-  (isOpen) => {
-    if (typeof document === 'undefined') return
-    if (isOpen) {
-      document.addEventListener('mousedown', onPointerDown)
-      document.addEventListener('keydown', onKeydown)
-      window.addEventListener('resize', onViewportChange)
-      window.addEventListener('scroll', onViewportChange, true)
-      void nextTick(updatePosition)
-    } else {
-      document.removeEventListener('mousedown', onPointerDown)
-      document.removeEventListener('keydown', onKeydown)
-      window.removeEventListener('resize', onViewportChange)
-      window.removeEventListener('scroll', onViewportChange, true)
-    }
-  },
-  { immediate: true },
-)
-
-onBeforeUnmount(() => {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('mousedown', onPointerDown)
-    document.removeEventListener('keydown', onKeydown)
-    window.removeEventListener('resize', onViewportChange)
-    window.removeEventListener('scroll', onViewportChange, true)
+watch(panelEl, (panel, _, cleanup) => {
+  if (!panel) return
+  const { isTop, remove } = registerOverlay(panel)
+  function outside(event: MouseEvent) {
+    if (!isTop() || !(event.target instanceof Node)) return
+    const anchor = props.anchor
+    const context = anchor instanceof Element ? anchor : anchor?.contextElement
+    if (triggerEl.value?.contains(event.target) || context?.contains(event.target) || panel?.contains(event.target)) return
+    close()
   }
-})
+  function escape(event: KeyboardEvent) {
+    if (!isTop() || event.key !== 'Escape' || event.defaultPrevented) return
+    event.stopPropagation()
+    if (event.isComposing) return
+    event.preventDefault()
+    if (panel?.contains(document.activeElement)) {
+      triggerEl.value?.querySelector<HTMLElement>('button, a[href], [tabindex]')?.focus({ preventScroll: true })
+    }
+    close()
+  }
+  window.addEventListener('keydown', escape, true)
+  document.addEventListener('mousedown', outside)
+  window.addEventListener('resize', updatePosition)
+  window.addEventListener('scroll', updatePosition, true)
+  cleanup(() => {
+    remove()
+    window.removeEventListener('keydown', escape, true)
+    document.removeEventListener('mousedown', outside)
+    window.removeEventListener('resize', updatePosition)
+    window.removeEventListener('scroll', updatePosition, true)
+  })
+}, { flush: 'sync' })
+
+watch([panelEl, triggerEl, () => props.anchor, () => props.placement, () => props.offset, () => props.flip],
+  ([panel, trigger, anchor], _, cleanup) => {
+    if (!panel) return
+    updatePosition()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(updatePosition)
+    observer.observe(panel)
+    const context = anchor instanceof Element ? anchor : anchor?.contextElement ?? trigger
+    if (context) observer.observe(context)
+    cleanup(() => observer.disconnect())
+  }, { flush: 'post' })
 </script>

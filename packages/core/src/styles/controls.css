@@ -2115,3 +2115,26 @@
   border-color: var(--my-accent-soft-border);
   color: var(--my-accent-soft-text);
 }
+
+.my-menu-panel {
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+}
+.my-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.my-menu-row > .my-menu-item:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.my-suggestion-list {
+  width: min(18rem, calc(100vw - 1.5rem));
+  max-height: min(15rem, 60dvh);
+}
+.my-suggestion-list .my-menu-item[aria-selected="true"] {
+  background: var(--my-accent-soft-bg);
+  color: var(--my-fg);
+}
