@@ -28,7 +28,7 @@ export const CSS_REF_CATEGORIES: { id: 'all' | CssRefCategory; label: string }[]
 export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '[data-my-density]', category: 'layout', docPageId: 'density',
-    summary: '在 html 或局部容器设置 data-my-density，统一按钮、输入框、列表与表格行距。', snippet: '<div data-my-density="compact"><button class="my-btn">保存</button></div>',
+    summary: '通过 data-my-density 统一顶栏、标题、侧栏、预览框、控件与列表间距。可在右上角的主题与光学检查器中切换文档布局。', snippet: '<div data-my-density="compact"><button class="my-btn">保存</button></div>',
   },
   {
     selector: '.my-toolbar', category: 'layout', docPageId: 'toolbar',

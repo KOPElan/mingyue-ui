@@ -1,6 +1,6 @@
 <template>
   <div class="my-article">
-    <MyPreview title="交互预览" :max-width="size" :image="theme === 'light' ? silk : moonlake">
+    <MyPreview content-density="default" title="交互预览" :max-width="size" :image="theme === 'light' ? silk : moonlake">
       <template #icon><MySquircleIcon surface="blue" size="sm"><Play :size="14" fill="currentColor" /></MySquircleIcon></template>
       <template #actions>
         <DevicePicker v-model="size" />

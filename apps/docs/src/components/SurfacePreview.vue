@@ -1,5 +1,5 @@
 <template>
-  <MyPreview title="五种界面材质" :image="theme === 'light' ? silk : moonlake" height="16rem">
+  <MyPreview content-density="default" title="五种界面材质" :image="theme === 'light' ? silk : moonlake" height="16rem">
     <template #icon><MySquircleIcon surface="blue" size="sm"><Layers :size="17" /></MySquircleIcon></template>
     <template #actions>
       <MyFlex gap="xs" role="group" aria-label="材质用途">

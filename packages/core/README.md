@@ -43,3 +43,15 @@ Always declare `-webkit-backdrop-filter` **before** `backdrop-filter` in custom 
 ## License
 
 MIT © KOPElan
+
+## Layout density
+
+Set `data-my-density` on the page or a local wrapper. The nearest setting controls the large navbar, page heading, rails, preview frame, form controls and row padding. Set it on `html` to include overlays mounted to `body`.
+
+| Density | Large navbar minimum | Navigation group minimum | Medium control |
+| --- | ---: | ---: | ---: |
+| `compact` | 52px | 34px | 32px |
+| `default` | 62px | 42px | 36px |
+| `comfortable` | 72px | 48px | 44px |
+
+Layout sizes apply at 64rem and above. Compact layout also requires a fine pointer. Control heights use rem units and keep their own density on smaller screens. Nest `data-my-density="default"` to restore the standard scale within another density.

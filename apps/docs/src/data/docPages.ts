@@ -87,11 +87,13 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'density', title: '界面密度', group: 'design',
-    subtitle: '在 html 或局部容器设置 data-my-density，统一按钮、输入框、列表与表格行距。',
-    vueNames: ['MyList', 'MyButton'], cssClasses: ['.my-list', '.my-btn'], keywords: ['MyList', 'MyButton', '界面密度', 'density'],
+    subtitle: '通过 data-my-density 统一顶栏、标题、侧栏、预览框、控件与列表间距。可在右上角的主题与光学检查器中切换文档布局。',
+    vueNames: ['MyList', 'MyButton'], cssClasses: ['.my-list', '.my-btn'], keywords: ['MyList', 'MyButton', '界面密度', '布局密度', '紧凑', '标准', '宽松', 'density'],
     vueCode: densityExample,
     props: [
       { name: 'data-my-density', type: 'compact | default | comfortable', desc: '标准控件高度依次为 32、36、44px。嵌套 default 可恢复标准值。' },
+      { name: '大号顶栏 / 分组导航', type: '紧凑 · 标准 · 宽松', desc: '桌面端最小高度分别为 52 / 34、62 / 42、72 / 48px。紧凑布局仅在宽度至少 64rem 且使用精细指针时启用。' },
+      { name: 'MyPreview.contentDensity', type: 'compact | default | comfortable', desc: '预览内容默认继承外层。文档站指定 default，切换布局时示例仍按标准尺寸展示。' },
       { name: '--my-row-padding', type: 'length', desc: '单侧行内边距依次为 6、10、14px。触屏建议使用宽松密度。' },
     ],
   },

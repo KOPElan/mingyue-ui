@@ -50,7 +50,7 @@ npm install -D @mingyue-ui/ai@0.3.3</code></pre>
       <p>紧凑导航已内置标题提示，保留业务提示时请将 tooltip 设为 false。移动端推荐 <a href="#/mobile-navigation">抽屉导航</a>。表格需要显式开启 responsive 才会切换为卡片。</p>
       <h2>语言与密度</h2>
       <p>在应用启动时调用 createMingYueLocale。支持 zh-CN、zh-TW 和 en。locale 可传入 ref 或 getter，切换语言时文案和日历会即时更新。组件属性优先于 messages，未安装插件时保留旧版默认文案。日历的 firstDayOfWeek 可传 0（周日）或 1（周一）。浏览器原生输入提示由系统控制。</p>
-      <p>在 html 上设置 data-my-density 可同时影响内容与传送到 body 的浮层。试一试<a href="#/density">三种密度</a>，或查看<a href="#/toolbar">窄屏工具栏</a>如何收起次要操作。</p>
+      <p>文档站在桌面端默认使用紧凑布局，可在右上角的主题与光学检查器中切换。框架默认使用标准密度。在 html 上设置 data-my-density 可同时影响页面与传送到 body 的浮层。试一试<a href="#/density">三种密度</a>，或查看<a href="#/toolbar">窄屏工具栏</a>如何收起次要操作。</p>
       <h2>依赖说明</h2>
       <ul>
         <li><strong>@mingyue-ui/core</strong>（v0.3.3）：零框架原子样式（<code class="my-code">my-*</code>）、双主题 Token、等高标尺、排版工具类与 Chromium 透镜折射引擎。</li>

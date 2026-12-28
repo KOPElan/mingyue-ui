@@ -4,6 +4,7 @@
 
 import { applyLiquidGlassParams, refreshAllLiquidGlass, type LiquidGlassParams } from './liquidGlass'
 
+export type MyDensity = 'compact' | 'default' | 'comfortable'
 export type ThemeMode = 'dark' | 'light' | 'system'
 export type ResolvedTheme = 'dark' | 'light'
 export type AccentColor =
