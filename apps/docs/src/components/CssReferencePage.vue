@@ -5,13 +5,12 @@
     </MyAlert>
 
     <div class="my-stack" data-gap="sm">
-      <div class="my-row" style="justify-content: space-between; gap: 0.75rem;">
-        <MySearchInput
+      <div class="my-row my-between">
+        <MySearchInput class="my-grow my-field-width my-menu-width"
           v-model="query"
           placeholder="搜索类名、属性或用途（如 .my-btn、data-tone、stat）…"
-          style="flex: 1; min-width: 240px; max-width: 440px;"
         />
-        <span style="font-size: 0.8125rem; color: var(--my-fg-muted); white-space: nowrap;">
+        <span class="my-muted my-nowrap my-sm">
           共 {{ filteredItems.length }} / {{ CSS_REF_ITEMS.length }} 项
         </span>
       </div>
@@ -39,10 +38,9 @@
       <template #cell-selector="{ value }">
         <button
           type="button"
-          class="my-btn"
+          class="my-btn my-mono my-break"
           data-variant="ghost"
           data-size="xs"
-          style="font-family: var(--my-font-mono); padding: 0 0.45rem; height: auto; min-height: 24px; text-align: left; white-space: normal; word-break: break-word; border: 1px solid var(--my-canvas-border); background: var(--my-canvas-sub);"
           title="点击复制选择器"
           @click="copyText(value, `已复制 ${value}`)"
         >
@@ -51,19 +49,18 @@
       </template>
 
       <template #cell-attrs="{ value }">
-        <code
-          style="font-family: var(--my-font-mono); font-size: 0.74rem; color: var(--my-fg-muted); overflow-wrap: anywhere;"
+        <code class="my-mono my-muted my-xs"
         >
           {{ value || '—' }}
         </code>
       </template>
 
       <template #cell-summary="{ value }">
-        <span style="font-size: 0.8125rem; color: var(--my-fg); line-height: 1.5;">{{ value }}</span>
+        <span class="my-ink my-sm">{{ value }}</span>
       </template>
 
       <template #cell-actions="{ row }">
-        <div class="my-row" style="flex-wrap: nowrap; gap: 0.25rem;">
+        <div class="my-row my-nowrap">
           <MyButton
             variant="soft"
             size="xs"
@@ -102,9 +99,9 @@
           </div>
           <div class="my-stat-card">
             <span class="my-stat-label">加载状态</span>
-            <div class="my-row" style="margin-top: 0.25rem;">
+            <div class="my-row my-offset">
               <span class="my-spinner" data-size="sm" />
-              <div class="my-skeleton" style="height: 12px; flex: 1;" />
+              <div class="my-skeleton my-grow my-line" />
             </div>
             <span class="my-stat-sub">.my-spinner + .my-skeleton</span>
           </div>
@@ -122,14 +119,14 @@
             </div>
           </div>
 
-          <div class="my-panel" style="padding: 0.5rem;">
+          <div class="my-panel my-inset-sm">
             <div class="my-list-row" data-selected="true">
-              <span style="font-size: 0.8125rem; font-weight: 500;">选中列表行</span>
+              <span class="my-sm">选中列表行</span>
               <span class="my-badge" data-tone="accent">.my-list-row</span>
             </div>
-            <hr class="my-hr" style="margin: 0.25rem 0;" />
+            <hr class="my-hr my-offset" />
             <div class="my-list-row">
-              <span style="font-size: 0.8125rem; color: var(--my-fg-muted);">普通列表行（悬浮高亮）</span>
+              <span class="my-muted my-sm">普通列表行（悬浮高亮）</span>
               <span class="my-badge">默认</span>
             </div>
           </div>
@@ -138,11 +135,11 @@
     </DocDemoCard>
 
     <div class="my-table-wrap">
-      <table class="my-table" style="min-width: 560px;">
+      <table class="my-table my-table-wide">
         <thead>
           <tr>
-            <th style="width: 24%;">Token 组</th>
-            <th style="width: 44%;">常用变量</th>
+            <th>Token 组</th>
+            <th>常用变量</th>
             <th>用途说明</th>
           </tr>
         </thead>
@@ -150,22 +147,22 @@
           <tr>
             <td><code class="my-code">高度标尺</code></td>
             <td><code>--my-h-xs / --my-h-sm / --my-h-md / --my-h-lg</code></td>
-            <td style="color: var(--my-fg-muted);">统一 26 / 32 / 36 / 42px 控件基线</td>
+            <td class="my-muted">统一 26 / 32 / 36 / 42px 控件基线</td>
           </tr>
           <tr>
             <td><code class="my-code">间距与圆角</code></td>
             <td><code>--my-space-1..8 / --my-radius-sm..xl / --my-radius-pill</code></td>
-            <td style="color: var(--my-fg-muted);">卡片、间距与全圆角胶囊尺度</td>
+            <td class="my-muted">卡片、间距与全圆角胶囊尺度</td>
           </tr>
           <tr>
             <td><code class="my-code">光学玻璃</code></td>
             <td><code>--my-lg-blur / --my-lg-tint-rgb / --my-lg-tint-alpha</code></td>
-            <td style="color: var(--my-fg-muted);">全局折射、透明度与明暗 tint 变量</td>
+            <td class="my-muted">全局折射、透明度与明暗 tint 变量</td>
           </tr>
           <tr>
             <td><code class="my-code">语义色</code></td>
             <td><code>--my-accent-* / --my-info-* / --my-success-* / --my-warning-* / --my-danger-*</code></td>
-            <td style="color: var(--my-fg-muted);">跟随 <code>html.light</code> 与强调色切换</td>
+            <td class="my-muted">跟随 <code>html.light</code> 与强调色切换</td>
           </tr>
         </tbody>
       </table>
@@ -240,7 +237,7 @@ const primitivesHtml = `<div class="my-grid-3">
     <span class="my-stat-label">加载状态</span>
     <div class="my-row">
       <span class="my-spinner" data-size="sm"></span>
-      <div class="my-skeleton" style="height: 12px; flex: 1;"></div>
+      <div class="my-skeleton my-line my-grow"></div>
     </div>
   </div>
 </div>

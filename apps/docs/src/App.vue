@@ -1,125 +1,130 @@
 <template>
-  <div class="docs">
-    <MyAmbientBackground v-if="wallpaper || activePageId === 'ambient-bg'" :theme="resolvedTheme" :wallpaper="wallpaper" />
-    <header class="topbar">
-      <button v-if="isMobile" aria-label="打开导航" @click="mobileNavOpen = true"><Menu /></button>
-      <a class="brand" href="#/drawer">
-        <Moon fill="currentColor" :stroke-width="0" :size="37" />MingYue UI
-        <small>v{{ version }}</small>
+  <MyAmbientBackground :theme="resolvedTheme" :wallpaper="wallpaper" :dots="false" :orbs="false" />
+  <MyNavbar size="lg" :container="false">
+    <template #brand>
+      <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
+      <a href="#/drawer" class="my-brand">
+        <MySquircleIcon surface="blue" :size="phone ? 'xs' : 'md'"><Moon fill="currentColor" :stroke-width="0" :size="phone ? 17 : 28" /></MySquircleIcon>
+        MingYue UI
       </a>
-      <nav v-if="!isMobile" aria-label="主导航">
-        <a v-for="item in sections" :key="item.id" :href="'#/' + item.id" :aria-current="section === item.label ? 'true' : undefined">{{ item.label }}</a>
-      </nav>
-      <div class="actions">
-        <button class="lookup" aria-label="搜索文档" @click="cmdOpen = true"><Search /><span>搜索文档、组件或 API…</span><kbd>Ctrl K</kbd></button>
-        <a class="git" href="https://github.com/KOPElan/mingyue-ui" aria-label="GitHub" target="_blank" rel="noopener"><Github /></a>
-        <button :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'" @click="toggleTheme">
-          <Sun v-if="resolvedTheme === 'dark'" /><Moon v-else />
-        </button>
-        <button aria-label="主题与光学检查器" @click="mobileInspectorOpen = true"><SlidersHorizontal /></button>
+      <MyBadge v-if="!phone" tone="accent">v{{ version }}</MyBadge>
+    </template>
+    <template v-if="!isMobile" #default>
+      <a v-for="item in sections" :key="item.id" :href="'#/' + item.id" class="my-navbar-link"
+        :data-active="section === item.label" :aria-current="section === item.label ? 'true' : undefined">{{ item.label }}</a>
+    </template>
+    <template #actions>
+      <MyButton v-if="phone" variant="ghost" size="icon-sm" aria-label="搜索文档" @click="cmdOpen = true"><Search :size="18" /></MyButton>
+      <button v-else class="my-search-btn" aria-label="搜索文档" @click="cmdOpen = true">
+        <Search :size="16" />搜索组件、API、指南…<kbd class="my-kbd">Ctrl K</kbd>
+      </button>
+      <a v-if="!phone" href="https://github.com/KOPElan/mingyue-ui" class="my-btn" data-variant="ghost" data-size="icon"
+        aria-label="GitHub" target="_blank" rel="noopener"><Github :size="20" /></a>
+      <MyButton variant="ghost" :size="phone ? 'icon-sm' : 'icon'" :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'" @click="toggleTheme">
+        <Sun v-if="resolvedTheme === 'dark'" :size="20" /><Moon v-else :size="20" />
+      </MyButton>
+      <MyButton variant="ghost" :size="phone ? 'icon-sm' : 'icon'" aria-label="主题与光学检查器" @click="mobileInspectorOpen = true">
+        <SlidersHorizontal :size="19" />
+      </MyButton>
+    </template>
+  </MyNavbar>
+
+  <MyPageLayout :title="currentPage.title" :subtitle="currentPage.vueNames?.[0]?.replace(/^My/, '')" :description="currentPage.subtitle">
+    <template v-if="!isMobile" #rail><Catalog :current="currentPage" @select="navigate" /></template>
+    <template #breadcrumb>
+      <MyBreadcrumb :items="breadcrumbs" aria-label="文档路径" @select="item => item.value && navigate(item.value)" />
+    </template>
+    <template v-if="currentPage.vueNames?.length" #actions>
+      <MyButton variant="ghost" size="icon-sm" aria-label="复制组件名" title="复制组件名" @click="copyIdentifier(currentPage.vueNames[0])">
+        <Copy :size="18" />
+      </MyButton>
+    </template>
+    <div ref="content" :key="activePageId" class="my-stack" data-gap="lg">
+      <DrawerGuide v-if="activePageId === 'drawer'" :meta="currentPage" :theme="resolvedTheme" />
+      <DesignGuide v-else-if="['overview','foundations','responsive','mobile-navigation','page-layout'].includes(activePageId)" :page="activePageId" />
+      <GuidePages v-else-if="['quickstart','optical-system','typography-theme','icons','css-reference','ai-toolkit'].includes(activePageId)"
+        :page-id="activePageId" @navigate="navigate" />
+      <ComponentDocsView v-else :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
+        @update-wallpaper="wallpaper = $event" @update-dock-auto-hide="dockAutoHide = $event" @open-command="cmdOpen = true"
+        @open-inspector="mobileInspectorOpen = true" @toggle-theme="toggleTheme" />
+      <div v-if="currentPage.vueNames" class="my-row">
+        <MyButton v-for="name in [...currentPage.vueNames, ...(currentPage.cssClasses || [])]" :key="name"
+          size="sm" variant="soft" :title="'复制 ' + name" @click="copyIdentifier(name)">{{ name }}</MyButton>
       </div>
-    </header>
-    <div class="docs-layout">
-      <aside v-if="!isMobile" class="rail"><Catalog :current="currentPage" @select="navigate" /></aside>
-      <main class="article">
-        <header class="article-title">
-          <div class="crumbs">
-            <a href="#/overview">文档</a><span>/</span>
-            <a :href="'#/' + DOC_PAGES.find(p => p.group === currentPage.group)?.id">{{ currentGroupLabel }}</a>
-            <span>/</span>{{ currentPage.title }}
-          </div>
-          <h1>{{ currentPage.title }} <small>{{ currentPage.vueNames?.[0]?.replace(/^My/, '') }}</small></h1>
-          <p>{{ currentPage.subtitle }}</p>
-        </header>
-        <div ref="content" :key="activePageId" class="doc-content">
-          <DrawerGuide v-if="activePageId === 'drawer'" :meta="currentPage" />
-          <DesignGuide v-else-if="['overview', 'foundations', 'responsive', 'mobile-navigation'].includes(activePageId)" :page="activePageId" />
-          <GuidePages v-else-if="['quickstart','optical-system','typography-theme','icons','css-reference','ai-toolkit'].includes(activePageId)"
-            :page-id="activePageId" @navigate="navigate" />
-          <ComponentDocsView v-else :meta="currentPage" :current-wallpaper="wallpaper" :dock-auto-hide="dockAutoHide"
-            @update-wallpaper="wallpaper = $event" @update-dock-auto-hide="dockAutoHide = $event" @open-command="cmdOpen = true" />
-        </div>
-        <div v-if="currentPage.vueNames" class="identifiers">
-          <button v-for="name in [...currentPage.vueNames, ...(currentPage.cssClasses || [])]" :key="name"
-            class="my-code" :title="'复制 ' + name" @click="copyIdentifier(name)">{{ name }}</button>
-        </div>
-        <nav class="turn" aria-label="翻页">
-          <a v-if="prevPage" :href="'#/' + prevPage.id">← {{ prevPage.title }}</a>
-          <a v-if="nextPage" :href="'#/' + nextPage.id">{{ nextPage.title }} →</a>
-        </nav>
-      </main>
-      <aside class="toc">
-        <strong>本页目录</strong>
-        <button v-for="(entry, i) in headings" :key="i" :class="{ selected: i === cursor }"
-          @click="jump(i)">{{ entry }}</button>
-      </aside>
     </div>
-    <MyDrawer v-if="isMobile" v-model:open="mobileNavOpen" title="文档目录" :surface-opacity="0.93" side="left" width="304px" close-label="关闭导航">
-      <Catalog :current="currentPage" @select="navigate" />
-    </MyDrawer>
-    <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" :surface-opacity="0.93" side="right" width="340px" close-label="关闭检查器">
-      <InspectorPanel
-        :show-header="false"
-        :resolved-theme="resolvedTheme"
-        :accent="accent"
-        :wallpaper="wallpaper"
-        :glass="glass"
-        :dock-pinned="dockPinned"
-        :dock-auto-hide="dockAutoHide"
-        @reset="resetOptical"
-        @update:theme="setThemeMode"
-        @update:accent="setAccent"
-        @update:wallpaper="(id) => (wallpaper = id)"
-        @update:glass="updateGlass"
-        @update:dock-pinned="(val) => (dockPinned = val)"
-        @update:dock-auto-hide="(val) => (dockAutoHide = val)"
-      />
-      <template #footer>
-        <MyButton variant="ghost" @click="resetOptical">重置光学参数</MyButton>
-        <MyButton variant="primary" @click="mobileInspectorOpen = false">完成</MyButton>
-      </template>
-    </MyDrawer>
+    <nav class="my-row my-between" aria-label="翻页">
+      <a v-if="prevPage" class="my-navbar-link" :href="'#/' + prevPage.id">← {{ prevPage.title }}</a>
+      <a v-if="nextPage" class="my-navbar-link" :href="'#/' + nextPage.id">{{ nextPage.title }} →</a>
+    </nav>
+    <template #aside>
+      <MyNavList variant="outline" aria-label="本页目录" :items="outline" :model-value="String(cursor)" @select="item => jump(Number(item.id))">
+        <template #header>本页目录</template>
+      </MyNavList>
+    </template>
+  </MyPageLayout>
 
-    <!-- Live Dock with crisp Lucide icons -->
-    <MyDock
-      v-if="showDock"
-      :items="dockItems"
-      :auto-hide="dockAutoHide"
-      fit
-      :max-visible="5"
-      more-label="更多"
-      expand-label="展开快捷 Dock"
-      @select="onDockSelect"
-    >
-      <template #item-icon="{ item }">
-        <component :is="dockIconMap[item.id] ?? Sparkles" :size="19" />
-      </template>
-    </MyDock>
-
-    <!-- Global Command Palette, Confirm Dialog & Toast Host -->
-    <MyCommandPalette
-      v-model:open="cmdOpen"
-      :items="commandItems"
-      placeholder="搜索组件名称、类名或快捷键…"
-      @select="onCommandSelect"
+  <MyDrawer v-if="isMobile" v-model:open="mobileNavOpen" title="文档目录" :surface-opacity="0.93" side="left" width="304px" close-label="关闭导航">
+    <Catalog :current="currentPage" @select="navigate" />
+  </MyDrawer>
+  <MyDrawer v-model:open="mobileInspectorOpen" title="主题与光学检查器" :surface-opacity="0.93" side="right" width="340px" close-label="关闭检查器">
+    <InspectorPanel
+      :show-header="false"
+      :resolved-theme="resolvedTheme"
+      :accent="accent"
+      :wallpaper="wallpaper"
+      :glass="glass"
+      :dock-pinned="dockPinned"
+      :dock-auto-hide="dockAutoHide"
+      @reset="resetOptical"
+      @update:theme="setThemeMode"
+      @update:accent="setAccent"
+      @update:wallpaper="(id) => (wallpaper = id)"
+      @update:glass="updateGlass"
+      @update:dock-pinned="(val) => (dockPinned = val)"
+      @update:dock-auto-hide="(val) => (dockAutoHide = val)"
     />
-    <MyConfirmDialog />
-    <MyToastContainer />
-  </div>
+    <template #footer>
+      <MyButton variant="ghost" @click="resetOptical">重置光学参数</MyButton>
+      <MyButton variant="primary" @click="mobileInspectorOpen = false">完成</MyButton>
+    </template>
+  </MyDrawer>
+  <!-- Live Dock with crisp Lucide icons -->
+  <MyDock
+    v-if="showDock"
+    :items="dockItems"
+    :auto-hide="dockAutoHide"
+    fit
+    :max-visible="5"
+    more-label="更多"
+    expand-label="展开快捷 Dock"
+    @select="onDockSelect"
+  >
+    <template #item-icon="{ item }">
+      <component :is="dockIconMap[item.id] ?? Sparkles" :size="19" />
+    </template>
+  </MyDock>
+  <!-- Global Command Palette, Confirm Dialog & Toast Host -->
+  <MyCommandPalette
+    v-model:open="cmdOpen"
+    :items="commandItems"
+    placeholder="搜索组件名称、类名或快捷键…"
+    @select="onCommandSelect"
+  />
+  <MyConfirmDialog />
+  <MyToastContainer />
 </template>
 <script setup lang="ts">
-import { Activity, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
+import { Activity, Copy, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
 import { nextTick, watch } from 'vue'
 import { useBreakpoint } from '@mingyue-ui/vue'
 import { version } from '../package.json'
 import DrawerGuide from './views/DrawerGuide.vue'
 import DesignGuide from './views/DesignGuide.vue'
 import Catalog from './components/Catalog.vue'
-import './docs.css'
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
 import {
   DEFAULT_LIQUID_GLASS,
-  MyAmbientBackground,
+  MyAmbientBackground, MyNavbar, MyPageLayout, MySquircleIcon, MyBadge, MyNavList, MyBreadcrumb,
   MyButton,
   MyCommandPalette,
   MyConfirmDialog,
@@ -146,7 +151,7 @@ const toast = useToast()
 const { codeMode, setCodeMode } = useDocMode()
 
 const initial = initTheme({
-  defaultMode: 'dark',
+  defaultMode: 'light',
   defaultAccent: 'blue',
 })
 
@@ -306,9 +311,15 @@ function onDockSelect(item: MyDockItem) {
 const sections = [{ id: 'foundations', label: '设计规范' }, { id: 'overview', label: '组件' }, { id: 'css-reference', label: '工具' }]
 const section = computed(() => currentPage.value.group === 'design' ? '设计规范' : currentPage.value.group === 'tools' ? '工具' : '组件')
 const isMobile = useBreakpoint('lg')
+const phone = useBreakpoint('md')
 watch(isMobile, () => { mobileNavOpen.value = false })
 const content = ref<HTMLElement>()
 const headings = ref<string[]>([])
+const outline = computed(() => headings.value.map((label, i) => ({ label, id: String(i) })))
+const breadcrumbs = computed(() => [
+  { label: section.value, value: sections.find(item => item.label === section.value)?.id },
+  { label: currentGroupLabel.value, value: DOC_PAGES.find(page => page.group === currentPage.value.group)?.id },
+])
 const cursor = ref(0)
 let nodes: HTMLElement[] = []
 function syncCursor() {
@@ -326,13 +337,14 @@ function jump(i: number) {
 watch(activePageId, async () => {
   mobileNavOpen.value = false
   mobileInspectorOpen.value = false
+  document.title = currentPage.value.title + " · MingYue UI"
   await nextTick()
   window.scrollTo(0, 0)
   nodes = Array.from(content.value?.querySelectorAll<HTMLElement>('h2, h3, [data-heading]') ?? [])
   if (!nodes.length && content.value) nodes = [content.value]
   headings.value = nodes.map(node => node.dataset.heading || (node === content.value ? currentPage.value.title : node.innerText))
   syncCursor()
-  const link = document.querySelector('.rail [aria-current]')
+  const link = document.querySelector('.my-page-rail [aria-current]')
   if (link && link.getBoundingClientRect().bottom > window.innerHeight) link.scrollIntoView({ block: 'nearest' })
 }, { immediate: true })
 onMounted(() => {

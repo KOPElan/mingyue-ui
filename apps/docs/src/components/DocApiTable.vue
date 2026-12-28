@@ -7,13 +7,13 @@
           <code class="my-code">{{ value }}</code>
         </template>
         <template #cell-type="{ value }">
-          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg); overflow-wrap: anywhere;">{{ value }}</code>
+          <code class="my-mono my-ink my-xs">{{ value }}</code>
         </template>
         <template #cell-default="{ value }">
-          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg-muted);">{{ value ?? '—' }}</code>
+          <code class="my-mono my-muted my-xs">{{ value ?? '—' }}</code>
         </template>
         <template #cell-desc="{ value }">
-          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+          <span class="my-muted">{{ value }}</span>
         </template>
       </MyDataTable>
     </section>
@@ -25,10 +25,10 @@
           <code class="my-code">{{ value }}</code>
         </template>
         <template #cell-payload="{ value }">
-          <code style="font-family: var(--my-font-mono); font-size: 0.76rem; color: var(--my-fg);">{{ value }}</code>
+          <code class="my-mono my-ink my-xs">{{ value }}</code>
         </template>
         <template #cell-desc="{ value }">
-          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+          <span class="my-muted">{{ value }}</span>
         </template>
       </MyDataTable>
     </section>
@@ -40,7 +40,7 @@
           <code class="my-code">{{ value }}</code>
         </template>
         <template #cell-desc="{ value }">
-          <span style="color: var(--my-fg-muted);">{{ value }}</span>
+          <span class="my-muted">{{ value }}</span>
         </template>
       </MyDataTable>
     </section>

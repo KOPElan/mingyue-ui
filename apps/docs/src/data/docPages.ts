@@ -63,6 +63,7 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOC_PAGES: DocPageMeta[] = [
+  { id: 'page-layout', title: '页面与预览', subtitle: '在同一页面组合侧栏、正文、页内导航和可调宽度的交互区域。', group: 'layout', vueNames: ['MyPageLayout','MyPreview'], keywords: ['MyPageLayout','MyPreview','页面布局','预览面板'] },
   { id: 'overview', title: '组件总览', subtitle: '按用途浏览组件和组合示例，点击名称查看用法。', group: 'guide', keywords: ['overview', '组件', '目录'] },
   { id: 'foundations', title: '设计基础', subtitle: '用统一的色彩、间距、圆角与动效，组织明暗两套界面。', group: 'design', keywords: ['tokens', '颜色', '尺寸', '动效', '间距', '圆角'] },
   { id: 'responsive', title: '响应式布局', subtitle: '页面导航跟随视口，应用窗口中的内容跟随容器。', group: 'design', keywords: ['useBreakpoint', 'breakpoints', '断点', '容器查询', '安全区'] },
@@ -385,6 +386,7 @@ export const DOC_PAGES: DocPageMeta[] = [
   </div>
 </header>`,
     props: [
+      { name: 'size', type: "'md' | 'lg'", default: "'md'", desc: '统一顶栏的尺寸，lg 适用于页面级主导航。' },
       { name: 'variant', type: "'unified' | 'split'", default: "'unified'", desc: '一体式药丸通栏或左中右三段式顶栏' },
       { name: 'wrapCenter', type: 'boolean', default: 'false', desc: 'split 模式与 MyAppShell 可选。屏宽小于 640px 时中央控件独占第二行，MyAppShell 自动为内容区和顶部渐变预留 52px。' },
       { name: 'centerId', type: 'string', default: '—', desc: '将中央容器直接用作 Teleport 目标。使用元素节点包裹内容，空容器不占行。' },
@@ -434,6 +436,9 @@ export const DOC_PAGES: DocPageMeta[] = [
 </nav>`,
     props: [
       { name: 'modelValue', type: 'string', default: "''", desc: '当前激活项 id' },
+      { name: 'collapsible', type: 'boolean', default: 'false', desc: '折叠分组，自动展开选中项目所属分组。使用稳定的分组 id。' },
+      { name: 'variant', type: "'soft' | 'solid' | 'outline'", default: "'soft'", desc: '默认柔和选中、实色选中、页内目录' },
+      { name: 'item.href', type: 'string', desc: '提供链接时渲染原生锚点，支持在新标签页打开。' },
       { name: 'groups', type: 'MyNavListGroup[]', default: '[]', desc: '分组列表（每组含 label 与 items）' },
       { name: 'compact / horizontal', type: 'boolean', default: 'false', desc: '收为图标栏或横向排列。紧凑模式保留可访问名称，隐藏副标题与操作按钮。' },
       { name: 'ariaLabel', type: 'string', default: '侧边导航', desc: '同页有多个导航区时，给每组设置不同的可访问名称。' },
@@ -447,6 +452,7 @@ export const DOC_PAGES: DocPageMeta[] = [
     ],
     slots: [
       { name: 'header / footer', desc: '顶部返回区与底部状态卡/版本脚注' },
+      { name: 'group-icon', desc: '可折叠分组的标题图标，接收 group。' },
       { name: 'item-icon / item-extra', desc: '图标与尾部内容，两个插槽均位于导航按钮内。' },
       { name: 'item-action', desc: '与导航按钮同级的编辑或移除操作，接收 item 和 active，点击不会切换选中项。' },
     ],
@@ -1445,7 +1451,7 @@ const PAGE_ORDER = [
   'quickstart', 'overview',
   'foundations', 'optical-system', 'typography-theme', 'responsive',
   'button', 'glass-capsule', 'icon-tile', 'icons',
-  'card', 'sidebar', 'ambient-bg',
+  'page-layout', 'card', 'sidebar', 'ambient-bg',
   'navbar', 'nav-list', 'segmented', 'breadcrumb', 'pagination',
   'input-select', 'search', 'path-input', 'icon-picker', 'toggle', 'slider', 'form-radio',
   'table-empty', 'avatar', 'badge-chip', 'sparkline', 'code-block',

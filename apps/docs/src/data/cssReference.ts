@@ -39,6 +39,22 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     selector: '.my-touch-target', category: 'controls', attrs: '--my-touch-size',
     summary: '窄屏或粗指针时扩大点击目标。', snippet: '<button class="my-btn my-touch-target">菜单</button>', docPageId: 'responsive',
   },
+  {
+    selector: '.my-page-layout', category: 'layout', attrs: 'data-rail / data-aside',
+    summary: '页面主体、吸顶导航与辅助栏。两侧按视口宽度收起。',
+    snippet: '<div class="my-page-layout" data-rail><aside class="my-page-rail my-raised">导航</aside><main class="my-page-main">正文</main></div>',
+    docPageId: 'page-layout',
+  },
+  {
+    selector: '.my-preview', category: 'layout', attrs: '.my-preview-head / .my-preview-viewport / .my-preview-foot',
+    summary: '交互预览容器，可放置可操作的控件或局部抽屉。',
+    snippet: '<section class="my-preview my-raised"><header class="my-preview-head">示例</header><div class="my-preview-viewport">内容</div></section>',
+    docPageId: 'page-layout',
+  },
+  {
+    selector: '.my-raised', category: 'surfaces', summary: '带柔和边缘和阴影的半透明容器。无背景模糊，可承载玻璃浮层。',
+    snippet: '<section class="my-raised my-inset">内容</section>', docPageId: 'page-layout',
+  },
   // ─── 表面与材质 ───
   {
     selector: '.my-glass',

@@ -10,7 +10,8 @@
   "scripts": {
     "build": "npm --workspace=@mingyue-ui/core run build && npm --workspace=@mingyue-ui/vue run build && npm --workspace=@mingyue-ui/ai run build",
     "build:demo": "npm run build:docs",
-    "build:docs": "npm run build && npm --workspace=@mingyue-ui/docs run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
+    "check:docs": "node scripts/check-docs.mjs && vue-tsc --noEmit -p apps/docs",
+    "build:docs": "npm run build && npm run check:docs && npm --workspace=@mingyue-ui/docs run build && npm --workspace=@mingyue-ui/playground run build && node scripts/build-demo.mjs",
     "typecheck": "npm --workspace=@mingyue-ui/core run typecheck && npm --workspace=@mingyue-ui/vue run typecheck && npm --workspace=@mingyue-ui/ai run typecheck",
     "test": "vitest run",
     "test:packages": "node scripts/test-package-types.mjs",

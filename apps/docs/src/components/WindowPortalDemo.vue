@@ -1,12 +1,11 @@
 <template>
-  <div style="display: flex; flex-direction: column; gap: 1rem;">
+  <div class="my-stack">
     <MyHeaderPortal position="center">
-      <MySearchInput
+      <MySearchInput class="my-field-width"
         v-model="filterText"
         variant="glass"
         size="sm"
         placeholder="通过 MyHeaderPortal 投射到窗口标题栏中央…"
-        style="max-width: 340px;"
       />
     </MyHeaderPortal>
 
@@ -19,17 +18,17 @@
         <thead>
           <tr>
             <th>名称</th>
-            <th style="width: 110px;">类型</th>
-            <th style="width: 100px;">大小</th>
+            <th>类型</th>
+            <th>大小</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="entry in filtered" :key="entry.name">
             <td>
-              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                <Folder v-if="entry.isDir" :size="15" style="color: #fbbf24; flex-shrink: 0;" />
-                <FileText v-else :size="15" style="color: var(--my-fg-muted); flex-shrink: 0;" />
-                <code style="font-family: var(--my-font-mono); font-size: 0.8rem;">{{ entry.name }}</code>
+              <span class="my-row">
+                <Folder class="my-caution" v-if="entry.isDir" :size="15" />
+                <FileText class="my-muted" v-else :size="15" />
+                <code class="my-mono my-sm">{{ entry.name }}</code>
               </span>
             </td>
             <td>
@@ -37,7 +36,7 @@
                 {{ entry.isDir ? '目录' : '文件' }}
               </MyBadge>
             </td>
-            <td style="color: var(--my-fg-muted);">{{ entry.size }}</td>
+            <td class="my-muted">{{ entry.size }}</td>
           </tr>
         </tbody>
       </table>
