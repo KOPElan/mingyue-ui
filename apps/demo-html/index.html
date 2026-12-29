@@ -197,7 +197,11 @@
     }
     @media (max-width: 640px) {
       .demo-app-win-rail { display: none; }
-      .demo-brand { flex-wrap: wrap; }
+      .demo-brand { flex-wrap: wrap; width: 100%; }
+      .demo-brand [hreflang] { margin-inline-start: auto; }
+      .demo-brand .my-badge { display: none; }
+      .demo-header .my-search { min-width: 0; flex: 1 1 9rem; }
+      .demo-header .demo-row { width: 100%; }
       .demo-header-inner.my-pill { border-radius: 1.25rem; }
     }
     .demo-tile-strip {
@@ -227,10 +231,11 @@
         <span class="mingyue-mark" aria-hidden="true"></span>
         <span>@mingyue-ui/core</span>
         <span class="my-badge" data-tone="accent">Pure HTML<!-- core-version --></span>
+        <!-- language -->
       </div>
 
       <div class="demo-row">
-        <label class="my-search" style="min-width: 190px;">
+        <label class="my-search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="text" placeholder="搜索组件或原语…" />
           <span class="my-kbd">⌘K</span>

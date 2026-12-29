@@ -1,8 +1,10 @@
 """After build:docs, serve apps/demo-html/dist and run with Python Playwright."""
 import os
+import re
 from playwright.sync_api import sync_playwright
 
-base = os.getenv('DOCS_URL', 'http://127.0.0.1:7071/').rstrip('/') + '/#/'
+root = os.getenv('DOCS_URL', 'http://127.0.0.1:7071/').rstrip('/') + '/'
+base = root + '#/'
 errors = []
 with sync_playwright() as playwright:
     engine = getattr(playwright, os.getenv('BROWSER', 'chromium'))
@@ -11,6 +13,9 @@ with sync_playwright() as playwright:
     page.set_default_timeout(6000)
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+    # A third-party ad script is unrelated to site rendering and requires external network access.
+    page.route('https://pagead2.googlesyndication.com/**',
+               lambda route: route.fulfill(content_type='application/javascript', body=''))
     page.goto(base + 'drawer')
     page.wait_for_selector('.my-page-rail')
     page.locator('.my-page-rail button[aria-expanded=false]').evaluate_all('els => els.forEach(e => e.click())')
@@ -26,7 +31,7 @@ with sync_playwright() as playwright:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (slug, page.viewport_size)
         if os.getenv('CAPTURE') and slug in ('tabs', 'toolbar', 'density', 'password', 'list', 'statistic', 'result', 'loading'):
             page.locator('main .my-preview-viewport').first.screenshot(
-                path=os.path.join(os.environ['CAPTURE'], f"{slug}-{page.viewport_size['width']}.png"))
+                path=os.path.join(os.environ['CAPTURE'], f"{page.locator('html').get_attribute('lang')}-{slug}-{page.viewport_size['width']}.png"))
 
     for width in (320, 375, 839, 1280):
         page.set_viewport_size({'width': width, 'height': 860})
@@ -68,6 +73,68 @@ with sync_playwright() as playwright:
     page.get_by_role('dialog').wait_for()
     page.keyboard.press('Escape')
     page.get_by_role('dialog').wait_for(state='hidden')
+    # Language switches preserve the component and the deployment prefix.
+    page.locator('a[hreflang=en]').click()
+    page.wait_for_url(root + 'en/#/density')
+    page.get_by_role('button', name='Open navigation').click()
+    page.get_by_role('dialog').wait_for()
+    page.keyboard.press('Escape')
+    page.get_by_role('dialog').wait_for(state='hidden')
+    page.locator('a[hreflang=zh-CN]').click()
+    page.wait_for_url(base + 'density')
+    page.get_by_role('button', name='打开导航').wait_for()
+    page.goto(root + 'en/')
+    page.get_by_role('heading', name='Quick start', exact=True).wait_for()
+    assert page.locator('html').get_attribute('lang') == 'en'
+    assert "locale: 'en'" in page.locator('main.my-page-main').inner_text()
+    demos = [root + name + '/en/' for name in ('playground', 'html')]
+    assert page.locator('a.my-card-link').evaluate_all('els => els.map(e => e.href)') == demos
+    base = root + 'en/#/'
+    for width in (320, 375, 839, 1280):
+        page.set_viewport_size({'width': width, 'height': 860})
+        theme = 'light' if width in (375, 1280) else 'dark'
+        switch = page.get_by_label('Switch to ' + theme + ' mode', exact=True)
+        if switch.count():
+            switch.first.click()
+        for link in sorted(links):
+            visit(link)
+            content = page.locator('main.my-page-main').inner_text()
+            assert not re.search('[一-龥]', content), link
+            assert page.title().endswith(' · MingYue UI'), link
+        print(width, theme, len(links), 'English pages')
+
+    page.locator('.my-page-rail button[aria-expanded=false]').evaluate_all('els => els.forEach(e => e.click())')
+    assert set(page.locator('.my-page-rail a').evaluate_all('els => els.map(e => e.hash.slice(2))')) == links
+    page.get_by_role('button', name='Search docs', exact=True).click()
+    query = page.get_by_placeholder('Search components, classes or commands…')
+    query.fill('MyPasswordInput')
+    query.press('Enter')
+    page.wait_for_url(base + 'password')
+    password.fill('sample')
+    page.get_by_role('button', name='Show password').click()
+    assert password.get_attribute('type') == 'text'
+    page.get_by_role('button', name='Hide password').click()
+    assert password.get_attribute('type') == 'password'
+    visit('ai-toolkit')
+    for spec in ('llms.txt', 'manifest.json'):
+        href = page.locator('a[href$="' + spec + '"]').evaluate('el => el.href')
+        assert href == root + spec and page.request.get(href).ok, href
+    page.set_viewport_size({'width': 375, 'height': 800})
+    for url in demos:
+        page.goto(url)
+        switch = page.locator('a[hreflang=zh-CN]')
+        switch.wait_for()
+        assert page.locator('html').get_attribute('lang') == 'en'
+        assert not re.search('[一-龥]', page.locator('body').inner_text().replace('中文', '')), url
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), url
+        if url == demos[0]:
+            assert page.get_by_role('link', name='HTML').evaluate('el => el.href') == demos[1]
+        else:
+            page.locator('#btn-toast').click()
+            page.locator('#toast-stack .my-toast').wait_for()
+        switch.click()
+        page.wait_for_url(url.removesuffix('en/'))
+        assert page.locator('a[hreflang=en]').evaluate('el => el.href') == url
     assert not errors, errors[:5]
     print('Interactions passed')
     browser.close()

@@ -1,4 +1,5 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { english } from '../apps/i18n/english.mjs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -38,6 +39,16 @@ const { version } = JSON.parse(readFileSync(resolve(coreDist, '../package.json')
 const html = readFileSync(demoSrc, 'utf8')
   .replaceAll('../../packages/core/dist/', './')
   .replace('<!-- core-version -->', ` · v${version}`)
-writeFileSync(resolve(htmlOutDir, 'index.html'), html, 'utf8')
+// Both examples share the packaged JS, CSS and brand assets.
+const englishHtml = english(html, demoSrc)
+  .replace('lang="zh-CN"', 'lang="en"')
+  .replaceAll('../brand/', '../../brand/')
+  .replace('href="./mingyue-ui.css"', 'href="../mingyue-ui.css"')
+  .replace('src="./index.global.js"', 'src="../index.global.js"')
+mkdirSync(resolve(htmlOutDir, 'en'), { recursive: true })
+writeFileSync(resolve(htmlOutDir, 'index.html'), html.replace('<!-- language -->',
+  '<a class="my-btn" data-variant="ghost" data-size="sm" href="./en/" hreflang="en" lang="en">English</a>'))
+writeFileSync(resolve(htmlOutDir, 'en/index.html'), englishHtml.replace('<!-- language -->',
+  '<a class="my-btn" data-variant="ghost" data-size="sm" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>'))
 
-console.log('Built combined site: Docs (/), Vue Playground (/playground/), Pure HTML Demo (/html/), llms.txt & manifest.json')
+console.log('Built Chinese and English entries for Docs (/), Vue Playground (/playground/), Pure HTML Demo (/html/), llms.txt & manifest.json')

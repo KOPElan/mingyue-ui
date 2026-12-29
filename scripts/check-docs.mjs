@@ -1,6 +1,7 @@
 // Enforce framework ownership of site styles, without inspecting example source strings.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { english } from '../apps/i18n/english.mjs'
 import { parse } from 'vue/compiler-sfc'
 import { strict as assert } from 'node:assert'
 
@@ -34,3 +35,18 @@ for (const path of readdirSync(root, { recursive: true })) {
   count++
 }
 console.log('Checked ' + count + ' Vue templates for local style overrides')
+
+// Check all demo sources, including raw code examples and pages that are not
+// yet imported. Missing translations must fail before the site is published.
+const sources = ['apps/demo-html/index.html']
+for (const dir of [root, 'apps/playground/src']) {
+  for (const path of readdirSync(dir, { recursive: true })) {
+    if (/\.(ts|vue)$/.test(path)) sources.push(join(dir, path))
+  }
+}
+for (const path of sources) {
+  const translated = english(readFileSync(path, 'utf8'), path)
+  assert.doesNotMatch(translated, /\p{Script=Han}/u, path + ': missing English text')
+  if (path.endsWith('.vue')) assert.deepEqual(parse(translated).errors, [], path + ' (English)')
+}
+console.log('Checked translations for ' + sources.length + ' documentation and demo files')

@@ -31,8 +31,10 @@
       </div>
 
       <MyGlass pill class="pg-topbar-right">
+        <a class="my-btn" data-variant="ghost" data-size="icon-sm" :title="otherLanguage.title" :aria-label="otherLanguage.title"
+          :lang="otherLanguage.lang" :hreflang="otherLanguage.lang" :href="otherLanguage.path">{{ otherLanguage.label }}</a>
         <MyButton variant="ghost" size="sm" @click="paletteOpen = true">⌘K</MyButton>
-        <a href="../html/" class="my-btn" data-variant="ghost" data-size="sm" title="对比纯 HTML 零框架 Demo">
+        <a :href="english ? '../../html/en/' : '../html/'" class="my-btn" data-variant="ghost" data-size="sm" title="对比纯 HTML 零框架 Demo">
           HTML
         </a>
         <span class="my-divider" />
@@ -247,8 +249,8 @@
               <div class="pg-main-header">
                 <div class="pg-card-title">Phase 3 · AI 友好套件（@mingyue-ui/ai）</div>
                 <div class="pg-row">
-                  <a href="../llms.txt" target="_blank" class="my-btn" data-variant="soft" data-size="sm">llms.txt</a>
-                  <a href="../manifest.json" target="_blank" class="my-btn" data-variant="secondary" data-size="sm">manifest.json</a>
+                  <a :href="(english ? '../../' : '../') + 'llms.txt'" target="_blank" class="my-btn" data-variant="soft" data-size="sm">llms.txt</a>
+                  <a :href="(english ? '../../' : '../') + 'manifest.json'" target="_blank" class="my-btn" data-variant="secondary" data-size="sm">manifest.json</a>
                 </div>
               </div>
               <pre class="keep-light-text" style="margin: 0; padding: 0.75rem 1rem; border-radius: var(--my-radius-md); font-family: var(--my-font-mono); font-size: 0.75rem; overflow-x: auto;">npx @mingyue-ui/ai init --target agents
@@ -434,6 +436,7 @@ npx @mingyue-ui/ai check src/</pre>
 </template>
 
 <script setup lang="ts">
+import { english, otherLanguage } from '../../i18n/site'
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { version } from '../package.json'
 import { checkSource } from '@mingyue-ui/ai/checker'
@@ -691,7 +694,7 @@ const dockItems = computed<DemoDockItem[]>(() => [
 
 const commandItems = computed<MyCommandItem[]>(() => [
   { id: 'win', title: '打开 MyWindowModal', subtitle: '带 HeaderPortal 居中搜索与自动刷新按钮', badge: '2B' },
-  { id: 'theme', title: `切换为${resolvedTheme.value === 'light' ? '深色' : '浅色'}主题`, subtitle: '同步更新玻璃折射与壁纸', badge: 'Theme' },
+  { id: 'theme', title: resolvedTheme.value === 'light' ? '切换为深色主题' : '切换为浅色主题', subtitle: '同步更新玻璃折射与壁纸', badge: 'Theme' },
   { id: 'dock-hide', title: dockAutoHide.value ? '关闭 Dock 自动隐藏' : '开启 Dock 自动隐藏', subtitle: '测试底部边缘悬停唤醒', badge: 'Dock' },
   ...navItems.map((n) => ({ id: `nav:${n.id}`, title: `跳转到：${n.label}`, badge: 'Section' })),
 ])

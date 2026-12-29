@@ -4,7 +4,7 @@
     <template #brand>
       <MyButton v-if="isMobile" variant="ghost" size="icon-sm" aria-label="打开导航" aria-haspopup="dialog" :aria-expanded="mobileNavOpen" @click="mobileNavOpen = true"><Menu :size="19" /></MyButton>
       <a :href="'#/' + DOC_HOME_ID" class="my-brand">
-        <BrandMark :theme="resolvedTheme" :size="phone ? 24 : compact ? 32 : 40" />
+        <BrandMark v-if="!tinyPhone" :theme="resolvedTheme" :size="phone ? 24 : compact ? 32 : 40" />
         MingYue UI
       </a>
       <MyBadge v-if="!phone" tone="accent">v{{ version }}</MyBadge>
@@ -20,6 +20,9 @@
       </button>
       <a v-if="!phone" href="https://github.com/KOPElan/mingyue-ui" class="my-btn" data-variant="ghost" data-size="icon"
         aria-label="GitHub" target="_blank" rel="noopener"><Github :size="20" /></a>
+      <a class="my-btn" data-variant="ghost" :data-size="phone ? 'icon-sm' : 'icon'"
+        :lang="otherLanguage.lang" :hreflang="otherLanguage.lang" :title="otherLanguage.title" :aria-label="otherLanguage.title"
+        :href="otherLanguage.path + '#/' + activePageId">{{ otherLanguage.label }}</a>
       <MyButton variant="ghost" :size="phone ? 'icon-sm' : 'icon'" :aria-label="resolvedTheme === 'dark' ? '切换浅色' : '切换深色'" @click="toggleTheme">
         <Sun v-if="resolvedTheme === 'dark'" :size="20" /><Moon v-else :size="20" />
       </MyButton>
@@ -29,7 +32,7 @@
     </template>
   </MyNavbar>
 
-  <MyPageLayout :data-my-density="layoutDensity" :title="currentPage.title" :subtitle="currentPage.vueNames?.[0]?.replace(/^My/, '')" :description="currentPage.subtitle">
+  <MyPageLayout :data-my-density="layoutDensity" :title="currentPage.title" :subtitle="componentSubtitle" :description="currentPage.subtitle">
     <template #rail><Catalog v-model:open="mobileNavOpen" :current="currentPage" @select="navigate" /></template>
     <template #breadcrumb>
       <MyBreadcrumb :items="breadcrumbs" aria-label="文档路径" @select="item => item.value && navigate(item.value)" />
@@ -114,6 +117,7 @@
   <MyToastContainer />
 </template>
 <script setup lang="ts">
+import { english, links, otherLanguage } from '../../i18n/site'
 import BrandMark from './components/BrandMark.vue'
 import { Activity, Copy, AppWindow, Bot, Folder, Home, Layers, Menu, Moon, Search, SlidersHorizontal, Sparkles, Sun, Github } from 'lucide-vue-next'
 import { nextTick, watch } from 'vue'
@@ -171,6 +175,11 @@ const cmdOpen = ref(false)
 
 const activePageId = ref(typeof window !== 'undefined' ? resolvePageId(window.location.hash) : DOC_HOME_ID)
 const currentPage = computed(() => getDocPage(activePageId.value))
+const componentSubtitle = computed(() => {
+  const name = currentPage.value.vueNames?.[0]
+  if (!english) return name?.replace(/^My/, '')
+  return name
+})
 const currentGroupLabel = computed(() => DOC_GROUPS.find((g) => g.id === currentPage.value.group)?.label ?? '')
 const currentIndex = computed(() => DOC_PAGES.findIndex((p) => p.id === activePageId.value))
 const prevPage = computed(() => (currentIndex.value > 0 ? DOC_PAGES[currentIndex.value - 1] : null))
@@ -274,9 +283,9 @@ function onCommandSelect(item: MyCommandItem) {
   if (item.id.startsWith('page:')) {
     navigate(item.id.slice(5))
   } else if (item.id === 'link:playground') {
-    window.open('./playground/', '_blank', 'noopener')
+    window.open(links.playground, '_blank', 'noopener')
   } else if (item.id === 'link:html') {
-    window.open('./html/', '_blank', 'noopener')
+    window.open(links.html, '_blank', 'noopener')
   } else if (item.id === 'action:theme') {
     toggleTheme()
   } else if (item.id === 'action:code-mode') {
@@ -315,6 +324,10 @@ const sections = [{ id: 'foundations', label: '设计规范' }, { id: 'overview'
 const section = computed(() => currentPage.value.group === 'design' ? '设计规范' : currentPage.value.group === 'tools' ? '工具' : '组件')
 const isMobile = useBreakpoint('lg')
 const phone = useBreakpoint('md')
+// Match the narrow brand treatment used by the navbar for icon tiles.
+const tinyScreen = window.matchMedia('(width < 23rem)')
+const tinyPhone = ref(tinyScreen.matches)
+function syncBrand() { tinyPhone.value = tinyScreen.matches }
 const { density, setDensity, layoutDensity } = useDocDensity(isMobile)
 const compact = computed(() => layoutDensity.value === 'compact')
 const content = ref<HTMLElement>()
@@ -359,11 +372,13 @@ watch(activePageId, async () => {
   if (link && link.getBoundingClientRect().bottom > window.innerHeight) link.scrollIntoView({ block: 'nearest' })
 }, { immediate: true })
 onMounted(() => {
+  tinyScreen.addEventListener('change', syncBrand)
   window.addEventListener('resize', measureOutline)
   window.addEventListener('hashchange', onHashChange)
   window.addEventListener('scroll', syncCursor, { passive: true })
 })
 onBeforeUnmount(() => {
+  tinyScreen.removeEventListener('change', syncBrand)
   window.removeEventListener('resize', measureOutline)
   window.removeEventListener('hashchange', onHashChange)
   window.removeEventListener('scroll', syncCursor)
