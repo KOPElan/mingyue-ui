@@ -247,6 +247,7 @@ npm install -D @mingyue-ui/ai@0.3.3</code></pre>
             <li><strong>明暗双主题</strong>：所有语义色与文字色自动跟随 <code class="my-code">html.light</code> 与深色默认态。</li>
             <li><strong>渐进吸纳</strong>：文档站率先沉淀的新原子类，会按需持续反哺到 <code class="my-code">@mingyue-ui/core</code>。</li>
           </ul>
+          <MyCodeBlock language="css" code=".article-title { color: var(--my-fg); }" />
         </article>
       </MyPanel>
     </DocDemoCard>
@@ -478,6 +479,7 @@ import {
   MyButton,
   MyCapsule,
   MyChip,
+  MyCodeBlock,
   MyGlass,
   MyInput,
   MyPanel,
@@ -536,6 +538,11 @@ const proseHtml = `<article class="my-prose">
   <p class="my-lead">清晰、安静、对齐的阅读空间。</p>
   <p>搭配 <code class="my-code">.my-panel</code> 承载正文段落。</p>
   <blockquote>所有交互控件默认保持 36px 等高。</blockquote>
+  <ul><li>正文列表保留项目符号。</li></ul>
+  <div class="my-code-block">
+    <div class="my-code-block-head">css</div>
+    <pre class="my-code-block-pre"><code>.article-title { color: var(--my-fg); }</code></pre>
+  </div>
 </article>`
 
 const basePrimitivesHtml = `<div class="my-grid-3">

@@ -1427,8 +1427,12 @@
   padding-left: 1.35rem;
   color: var(--my-fg-muted);
 }
+/* Preserve list meaning under CSS resets without styling application menus. */
+.my-prose :where(ul:not([class])) { list-style-type: disc; }
+.my-prose :where(ol:not([class])) { list-style-type: decimal; }
 .my-prose li { margin: 0.25rem 0; }
-.my-prose pre {
+/* MyCodeBlock already provides its own frame, padding and scroll surface. */
+.my-prose pre:where(:not(.my-code-block-pre)) {
   margin: 0.75rem 0;
   padding: 0.875rem 1rem;
   border-radius: var(--my-radius-md);
