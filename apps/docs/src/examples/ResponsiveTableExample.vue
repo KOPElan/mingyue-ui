@@ -5,12 +5,12 @@
   </MyFlex>
   <MyDataTable v-model:selected-keys="selected" :responsive="compact ? 'list' : true" action-column="action" :columns="columns"
     :rows="rows" selectable range-selection min-width="36rem" label="备份任务"
-    :row-select-label="row => '选择' + row.task">
+    :row-select-label="row => '选择 ' + row.task">
     <template #cell-status="{ value }">
       <MyBadge :tone="value === '已完成' ? 'success' : 'info'">{{ value }}</MyBadge>
     </template>
     <template #cell-action="{ row }">
-      <MyButton size="xs" variant="soft" :aria-label="'查看' + row.task" @click.stop="details = row">详情</MyButton>
+      <MyButton size="xs" variant="soft" :aria-label="'查看 ' + row.task" @click.stop="details = row">详情</MyButton>
     </template>
   </MyDataTable>
   <MyDrawer :open="!!details" title="任务详情" @update:open="!$event && (details = null)">

@@ -2,25 +2,25 @@
   <!-- ─── 快速开始 ─── -->
   <div v-if="pageId === 'quickstart'" class="my-stack" data-gap="lg">
     <div class="my-grid-3">
-      <a class="my-card-link" href="./playground/" target="_blank" rel="noopener">
+      <a class="my-card-link" :href="links.playground" target="_blank" rel="noopener">
         <div class="my-row my-between">
           <MySquircleIcon surface="blue" size="sm"><Play :size="16" /></MySquircleIcon>
           <ExternalLink class="my-muted" :size="14" />
         </div>
         <strong>Vue 3 Playground</strong>
         <span class="my-muted my-sm">
-          保留原始交互演练场，预览常用组件与多窗口联动效果（<code class="my-code">/playground/</code>）。
+          保留原始交互演练场，预览常用组件与多窗口联动效果（<code class="my-code">{{ locale === 'en' ? '/playground/en/' : '/playground/' }}</code>）。
         </span>
       </a>
 
-      <a class="my-card-link" href="./html/" target="_blank" rel="noopener">
+      <a class="my-card-link" :href="links.html" target="_blank" rel="noopener">
         <div class="my-row my-between">
           <MySquircleIcon surface="amber" size="sm"><FileCode2 :size="16" /></MySquircleIcon>
           <ExternalLink class="my-muted" :size="14" />
         </div>
         <strong>纯 HTML Demo</strong>
         <span class="my-muted my-sm">
-          零构建、零框架依赖的原生 CSS + global JS 演示页（<code class="my-code">/html/</code>）。
+          零构建、零框架依赖的原生 CSS + global JS 演示页（<code class="my-code">{{ locale === 'en' ? '/html/en/' : '/html/' }}</code>）。
         </span>
       </a>
 
@@ -425,11 +425,11 @@ npx @mingyue-ui/ai llms --manifest</code></pre>
     </div>
 
     <div class="my-row">
-      <a class="my-btn" data-variant="soft" href="./llms.txt" target="_blank" rel="noopener">
+      <a class="my-btn" data-variant="soft" :href="links.specs + 'llms.txt'" target="_blank" rel="noopener">
         <FileText :size="15" />
         <span>打开 /llms.txt</span>
       </a>
-      <a class="my-btn" data-variant="soft" href="./manifest.json" target="_blank" rel="noopener">
+      <a class="my-btn" data-variant="soft" :href="links.specs + 'manifest.json'" target="_blank" rel="noopener">
         <Braces :size="15" />
         <span>打开 /manifest.json</span>
       </a>
@@ -438,6 +438,7 @@ npx @mingyue-ui/ai llms --manifest</code></pre>
 </template>
 
 <script setup lang="ts">
+import { links, locale } from '../../../i18n/site'
 import {
   Activity,
   ArrowRight,
@@ -515,7 +516,7 @@ import App from './App.vue'
 
 ensureLiquidDefsRoot()
 createApp(App)
-  .use(createMingYueLocale({ locale: 'zh-CN', firstDayOfWeek: 1, messages: { close: '关闭' } }))
+  .use(createMingYueLocale({ locale: '${locale}', firstDayOfWeek: ${locale === 'en' ? 0 : 1}, messages: { close: '关闭' } }))
   .use(MingYueUIPlugin)
   .mount('#app')`
 

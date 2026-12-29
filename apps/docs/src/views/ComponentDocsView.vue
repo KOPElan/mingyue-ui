@@ -158,7 +158,7 @@
             </template>
             <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>
             <a href="#/css-reference" class="my-navbar-link">Class 速查</a>
-            <a href="./playground/" target="_blank" rel="noopener" class="my-navbar-link">Playground</a>
+            <a :href="links.playground" target="_blank" rel="noopener" class="my-navbar-link">Playground</a>
             <template #actions>
               <MyButton variant="ghost" size="icon-sm" aria-label="切换主题" @click="$emit('toggle-theme')"><Sun :size="15" /></MyButton>
               <MyButton variant="soft" size="icon-sm" aria-label="设置" @click="$emit('open-inspector')"><Settings :size="15" /></MyButton>
@@ -782,6 +782,7 @@
 </template>
 
 <script setup lang="ts">
+import { links } from '../../../i18n/site'
 import BrandMark from '../components/BrandMark.vue'
 import {
   Activity,
