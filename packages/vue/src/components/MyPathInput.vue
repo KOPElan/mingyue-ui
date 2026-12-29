@@ -4,6 +4,8 @@
       ref="inputEl"
       v-model="value"
       type="text"
+      :id="id"
+      :name="name"
       autocomplete="off"
       spellcheck="false"
       class="my-input"
@@ -14,7 +16,10 @@
       :required="required"
       :disabled="disabled"
       :data-invalid="invalid ? 'true' : undefined"
-      :aria-invalid="invalid ? 'true' : undefined"
+      :aria-invalid="invalid || ariaInvalid || undefined"
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :aria-describedby="ariaDescribedby"
       @focus="onFocus"
       @blur="onBlur"
       @keydown="onKeydown"
@@ -98,6 +103,12 @@ export interface MyPathSuggestion {
 const props = withDefaults(
   defineProps<{
     modelValue: string
+    id?: string
+    name?: string
+    ariaInvalid?: 'true' | 'false' | boolean
+    ariaLabel?: string
+    ariaLabelledby?: string
+    ariaDescribedby?: string
     placeholder?: string
     size?: 'sm' | 'md'
     required?: boolean

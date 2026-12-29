@@ -153,7 +153,7 @@
               <div class="my-row my-nowrap">
                 <BrandMark :theme="theme" :size="26" />
                 <strong class="my-sm">MingYue UI</strong>
-                <MyBadge tone="accent">v0.3.3</MyBadge>
+                <MyBadge tone="accent">v0.3.4</MyBadge>
               </div>
             </template>
             <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>
@@ -482,15 +482,16 @@
 
       <!-- 路径自动补全 -->
       <template v-else-if="meta.id === 'path-input'">
-        <div class="my-stack my-field-width">
+        <MyFormField class="my-field-width" :for-id="pathId" name="folder" label="项目目录"
+          hint="支持键盘上下键与 Tab / Enter 自动补全目录。" required v-slot="{ control }">
           <MyPathInput
+            v-bind="control"
             v-model="demoPath"
             :fetch-suggestions="fetchDemoPaths"
             placeholder="/home/elan/"
             @select="(item) => toast.info(`已选中：${item.path}`)"
           />
-          <span class="my-muted my-xs">支持键盘上下键与 Tab / Enter 自动补全目录。</span>
-        </div>
+        </MyFormField>
       </template>
 
       <!-- 图标选择器 -->
@@ -815,7 +816,7 @@ import {
   UserCog,
   X,
 } from 'lucide-vue-next'
-import { computed, ref, type Component } from 'vue'
+import { computed, ref, useId, type Component } from 'vue'
 import {
   MyAlert,
   MyAvatar,
@@ -1000,6 +1001,7 @@ const demoRange = ref(64)
 const demoCheck = ref(true)
 const demoSwitch = ref(true)
 const demoSearch = ref('')
+const pathId = useId()
 const demoPath = ref('/home/elan/')
 
 const modalOpen = ref(false)

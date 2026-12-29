@@ -1193,7 +1193,9 @@ export const DOC_PAGES: DocPageMeta[] = [
     vueNames: ['MyPathInput'],
     legacyAlias: ['my-path-input'],
     keywords: ['MyPathInput', 'path', 'autocomplete', '路径', '目录', '补全'],
-    vueCode: `<MyPathInput v-model="dirPath" :fetch-suggestions="fetchPaths" placeholder="/home/elan/" />`,
+    vueCode: `<MyFormField for-id="folder" name="folder" label="项目目录" hint="输入绝对路径" required v-slot="{ control }">
+  <MyPathInput v-bind="control" v-model="dirPath" :fetch-suggestions="fetchPaths" placeholder="/home/elan/" />
+</MyFormField>`,
     htmlCode: `<!-- 防抖联想与键盘上下键补全需 JS 或 Vue 的 MyPathInput 实现 -->
 <div style="position: relative; max-width: 320px;">
   <input class="my-input" value="/home/elan/" placeholder="输入目录路径…" />
@@ -1205,6 +1207,9 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'modelValue', type: 'string', default: '—', desc: '当前路径字符串' },
+      { name: 'id / name', type: 'string', default: '—', desc: '关联原生输入框的标签和表单提交字段' },
+      { name: 'aria-label / aria-labelledby / aria-describedby', type: 'string', default: '—', desc: '传给原生输入框的无障碍名称、标签和说明' },
+      { name: 'invalid / aria-invalid', type: 'boolean / boolean | string', default: 'false / —', desc: 'invalid 同时设置错误样式和无障碍状态' },
       { name: 'size / required / inputClass', type: 'string / boolean / string', default: 'md / false / —', desc: '原生输入框尺寸、必填校验和附加类名' },
       { name: 'fetchSuggestions', type: '(q: string) => MyPathSuggestion[]', default: '—', desc: '同步或异步补全函数' },
       { name: 'debounceMs', type: 'number', default: '150', desc: '防抖延迟（ms）' },

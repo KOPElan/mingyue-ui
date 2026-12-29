@@ -6,6 +6,7 @@ import MySwitch from '../components/MySwitch.vue'
 import MyForm from '../components/MyForm.vue'
 import MyFormField from '../components/MyFormField.vue'
 import MyInput from '../components/MyInput.vue'
+import MyPathInput from '../components/MyPathInput.vue'
 import MyInputNumber from '../components/MyInputNumber.vue'
 import MyRadioGroup from '../components/MyRadioGroup.vue'
 import MyDescriptions from '../components/MyDescriptions.vue'
@@ -15,6 +16,31 @@ import MyDivider from '../components/MyDivider.vue'
 
 enableAutoUnmount(afterEach)
 afterEach(() => document.body.replaceChildren())
+
+it('binds path labels, native submission and field messages to the input, keeping layout on the wrapper', async () => {
+  const host = mount({
+    components: { MyFormField, MyPathInput },
+    data: () => ({ path: '', error: '' }),
+    template: `<form>
+      <MyFormField label="Folder" name="path" for-id="folder" required hint="Absolute path" :error="error" v-slot="{ control }">
+        <MyPathInput class="layout" v-model="path" v-bind="control" />
+      </MyFormField>
+    </form>`,
+  }, { attachTo: document.body })
+  const input = host.get('input')
+  expect(host.get('label').element.control).toBe(input.element)
+  expect(host.get('.layout').attributes('id')).toBeUndefined()
+  expect(input.element.required).toBe(true)
+  expect(input.attributes('aria-describedby')).toBe('folder-message')
+  expect(host.get('#folder-message').text()).toBe('Absolute path')
+  await host.setData({ error: 'Missing folder' })
+  expect(input.attributes('aria-invalid')).toBe('true')
+  expect(host.get('#folder-message').text()).toBe('Missing folder')
+  await host.setData({ error: '' })
+  await input.setValue('/srv')
+  expect(input.attributes('aria-invalid')).toBeUndefined()
+  expect(new FormData(host.get('form').element).get('path')).toBe('/srv')
+})
 
 it('associates messages with fields and submits valid native values only', async () => {
   const host = mount({
