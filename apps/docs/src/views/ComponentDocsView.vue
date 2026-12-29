@@ -153,7 +153,7 @@
               <div class="my-row my-nowrap">
                 <BrandMark :theme="theme" :size="26" />
                 <strong class="my-sm">MingYue UI</strong>
-                <MyBadge tone="accent">v0.3.3</MyBadge>
+                <MyBadge tone="accent">v0.3.4</MyBadge>
               </div>
             </template>
             <a href="#/overview" class="my-navbar-link" data-active="true">文档</a>

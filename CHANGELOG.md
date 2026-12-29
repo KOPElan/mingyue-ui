@@ -1,3 +1,10 @@
+# MingYue UI 0.3.4
+
+- `MyPathInput` 将 `id`、`name` 和标签、描述、校验相关的 ARIA 属性传给原生输入框。配合 `MyFormField` 可点击标签聚焦、关联提示和错误信息，并用 `FormData` 读取路径。布局类和样式仍应用于外层。
+- `my-prose` 在 CSS 重置后保留普通列表的项目符号和编号。嵌入 `MyCodeBlock` 时只显示一层边框，普通 `pre` 的排版不变。
+- 三种布局密度统一控制桌面顶栏、侧栏、页面标题和预览区的间距。文档站默认使用紧凑布局，框架默认值仍为标准。新增 `MyPreview.contentDensity`，可单独指定示例内容的密度。
+- Core、Vue、AI、文档站和 Playground 同步更新至 0.3.4。
+
 # MingYue UI 0.3.3
 
 - `MyUpload` 卸载后不再启动排队中的自动上传。调用 `await submit()` 会等待已开始的请求完成，避免重复上传或提前关闭表单。

@@ -23,7 +23,7 @@ const badSide: MyDrawerSide = 'center'
 
 import { MyNavList, MyPageLayout, MyPreview } from '@mingyue-ui/vue'
 const layout: InstanceType<typeof MyPageLayout>['$props'] = { title: 'Guide' }
-const preview: InstanceType<typeof MyPreview>['$props'] = { maxWidth: '375px', image: 'wallpaper.webp' }
+const preview: InstanceType<typeof MyPreview>['$props'] = { maxWidth: '375px', image: 'wallpaper.webp', contentDensity: 'default' }
 const links: InstanceType<typeof MyNavList>['$props'] = {
   variant: 'solid', collapsible: true,
   groups: [{ label: 'Guide', items: [{ id: 'home', label: 'Home', href: '#/home' }] }],
@@ -42,10 +42,13 @@ const nav: InstanceType<typeof MyResponsiveNav>['$props'] = { drawerBelow: 'lg',
 // @ts-expect-error grid breakpoint keys are shared with useBreakpoint
 const invalidTracks: MyGridColumns = { tablet: 2 }
 
-import { MyForm, MyInputNumber, MyDescriptions, MyText, MyDivider, MyIcon,
+import { MyForm, MyPathInput, MyInputNumber, MyDescriptions, MyText, MyDivider, MyIcon,
   type MyFormErrors, type MyDescriptionItem, type MyTextTone, type MyTextSize } from '@mingyue-ui/vue'
 const form: InstanceType<typeof MyForm>['$props'] = {
   validator: (data: FormData): MyFormErrors => data.has('name') ? {} : { name: 'Required' },
+}
+const pathInput: InstanceType<typeof MyPathInput>['$props'] = {
+  modelValue: '/srv', id: 'project', name: 'path', ariaDescribedby: 'project-message', ariaInvalid: 'true',
 }
 const count: InstanceType<typeof MyInputNumber>['$props'] = { modelValue: null, step: 0.25 }
 const items: MyDescriptionItem[] = [{ key: 'id', label: 'ID', value: 0 }]

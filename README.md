@@ -23,12 +23,12 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 
 | Package / App | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.3.3** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.3.3** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.3.3** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.3.3** | 12 documentation sections built with Core CSS, MyPageLayout, MyNavList and MyPreview. Run `npm run check:docs` to check templates and types. Includes responsive design guidelines, interactive drawer and component previews, searchable CSS and API references |
-| [`@mingyue-ui/playground`](apps/playground) | **v0.3.3** | Interactive Vue 3 Playground preview (`/playground/`) |
-| [`apps/demo-html`](apps/demo-html) | **v0.3.3** | Zero-framework Pure HTML Demo preview (`/html/`) |
+| [`@mingyue-ui/core`](packages/core) | **v0.3.4** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.4** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.4** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.3.4** | 12 documentation sections built with Core CSS, MyPageLayout, MyNavList and MyPreview. Run `npm run check:docs` to check templates and types. Includes responsive design guidelines, interactive drawer and component previews, searchable CSS and API references |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.3.4** | Interactive Vue 3 Playground preview (`/playground/`) |
+| [`apps/demo-html`](apps/demo-html) | **v0.3.4** | Zero-framework Pure HTML Demo preview (`/html/`) |
 | `@mingyue-ui/react` | Roadmap | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) |
 
 ## Quick Start
@@ -36,8 +36,8 @@ Extracted from and powering the Liquid Glass frontend of [MingYue v3 (`KOPElan/m
 ### Pure HTML (Zero Frameworks, Zero Tailwind)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.3/dist/mingyue-ui.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.3/dist/index.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -105,7 +105,7 @@ npm run dev:demo       # Preview apps/demo-html at http://localhost:5178
 
 MIT © KOPElan
 
-## Upgrading and verifying 0.3.3
+## Upgrading and verifying 0.3.4
 
 See [the migration notes](CHANGELOG.md) for the Vue ^3.5.13 peer requirement, navigation, locale and density options.
 

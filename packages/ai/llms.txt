@@ -7,8 +7,8 @@
 
 ### Pure HTML (Zero Framework)
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.3/dist/mingyue-ui.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.3/dist/index.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -90,6 +90,7 @@ npx @mingyue-ui/ai init --target agents
 - useBreakpoint('lg') is true below 64rem. Thresholds sm, md, lg, xl use 40, 48, 64, 80rem. Use .my-responsive > .my-auto-grid for container-based layout inside resizable windows.
 - MyNavList compact mode shows the label, subtitle and badge on hover or focus. Set :tooltip="false" when supplying a custom hint through item-enter and item-leave.
 - Use MyPageLayout for content pages. The rail appears at 64rem and the aside at 75rem. Use MyNavList with collapsible groups and href links for navigation, and variant="outline" for in-page links.
+- Set MyPreview content-density="default" to keep a live example at standard size inside a compact layout. Omit content-density to inherit the layout density.
 - Use MyPreview to constrain a live example with maxWidth. Keep actions and footer outside the viewport. Set image for a wallpaper behind a contained drawer.
 - Keep MySidebar for workspace rails. Use MyResponsiveNav for page navigation. Its default lg breakpoint checks the viewport. Put a separate trigger outside a hidden rail and use externalTrigger with v-model:open. Selection closes the drawer.
 - Put MyGrid in MyContainer to size columns by container width. Pass minColumnWidth for auto-fit, or columns as a positive integer or a map with base, sm, md, lg and xl. Use MyFlex for actions and MyScrollArea with label and maxHeight for long lists.
@@ -109,7 +110,7 @@ npx @mingyue-ui/ai init --target agents
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
 
-## 0.3.3 application defaults
+## 0.3.4 application defaults
 
 - Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
 - Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
@@ -118,11 +119,12 @@ npx @mingyue-ui/ai init --target agents
 - Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
 - Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
 
-## Responsive integration in 0.3.3
+## Responsive integration in 0.3.4
 
 - Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
 - Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.
 - Set MyDatePicker width on the component to size the root. Native attributes target its input.
+- Bind the MyFormField control slot props to MyPathInput with v-bind="control". Set for-id on the field to link the label and hint to the input, and name for native form submission.
 - MyForm nativeValidation runs browser constraints before the component validator. Leave it off for inline field errors.
 - Pass a ref or getter as the locale option to createMingYueLocale for live updates. Explicit labels, messages and firstDayOfWeek take precedence.
 
