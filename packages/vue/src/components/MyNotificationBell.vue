@@ -24,6 +24,7 @@
       "
       :title="title"
       :aria-label="title"
+      aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
       @click="toggle"
     >
@@ -43,13 +44,13 @@
         v-if="open"
         ref="panelRef"
         v-my-glass
-        class="my-glass my-glass-popover"
+        class="my-glass my-glass-popover my-notify-panel"
         role="dialog"
         :aria-label="title"
-        :style="panelStyle"
+        :style="{ width }"
       >
         <div
-          style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--my-canvas-border);"
+          style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--my-canvas-border);"
         >
           <div style="display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0;">
             <span style="font-size: 0.875rem; font-weight: 600;">{{ title }}</span>
@@ -57,7 +58,7 @@
               {{ effectiveUnread }}
             </span>
           </div>
-          <div style="display: inline-flex; align-items: center; gap: 0.25rem;">
+          <div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;">
             <button
               v-if="effectiveUnread > 0"
               type="button"
@@ -119,7 +120,7 @@
 
         <div
           v-if="$slots.footer"
-          style="padding: 0.625rem 1rem; border-top: 1px solid var(--my-canvas-border); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem;"
+          style="padding: 0.625rem 1rem; border-top: 1px solid var(--my-canvas-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem;"
         >
           <slot name="footer" :close="close" />
         </div>
@@ -130,7 +131,7 @@
 
 <script setup lang="ts">
 import { useLocaleText } from '../composables/locale'
-import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
 import { vMyGlass } from '../directives/vMyGlass'
 
@@ -180,7 +181,6 @@ const emit = defineEmits<{
 const open = ref(false)
 const triggerWrapRef = ref<HTMLElement | null>(null)
 const panelRef = ref<HTMLElement | null>(null)
-const coords = reactive({ top: 60, right: 16 })
 
 const effectiveUnread = computed(() => {
   if (props.unreadCount !== undefined) return Math.max(0, props.unreadCount)
@@ -189,22 +189,33 @@ const effectiveUnread = computed(() => {
 
 const badgeText = computed(() => (effectiveUnread.value > 99 ? '99+' : String(effectiveUnread.value)))
 
-const panelStyle = computed(() => ({
-  position: 'fixed' as const,
-  top: `${coords.top}px`,
-  right: `${coords.right}px`,
-  width: `min(${props.width}, calc(100vw - 24px))`,
-  borderRadius: 'var(--my-radius-xl)',
-  overflow: 'hidden',
-  zIndex: 155,
-}))
-
 function updatePos() {
-  const el = triggerWrapRef.value
-  if (!el) return
-  const r = el.getBoundingClientRect()
-  coords.top = Math.round(r.bottom + 10)
-  coords.right = Math.max(12, Math.round(window.innerWidth - r.right))
+  const panel = panelRef.value
+  const trigger = triggerWrapRef.value
+  if (!panel || !trigger) return
+
+  const viewport = window.visualViewport
+  const x = viewport?.offsetLeft ?? 0
+  const y = viewport?.offsetTop ?? 0
+  const styles = getComputedStyle(panel)
+  const inset = (side: string) => 12 + (parseFloat(styles.getPropertyValue(`--my-safe-${side}`)) || 0)
+  const left = x + inset('left')
+  const right = x + (viewport?.width ?? window.innerWidth) - inset('right')
+  const top = y + inset('top')
+  const bottom = y + (viewport?.height ?? window.innerHeight) - inset('bottom')
+  const anchor = trigger.getBoundingClientRect()
+  const below = Math.max(top, anchor.bottom + 10)
+  const above = Math.min(bottom, anchor.top - 10)
+  const spaceBelow = bottom - below
+  const spaceAbove = above - top
+
+  // Constrain before measuring so rem, percentage and custom widths follow the same rules.
+  panel.style.maxWidth = `${Math.max(0, right - left)}px`
+  panel.style.maxHeight = `${Math.max(0, spaceAbove, spaceBelow)}px`
+  const { width, height } = panel.getBoundingClientRect()
+  const flip = height > spaceBelow && spaceAbove > spaceBelow
+  panel.style.left = `${Math.max(left, Math.min(anchor.right, right) - width)}px`
+  panel.style.top = `${flip ? Math.max(top, above - height) : below}px`
 }
 
 function close() {
@@ -216,10 +227,6 @@ function close() {
 function toggle() {
   open.value = !open.value
   emit('open-change', open.value)
-  if (open.value) {
-    updatePos()
-    void nextTick(() => refreshAllLiquidGlass())
-  }
 }
 
 function onItemClick(item: MyNotificationItem) {
@@ -239,24 +246,52 @@ function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape' && open.value) close()
 }
 
-watch(open, (active) => {
-  if (typeof document === 'undefined') return
-  if (active) {
-    document.addEventListener('mousedown', onPointerDown)
-    document.addEventListener('keydown', onKeydown)
-    window.addEventListener('resize', updatePos)
-  } else {
-    document.removeEventListener('mousedown', onPointerDown)
-    document.removeEventListener('keydown', onKeydown)
-    window.removeEventListener('resize', updatePos)
-  }
-})
+function onScroll(event: Event) {
+  if (event.target instanceof Node && panelRef.value?.contains(event.target)) return
+  updatePos()
+}
 
-onBeforeUnmount(() => {
-  if (typeof document !== 'undefined') {
+watch(panelRef, (panel, _, cleanup) => {
+  if (!panel) return
+  updatePos()
+  refreshAllLiquidGlass()
+  const viewport = window.visualViewport
+  const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updatePos) : null
+  observer?.observe(panel)
+  if (triggerWrapRef.value) observer?.observe(triggerWrapRef.value)
+  document.addEventListener('mousedown', onPointerDown)
+  document.addEventListener('keydown', onKeydown)
+  window.addEventListener('resize', updatePos)
+  window.addEventListener('scroll', onScroll, true)
+  viewport?.addEventListener('resize', updatePos)
+  viewport?.addEventListener('scroll', updatePos)
+  cleanup(() => {
+    observer?.disconnect()
     document.removeEventListener('mousedown', onPointerDown)
     document.removeEventListener('keydown', onKeydown)
     window.removeEventListener('resize', updatePos)
-  }
-})
+    window.removeEventListener('scroll', onScroll, true)
+    viewport?.removeEventListener('resize', updatePos)
+    viewport?.removeEventListener('scroll', updatePos)
+  })
+}, { flush: 'post' })
 </script>
+
+<style scoped>
+.my-notify-panel {
+  position: fixed;
+  z-index: 155;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: var(--my-radius-xl);
+  background-color: rgba(var(--my-lg-tint-rgb), max(0.94, var(--my-lg-popover-alpha)));
+}
+.my-notify-panel > :not(.my-notify-list) { flex: none; }
+.my-notify-list { min-height: 4rem; overscroll-behavior: contain; }
+@media (prefers-reduced-transparency: reduce) {
+  .my-notify-panel { background-color: rgb(var(--my-lg-tint-rgb)); }
+}
+</style>
