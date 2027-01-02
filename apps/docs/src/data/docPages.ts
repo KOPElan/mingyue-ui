@@ -980,10 +980,10 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'dock',
     title: '底部程序坞（Dock）',
-    subtitle: '悬浮液态玻璃程序坞，支持 Lucide 图标、角标、运行指示点、自动隐藏热区与溢出菜单。',
+    subtitle: '应用和更多按钮的角标跟随图标移动，运行指示点保持原位。开启减少动态效果后，图标也保持静止。',
     group: 'desktop',
     vueNames: ['MyDock'],
-    cssClasses: ['.my-dock', '.my-dock-item', '.my-dock-tile'],
+    cssClasses: ['.my-dock', '.my-dock-item', '.my-dock-tile', '.my-dock-badge', '.my-dock-dot'],
     legacyAlias: ['my-dock'],
     keywords: ['MyDock', 'dock', 'launcher', '程序坞', '底部'],
     vueCode: `<MyDock :items="dockItems" fit more-label="更多" :max-visible="5" @select="onSelect">
@@ -997,7 +997,8 @@ export const DOC_PAGES: DocPageMeta[] = [
   </button>
   <span class="my-dock-divider" aria-hidden="true"></span>
   <button class="my-dock-item" title="文件管理器">
-    <span class="my-dock-tile" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">F</span>
+    <span class="my-dock-tile" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">F<span class="my-dock-badge">99+</span></span>
+    <span class="my-dock-dot"></span>
   </button>
   <button class="my-dock-item" title="终端">
     <span class="my-dock-tile" style="background: linear-gradient(135deg, #10b981, #047857);">T</span>
@@ -1026,14 +1027,17 @@ export const DOC_PAGES: DocPageMeta[] = [
   {
     id: 'command-palette',
     title: '命令面板',
-    subtitle: '全局 ⌘K / Ctrl+K 快捷检索面板，支持模糊匹配与键盘导航。',
+    subtitle: '按 ⌘K 或 Ctrl+K 搜索，使用方向键跨组选择。默认本地筛选，接入远程搜索时由应用负责请求、防抖和丢弃过期结果。',
     group: 'overlay',
     vueNames: ['MyCommandPalette'],
     legacyAlias: ['my-command-palette'],
     keywords: ['MyCommandPalette', 'command', 'spotlight', 'ctrl+k', '命令面板', '搜索'],
     vueCode: `<MyCommandPalette
   v-model:open="cmdOpen"
+  v-model:query="query"
   :items="commands"
+  :filterable="false"
+  :loading="pending"
   placeholder="搜索文档页面或快捷操作…"
   @select="onCommand"
 />`,
@@ -1060,10 +1064,16 @@ export const DOC_PAGES: DocPageMeta[] = [
 </div>`,
     props: [
       { name: 'open', type: 'boolean', default: 'false', desc: '控制面板显隐' },
-      { name: 'items', type: 'MyCommandItem[]', default: '—', desc: 'id、title、subtitle、badge、keywords' },
+      { name: 'items', type: 'MyCommandItem[]', default: '—', desc: '每项需要唯一 id 和 title，可选 subtitle、badge、keywords、group。同名组按首次出现顺序合并。' },
+      { name: 'query', type: 'string', default: "''", desc: '双向绑定查询文本，关闭面板时清空' },
+      { name: 'filterable', type: 'boolean', default: 'true', desc: '设为 false 时直接显示传入的搜索结果' },
+      { name: 'loading / loadingText', type: 'boolean / string', default: 'false / Loading', desc: '加载期间保留已有结果，隐藏空状态。提示支持语言插件。' },
       { name: 'hotkey', type: 'boolean', default: 'true', desc: '自动监听 Cmd/Ctrl + K' },
     ],
-    events: [{ name: 'select', payload: '(item: MyCommandItem)', desc: '执行选中项' }],
+    events: [
+      { name: 'update:query', payload: '(value: string)', desc: '输入或关闭面板清空查询时触发' },
+      { name: 'select', payload: '(item: MyCommandItem)', desc: '执行选中项' },
+    ],
   },
   {
     id: 'breadcrumb',
@@ -1570,7 +1580,7 @@ toast.error('网络请求失败')`,
   {
     id: 'notification-bell',
     title: '通知中心',
-    subtitle: '与业务 Store 解耦的通用铃铛下拉面板，内置未读角标（99+）、两行摘要截断、全部已读与可点击跳转。',
+    subtitle: '通知面板跟随铃铛，屏幕边缘保留 12px 和安全区。下方空间不足时可向上展开，长列表在面板内滚动。',
     group: 'feedback',
     vueNames: ['MyNotificationBell'],
     cssClasses: ['.my-notify-badge', '.my-notify-list', '.my-notify-item'],
@@ -1600,7 +1610,7 @@ toast.error('网络请求失败')`,
     props: [
       { name: 'items', type: 'MyNotificationItem[]', default: '—', desc: 'id、title、message、time、level、read、clickable' },
       { name: 'unreadCount', type: 'number', default: 'auto', desc: '未读数量（默认自动统计 items 中未读项）' },
-      { name: 'variant / width', type: "'ghost'|'secondary' / string", default: "'ghost' / '360px'", desc: '触发按钮风格与下拉面板宽度' },
+      { name: 'variant / width', type: "'ghost'|'secondary'|'glass' / string", default: "'ghost' / '360px'", desc: '触发按钮风格与期望宽度，实际宽度受可见区域限制' },
     ],
     events: [
       { name: 'select', payload: '(item: MyNotificationItem)', desc: '点击 clickable 通知项时触发' },

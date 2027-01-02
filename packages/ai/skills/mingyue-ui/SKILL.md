@@ -76,7 +76,7 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
 
-## 0.3.4 application defaults
+## 0.3.5 application defaults
 
 - Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
 - Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
@@ -85,7 +85,11 @@ Fix every `error` diagnostic (use `<!-- mingyue-ui-disable-next-line -->` or `/*
 - Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
 - Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
 
-## Responsive integration in 0.3.4
+## Responsive integration in 0.3.5
+
+- For a server-backed `MyCommandPalette`, bind `v-model:query`, pass `:filterable="false"` and `:loading="pending"`, and supply items with stable unique IDs. Use `group` for section headings. The caller debounces requests and discards stale responses. Closing clears the query.
+- Put `.my-dock-badge` inside `.my-dock-tile` so the count moves with the icon. Keep `.my-dock-dot` next to the tile. `MyDock` handles both automatically.
+- `MyNotificationBell` constrains the panel to the viewport and safe area. Use its `width` prop for the preferred size and avoid overriding the teleported panel position.
 
 - Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
 - Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.

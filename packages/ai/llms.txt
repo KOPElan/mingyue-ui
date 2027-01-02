@@ -7,8 +7,8 @@
 
 ### Pure HTML (Zero Framework)
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/mingyue-ui.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/index.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -44,7 +44,7 @@ createApp(App).use(MingYueUIPlugin).mount('#app')
 - Forms: `.my-input[data-size="sm|md|lg"][data-invalid="true"]`, `.my-textarea[data-invalid="true"]`, `.my-select[data-size="sm|md|lg"][data-invalid="true"]`, `.my-search[data-size="sm|lg"]`, `.my-checkbox`, `.my-radio` + `.my-radio-group[data-direction="column"]`, `.my-switch` + `.my-switch-track`, `.my-range` (`--my-range-pct`)
 - Feedback & Data: `.my-list`, `.my-statistic`, `.my-result`, `.my-skeleton-group`, `.my-loading`, `.my-badge[data-tone="neutral|info|accent|success|warning|danger"]`, `.my-alert[data-tone="info|success|warning|danger"]`, `.my-progress` + `.my-progress-bar[data-tone]`, `.my-spinner[data-size="sm|md|lg"]`, `.my-skeleton`, `.my-empty`, `.my-kbd`, `.my-divider`, `.my-menu` + `.my-menu-item[data-tone="danger"]`, `.my-table-wrap` + `.my-table` (`tr[data-selected="true"]`), `.my-prose`, `.my-heading`, `.my-lead`, `.my-code`, `.my-code-block`, `.my-stat-card`, `.my-kv-list`, `.my-list-row`, `.my-breadcrumb`, `.my-tooltip`, `.my-pagination`, `.my-page-btn`, `.my-avatar` (opaque), `.my-avatar-group`, `.my-notify-badge`, `.my-notify-list`, `.my-notify-item`, `.my-icon-grid`, `.my-icon-option`
 - Base Layout & Fields: `.my-container`, `.my-navbar` + `.my-navbar-pill` + `.my-navbar-split` + `.my-navbar-segment` + `.my-navbar-center` + `.my-navbar-link`, `.my-search-btn`, `.my-workspace` + `.my-workspace-rail[data-side="right"][data-collapsed="true"]` + `.my-workspace-sticky` + `.my-workspace-main`, `.my-nav-group-label`, `.my-stage` + `.my-stage-head` + `.my-stage-canvas`, `.my-card-link`, `.my-swatch-grid` + `.my-swatch`, `.my-stack[data-gap="sm|lg"]`, `.my-row[data-gap="md|lg"]`, `.my-grid-2`, `.my-grid-3`, `.my-eyebrow`, `.my-section-head`, `.my-section-title`, `.my-hr`, `.my-field`, `.my-field-label`, `.my-field-hint`, `.my-field-error`, `.my-hide-mobile`, `.my-show-mobile`
-- Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
+- Dock & Icons: `.my-dock`, `.my-dock-item`, `.my-dock-tile`, `.my-dock-badge`, `.my-dock-util-tile[data-active="true"]`, `.my-dock-dot`, `.my-dock-reveal-bar`, `.my-icon-tile[data-surface="white|silver|blue|navy|cyan|violet|emerald|amber|rose|slate|obsidian"]`, `.my-bare-icon[data-tone="sky|indigo|cyan|teal|violet|emerald|amber|rose|slate"]`
 
 ## 4. All 82 `@mingyue-ui/vue` Components
 
@@ -110,7 +110,7 @@ npx @mingyue-ui/ai init --target agents
 - Use MyCollapse with an array of expanded keys and optional accordion mode. MySteps uses a zero-based index and switches to a vertical layout below 30rem by default.
 - MyActionSheet uses v-model:open and actions with key and label. Handle select and cancel separately. Confirm destructive operations in application code.
 
-## 0.3.4 application defaults
+## 0.3.5 application defaults
 
 - Use Vue ^3.5.13. Install createMingYueLocale({ locale: 'zh-CN' }) once per app for localized labels. Also supports zh-TW, en, custom messages and firstDayOfWeek (0 or 1).
 - Set data-my-density on html for teleported surfaces or a local wrapper for compact, default or comfortable controls.
@@ -119,7 +119,11 @@ npx @mingyue-ui/ai init --target agents
 - Use MyInputGroup for units, MyPasswordInput for password visibility, and a caller-supplied strength from 0 to 100 when available.
 - Use MySkeleton during initial loading, MyLoading for a busy region, and MyResult with #actions after completion.
 
-## Responsive integration in 0.3.4
+## Responsive integration in 0.3.5
+
+- For a server-backed `MyCommandPalette`, bind `v-model:query`, pass `:filterable="false"` and `:loading="pending"`, and supply items with stable unique IDs. Use `group` for section headings. The caller debounces requests and discards stale responses. Closing clears the query.
+- Put `.my-dock-badge` inside `.my-dock-tile` so the count moves with the icon. Keep `.my-dock-dot` next to the tile. `MyDock` handles both automatically.
+- `MyNotificationBell` constrains the panel to the viewport and safe area. Use its `width` prop for the preferred size and avoid overriding the teleported panel position.
 
 - Use MyDataTable responsive="list" for compact rows below 40rem. Put the title first and set actionColumn to the actions key. Boolean responsive still renders cards.
 - Give important MyToolbar actions a higher numeric priority. Reuse #icon with item in both buttons and overflow. Keep mandatory controls in #end.

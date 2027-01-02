@@ -21,12 +21,12 @@ MingYue UI 源自[明月](https://github.com/KOPElan/mingyue)的液态玻璃界�
 
 | 包或应用 | 状态 | 用途 |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.3.4** | 提供 `my-*` 基础样式、深浅主题变量、四档控件高度（26、32、36、42 px）、8 套强调色、5 套壁纸、Chromium SVG 折射引擎和纯 HTML 可用的全局脚本。可通过 `attachLiquidGlass` 或 `observeLiquidGlass` 启用折射。 |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.3.4** | 提供 82 个 Vue 3 组件，涵盖布局、导航、表单、数据展示、浮层和桌面窗口，另有 `v-my-glass` 指令及 `useToast()`、`useConfirm()`、`useAppHeader()` 等组合式函数。 |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.3.4** | 提供 `llms.txt`、包含 82 个组件的 `manifest.json`、适用于编程助手的 `SKILL.md`、静态检查函数 `checkSource` 和 `mingyue-ui` 命令行工具。 |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.3.4** | 中英文文档站，分为 12 类，包含设计指南、交互示例、CSS 速查和组件 API。 |
-| [`@mingyue-ui/playground`](apps/playground) | **v0.3.4** | 中英文 Vue 3 交互演练场，可体验组件和多窗口联动。 |
-| [`apps/demo-html`](apps/demo-html) | **v0.3.4** | 无需框架的中英文 HTML 示例。 |
+| [`@mingyue-ui/core`](packages/core) | **v0.3.5** | 提供 `my-*` 基础样式、深浅主题变量、四档控件高度（26、32、36、42 px）、8 套强调色、5 套壁纸、Chromium SVG 折射引擎和纯 HTML 可用的全局脚本。可通过 `attachLiquidGlass` 或 `observeLiquidGlass` 启用折射。 |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.5** | 提供 82 个 Vue 3 组件，涵盖布局、导航、表单、数据展示、浮层和桌面窗口，另有 `v-my-glass` 指令及 `useToast()`、`useConfirm()`、`useAppHeader()` 等组合式函数。 |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.5** | 提供 `llms.txt`、包含 82 个组件的 `manifest.json`、适用于编程助手的 `SKILL.md`、静态检查函数 `checkSource` 和 `mingyue-ui` 命令行工具。 |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.3.5** | 中英文文档站，分为 12 类，包含设计指南、交互示例、CSS 速查和组件 API。 |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.3.5** | 中英文 Vue 3 交互演练场，可体验组件和多窗口联动。 |
+| [`apps/demo-html`](apps/demo-html) | **v0.3.5** | 无需框架的中英文 HTML 示例。 |
 | `@mingyue-ui/react` | 规划中 | 计划提供 React 18 和 19 组件、`useLiquidGlass` Hook 和基于 `createPortal` 的浮层。 |
 
 ## 快速开始
@@ -36,8 +36,8 @@ MingYue UI 源自[明月](https://github.com/KOPElan/mingyue)的液态玻璃界�
 直接引入 Core 的 CSS 和全局脚本即可，无需安装 Vue 或 Tailwind CSS。
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/mingyue-ui.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/index.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -51,7 +51,7 @@ MingYue UI 源自[明月](https://github.com/KOPElan/mingyue)的液态玻璃界�
 ### Vue 3
 
 ```bash
-npm install vue@^3.5.13 @mingyue-ui/core@0.3.4 @mingyue-ui/vue@0.3.4
+npm install vue@^3.5.13 @mingyue-ui/core@0.3.5 @mingyue-ui/vue@0.3.5
 ```
 
 ```ts
@@ -113,7 +113,9 @@ npm run dev:demo       # 纯 HTML 示例 http://localhost:5178/
 
 构建后的站点以 `/` 为中文入口，`/en/` 为英文入口。两种语言共用页面和示例源码。修改中文文案时，请同步更新[英文词条](apps/i18n/en.json)，并运行 `npm run check:docs`。如有漏译，检查会列出原文和文件路径。
 
-## 升级与验证 0.3.4
+## 升级与验证 0.3.5
+
+请同时升级 Core 和 Vue。Dock 角标随图标移动，通知面板避开屏幕边缘，暗色玻璃的鼠标高光更柔和。接入远程搜索时，在 `MyCommandPalette` 上绑定 `v-model:query`，设置 `:filterable="false"`，传入 `loading` 和带 `group` 的条目。默认仍为本地筛选。
 
 请查看[更新日志](CHANGELOG.md)，了解 Vue `^3.5.13` 的版本要求以及导航、语言和布局密度选项。
 
