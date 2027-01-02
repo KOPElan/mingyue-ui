@@ -244,6 +244,7 @@ async function copyIdentifier(text: string) {
 const commandItems = computed<MyCommandItem[]>(() => [
   ...DOC_PAGES.map((p) => ({
     id: `page:${p.id}`,
+    group: '文档页面',
     title: p.title,
     subtitle: p.vueNames?.join(' · ') || p.cssClasses?.join(' · ') || p.subtitle,
     badge: DOC_GROUPS.find((g) => g.id === p.group)?.label,
@@ -253,6 +254,7 @@ const commandItems = computed<MyCommandItem[]>(() => [
     id: 'link:playground',
     title: '打开 Vue 3 Playground',
     subtitle: '前往 /playground/ 体验完整交互演练场',
+    group: '快捷操作',
     badge: '预览',
     keywords: ['playground', 'vue', 'demo'],
   },
@@ -260,11 +262,13 @@ const commandItems = computed<MyCommandItem[]>(() => [
     id: 'link:html',
     title: '打开纯 HTML Demo',
     subtitle: '前往 /html/ 查看零框架原生 CSS 效果',
+    group: '快捷操作',
     badge: '预览',
     keywords: ['html', 'demo', 'core'],
   },
   {
     id: 'action:theme',
+    group: '快捷操作',
     title: resolvedTheme.value === 'dark' ? '切换为浅色主题' : '切换为深色主题',
     subtitle: '立即切换明暗主题并刷新折射效果',
     badge: '操作',
@@ -272,6 +276,7 @@ const commandItems = computed<MyCommandItem[]>(() => [
   },
   {
     id: 'action:code-mode',
+    group: '快捷操作',
     title: codeMode.value === 'vue' ? '切换为纯 HTML 代码模式' : '切换为 Vue 3 代码模式',
     subtitle: '所有组件示例默认切换至对应语言代码标签',
     badge: '模式',

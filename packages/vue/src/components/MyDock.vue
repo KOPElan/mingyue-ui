@@ -57,12 +57,12 @@
               <slot name="item-icon" :item="item">
                 <span style="font-size: 0.75rem; font-weight: 700;">{{ item.title.slice(0, 1) }}</span>
               </slot>
-            </span>
-            <span
-              v-if="item.badge !== undefined && item.badge !== '' && item.badge !== 0"
-              class="my-dock-badge"
-            >
-              {{ item.badge }}
+              <span
+                v-if="item.badge !== undefined && item.badge !== '' && item.badge !== 0"
+                class="my-dock-badge"
+              >
+                {{ item.badge }}
+              </span>
             </span>
             <span v-if="item.active" class="my-dock-dot" />
           </button>
@@ -96,8 +96,8 @@
                 <circle cx="19" cy="12" r="1" />
                 <circle cx="5" cy="12" r="1" />
               </svg>
+              <span class="my-dock-badge" style="background: var(--my-accent-top);">{{ overflowItems.length }}</span>
             </span>
-            <span class="my-dock-badge" style="background: var(--my-accent-top);">{{ overflowItems.length }}</span>
             <span v-if="hasActiveOverflow" class="my-dock-dot" />
           </button>
         </template>
@@ -367,23 +367,5 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.my-dock-badge {
-  position: absolute;
-  top: -0.25rem;
-  right: -0.25rem;
-  min-width: 1rem;
-  height: 1rem;
-  padding: 0 0.25rem;
-  border-radius: 9999px;
-  background: #f43f5e;
-  color: #ffffff;
-  font-size: 0.625rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
 }
 </style>

@@ -21,12 +21,12 @@ MingYue is a single-binary Linux server manager and personal cloud portal. Its d
 
 | Package / App | Status | Purpose |
 | --- | --- | --- |
-| [`@mingyue-ui/core`](packages/core) | **v0.3.4** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
-| [`@mingyue-ui/vue`](packages/vue) | **v0.3.4** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
-| [`@mingyue-ui/ai`](packages/ai) | **v0.3.4** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
-| [`@mingyue-ui/docs`](apps/docs) | **v0.3.4** | Chinese and English guides, interactive examples, CSS and API references in 12 sections |
-| [`@mingyue-ui/playground`](apps/playground) | **v0.3.4** | Interactive Vue 3 examples in Chinese and English |
-| [`apps/demo-html`](apps/demo-html) | **v0.3.4** | Standalone HTML examples in Chinese and English |
+| [`@mingyue-ui/core`](packages/core) | **v0.3.5** | Zero-framework CSS primitives (`my-*`), dark/light design tokens, unified height scale (`26 / 32 / 36 / 42px`), 8 accent palettes, 5 wallpaper presets, Chromium SVG lens refraction engine (`attachLiquidGlass`, `observeLiquidGlass`), and pure-HTML global bundle |
+| [`@mingyue-ui/vue`](packages/vue) | **v0.3.5** | **82 Vue 3 thin wrapper components** (`MyContainer`, `MyGrid`, `MyFlex`, `MyScrollArea`, `MyResponsiveNav`, `MyNavbar`, `MyNavList`, `MyCard`, `MyDock`, `MyWindowModal`, `MyAppShell`, `MyHeaderPortal`, `MyDataTable`, `MyImagePreview`, `MySuggestionList`, `MyDrawer`, `MyConfirmDialog`, `MyCommandPalette`, `MyNotificationBell`, `MyIconPicker`, `MyPathInput`, `MyChipGroup`, `MySegmented`, `MyCapsule`, `MyTooltip`, `MyBreadcrumb`, `MyPagination`, `MyAvatar`, `MyCodeBlock`, `MySparkline`, etc.), `v-my-glass`, `useToast()`, `useConfirm()`, `useAppHeader()` |
+| [`@mingyue-ui/ai`](packages/ai) | **v0.3.5** | `llms.txt`, `manifest.json` (82 components), drop-in Agent `SKILL.md`, isomorphic static checker (`checkSource`), and `mingyue-ui` CLI |
+| [`@mingyue-ui/docs`](apps/docs) | **v0.3.5** | Chinese and English guides, interactive examples, CSS and API references in 12 sections |
+| [`@mingyue-ui/playground`](apps/playground) | **v0.3.5** | Interactive Vue 3 examples in Chinese and English |
+| [`apps/demo-html`](apps/demo-html) | **v0.3.5** | Standalone HTML examples in Chinese and English |
 | `@mingyue-ui/react` | Roadmap | Future React 18/19 thin wrapper components (`useLiquidGlass` hook & `createPortal` overlays) |
 
 ## Quick Start
@@ -34,8 +34,8 @@ MingYue is a single-binary Linux server manager and personal cloud portal. Its d
 ### Pure HTML (Zero Frameworks, Zero Tailwind)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/mingyue-ui.css" />
-<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.4/dist/index.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/mingyue-ui.css" />
+<script src="https://cdn.jsdelivr.net/npm/@mingyue-ui/core@0.3.5/dist/index.global.js"></script>
 <script>
   const ui = MingYueUI.initMingYueUI({ defaultMode: 'dark', defaultAccent: 'blue' })
 </script>
@@ -49,7 +49,7 @@ MingYue is a single-binary Linux server manager and personal cloud portal. Its d
 ### Vue 3
 
 ```bash
-npm install vue@^3.5.13 @mingyue-ui/core@0.3.4 @mingyue-ui/vue@0.3.4
+npm install vue@^3.5.13 @mingyue-ui/core@0.3.5 @mingyue-ui/vue@0.3.5
 ```
 
 ```ts
@@ -111,7 +111,9 @@ npm run dev:demo       # Preview apps/demo-html at http://localhost:5178
 
 The combined build serves Chinese at `/` and English at `/en/`. Both languages share the same pages and example source. When editing Chinese text, update [the English catalog](apps/i18n/en.json) and run `npm run check:docs`. The build reports missing text and its source file.
 
-## Upgrading and verifying 0.3.4
+## Upgrading and verifying 0.3.5
+
+Upgrade Core and Vue together. Dock counts now move with their icons, notification panels stay within the screen, and dark glass has a softer pointer highlight. For remote search, bind `v-model:query` on `MyCommandPalette`, set `:filterable="false"`, and pass `loading` and grouped items. Local filtering is still the default.
 
 See [the migration notes](CHANGELOG.md) for the Vue ^3.5.13 peer requirement, navigation, locale and density options.
 

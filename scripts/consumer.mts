@@ -114,3 +114,12 @@ const passwordProps: InstanceType<typeof MyPasswordInput>['$props'] = { modelVal
 createMingYueLocale({ locale: 'unknown' })
 // @ts-expect-error password input is a string
 const badPassword: InstanceType<typeof MyPasswordInput>['$props'] = { modelValue: 23 }
+
+import { MyCommandPalette, type MyCommandItem } from '@mingyue-ui/vue'
+const result: MyCommandItem = { id: 'file:1', title: 'Notes', group: 'Files' }
+const palette: InstanceType<typeof MyCommandPalette>['$props'] = {
+  open: true, query: 'notes', filterable: false, items: [result],
+  loading: true, loadingText: 'Searching', 'onUpdate:query': (value: string) => value.trim(),
+}
+// @ts-expect-error command groups use display names
+const invalidGroup: MyCommandItem['group'] = 42

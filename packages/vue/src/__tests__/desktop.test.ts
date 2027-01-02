@@ -59,6 +59,30 @@ it('MyNavList keeps item actions and keyboard hints separate from navigation', a
 
 const items = Array.from({ length: 8 }, (_, i) => ({ id: String(i), title: 'App ' + i, draggable: i > 0 }))
 
+it('MyDock moves counts with the icon and keeps activity dots on the stationary buttons', async () => {
+  const mail = { id: 'mail', title: 'Mail', active: true, badge: 6 }
+  const rest = [{ ...items[0]!, badge: 0 }, { ...items[1]!, active: true }, ...items.slice(2)]
+  const dock = mount(MyDock, {
+    props: { items: [mail, ...rest], maxVisible: 2 },
+    slots: { 'item-icon': () => h('i', { class: 'custom-icon' }) },
+  })
+  const button = dock.get('[aria-label="Mail"]')
+  expect(button.get('.my-dock-tile > .custom-icon + .my-dock-badge').text()).toBe('6')
+  expect(button.find('.my-dock-tile + .my-dock-dot').exists()).toBe(true)
+  expect(dock.find('[aria-label="App 0"] .my-dock-badge').exists()).toBe(false)
+  const more = dock.get('[aria-haspopup="menu"]')
+  expect(more.get('.my-dock-tile > .my-dock-badge').text()).toBe('7')
+  expect(more.find('.my-dock-tile + .my-dock-dot').exists()).toBe(true)
+
+  await dock.setProps({ items: [{ ...mail, badge: '99+' }, ...rest] })
+  expect(button.get('.my-dock-tile > .my-dock-badge').text()).toBe('99+')
+  await button.trigger('click')
+  expect(dock.emitted('select')?.[0]).toEqual([{ ...mail, badge: '99+' }])
+  await dock.setProps({ items: [{ ...mail, badge: '' }] })
+  expect(dock.find('.my-dock-badge').exists()).toBe(false)
+  expect(button.find('.my-dock-dot').exists()).toBe(true)
+})
+
 it('MyDock supports controlled visibility, drag events and sibling actions', async () => {
   const dock = mount(MyDock, {
     props: { items, inline: true, visible: true, ariaLabel: '快捷栏' },

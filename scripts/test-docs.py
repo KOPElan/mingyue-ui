@@ -43,6 +43,30 @@ with sync_playwright() as playwright:
             visit(link)
         print(width, theme, len(links), 'pages')
 
+    # Both the app badge and the overflow count share the icon transform.
+    visit('dock')
+    badges = page.locator('.my-dock-item .my-dock-tile > .my-dock-badge')
+    badges.nth(1).wait_for()
+    assert badges.count() == 2
+    assert all(position == 'absolute' for position in
+               badges.evaluate_all('els => els.map(el => getComputedStyle(el).position)'))
+
+    visit('notification-bell')
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.locator('main .my-preview-viewport button[aria-haspopup=dialog]').first.click()
+    panel = page.locator('.my-notify-panel')
+    panel.wait_for()
+    for width, height in ((390, 844), (320, 568), (844, 390)):
+        page.set_viewport_size({'width': width, 'height': height})
+        page.wait_for_function('''() => {
+            const box = document.querySelector('.my-notify-panel').getBoundingClientRect()
+            return box.width > 0 && box.height > 0 && box.left >= 11.5 && box.top >= 11.5
+                && box.right <= innerWidth - 11.5 && box.bottom <= innerHeight - 11.5
+        }''')
+    page.keyboard.press('Escape')
+    panel.wait_for(state='hidden')
+    page.set_viewport_size({'width': 1280, 'height': 860})
+
     visit('toolbar')
     toolbar = page.locator('.my-toolbar')
     more = toolbar.get_by_role('button', name='更多操作')
@@ -107,6 +131,7 @@ with sync_playwright() as playwright:
     assert set(page.locator('.my-page-rail a').evaluate_all('els => els.map(e => e.hash.slice(2))')) == links
     page.get_by_role('button', name='Search docs', exact=True).click()
     query = page.get_by_placeholder('Search components, classes or commands…')
+    page.get_by_role('group', name='Quick actions', exact=True).wait_for()
     query.fill('MyPasswordInput')
     query.press('Enter')
     page.wait_for_url(base + 'password')

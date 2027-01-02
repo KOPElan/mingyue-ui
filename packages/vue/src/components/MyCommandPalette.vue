@@ -7,10 +7,12 @@
       @click.self="close"
     >
       <div
+        ref="dialog"
         v-my-glass
         class="my-glass my-glass-popover"
         role="dialog"
         aria-modal="true"
+        :aria-label="placeholder"
         style="width: min(560px, 100%); border-radius: var(--my-radius-xl); overflow: hidden;"
       >
         <div
@@ -31,49 +33,74 @@
             <path d="m21 21-4.3-4.3" />
           </svg>
           <input
-            ref="inputRef"
             v-model="query"
             type="text"
+            role="combobox"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            :aria-label="placeholder"
+            :aria-controls="listId"
+            :aria-activedescendant="activeId == null ? undefined : optionId(activeId)"
             :placeholder="placeholder"
             style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--my-fg); font-family: inherit; font-size: 0.875rem;"
             @keydown="onInputKeydown"
           />
+          <span v-if="loading" role="status" class="my-menu-label" style="display: flex; align-items: center; gap: 0.375rem; max-width: 40%; padding: 0;">
+            <span class="my-spinner" data-size="sm" aria-hidden="true" />
+            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ loadingText }}</span>
+          </span>
           <kbd class="my-kbd">ESC</kbd>
         </div>
 
         <div style="max-height: 20rem; overflow-y: auto; padding: 0.5rem;">
-          <div v-if="filtered.length === 0" class="my-empty" style="padding: 2rem 1rem;">
+          <div v-if="!loading && !visibleItems.length" role="status" class="my-empty" style="padding: 2rem 1rem;">
             {{ emptyText }}
           </div>
-          <button
-            v-for="(item, idx) in filtered"
-            :key="item.id"
-            type="button"
-            class="my-menu-item"
-            :style="{
-              padding: '0.5625rem 0.75rem',
-              borderRadius: '0.75rem',
-              background: idx === activeIndex ? 'var(--my-canvas-row-hover)' : undefined,
-            }"
-            @mouseenter="activeIndex = idx"
-            @click="activate(item)"
-          >
-            <span class="my-menu-item-main" style="flex: 1;">
-              <slot name="item-icon" :item="item" />
-              <span style="display: flex; flex-direction: column; min-width: 0; flex: 1;">
-                <span style="font-size: 0.84rem; font-weight: 500; color: var(--my-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                  {{ item.title }}
+          <div :id="listId" role="listbox" :aria-label="placeholder" :aria-busy="loading">
+            <div
+              v-for="[group, entries] in groups"
+              :key="group"
+              :role="group ? 'group' : 'presentation'"
+              :aria-label="group || undefined"
+            >
+              <div v-if="group" class="my-menu-label" aria-hidden="true">{{ group }}</div>
+              <button
+                v-for="item in entries"
+                :id="optionId(item.id)"
+                :key="item.id"
+                type="button"
+                role="option"
+                tabindex="-1"
+                :aria-selected="item.id === activeId"
+                class="my-menu-item"
+                :style="{
+                  padding: '0.5625rem 0.75rem',
+                  borderRadius: '0.75rem',
+                  background: item.id === activeId ? 'var(--my-canvas-row-hover)' : undefined,
+                }"
+                @mousedown.prevent
+                @mousemove="activeId = item.id"
+                @click="activate(item)"
+              >
+                <span class="my-menu-item-main" style="flex: 1;">
+                  <slot name="item-icon" :item="item" />
+                  <span style="display: flex; flex-direction: column; min-width: 0; flex: 1;">
+                    <span style="font-size: 0.84rem; font-weight: 500; color: var(--my-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                      {{ item.title }}
+                    </span>
+                    <span
+                      v-if="item.subtitle"
+                      style="font-size: 0.72rem; color: var(--my-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                    >
+                      {{ item.subtitle }}
+                    </span>
+                  </span>
                 </span>
-                <span
-                  v-if="item.subtitle"
-                  style="font-size: 0.72rem; color: var(--my-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
-                >
-                  {{ item.subtitle }}
-                </span>
-              </span>
-            </span>
-            <span v-if="item.badge" class="my-badge">{{ item.badge }}</span>
-          </button>
+                <span v-if="item.badge" class="my-badge">{{ item.badge }}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -82,8 +109,9 @@
 
 <script setup lang="ts">
 import { useLocaleText } from '../composables/locale'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { refreshAllLiquidGlass } from '@mingyue-ui/core'
+import { useModalFocus } from '../composables/useModalFocus'
 import { vMyGlass } from '../directives/vMyGlass'
 
 export interface MyCommandItem {
@@ -92,6 +120,7 @@ export interface MyCommandItem {
   subtitle?: string
   badge?: string
   keywords?: string[]
+  group?: string
 }
 
 const props = withDefaults(
@@ -100,27 +129,34 @@ const props = withDefaults(
     items: MyCommandItem[]
     placeholder?: string
     emptyText?: string
+    filterable?: boolean
+    loading?: boolean
+    loadingText?: string
     hotkey?: boolean
   }>(),
   {
     placeholder: 'Search commands or apps…',
+    filterable: true,
     hotkey: true,
   },
 )
 const emptyText = useLocaleText(() => props.emptyText, 'noMatches', 'No matching results')
+const loadingText = useLocaleText(() => props.loadingText, 'loading', 'Loading')
 
 const emit = defineEmits<{
   'update:open': [value: boolean]
   select: [item: MyCommandItem]
 }>()
 
-const query = ref('')
-const activeIndex = ref(0)
-const inputRef = ref<HTMLInputElement | null>(null)
+const query = defineModel<string>('query', { default: '' })
+const activeId = ref<string>()
+const dialog = ref<HTMLElement | null>(null)
+const listId = useId()
+const optionId = (id: string) => `${listId}-${encodeURIComponent(id)}`
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  if (!q) return props.items
+  if (!props.filterable || !q) return props.items
   return props.items.filter((item) => {
     const haystack = [item.title, item.subtitle ?? '', item.badge ?? '', ...(item.keywords ?? [])]
       .join(' ')
@@ -129,14 +165,33 @@ const filtered = computed(() => {
   })
 })
 
-watch(filtered, (list) => {
-  activeIndex.value = list.length > 0 ? Math.min(activeIndex.value, list.length - 1) : 0
+const groups = computed(() => {
+  const sections = new Map<string, MyCommandItem[]>()
+  for (const item of filtered.value) {
+    const name = item.group ?? ''
+    const section = sections.get(name)
+    if (section) section.push(item)
+    else sections.set(name, [item])
+  }
+  return sections
 })
+
+// Navigate in rendered order, retaining the selection when new results arrive.
+const visibleItems = computed(() => Array.from(groups.value.values()).flat())
+watch([visibleItems, query], ([items, current], [, previous]) => {
+  if (current !== previous || !items.some(item => item.id === activeId.value)) {
+    activeId.value = items[0]?.id
+  }
+}, { immediate: true })
+
+watch([activeId, visibleItems], () => {
+  if (dialog.value && activeId.value != null) {
+    document.getElementById(optionId(activeId.value))?.scrollIntoView?.({ block: 'nearest' })
+  }
+}, { flush: 'post' })
 
 function close() {
   emit('update:open', false)
-  query.value = ''
-  activeIndex.value = 0
 }
 
 function activate(item: MyCommandItem) {
@@ -145,22 +200,16 @@ function activate(item: MyCommandItem) {
 }
 
 function onInputKeydown(e: KeyboardEvent) {
-  if (e.isComposing) return
-  if (e.key === 'Escape') {
+  if (e.isComposing || e.defaultPrevented) return
+  const items = visibleItems.value
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault()
-    close()
-  } else if (e.key === 'ArrowDown') {
-    e.preventDefault()
-    if (filtered.value.length > 0) {
-      activeIndex.value = (activeIndex.value + 1) % filtered.value.length
-    }
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault()
-    if (filtered.value.length > 0) {
-      activeIndex.value = (activeIndex.value - 1 + filtered.value.length) % filtered.value.length
-    }
-  } else if (e.key === 'Enter') {
-    const chosen = filtered.value[activeIndex.value]
+    if (!items.length) return
+    const index = items.findIndex(item => item.id === activeId.value)
+    const step = e.key === 'ArrowDown' ? 1 : -1
+    activeId.value = items[(index + step + items.length) % items.length]?.id
+  } else if (e.key === 'Enter' && !e.repeat) {
+    const chosen = items.find(item => item.id === activeId.value)
     if (chosen) {
       e.preventDefault()
       activate(chosen)
@@ -176,19 +225,16 @@ function onGlobalKeydown(e: KeyboardEvent) {
   }
 }
 
-watch(
-  () => props.open,
-  async (isOpen) => {
-    if (isOpen) {
-      await nextTick()
-      inputRef.value?.focus()
-      refreshAllLiquidGlass()
-    } else {
-      query.value = ''
-      activeIndex.value = 0
-    }
-  },
-)
+useModalFocus(dialog, close, onGlobalKeydown)
+watch(dialog, panel => {
+  if (panel) refreshAllLiquidGlass()
+}, { flush: 'post' })
+watch(() => props.open, open => {
+  if (!open) {
+    query.value = ''
+    activeId.value = visibleItems.value[0]?.id
+  }
+})
 
 onMounted(() => {
   if (typeof window !== 'undefined') {

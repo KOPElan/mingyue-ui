@@ -460,9 +460,9 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
   {
     selector: '.my-dock',
     category: 'navigation',
-    attrs: '.my-dock-item / .my-dock-tile / .my-dock-divider · --my-dock-size / --my-dock-gap / --my-dock-padding / --my-dock-radius',
+    attrs: '.my-dock-item / .my-dock-tile / .my-dock-badge / .my-dock-dot / .my-dock-divider · --my-dock-size / --my-dock-gap / --my-dock-padding / --my-dock-radius',
     summary: '底部悬浮液态玻璃程序坞，配合 @media (hover: hover) 防止触屏误触发缩放。',
-    snippet: '<div class="my-glass my-dock" data-my-glass>\n  <button class="my-dock-item" title="首页">\n    <span class="my-dock-tile" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">H</span>\n  </button>\n</div>',
+    snippet: '<div class="my-glass my-dock" data-my-glass>\n  <button class="my-dock-item" title="首页">\n    <span class="my-dock-tile" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">H<span class="my-dock-badge">3</span></span>\n  </button>\n</div>',
     docPageId: 'dock',
   },
   {
@@ -625,7 +625,7 @@ export const CSS_REF_ITEMS: CssRefItem[] = [
     category: 'data',
     attrs: '.my-kv-row / .my-kv-key / .my-kv-val',
     summary: '键值对属性清单，适用于详情页与配置摘要。',
-    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.3.4</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
+    snippet: '<div class="my-kv-list">\n  <div class="my-kv-row"><span class="my-kv-key">版本</span><span class="my-kv-val">v0.3.5</span></div>\n  <div class="my-kv-row"><span class="my-kv-key">协议</span><span class="my-kv-val">MIT</span></div>\n</div>',
     docPageId: 'typography-theme',
   },
   {
