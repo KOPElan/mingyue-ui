@@ -28,6 +28,7 @@ it('keeps the feed on screen when actions follow the bell and realigns on scroll
   vi.stubGlobal('innerWidth', 390)
   const anchor = new DOMRect(206, 20, 28, 28)
   const { panel, wrapper, measure } = await openBell(anchor)
+  expect(panel.style.position).toBe('fixed')
   expect(panel.style.left).toBe('12px')
   expect(panel.style.top).toBe('58px')
   measure.mockClear()

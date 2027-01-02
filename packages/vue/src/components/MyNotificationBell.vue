@@ -47,7 +47,7 @@
         class="my-glass my-glass-popover my-notify-panel"
         role="dialog"
         :aria-label="title"
-        :style="{ width }"
+        :style="{ position: 'fixed', width }"
       >
         <div
           style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--my-canvas-border);"
@@ -279,7 +279,6 @@ watch(panelRef, (panel, _, cleanup) => {
 
 <style scoped>
 .my-notify-panel {
-  position: fixed;
   z-index: 155;
   display: flex;
   flex-direction: column;
